@@ -1,0 +1,149 @@
+{
+  "id": "TEAM-FOOTBALL",
+  "name": "Football",
+  "kind": "sport",
+  "group": "Sports",
+  "info": {
+    "quick_glance": {
+      "participants": "11-a-side; school versions commonly 5v5, 7v7 or 9v9",
+      "equipment_tier": "Single ball / basic kit",
+      "surface": "Grass or safe level multi-use field",
+      "school_match_format": "2 halves; school fixture commonly 2 × 20–35 minutes, adjusted for age"
+    },
+    "context": "Football is a team invasion game in which players move a ball into the opposing goal, mainly using their feet. It is familiar, inexpensive to organise and builds fitness, cooperation and decision-making through inter-house and inter-school play.",
+    "setup": {
+      "recommended_dimensions": "Full-size reference: 90–120 m × 45–90 m; youth pitch should be scaled to age and numbers. A practical school 7-a-side layout is about 60 × 40 m.",
+      "markings_and_layout": "Mark two end lines, touchlines, halfway line, centre mark and suitable goal areas; add penalty areas only where space and age-appropriate rules require them.",
+      "low_resource_alternative": "Use cones, chalk or rope for a smaller rectangular pitch; school bags or cones may mark goals only in non-contact practice, never as hard goalposts.",
+      "diagram": {
+        "kind": "rectangular_field",
+        "labels": [
+          "Team A goal",
+          "Halfway line",
+          "Centre circle",
+          "Team B goal",
+          "Touchlines"
+        ],
+        "caption": "Football pitch with two goals and halfway line.",
+        "not_to_scale": true,
+        "render_hint": "Render as a simple labelled SVG schematic; never use the diagram as a measurement drawing."
+      }
+    },
+    "equipment": [
+      "Size-appropriate ball",
+      "Cones or flat markers",
+      "Two safe goals",
+      "Bibs in two colours",
+      "Whistle and first-aid access"
+    ],
+    "roles": [
+      "Goalkeeper",
+      "Defenders",
+      "Midfielders",
+      "Forwards",
+      "Referee / timekeeper"
+    ],
+    "skills": [
+      {
+        "name": "Endurance",
+        "level": 5
+      },
+      {
+        "name": "Speed",
+        "level": 4
+      },
+      {
+        "name": "Agility",
+        "level": 4
+      },
+      {
+        "name": "Teamwork",
+        "level": 5
+      },
+      {
+        "name": "Foot-eye coordination",
+        "level": 4
+      }
+    ],
+    "inclusion_note": "Offer adapted roles and equipment so every learner can participate meaningfully."
+  },
+  "rules": {
+    "objective": "Score more goals than the opposing team by sending the ball wholly over the goal line between the posts and below the crossbar.",
+    "how_to_play": [
+      {
+        "step": 1,
+        "title": "Set up",
+        "description": "Teams take positions; the referee checks equipment, boundaries and safety before the kick-off."
+      },
+      {
+        "step": 2,
+        "title": "Restart",
+        "description": "Begin with a kick-off; after a goal, the team that conceded restarts from the centre."
+      },
+      {
+        "step": 3,
+        "title": "Advance",
+        "description": "Move by passing, dribbling or shooting; teammates create space and defend without dangerous contact."
+      },
+      {
+        "step": 4,
+        "title": "Score",
+        "description": "A goal counts when the whole ball crosses the goal line within the goal frame, subject to the offside and foul rules being used."
+      },
+      {
+        "step": 5,
+        "title": "Turn over / finish",
+        "description": "A foul gives the appropriate free kick or penalty; the team with more goals at full time wins."
+      }
+    ],
+    "scoring_or_outcomes": "A goal is one point. A draw may stand in a league or be decided by extra time / a penalty shoot-out only when the competition rules specify it.",
+    "school_variations": {
+      "primary": {
+        "label": "Primary / younger learners",
+        "format": "Short rounds, simple instructions and flexible team sizes",
+        "modifications": [
+          "5v5 or 7v7; short halves; rolling substitutions; no slide tackles; explain offside simply or omit it in beginner play.",
+          "Use a soft / lighter ball where needed."
+        ],
+        "teacher_check": "Check pitch, posts, footwear, weather, hydration and contact rules before each match."
+      },
+      "secondary": {
+        "label": "Secondary / older learners",
+        "format": "Longer rounds and more complete tactical or technical rules",
+        "modifications": [
+          "Use the competition’s stated number of players and full offside law where suitable; rolling substitutions may remain a school policy.",
+          "Use sin-bin for repeated minor misconduct only if the tournament rules announce it."
+        ],
+        "teacher_check": "Check pitch, posts, footwear, weather, hydration and contact rules before each match."
+      },
+      "mixed_age": {
+        "label": "Mixed-age / inclusive group",
+        "format": "Balanced participation with adjustable roles and challenge",
+        "modifications": [
+          "Balance teams by experience and size; allow flexible positions; use a neutral zone or no-contact rule for beginners.",
+          "Offer referee, coaching and timekeeping roles as alternatives to playing."
+        ],
+        "teacher_check": "Check pitch, posts, footwear, weather, hydration and contact rules before each match."
+      }
+    },
+    "fouls_and_penalties": [
+      "Tripping, pushing, holding or charging carelessly: free kick; serious offences may mean a caution or dismissal.",
+      "Deliberate handball by an outfield player: direct free kick; goalkeeper handling is restricted to their own penalty area.",
+      "Offside: apply only when the competition uses the full rule; explain the active-play test to learners.",
+      "Dangerous play or dissent: stop play and use a warning, temporary removal or formal sanction appropriate to age."
+    ],
+    "safety": [
+      "Use a suitable ball and safe footwear; inspect the field for holes, glass and other hazards.",
+      "No slide tackles in primary school; prohibit contact above the level appropriate to the age group.",
+      "Goalposts must be anchored or safely weighted; never use loose heavy objects as posts.",
+      "Provide water, warm-up, shade and an emergency response plan."
+    ],
+    "rules_basis": "School-ready guidance, not a substitute for the current governing-body rulebook. The organiser must name the code, age group and local competition rules before play.",
+    "official_rule_sources": [
+      {
+        "organisation": "football",
+        "url": "https://theifab.com/laws-of-the-game-documents/"
+      }
+    ]
+  }
+}

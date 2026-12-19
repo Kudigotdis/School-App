@@ -1,0 +1,153 @@
+{
+  "id": "ACT-ROUNDERS-SOFTBALL",
+  "name": "Rounders / Softball",
+  "kind": "sport",
+  "group": "Additional Sports",
+  "info": {
+    "quick_glance": {
+      "participants": "Rounders often 9–12 per side; softball 9 per side; school 6–9",
+      "equipment_tier": "Bat, ball, bases / posts; protective gear",
+      "surface": "Grass field or marked diamond",
+      "school_match_format": "Innings / overs or timed innings; school 3–5 innings / 30–45 min"
+    },
+    "context": "Rounders and softball are bat-and-field games in which a batter hits a pitched ball and runs around bases to score. They share broad skills but have different rules, pitching and field layouts, so the school must select one format before a match.",
+    "setup": {
+      "recommended_dimensions": "Softball diamond bases 18.29 m apart in common adult fastpitch format; rounders layouts vary by governing association and age. Use shortened age-specific bases for school.",
+      "markings_and_layout": "Mark home plate, bases, batting area, foul lines and safe waiting zones; show the chosen code on the page.",
+      "low_resource_alternative": "Use foam / incrediball, plastic bat and cones as bases; underarm feed for beginners and a smaller diamond.",
+      "diagram": {
+        "kind": "bat_ball_diamond",
+        "labels": [
+          "Home plate",
+          "First base",
+          "Second base",
+          "Third base",
+          "Outfield"
+        ],
+        "caption": "Generic bat-and-ball diamond; official dimensions depend on code.",
+        "not_to_scale": true,
+        "render_hint": "Render as a simple labelled SVG schematic; never use the diagram as a measurement drawing."
+      }
+    },
+    "equipment": [
+      "Age-appropriate bat",
+      "Soft ball",
+      "Bases / cones",
+      "Batting helmet when required",
+      "Gloves and score sheet"
+    ],
+    "roles": [
+      "Batter",
+      "Pitcher / bowler",
+      "Catcher",
+      "Infielders",
+      "Outfielders",
+      "Umpire"
+    ],
+    "skills": [
+      {
+        "name": "Hand-eye coordination",
+        "level": 5
+      },
+      {
+        "name": "Speed",
+        "level": 4
+      },
+      {
+        "name": "Throwing",
+        "level": 4
+      },
+      {
+        "name": "Teamwork",
+        "level": 5
+      },
+      {
+        "name": "Tactical awareness",
+        "level": 4
+      }
+    ],
+    "inclusion_note": "Offer adapted roles and equipment so every learner can participate meaningfully."
+  },
+  "rules": {
+    "objective": "The batting team scores more runs / rounders by hitting and running bases; the fielding team limits scoring and records outs.",
+    "how_to_play": [
+      {
+        "step": 1,
+        "title": "Choose code",
+        "description": "Name rounders or softball and explain the matching pitch, base and out rules."
+      },
+      {
+        "step": 2,
+        "title": "Deliver",
+        "description": "Pitcher / feeder delivers the ball under the agreed style."
+      },
+      {
+        "step": 3,
+        "title": "Hit / run",
+        "description": "Batter hits into fair territory and runs bases in order when safe."
+      },
+      {
+        "step": 4,
+        "title": "Field / out",
+        "description": "Fielders retrieve the ball and make a valid force out, tag or catch under that code."
+      },
+      {
+        "step": 5,
+        "title": "Swap",
+        "description": "After the announced outs / batters / innings, teams change roles and compare totals."
+      }
+    ],
+    "scoring_or_outcomes": "Softball uses runs scored by completing the base circuit; rounders uses its own scoring values. The app must show the selected code-specific scoring card.",
+    "school_variations": {
+      "primary": {
+        "label": "Primary / younger learners",
+        "format": "Short rounds, simple instructions and flexible team sizes",
+        "modifications": [
+          "Soft-ball version, underarm feed, 4 bases closer together, unlimited / rotating batters and no sliding."
+        ],
+        "teacher_check": "The organiser must pick Rounders or Softball as the active ruleset; show code-specific equipment and scoring."
+      },
+      "secondary": {
+        "label": "Secondary / older learners",
+        "format": "Longer rounds and more complete tactical or technical rules",
+        "modifications": [
+          "Select rounders or softball and use the relevant association rules; short innings and pitching limits."
+        ],
+        "teacher_check": "The organiser must pick Rounders or Softball as the active ruleset; show code-specific equipment and scoring."
+      },
+      "mixed_age": {
+        "label": "Mixed-age / inclusive group",
+        "format": "Balanced participation with adjustable roles and challenge",
+        "modifications": [
+          "Use a tee or gentle feed, larger ball, larger bases and buddy runners; avoid collisions at home plate."
+        ],
+        "teacher_check": "The organiser must pick Rounders or Softball as the active ruleset; show code-specific equipment and scoring."
+      }
+    },
+    "fouls_and_penalties": [
+      "Batting outside the box or illegal pitch: strike / penalty under chosen code.",
+      "Leaving a base too early, missing a base or being legally tagged / forced out: out.",
+      "Dangerous bat throwing, interference or obstructing a fielder: out / warning."
+    ],
+    "safety": [
+      "Softball hard balls require full protective equipment and trained supervision; use soft balls for primary learners.",
+      "Batter, catcher and fielders must be spaced safely; helmet policy applies to batting.",
+      "Only retrieve the bat when the play is dead; never throw bats."
+    ],
+    "rules_basis": "School-ready guidance. Agree the activity format and local rules before play.",
+    "official_rule_sources": []
+  },
+  "requires_subdiscipline_selection": true,
+  "sub_disciplines": [
+    {
+      "id": "rounders",
+      "name": "Rounders",
+      "rules_note": "Use the school / association rounders pitch, batting and scoring code."
+    },
+    {
+      "id": "softball",
+      "name": "Softball",
+      "rules_note": "Use the selected softball fastpitch / slowpitch youth code and diamond layout."
+    }
+  ]
+}

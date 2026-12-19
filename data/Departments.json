@@ -1,0 +1,92 @@
+{
+  "departments": [
+    {
+      "department_id": "DEP-LANG",
+      "code": "LANG",
+      "name": "Languages Department",
+      "campus_id": "CAM-BROADHURST",
+      "head_teacher_id": "TCH-0001",
+      "subject_ids": ["SUB-ENG", "SUB-SET"],
+      "description": "English and Setswana language, literacy, reading and oracy across all primary levels.",
+      "established_year": 2009,
+      "staff_count": 8
+    },
+    {
+      "department_id": "DEP-MATH",
+      "code": "MATH",
+      "name": "Mathematics Department",
+      "campus_id": "CAM-BROADHURST",
+      "head_teacher_id": "TCH-0002",
+      "subject_ids": ["SUB-MATH"],
+      "description": "Numeracy, computation, problem solving and mathematical reasoning.",
+      "established_year": 2009,
+      "staff_count": 6
+    },
+    {
+      "department_id": "DEP-SCI",
+      "code": "SCI",
+      "name": "Natural Sciences Department",
+      "campus_id": "CAM-BROADHURST",
+      "head_teacher_id": "TCH-0003",
+      "subject_ids": ["SUB-SCI"],
+      "description": "Integrated science, discovery learning and practical laboratory work for upper primary.",
+      "established_year": 2009,
+      "staff_count": 5
+    },
+    {
+      "department_id": "DEP-HUM",
+      "code": "HUM",
+      "name": "Humanities Department",
+      "campus_id": "CAM-BROADHURST",
+      "head_teacher_id": "TCH-0004",
+      "subject_ids": ["SUB-SST"],
+      "description": "Social Studies: Botswana and African history, geography, civics and citizenship.",
+      "established_year": 2009,
+      "staff_count": 4
+    },
+    {
+      "department_id": "DEP-AGR",
+      "code": "AGR",
+      "name": "Agriculture Department",
+      "campus_id": "CAM-BROADHURST",
+      "head_teacher_id": "TCH-0005",
+      "subject_ids": ["SUB-AGR"],
+      "description": "Practical agriculture, school garden projects and environmental awareness.",
+      "established_year": 2012,
+      "staff_count": 3
+    },
+    {
+      "department_id": "DEP-RME",
+      "code": "RME",
+      "name": "Religious & Moral Education Department",
+      "campus_id": "CAM-BROADHURST",
+      "head_teacher_id": "TCH-0006",
+      "subject_ids": ["SUB-RME"],
+      "description": "Religious and moral education, values, ethics and community responsibility.",
+      "established_year": 2009,
+      "staff_count": 3
+    },
+    {
+      "department_id": "DEP-ICT",
+      "code": "ICT",
+      "name": "ICT & Digital Learning Department",
+      "campus_id": "CAM-BROADHURST",
+      "head_teacher_id": "TCH-0007",
+      "subject_ids": ["SUB-ICT"],
+      "description": "Computer literacy, digital citizenship and classroom technology integration. Subject offering pending management confirmation.",
+      "established_year": 2018,
+      "staff_count": 3
+    },
+    {
+      "department_id": "DEP-CAP",
+      "code": "CAP",
+      "name": "Creative Arts & Physical Education Department",
+      "campus_id": "CAM-BROADHURST",
+      "head_teacher_id": "TCH-0008",
+      "subject_ids": ["SUB-ART", "SUB-MUS", "SUB-PE"],
+      "description": "Visual arts, music, drama, sport and physical development.",
+      "established_year": 2009,
+      "staff_count": 5
+    }
+  ]
+}

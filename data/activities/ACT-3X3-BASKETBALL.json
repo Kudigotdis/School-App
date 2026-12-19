@@ -1,0 +1,142 @@
+{
+  "id": "ACT-3X3-BASKETBALL",
+  "name": "3x3 Basketball (Streetball)",
+  "kind": "sport",
+  "group": "Additional Sports",
+  "info": {
+    "quick_glance": {
+      "participants": "3 active players and up to 1 substitute per team",
+      "equipment_tier": "Basketball and one hoop",
+      "surface": "Half basketball court",
+      "school_match_format": "One 10-minute game or first to 21 points"
+    },
+    "context": "3x3 basketball is a half-court version of basketball with three players per team and fast possession changes. It suits schools with limited court space and encourages quick passing, spacing and individual responsibility.",
+    "setup": {
+      "recommended_dimensions": "FIBA 3x3 court uses one basket on a half-court roughly 15 m × 11 m; smaller school courts can be used if the arc and clear boundary are adjusted.",
+      "markings_and_layout": "Mark one basket, end line, sidelines, free-throw line, two-point arc and check-ball top area.",
+      "low_resource_alternative": "Use a standard half-court, one hoop and cones for boundaries; for younger learners shorten the arc and reduce target score.",
+      "diagram": {
+        "kind": "3x3_court",
+        "labels": [
+          "Basket",
+          "Two-point arc",
+          "Free-throw area",
+          "Check-ball top",
+          "Sidelines"
+        ],
+        "caption": "3x3 half-court layout.",
+        "not_to_scale": true,
+        "render_hint": "Render as a simple labelled SVG schematic; never use the diagram as a measurement drawing."
+      }
+    },
+    "equipment": [
+      "3x3 / suitable basketball",
+      "One secured hoop",
+      "Court markers",
+      "Bibs",
+      "Score / time sheet"
+    ],
+    "roles": [
+      "Three players",
+      "Substitute",
+      "Referee / scorer"
+    ],
+    "skills": [
+      {
+        "name": "Ball handling",
+        "level": 5
+      },
+      {
+        "name": "Agility",
+        "level": 5
+      },
+      {
+        "name": "Decision making",
+        "level": 5
+      },
+      {
+        "name": "Teamwork",
+        "level": 4
+      },
+      {
+        "name": "Shooting",
+        "level": 4
+      }
+    ],
+    "inclusion_note": "Offer adapted roles and equipment so every learner can participate meaningfully."
+  },
+  "rules": {
+    "objective": "Score more points than the opponent or reach the target score first by making baskets on one hoop.",
+    "how_to_play": [
+      {
+        "step": 1,
+        "title": "Check ball",
+        "description": "After coin toss / choice, check the ball at the top with a defender before play begins."
+      },
+      {
+        "step": 2,
+        "title": "Attack",
+        "description": "Offensive team uses passes, dribbles and screens permitted by school rules to create a shot."
+      },
+      {
+        "step": 3,
+        "title": "Score",
+        "description": "Baskets inside the arc score 1; outside the arc score 2; free throws are 1 where used."
+      },
+      {
+        "step": 4,
+        "title": "Clear",
+        "description": "After a defensive rebound or steal, take the ball beyond the arc before attacking."
+      },
+      {
+        "step": 5,
+        "title": "Restart / win",
+        "description": "After a score, the non-scoring team takes the ball; first to 21 or leading at 10 minutes wins."
+      }
+    ],
+    "scoring_or_outcomes": "Standard 3x3 scoring: 1 point inside arc, 2 outside arc and 1 free throw. School target may be 11 or 15.",
+    "school_variations": {
+      "primary": {
+        "label": "Primary / younger learners",
+        "format": "Short rounds, simple instructions and flexible team sizes",
+        "modifications": [
+          "2v2 or 3v3, target 11, smaller / lighter ball, no screens and no full-court pressure."
+        ],
+        "teacher_check": "State whether scoring is 1/2 or beginner 1/2/3 and how possessions are checked before play."
+      },
+      "secondary": {
+        "label": "Secondary / older learners",
+        "format": "Longer rounds and more complete tactical or technical rules",
+        "modifications": [
+          "Use official 3x3 check-ball, clear-the-arc and shot-clock rules if equipment and officials are available."
+        ],
+        "teacher_check": "State whether scoring is 1/2 or beginner 1/2/3 and how possessions are checked before play."
+      },
+      "mixed_age": {
+        "label": "Mixed-age / inclusive group",
+        "format": "Balanced participation with adjustable roles and challenge",
+        "modifications": [
+          "Allow rotation every possession, adapted dribble rules and a no-contact zone around the basket."
+        ],
+        "teacher_check": "State whether scoring is 1/2 or beginner 1/2/3 and how possessions are checked before play."
+      }
+    },
+    "fouls_and_penalties": [
+      "Failure to clear beyond arc after change of possession: violation.",
+      "Illegal contact, travelling, double dribble or out of bounds: turnover / foul.",
+      "Ball not checked before restart: reset possession."
+    ],
+    "safety": [
+      "Secure hoop, remove hazards and keep a run-off area.",
+      "No undercutting, pushing or unsafe screens; adapt contact to age.",
+      "Use hydration breaks and shorter rounds in hot weather."
+    ],
+    "rules_basis": "School-ready guidance, not a substitute for the current governing-body rulebook. The organiser must name the code, age group and local competition rules before play.",
+    "official_rule_sources": [
+      {
+        "organisation": "basketball",
+        "url": "https://about.fiba.basketball/en/services/resource-hub/downloads"
+      }
+    ]
+  }
+}

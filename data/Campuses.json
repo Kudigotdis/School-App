@@ -1,0 +1,57 @@
+{
+  "campuses": [
+    {
+      "campus_id": "CAM-BROADHURST",
+      "name": "Broadhurst Industrial Campus",
+      "short_name": "Broadhurst",
+      "type": "Primary",
+      "levels": ["Reception", "Standard 1", "Standard 2", "Standard 3", "Standard 4", "Standard 5", "Standard 6", "Standard 7"],
+      "status": "active",
+      "address": {
+        "physical": "Plot 5842, Broadhurst Industrial, Gaborone",
+        "postal": "P.O. Box 40271, Gaborone",
+        "gps": { "lat": -24.6417, "lng": 25.9293 }
+      },
+      "contact": {
+        "phone": "+267 395 7720",
+        "email": "broadhurst@ethan.ac.bw"
+      },
+      "head_id": "ADM-0002",
+      "capacity": 320,
+      "enrolled": 240,
+      "facilities": [
+        "ROOM-101", "ROOM-102", "ROOM-103", "ROOM-104",
+        "ROOM-201", "ROOM-202", "ROOM-203", "ROOM-204",
+        "ROOM-301", "ROOM-302", "ROOM-303", "ROOM-304",
+        "ROOM-401", "ROOM-402", "ROOM-403", "ROOM-404",
+        "ROOM-LIB", "ROOM-ICT", "ROOM-SCI", "ROOM-HALL", "ROOM-PLAY"
+      ],
+      "opening_time": "07:00",
+      "closing_time": "16:30"
+    },
+    {
+      "campus_id": "CAM-BLOCK6",
+      "name": "Block 6 Campus",
+      "short_name": "Block 6",
+      "type": "Secondary (configuration pending)",
+      "levels": [],
+      "status": "configured_not_populated",
+      "address": {
+        "physical": "Plot 6120, Block 6, Gaborone",
+        "postal": "P.O. Box 40271, Gaborone",
+        "gps": { "lat": -24.6333, "lng": 25.9167 }
+      },
+      "contact": {
+        "phone": "+267 395 7730",
+        "email": "block6@ethan.ac.bw"
+      },
+      "head_id": null,
+      "capacity": 0,
+      "enrolled": 0,
+      "facilities": [],
+      "opening_time": "07:00",
+      "closing_time": "16:30",
+      "notes": "Secondary school levels, forms, and subject offering to be confirmed by school management before population."
+    }
+  ]
+}

@@ -1,0 +1,145 @@
+{
+  "id": "TEAM-ATHLETICS",
+  "name": "Athletics",
+  "kind": "sport",
+  "group": "Sports",
+  "info": {
+    "quick_glance": {
+      "participants": "Individual events; team scoring by house / relay squad",
+      "equipment_tier": "Basic event equipment; event-dependent",
+      "surface": "Track, field, safe grass or throwing sector",
+      "school_match_format": "Timed races, measured attempts, heats and finals"
+    },
+    "context": "Athletics brings together running, jumping and throwing events, allowing learners to compete against a time, distance or height rather than only against another team. It works well for school sports days because events can be scaled and every learner can contribute points in different ways.",
+    "setup": {
+      "recommended_dimensions": "A standard outdoor track is 400 m around; field-event areas are separate and event-specific. Schools may use a measured straight, marked grass lane and safe jump / throw zones.",
+      "markings_and_layout": "Mark lanes and start/finish lines; separate jumping pits, high-jump landing area and throwing sectors with clear safety zones.",
+      "low_resource_alternative": "Measure short lanes with tape or rope; use beanbags / foam implements for early throwing practice and standing jumps on a clear soft surface.",
+      "diagram": {
+        "kind": "athletics_track_field",
+        "labels": [
+          "Oval track",
+          "Start / finish",
+          "Long jump pit",
+          "High jump area",
+          "Throwing sector"
+        ],
+        "caption": "Athletics venue zones; not a construction plan.",
+        "not_to_scale": true,
+        "render_hint": "Render as a simple labelled SVG schematic; never use the diagram as a measurement drawing."
+      }
+    },
+    "equipment": [
+      "Cones and lane markers",
+      "Measuring tape",
+      "Stopwatch",
+      "Rake / landing mats as event requires",
+      "Age-appropriate implements"
+    ],
+    "roles": [
+      "Starter",
+      "Timekeepers",
+      "Track judges",
+      "Field-event judges",
+      "Athletes / relay teams"
+    ],
+    "skills": [
+      {
+        "name": "Speed",
+        "level": 5
+      },
+      {
+        "name": "Power",
+        "level": 5
+      },
+      {
+        "name": "Coordination",
+        "level": 4
+      },
+      {
+        "name": "Endurance",
+        "level": 4
+      },
+      {
+        "name": "Self-discipline",
+        "level": 5
+      }
+    ],
+    "inclusion_note": "Offer adapted roles and equipment so every learner can participate meaningfully."
+  },
+  "rules": {
+    "objective": "Achieve the best valid time, distance or height in the chosen event; team competitions total points across events.",
+    "how_to_play": [
+      {
+        "step": 1,
+        "title": "Choose event",
+        "description": "Officials explain the event, attempts, start command and safety zone before athletes report."
+      },
+      {
+        "step": 2,
+        "title": "Prepare",
+        "description": "Athlete warms up and takes the correct start or run-up position."
+      },
+      {
+        "step": 3,
+        "title": "Perform",
+        "description": "Complete the race, jump or throw using the event-specific technique and rules."
+      },
+      {
+        "step": 4,
+        "title": "Record",
+        "description": "Officials measure or time valid attempts and record fouls / false starts according to the announced rules."
+      },
+      {
+        "step": 5,
+        "title": "Place",
+        "description": "Rank athletes by best valid result; add event points for house or team totals."
+      }
+    ],
+    "scoring_or_outcomes": "Track races are ranked by finish time; jumps and throws by best valid measured attempt; high jump by greatest cleared height. Team points are awarded using a published table.",
+    "school_variations": {
+      "primary": {
+        "label": "Primary / younger learners",
+        "format": "Short rounds, simple instructions and flexible team sizes",
+        "modifications": [
+          "Short sprints, standing long jump, foam javelin / beanbag throw and relay games; no heavy implements.",
+          "Use participation bands and personal-best awards."
+        ],
+        "teacher_check": "A qualified teacher must clear each field-event area and supervise all implements."
+      },
+      "secondary": {
+        "label": "Secondary / older learners",
+        "format": "Longer rounds and more complete tactical or technical rules",
+        "modifications": [
+          "Introduce event-specific rules, heats and measured attempts; use approved equipment and qualified event supervisors."
+        ],
+        "teacher_check": "A qualified teacher must clear each field-event area and supervise all implements."
+      },
+      "mixed_age": {
+        "label": "Mixed-age / inclusive group",
+        "format": "Balanced participation with adjustable roles and challenge",
+        "modifications": [
+          "Offer seated throws, guided walking, adapted starts and non-throwing event roles; award effort and improvement as well as placing."
+        ],
+        "teacher_check": "A qualified teacher must clear each field-event area and supervise all implements."
+      }
+    },
+    "fouls_and_penalties": [
+      "False start, lane infringement or obstruction may result in a warning or disqualification under the chosen rule set.",
+      "A jump or throw outside the valid take-off / sector / landing conditions is a foul and does not count.",
+      "Interference, unsafe behaviour or entering another event’s sector leads to stoppage and possible removal."
+    ],
+    "safety": [
+      "Never throw while anyone is in the landing / sector area; use a single retrieval signal.",
+      "Only trained and authorised staff supervise shot, discus, javelin and high jump equipment.",
+      "Use age-appropriate implements, warm up, inspect landing areas and stop for lightning or unsafe heat."
+    ],
+    "rules_basis": "School-ready guidance, not a substitute for the current governing-body rulebook. The organiser must name the code, age group and local competition rules before play.",
+    "official_rule_sources": [
+      {
+        "organisation": "athletics",
+        "url": "https://worldathletics.org/competition"
+      }
+    ]
+  }
+}

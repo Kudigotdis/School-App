@@ -1,0 +1,31 @@
+{
+  "academic_year_id": "AY-2027",
+  "events": [
+    { "event_id": "EVT-2027-001", "title": "Staff Planning Week", "date": "2027-01-04", "end_date": "2027-01-08", "type": "staff", "audience": ["staff"], "location": "CAM-BROADHURST" },
+    { "event_id": "EVT-2027-002", "title": "Term 1 Opens", "date": "2027-01-12", "type": "term", "audience": ["staff", "students", "parents"], "location": "CAM-BROADHURST" },
+    { "event_id": "EVT-2027-003", "title": "Grade 7 PSLE Briefing (Parents & Learners)", "date": "2027-01-21", "type": "exam_briefing", "audience": ["parents", "students"], "location": "ROOM-HALL" },
+    { "event_id": "EVT-2027-004", "title": "Mid-Term Break", "date": "2027-02-19", "end_date": "2027-02-23", "type": "holiday", "audience": ["staff", "students", "parents"], "location": null },
+    { "event_id": "EVT-2027-005", "title": "Inter-House Sports Day", "date": "2027-03-05", "type": "sports", "audience": ["students", "parents", "staff"], "location": "CAM-BROADHURST" },
+    { "event_id": "EVT-2027-006", "title": "Term 1 Examinations", "date": "2027-03-15", "end_date": "2027-03-26", "type": "exam", "audience": ["students", "staff"], "location": "CAM-BROADHURST" },
+    { "event_id": "EVT-2027-007", "title": "Parent-Teacher Conference (Term 1)", "date": "2027-04-07", "type": "meeting", "audience": ["parents", "staff"], "location": "CAM-BROADHURST" },
+    { "event_id": "EVT-2027-008", "title": "Term 1 Closes", "date": "2027-04-09", "type": "term", "audience": ["staff", "students", "parents"], "location": "CAM-BROADHURST" },
+    { "event_id": "EVT-2027-009", "title": "Term 2 Opens", "date": "2027-05-04", "type": "term", "audience": ["staff", "students", "parents"], "location": "CAM-BROADHURST" },
+    { "event_id": "EVT-2027-010", "title": "Culture Day", "date": "2027-05-21", "type": "cultural", "audience": ["students", "parents", "staff"], "location": "ROOM-HALL" },
+    { "event_id": "EVT-2027-011", "title": "Standard 7 PSLE Mock Examinations", "date": "2027-06-07", "end_date": "2027-06-11", "type": "exam", "audience": ["students", "staff"], "location": "CAM-BROADHURST" },
+    { "event_id": "EVT-2027-012", "title": "Mid-Term Break", "date": "2027-06-14", "end_date": "2027-06-18", "type": "holiday", "audience": ["staff", "students", "parents"], "location": null },
+    { "event_id": "EVT-2027-013", "title": "Term 2 Examinations", "date": "2027-07-19", "end_date": "2027-07-30", "type": "exam", "audience": ["students", "staff"], "location": "CAM-BROADHURST" },
+    { "event_id": "EVT-2027-014", "title": "Parent-Teacher Conference (Term 2)", "date": "2027-08-04", "type": "meeting", "audience": ["parents", "staff"], "location": "CAM-BROADHURST" },
+    { "event_id": "EVT-2027-015", "title": "Term 2 Closes", "date": "2027-08-06", "type": "term", "audience": ["staff", "students", "parents"], "location": "CAM-BROADHURST" },
+    { "event_id": "EVT-2027-016", "title": "Term 3 Opens", "date": "2027-09-07", "type": "term", "audience": ["staff", "students", "parents"], "location": "CAM-BROADHURST" },
+    { "event_id": "EVT-2027-017", "title": "Family Fun Day", "date": "2027-09-25", "type": "community", "audience": ["students", "parents", "staff"], "location": "CAM-BROADHURST" },
+    { "event_id": "EVT-2027-018", "title": "Mid-Term Break", "date": "2027-10-18", "end_date": "2027-10-22", "type": "holiday", "audience": ["staff", "students", "parents"], "location": null },
+    { "event_id": "EVT-2027-019", "title": "Standard 7 PSLE Examinations", "date": "2027-10-25", "end_date": "2027-11-05", "type": "exam", "audience": ["students", "staff", "parents"], "location": "CAM-BROADHURST" },
+    { "event_id": "EVT-2027-020", "title": "Term 3 Examinations (Standards 1-6)", "date": "2027-11-08", "end_date": "2027-11-19", "type": "exam", "audience": ["students", "staff"], "location": "CAM-BROADHURST" },
+    { "event_id": "EVT-2027-021", "title": "Prize Giving & Awards Ceremony", "date": "2027-11-30", "type": "ceremony", "audience": ["students", "parents", "staff"], "location": "ROOM-HALL" },
+    { "event_id": "EVT-2027-022", "title": "Term 3 Closes (End of Academic Year)", "date": "2027-12-03", "type": "term", "audience": ["staff", "students", "parents"], "location": "CAM-BROADHURST" },
+    { "event_id": "EVT-2027-023", "title": "Presidents' Day", "date": "2027-07-01", "end_date": "2027-07-02", "type": "public_holiday", "audience": ["staff", "students", "parents"], "location": null },
+    { "event_id": "EVT-2027-024", "title": "Independence Day", "date": "2027-09-30", "type": "public_holiday", "audience": ["staff", "students", "parents"], "location": null }
+  ],
+  "weekly_school_days": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+  "assembly_day": "Monday"
+}

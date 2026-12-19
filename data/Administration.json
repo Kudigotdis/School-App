@@ -1,0 +1,31 @@
+{
+  "administration": [
+    { "admin_id": "ADM-0001", "title": "Dr", "first_name": "Mphoentle", "last_name": "Rantao", "full_name": "Dr Mphoentle Rantao", "gender": "Female", "date_of_birth": "1975-06-18",
+      "position": "Head of School (Principal)", "role_id": "ROLE-PRINCIPAL", "campus_id": "CAM-BROADHURST", "reports_to": "School Board",
+      "email": "principal@ethan.ac.bw", "phone": "+267 71 100 101",
+      "employment": { "type": "full-time", "start_date": "2015-01-12", "status": "active" },
+      "qualifications": [ { "qualification": "B.Ed (Primary Education)", "institution": "University of Botswana", "year": 1997 }, { "qualification": "M.Ed (Educational Leadership)", "institution": "University of Cape Town", "year": 2006 }, { "qualification": "PhD (Education Policy)", "institution": "University of the Free State", "year": 2016 } ],
+      "years_experience": 27, "languages": ["English", "Setswana"], "photo": "assets/img/staff/adm-0001.jpg" },
+
+    { "admin_id": "ADM-0002", "title": "Mr", "first_name": "Sekai", "last_name": "Moyo", "full_name": "Sekai Moyo", "gender": "Male", "date_of_birth": "1980-02-24",
+      "position": "Deputy Principal — Broadhurst Campus Head", "role_id": "ROLE-DEPUTY", "campus_id": "CAM-BROADHURST", "reports_to": "ADM-0001",
+      "email": "deputy@ethan.ac.bw", "phone": "+267 71 100 102",
+      "employment": { "type": "full-time", "start_date": "2012-01-16", "status": "active" },
+      "qualifications": [ { "qualification": "B.Ed (Primary Education)", "institution": "University of Zimbabwe", "year": 2003 }, { "qualification": "M.Ed (Educational Management)", "institution": "University of Botswana", "year": 2013 } ],
+      "years_experience": 22, "languages": ["English", "Setswana", "Shona"], "photo": "assets/img/staff/adm-0002.jpg" },
+
+    { "admin_id": "ADM-0003", "title": "Ms", "first_name": "Refilwe", "last_name": "Moatlhodi", "full_name": "Refilwe Moatlhodi", "gender": "Female", "date_of_birth": "1986-11-09",
+      "position": "Bursar / Finance Manager", "role_id": "ROLE-BURSAR", "campus_id": "CAM-BROADHURST", "reports_to": "ADM-0001",
+      "email": "bursar@ethan.ac.bw", "phone": "+267 71 100 103",
+      "employment": { "type": "full-time", "start_date": "2016-02-01", "status": "active" },
+      "qualifications": [ { "qualification": "B.Com (Accounting)", "institution": "University of Botswana", "year": 2008 }, { "qualification": "ACCA (Association of Chartered Certified Accountants)", "institution": "ACCA", "year": 2013 } ],
+      "years_experience": 15, "languages": ["English", "Setswana"], "photo": "assets/img/staff/adm-0003.jpg" },
+
+    { "admin_id": "ADM-0004", "title": "Mrs", "first_name": "Bontle", "last_name": "Koboyankwe", "full_name": "Bontle Koboyankwe", "gender": "Female", "date_of_birth": "1989-04-30",
+      "position": "Admissions & Records Officer", "role_id": "ROLE-ADMISSIONS", "campus_id": "CAM-BROADHURST", "reports_to": "ADM-0002",
+      "email": "admissions@ethan.ac.bw", "phone": "+267 71 100 104",
+      "employment": { "type": "full-time", "start_date": "2018-01-15", "status": "active" },
+      "qualifications": [ { "qualification": "B.A (Public Administration)", "institution": "University of Botswana", "year": 2012 }, { "qualification": "Certificate in School Records Management", "institution": "Botswana Open University", "year": 2017 } ],
+      "years_experience": 12, "languages": ["English", "Setswana"], "photo": "assets/img/staff/adm-0004.jpg" }
+  ]
+}

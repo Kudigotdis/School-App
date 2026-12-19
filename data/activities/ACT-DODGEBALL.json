@@ -1,0 +1,138 @@
+{
+  "id": "ACT-DODGEBALL",
+  "name": "Dodgeball (Safe School Variants)",
+  "kind": "sport",
+  "group": "Additional Sports",
+  "info": {
+    "quick_glance": {
+      "participants": "5–8 active players per side; flexible bench rotation",
+      "equipment_tier": "Soft foam balls only",
+      "surface": "Indoor hall or level grass",
+      "school_match_format": "Short rounds of 3–5 minutes"
+    },
+    "context": "Dodgeball is a throwing-and-evasion game in which teams try to eliminate or temporarily send opposing players to a defined out zone. School versions should use soft foam balls, prohibit head shots and favour quick re-entry so that the activity rewards movement and teamwork rather than intimidation.",
+    "setup": {
+      "recommended_dimensions": "Suggested school court 18 m × 9 m, split by a centre line, with a 2 m neutral zone if space allows.",
+      "markings_and_layout": "Mark outer boundary, centre line, neutral zone and team waiting / re-entry zones; keep spectators clear.",
+      "low_resource_alternative": "Use a smaller 12 m × 6 m area and 1–3 soft foam balls; no hard balls, stones or homemade weighted projectiles.",
+      "diagram": {
+        "kind": "dodgeball_court",
+        "labels": [
+          "Team A zone",
+          "Neutral zone",
+          "Centre line",
+          "Team B zone",
+          "Re-entry area"
+        ],
+        "caption": "Soft-ball school dodgeball court.",
+        "not_to_scale": true,
+        "render_hint": "Render as a simple labelled SVG schematic; never use the diagram as a measurement drawing."
+      }
+    },
+    "equipment": [
+      "Soft foam balls",
+      "Cones / boundary tape",
+      "Bibs",
+      "Whistle",
+      "First-aid kit"
+    ],
+    "roles": [
+      "Throwers",
+      "Dodgers / catchers",
+      "Boundary / safety marshal"
+    ],
+    "skills": [
+      {
+        "name": "Agility",
+        "level": 5
+      },
+      {
+        "name": "Reaction speed",
+        "level": 5
+      },
+      {
+        "name": "Throwing control",
+        "level": 4
+      },
+      {
+        "name": "Teamwork",
+        "level": 4
+      },
+      {
+        "name": "Spatial awareness",
+        "level": 5
+      }
+    ],
+    "inclusion_note": "Offer adapted roles and equipment so every learner can participate meaningfully."
+  },
+  "rules": {
+    "objective": "Win by having the most active players when time expires, or by temporarily clearing the opposing side under the announced re-entry rule.",
+    "how_to_play": [
+      {
+        "step": 1,
+        "title": "Begin",
+        "description": "Place balls on the centre line; players start behind their end line."
+      },
+      {
+        "step": 2,
+        "title": "Retrieve",
+        "description": "On the signal, players retrieve balls without entering the prohibited neutral zone."
+      },
+      {
+        "step": 3,
+        "title": "Throw / evade",
+        "description": "Throw below shoulder level at opponents or pass to teammates; players dodge without leaving the boundary."
+      },
+      {
+        "step": 4,
+        "title": "Out / return",
+        "description": "A legal hit below shoulders sends a player to the out zone; a clean catch may return a teammate only if the school format allows it."
+      },
+      {
+        "step": 5,
+        "title": "Finish",
+        "description": "Stop on the whistle; count active players or use the announced team-clear condition."
+      }
+    ],
+    "scoring_or_outcomes": "Use one clear scoring format: one round win = one point, or count active players at the horn. Avoid multiple confusing elimination rules.",
+    "school_variations": {
+      "primary": {
+        "label": "Primary / younger learners",
+        "format": "Short rounds, simple instructions and flexible team sizes",
+        "modifications": [
+          "Use 1–2 extra-soft foam balls; head hits do not count and play pauses to check the learner; allow re-entry after a short task."
+        ],
+        "teacher_check": "The school safety standard overrides any external dodgeball format: no hard balls, head targeting or close-range blasts."
+      },
+      "secondary": {
+        "label": "Secondary / older learners",
+        "format": "Longer rounds and more complete tactical or technical rules",
+        "modifications": [
+          "Use clear ball-control and boundary rules; keep head shots strictly prohibited under school policy."
+        ],
+        "teacher_check": "The school safety standard overrides any external dodgeball format: no hard balls, head targeting or close-range blasts."
+      },
+      "mixed_age": {
+        "label": "Mixed-age / inclusive group",
+        "format": "Balanced participation with adjustable roles and challenge",
+        "modifications": [
+          "Use lower-speed throws, seated / stationary targets, larger boundaries and a non-throwing tactical role."
+        ],
+        "teacher_check": "The school safety standard overrides any external dodgeball format: no hard balls, head targeting or close-range blasts."
+      }
+    },
+    "fouls_and_penalties": [
+      "Head shot, hard throw at close range, targeting a seated / out player or throwing after whistle: immediate removal.",
+      "Stepping out of bounds to evade or retrieve: warning / out according to local rule.",
+      "Entering neutral zone or crossing centre: turnover / out.",
+      "Holding a ball too long to stall: require a pass or throw within a set count."
+    ],
+    "safety": [
+      "Soft foam balls only; no head targeting. Stop play after any head impact and check the learner.",
+      "No body-checking, grabbing, point-blank throws or throwing at learners who are down / out.",
+      "Provide opt-out, safe distance, quick re-entry and adult supervision."
+    ],
+    "rules_basis": "School-ready guidance. Agree the activity format and local rules before play.",
+    "official_rule_sources": []
+  }
+}

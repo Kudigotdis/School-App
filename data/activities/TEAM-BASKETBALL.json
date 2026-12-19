@@ -1,0 +1,146 @@
+{
+  "id": "TEAM-BASKETBALL",
+  "name": "Basketball",
+  "kind": "sport",
+  "group": "Sports",
+  "info": {
+    "quick_glance": {
+      "participants": "5 per side; 3v3 and 4v4 school formats",
+      "equipment_tier": "Single ball / hoop",
+      "surface": "Indoor hall or level outdoor court",
+      "school_match_format": "4 quarters or short timed games; school quarters 6–10 minutes"
+    },
+    "context": "Basketball is a fast invasion game in which teams advance by dribbling and passing to score through a raised hoop. It builds hand-eye coordination, teamwork and quick decisions, and can be adapted to half-court play when school space is limited.",
+    "setup": {
+      "recommended_dimensions": "FIBA full court: 28 m × 15 m; a half-court or 3x3 layout can fit a smaller school space. Hoop height and ball size should match age.",
+      "markings_and_layout": "Mark sidelines, end lines, centre line, centre circle, key / free-throw lane, three-point line and basket locations as available.",
+      "low_resource_alternative": "Use one stable hoop and a half-court; chalk or cones mark boundaries; use a lower adjustable hoop and smaller ball for younger learners.",
+      "diagram": {
+        "kind": "basketball_court",
+        "labels": [
+          "Basket A",
+          "Key / lane",
+          "Centre line",
+          "Three-point arc",
+          "Basket B"
+        ],
+        "caption": "Basketball court with central division and scoring ends.",
+        "not_to_scale": true,
+        "render_hint": "Render as a simple labelled SVG schematic; never use the diagram as a measurement drawing."
+      }
+    },
+    "equipment": [
+      "Age-appropriate basketball",
+      "Two secured hoops",
+      "Court markers",
+      "Bibs",
+      "Whistle and score sheet"
+    ],
+    "roles": [
+      "Point guard",
+      "Shooting guard",
+      "Small forward",
+      "Power forward",
+      "Centre",
+      "Referee / scorer"
+    ],
+    "skills": [
+      {
+        "name": "Hand-eye coordination",
+        "level": 5
+      },
+      {
+        "name": "Agility",
+        "level": 4
+      },
+      {
+        "name": "Speed",
+        "level": 4
+      },
+      {
+        "name": "Teamwork",
+        "level": 5
+      },
+      {
+        "name": "Spatial awareness",
+        "level": 4
+      }
+    ],
+    "inclusion_note": "Offer adapted roles and equipment so every learner can participate meaningfully."
+  },
+  "rules": {
+    "objective": "Score more points than the opposing team by putting the ball through the opponent’s basket while preventing them from scoring.",
+    "how_to_play": [
+      {
+        "step": 1,
+        "title": "Start",
+        "description": "Jump ball or alternating-possession procedure begins the game, according to the school format."
+      },
+      {
+        "step": 2,
+        "title": "Advance",
+        "description": "Move the ball by passing or dribbling; a player may not run while holding it."
+      },
+      {
+        "step": 3,
+        "title": "Attack",
+        "description": "Create a legal shot; defenders contest without holding, pushing or striking."
+      },
+      {
+        "step": 4,
+        "title": "Score",
+        "description": "A field goal is worth 2 points, a shot beyond the arc 3, and a free throw 1, where those markings and rules are in use."
+      },
+      {
+        "step": 5,
+        "title": "Restart / win",
+        "description": "After a score, restart as specified; team with most points at time wins."
+      }
+    ],
+    "scoring_or_outcomes": "Common scoring: free throw 1; field goal inside the three-point arc 2; beyond it 3. For a beginner half-court game use 1 and 2 points instead.",
+    "school_variations": {
+      "primary": {
+        "label": "Primary / younger learners",
+        "format": "Short rounds, simple instructions and flexible team sizes",
+        "modifications": [
+          "3v3 / 4v4, lower hoops, smaller ball, shorter games; no full-court press; allow a short pause after a rebound."
+        ],
+        "teacher_check": "Check rim, floor grip, ball size, footwear and safe landing behaviour."
+      },
+      "secondary": {
+        "label": "Secondary / older learners",
+        "format": "Longer rounds and more complete tactical or technical rules",
+        "modifications": [
+          "5v5 with published quarter length, team fouls and clock rules; introduce 3-point line and shot clock where equipment exists."
+        ],
+        "teacher_check": "Check rim, floor grip, ball size, footwear and safe landing behaviour."
+      },
+      "mixed_age": {
+        "label": "Mixed-age / inclusive group",
+        "format": "Balanced participation with adjustable roles and challenge",
+        "modifications": [
+          "Rotate playing time, adapt hoop height and allow a walking dribble or stationary pass option for learners who need it."
+        ],
+        "teacher_check": "Check rim, floor grip, ball size, footwear and safe landing behaviour."
+      }
+    },
+    "fouls_and_penalties": [
+      "Travelling or double dribble: possession to opponent.",
+      "Personal contact foul: award possession or free throws depending on the shot and team-foul rules.",
+      "Out of bounds: possession to the other team.",
+      "Backcourt / shot-clock rules may be simplified or omitted in beginner formats; announce this before play."
+    ],
+    "safety": [
+      "Use secured hoops and inspect the playing surface; no play under a damaged rim.",
+      "Remove jewellery; use appropriate shoes and keep space clear around the court.",
+      "Teach safe landing and prohibit pushing under airborne players."
+    ],
+    "rules_basis": "School-ready guidance, not a substitute for the current governing-body rulebook. The organiser must name the code, age group and local competition rules before play.",
+    "official_rule_sources": [
+      {
+        "organisation": "basketball",
+        "url": "https://about.fiba.basketball/en/services/resource-hub/downloads"
+      }
+    ]
+  }
+}

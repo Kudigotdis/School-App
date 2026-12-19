@@ -1,0 +1,28 @@
+{
+  "instructors": [
+    {"instructor_id":"INS-0001","name":"Kagiso Molefe","source":"internal","teacher_id":"TCH-0002","roles":["Chess Club Coordinator (oversight)"],"campus_id":"CAM-BROADHURST","email":"k.molefe@ethan.ac.bw","phone":"+267 71 100 002","verified_for_2027":true},
+
+    {"instructor_id":"INS-0002","name":"Naledi Motsumi","source":"internal","teacher_id":"TCH-0001","roles":["Debate Society Coordinator"],"campus_id":"CAM-BROADHURST","email":"n.motsumi@ethan.ac.bw","phone":"+267 71 100 001","verified_for_2027":true},
+
+    {"instructor_id":"INS-0003","name":"Kabelo Sebina","source":"internal","teacher_id":"TCH-0018","roles":["Spelling Bee Club Coordinator"],"campus_id":"CAM-BROADHURST","email":"k.sebina@ethan.ac.bw","phone":"+267 71 100 018","verified_for_2027":true},
+
+    {"instructor_id":"INS-0004","name":"Keitumetse Moatlhodi","source":"internal","teacher_id":"TCH-0029","roles":["Gardening Club Coordinator"],"campus_id":"CAM-BROADHURST","email":"k.moatlhodi@ethan.ac.bw","phone":"+267 71 100 029","verified_for_2027":true},
+
+    {"instructor_id":"INS-0005","name":"Warona Tabengwa","source":"internal","teacher_id":"TCH-0027","roles":["Music & Choir Club Coordinator"],"campus_id":"CAM-BROADHURST","email":"w.tabengwa@ethan.ac.bw","phone":"+267 71 100 027","verified_for_2027":true},
+
+    {"instructor_id":"INS-0006","name":"Keneilwe Mothibi","source":"internal","teacher_id":"TCH-0008","roles":["Art Club Coordinator"],"campus_id":"CAM-BROADHURST","email":"k.mothibi@ethan.ac.bw","phone":"+267 71 100 008","verified_for_2027":true},
+
+    {"instructor_id":"INS-0007","name":"Tumisang Ntsima","source":"external","external_type":"contracted_coach","roles":["Head Football Coach"],"campus_id":"CAM-BROADHURST","email":null,"phone":"+267 71 234 001","qualifications":["CAF D Coaching Licence"],"contract_start":"2027-01-15","contract_end":"2027-12-15","verified_for_2027":true},
+
+    {"instructor_id":"INS-0008","name":"Kefilwe Mmusi","source":"internal","teacher_id":"TCH-0026","roles":["Netball Head Coach","Athletics Head Coach","Sports Coordinator"],"campus_id":"CAM-BROADHURST","email":"k.mmusi@ethan.ac.bw","phone":"+267 71 100 026","verified_for_2027":true},
+
+    {"instructor_id":"INS-0009","name":"Tshepo Dingake","source":"internal","support_id":"SUP-0011","roles":["Netball Assistant Coach","Athletics Assistant Coach"],"campus_id":"CAM-BROADHURST","email":null,"phone":"+267 71 100 211","qualifications":["Certificate in Sports Coaching (BNOC 2021)"],"verified_for_2027":true},
+
+    {"instructor_id":"INS-0010","name":"Mothusi Keabetswe","source":"external","external_type":"volunteer_coach","roles":["Chess Team Coach"],"campus_id":"CAM-BROADHURST","email":null,"phone":"+267 71 234 010","qualifications":["FIDE Instructor (Candidate)"],"notes":"Parent volunteer — father of STU-0132 (Keorapetse Ntsima, Std 4A). Council-approved volunteer for Term 2 2027.","verified_for_2027":true},
+
+    {"instructor_id":"INS-0011","name":"Grace Moyo","source":"external","external_type":"parent_volunteer","roles":["Assistant Music Coach (Saturday rehearsals during concert season)"],"campus_id":"CAM-BROADHURST","email":null,"phone":"+267 71 234 011","notes":"Parent volunteer — mother of STU-0214 (Kefilwe Kgetse, Std 7A).","verified_for_2027":true},
+
+    {"instructor_id":"INS-0012","name":"Keolebogile Tau","source":"internal","support_id":"SUP-0001","roles":["Book Week Lead","Debate & Spelling resource support"],"campus_id":"CAM-BROADHURST","email":"library@ethan.ac.bw","phone":"+267 71 100 201","verified_for_2027":true}
+  ],
+  "totals": {"instructors": 12, "internal_teachers": 6, "internal_support": 2, "external": 4, "academic_year_id": "AY-2027"}
+}

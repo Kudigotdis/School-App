@@ -1,0 +1,156 @@
+{
+  "id": "ACT-KARATE",
+  "name": "Karate (Kata & Kumite)",
+  "kind": "sport",
+  "group": "Martial Arts",
+  "info": {
+    "quick_glance": {
+      "participants": "Kata: individual / team; Kumite: 1v1",
+      "equipment_tier": "Gi or training clothes, mats and approved protection",
+      "surface": "Dojo / sprung or matted hall",
+      "school_match_format": "Kata performance rounds; controlled kumite rounds by age and grade"
+    },
+    "context": "Karate develops disciplined striking technique, balance, focus and respect. Kata is a pre-arranged sequence performed and judged for technical quality, while kumite is sparring; school programmes should prioritise kata, kihon and non-contact partner drills before any controlled sparring.",
+    "setup": {
+      "recommended_dimensions": "Use a clear matted practice area; formal competition area is typically a square of about 8 m × 8 m plus safety zone, with exact configuration set by the federation / event.",
+      "markings_and_layout": "Keep a central practice square, clear safety perimeter and marked waiting area; no hard obstacles or spectators inside the mat zone.",
+      "low_resource_alternative": "Practise stances and kata on a clean gym floor with mats where available; do not run sparring on bare concrete or grass.",
+      "diagram": {
+        "kind": "martial_mats",
+        "labels": [
+          "Central practice area",
+          "Safety perimeter",
+          "Coach / judge side",
+          "Waiting area"
+        ],
+        "caption": "Martial arts training area; dimensions depend on discipline and event.",
+        "not_to_scale": true,
+        "render_hint": "Render as a simple labelled SVG schematic; never use the diagram as a measurement drawing."
+      }
+    },
+    "equipment": [
+      "Clean training uniform",
+      "Suitable mats",
+      "Target pads",
+      "Approved gloves / shin protection for authorised sparring",
+      "First-aid access"
+    ],
+    "roles": [
+      "Karateka",
+      "Sensei / qualified instructor",
+      "Kata judges",
+      "Kumite referee",
+      "Corner coach"
+    ],
+    "skills": [
+      {
+        "name": "Balance",
+        "level": 5
+      },
+      {
+        "name": "Coordination",
+        "level": 5
+      },
+      {
+        "name": "Focus",
+        "level": 5
+      },
+      {
+        "name": "Flexibility",
+        "level": 4
+      },
+      {
+        "name": "Self-control",
+        "level": 5
+      }
+    ],
+    "inclusion_note": "Offer adapted roles and equipment so every learner can participate meaningfully."
+  },
+  "rules": {
+    "objective": "In kata, demonstrate the strongest technically correct performance; in kumite, score controlled legal techniques within the rules while avoiding prohibited contact.",
+    "how_to_play": [
+      {
+        "step": 1,
+        "title": "Bow / prepare",
+        "description": "Enter the practice area respectfully, bow as taught and follow instructor instructions."
+      },
+      {
+        "step": 2,
+        "title": "Warm up",
+        "description": "Complete mobility, balance and safe movement drills."
+      },
+      {
+        "step": 3,
+        "title": "Learn technique",
+        "description": "Practise basic stances, blocks, strikes and kata sequences with controlled power."
+      },
+      {
+        "step": 4,
+        "title": "Partner work",
+        "description": "Use pads or pre-arranged non-contact drills; sparring occurs only when the instructor authorises it."
+      },
+      {
+        "step": 5,
+        "title": "Review",
+        "description": "Cool down, reflect on control and acknowledge partners / judges."
+      }
+    ],
+    "scoring_or_outcomes": "Kata is judged on technical performance and presentation under the selected style rules. Kumite scores are awarded only for controlled, legal techniques to permitted target areas; exact points and contact rules depend on governing body and age group.",
+    "school_variations": {
+      "primary": {
+        "label": "Primary / younger learners",
+        "format": "Short rounds, simple instructions and flexible team sizes",
+        "modifications": [
+          "Kihon, balance, pad taps and simplified kata; no kumite sparring."
+        ],
+        "teacher_check": "School programme must separate kata from kumite and name the governing karate style / rule set before competition."
+      },
+      "secondary": {
+        "label": "Secondary / older learners",
+        "format": "Longer rounds and more complete tactical or technical rules",
+        "modifications": [
+          "Kata competition and tightly controlled point sparring only under a qualified coach, age / grade matching and full protective rules."
+        ],
+        "teacher_check": "School programme must separate kata from kumite and name the governing karate style / rule set before competition."
+      },
+      "mixed_age": {
+        "label": "Mixed-age / inclusive group",
+        "format": "Balanced participation with adjustable roles and challenge",
+        "modifications": [
+          "Non-contact kata, seated technique / coordination and pad-target options; participation can be demonstrated rather than sparred."
+        ],
+        "teacher_check": "School programme must separate kata from kumite and name the governing karate style / rule set before competition."
+      }
+    },
+    "fouls_and_penalties": [
+      "Excessive contact, uncontrolled technique, prohibited target, grabbing or dangerous action: warning, penalty or removal.",
+      "Leaving the area, ignoring referee command or unsportsmanlike conduct: sanction.",
+      "In kata, incorrect sequence or failure to follow required bow / start may affect judging."
+    ],
+    "safety": [
+      "Instructor must be qualified and insured; no unsupervised sparring.",
+      "Primary learners focus on kata, balance and pad work; no head contact or hard sparring.",
+      "Use clean mats and age-appropriate protective equipment; stop immediately for head impact, dizziness or injury."
+    ],
+    "rules_basis": "School-ready guidance, not a substitute for the current governing-body rulebook. The organiser must name the code, age group and local competition rules before play.",
+    "official_rule_sources": [
+      {
+        "organisation": "karate",
+        "url": "https://www.wkf.net/documents"
+      }
+    ]
+  },
+  "requires_subdiscipline_selection": true,
+  "sub_disciplines": [
+    {
+      "id": "kata",
+      "name": "Kata",
+      "rules_note": "Pre-arranged form assessed for technical quality and presentation."
+    },
+    {
+      "id": "kumite",
+      "name": "Kumite",
+      "rules_note": "Sparring; enabled only under the age / safety / coaching controls in this record."
+    }
+  ]
+}

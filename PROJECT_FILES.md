@@ -1,0 +1,766 @@
+# PROJECT_FILES
+
+Project file inventory and purpose tracker for this workspace.
+
+## Golden rule (must follow)
+- Update this file whenever **any file or folder is added, renamed, moved, deleted, or edited**.
+- When updating: adjust the tally, add/remove/move entries, and update the affected file purpose/impact note.
+- Keep entries factual (based on file name/path/content checked). Mark uncertain items `TODO: confirm`.
+
+## Tally
+- Total tracked files: **709** (includes this file; full project inventory at time of update)
+- Root files: **6**
+- Assets/: **528**
+- School Arena/: **7**
+- School Portal/: **52**
+- School Viewer/: **2**
+- data/: **114**
+
+## Root
+- `AGENTS.md` — Project agent rules (constraints, style, verification).
+- `Global rules.md` — Short global working rules (duplicate/summary of agent constraints).
+- `PROJECT_FILES.md` — Root inventory of all project files with purposes + tally; must be updated on any file/folder add/rename/move/delete/edit.
+- `index.html` — Launcher page: 3 accordion cards linking to School Portal, School Viewer, School Arena; no arrows/chevrons (hard rule).
+- `opencode.jsonc.txt` — Sample OpenCode config text (model/plugin settings); not used by the app runtime.
+- `start.bat` — Windows launcher: starts localhost:8080 static server (py/python/npx) and opens index.html; falls back to file:// with warning.
+
+## Assets/
+
+### Assets/images/School Students/ethan_school_notice_board_flyers/
+- `Assets/images/School Students/ethan_school_notice_board_flyers/After-School Chess Club.jpg` — Notice-board flyer image asset (bundled flyer).
+- `Assets/images/School Students/ethan_school_notice_board_flyers/Custom Birthday Cakes & Party Treats.jpg` — Notice-board flyer image asset (bundled flyer).
+- `Assets/images/School Students/ethan_school_notice_board_flyers/Ethan English Medium.jpg` — Notice-board flyer image asset (bundled flyer).
+- `Assets/images/School Students/ethan_school_notice_board_flyers/ethan_school_notice_board_flyers.json` — Notice-board flyer metadata/content JSON used by portal bundled flyer fallback.
+- `Assets/images/School Students/ethan_school_notice_board_flyers/Holiday Camps & Sports Clinics.jpg` — Notice-board flyer image asset (bundled flyer).
+- `Assets/images/School Students/ethan_school_notice_board_flyers/Home Catering & Family Meal Prep.jpg` — Notice-board flyer image asset (bundled flyer).
+- `Assets/images/School Students/ethan_school_notice_board_flyers/Lost & Found Photo Roundup.jpg` — Notice-board flyer image asset (bundled flyer).
+- `Assets/images/School Students/ethan_school_notice_board_flyers/Music, Art & Drama Workshops.jpg` — Notice-board flyer image asset (bundled flyer).
+- `Assets/images/School Students/ethan_school_notice_board_flyers/One-on-One & Small-Group Private Tutoring.jpg` — Notice-board flyer image asset (bundled flyer).
+- `Assets/images/School Students/ethan_school_notice_board_flyers/School Bus & Commuter Carpool Routes.jpg` — Notice-board flyer image asset (bundled flyer).
+- `Assets/images/School Students/ethan_school_notice_board_flyers/School Uniforms, Shoes & Second-Hand Swap.jpg` — Notice-board flyer image asset (bundled flyer).
+- `Assets/images/School Students/ethan_school_notice_board_flyers/Term Dates, Exam Timetables & PTA Meetings.jpg` — Notice-board flyer image asset (bundled flyer).
+
+### Assets/images/Staff/
+- `Assets/images/Staff/row-1-column-1.jpg` — Staff portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Staff/row-1-column-10.jpg` — Staff portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Staff/row-1-column-2.jpg` — Staff portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Staff/row-1-column-3.jpg` — Staff portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Staff/row-1-column-4.jpg` — Staff portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Staff/row-1-column-5.jpg` — Staff portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Staff/row-1-column-6.jpg` — Staff portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Staff/row-1-column-7.jpg` — Staff portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Staff/row-1-column-8.jpg` — Staff portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Staff/row-1-column-9.jpg` — Staff portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Staff/row-2-column-1.jpg` — Staff portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Staff/row-2-column-10.jpg` — Staff portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Staff/row-2-column-2.jpg` — Staff portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Staff/row-2-column-3.jpg` — Staff portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Staff/row-2-column-4.jpg` — Staff portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Staff/row-2-column-5.jpg` — Staff portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Staff/row-2-column-6.jpg` — Staff portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Staff/row-2-column-7.jpg` — Staff portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Staff/row-2-column-8.jpg` — Staff portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Staff/row-2-column-9.jpg` — Staff portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Staff/row-3-column-1.jpg` — Staff portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Staff/row-3-column-10.jpg` — Staff portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Staff/row-3-column-2.jpg` — Staff portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Staff/row-3-column-3.jpg` — Staff portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Staff/row-3-column-4.jpg` — Staff portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Staff/row-3-column-5.jpg` — Staff portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Staff/row-3-column-6.jpg` — Staff portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Staff/row-3-column-7.jpg` — Staff portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Staff/row-3-column-8.jpg` — Staff portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Staff/row-3-column-9.jpg` — Staff portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Staff/row-4-column-1.jpg` — Staff portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Staff/row-4-column-10.jpg` — Staff portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Staff/row-4-column-2.jpg` — Staff portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Staff/row-4-column-3.jpg` — Staff portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Staff/row-4-column-4.jpg` — Staff portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Staff/row-4-column-5.jpg` — Staff portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Staff/row-4-column-6.jpg` — Staff portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Staff/row-4-column-7.jpg` — Staff portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Staff/row-4-column-8.jpg` — Staff portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Staff/row-4-column-9.jpg` — Staff portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Staff/row-5-column-1.jpg` — Staff portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Staff/row-5-column-10.jpg` — Staff portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Staff/row-5-column-2.jpg` — Staff portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Staff/row-5-column-3.jpg` — Staff portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Staff/row-5-column-4.jpg` — Staff portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Staff/row-5-column-5.jpg` — Staff portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Staff/row-5-column-6.jpg` — Staff portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Staff/row-5-column-7.jpg` — Staff portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Staff/row-5-column-8.jpg` — Staff portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Staff/row-5-column-9.jpg` — Staff portrait image used by portal Yearbook (positional mapping).
+
+### Assets/images/Standard1A/
+- `Assets/images/Standard1A/row-1-column-1.jpg` — Standard 1A student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard1A/row-1-column-10.jpg` — Standard 1A student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard1A/row-1-column-11.jpg` — Standard 1A student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard1A/row-1-column-12.jpg` — Standard 1A student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard1A/row-1-column-2.jpg` — Standard 1A student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard1A/row-1-column-3.jpg` — Standard 1A student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard1A/row-1-column-4.jpg` — Standard 1A student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard1A/row-1-column-5.jpg` — Standard 1A student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard1A/row-1-column-6.jpg` — Standard 1A student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard1A/row-1-column-7.jpg` — Standard 1A student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard1A/row-1-column-8.jpg` — Standard 1A student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard1A/row-1-column-9.jpg` — Standard 1A student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard1A/row-2-column-1.jpg` — Standard 1A student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard1A/row-2-column-10.jpg` — Standard 1A student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard1A/row-2-column-11.jpg` — Standard 1A student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard1A/row-2-column-12.jpg` — Standard 1A student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard1A/row-2-column-2.jpg` — Standard 1A student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard1A/row-2-column-3.jpg` — Standard 1A student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard1A/row-2-column-4.jpg` — Standard 1A student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard1A/row-2-column-5.jpg` — Standard 1A student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard1A/row-2-column-6.jpg` — Standard 1A student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard1A/row-2-column-7.jpg` — Standard 1A student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard1A/row-2-column-8.jpg` — Standard 1A student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard1A/row-2-column-9.jpg` — Standard 1A student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard1A/row-3-column-1.jpg` — Standard 1A student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard1A/row-3-column-10.jpg` — Standard 1A student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard1A/row-3-column-11.jpg` — Standard 1A student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard1A/row-3-column-12.jpg` — Standard 1A student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard1A/row-3-column-2.jpg` — Standard 1A student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard1A/row-3-column-3.jpg` — Standard 1A student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard1A/row-3-column-4.jpg` — Standard 1A student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard1A/row-3-column-5.jpg` — Standard 1A student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard1A/row-3-column-6.jpg` — Standard 1A student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard1A/row-3-column-7.jpg` — Standard 1A student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard1A/row-3-column-8.jpg` — Standard 1A student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard1A/row-3-column-9.jpg` — Standard 1A student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard1A/row-4-column-1.jpg` — Standard 1A student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard1A/row-4-column-10.jpg` — Standard 1A student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard1A/row-4-column-11.jpg` — Standard 1A student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard1A/row-4-column-12.jpg` — Standard 1A student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard1A/row-4-column-2.jpg` — Standard 1A student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard1A/row-4-column-3.jpg` — Standard 1A student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard1A/row-4-column-4.jpg` — Standard 1A student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard1A/row-4-column-5.jpg` — Standard 1A student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard1A/row-4-column-6.jpg` — Standard 1A student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard1A/row-4-column-7.jpg` — Standard 1A student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard1A/row-4-column-8.jpg` — Standard 1A student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard1A/row-4-column-9.jpg` — Standard 1A student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard1A/row-5-column-1.jpg` — Standard 1A student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard1A/row-5-column-10.jpg` — Standard 1A student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard1A/row-5-column-11.jpg` — Standard 1A student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard1A/row-5-column-12.jpg` — Standard 1A student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard1A/row-5-column-2.jpg` — Standard 1A student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard1A/row-5-column-3.jpg` — Standard 1A student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard1A/row-5-column-4.jpg` — Standard 1A student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard1A/row-5-column-5.jpg` — Standard 1A student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard1A/row-5-column-6.jpg` — Standard 1A student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard1A/row-5-column-7.jpg` — Standard 1A student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard1A/row-5-column-8.jpg` — Standard 1A student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard1A/row-5-column-9.jpg` — Standard 1A student portrait image used by portal Yearbook (positional mapping).
+
+### Assets/images/Standard1B/
+- `Assets/images/Standard1B/row-1-column-1.png` — Standard 1B student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard1B/row-1-column-2.png` — Standard 1B student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard1B/row-1-column-3.png` — Standard 1B student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard1B/row-1-column-4.png` — Standard 1B student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard1B/row-1-column-5.png` — Standard 1B student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard1B/row-1-column-6.png` — Standard 1B student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard1B/row-1-column-7.png` — Standard 1B student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard1B/row-1-column-8.png` — Standard 1B student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard1B/row-1-column-9.png` — Standard 1B student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard1B/row-2-column-1.png` — Standard 1B student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard1B/row-2-column-2.png` — Standard 1B student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard1B/row-2-column-3.png` — Standard 1B student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard1B/row-2-column-4.png` — Standard 1B student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard1B/row-2-column-5.png` — Standard 1B student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard1B/row-2-column-6.png` — Standard 1B student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard1B/row-2-column-7.png` — Standard 1B student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard1B/row-2-column-8.png` — Standard 1B student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard1B/row-2-column-9.png` — Standard 1B student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard1B/row-3-column-1.png` — Standard 1B student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard1B/row-3-column-2.png` — Standard 1B student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard1B/row-3-column-3.png` — Standard 1B student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard1B/row-3-column-4.png` — Standard 1B student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard1B/row-3-column-5.png` — Standard 1B student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard1B/row-3-column-6.png` — Standard 1B student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard1B/row-3-column-7.png` — Standard 1B student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard1B/row-3-column-8.png` — Standard 1B student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard1B/row-3-column-9.png` — Standard 1B student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard1B/row-4-column-1.png` — Standard 1B student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard1B/row-4-column-2.png` — Standard 1B student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard1B/row-4-column-3.png` — Standard 1B student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard1B/row-4-column-4.png` — Standard 1B student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard1B/row-4-column-5.png` — Standard 1B student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard1B/row-4-column-6.png` — Standard 1B student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard1B/row-4-column-7.png` — Standard 1B student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard1B/row-4-column-8.png` — Standard 1B student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard1B/row-4-column-9.png` — Standard 1B student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard1B/row-5-column-1.png` — Standard 1B student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard1B/row-5-column-2.png` — Standard 1B student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard1B/row-5-column-3.png` — Standard 1B student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard1B/row-5-column-4.png` — Standard 1B student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard1B/row-5-column-5.png` — Standard 1B student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard1B/row-5-column-6.png` — Standard 1B student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard1B/row-5-column-7.png` — Standard 1B student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard1B/row-5-column-8.png` — Standard 1B student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard1B/row-5-column-9.png` — Standard 1B student portrait image used by portal Yearbook (positional mapping).
+
+### Assets/images/Standard2/
+- `Assets/images/Standard2/row-1-column-1.jpg` — Standard2 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard2/row-1-column-10.jpg` — Standard2 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard2/row-1-column-11.jpg` — Standard2 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard2/row-1-column-12.jpg` — Standard2 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard2/row-1-column-2.jpg` — Standard2 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard2/row-1-column-3.jpg` — Standard2 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard2/row-1-column-4.jpg` — Standard2 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard2/row-1-column-5.jpg` — Standard2 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard2/row-1-column-6.jpg` — Standard2 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard2/row-1-column-7.jpg` — Standard2 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard2/row-1-column-8.jpg` — Standard2 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard2/row-1-column-9.jpg` — Standard2 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard2/row-2-column-1.jpg` — Standard2 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard2/row-2-column-10.jpg` — Standard2 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard2/row-2-column-11.jpg` — Standard2 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard2/row-2-column-12.jpg` — Standard2 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard2/row-2-column-2.jpg` — Standard2 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard2/row-2-column-3.jpg` — Standard2 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard2/row-2-column-4.jpg` — Standard2 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard2/row-2-column-5.jpg` — Standard2 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard2/row-2-column-6.jpg` — Standard2 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard2/row-2-column-7.jpg` — Standard2 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard2/row-2-column-8.jpg` — Standard2 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard2/row-2-column-9.jpg` — Standard2 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard2/row-3-column-1.jpg` — Standard2 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard2/row-3-column-10.jpg` — Standard2 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard2/row-3-column-11.jpg` — Standard2 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard2/row-3-column-12.jpg` — Standard2 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard2/row-3-column-2.jpg` — Standard2 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard2/row-3-column-3.jpg` — Standard2 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard2/row-3-column-4.jpg` — Standard2 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard2/row-3-column-5.jpg` — Standard2 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard2/row-3-column-6.jpg` — Standard2 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard2/row-3-column-7.jpg` — Standard2 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard2/row-3-column-8.jpg` — Standard2 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard2/row-3-column-9.jpg` — Standard2 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard2/row-4-column-1.jpg` — Standard2 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard2/row-4-column-10.jpg` — Standard2 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard2/row-4-column-11.jpg` — Standard2 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard2/row-4-column-12.jpg` — Standard2 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard2/row-4-column-2.jpg` — Standard2 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard2/row-4-column-3.jpg` — Standard2 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard2/row-4-column-4.jpg` — Standard2 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard2/row-4-column-5.jpg` — Standard2 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard2/row-4-column-6.jpg` — Standard2 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard2/row-4-column-7.jpg` — Standard2 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard2/row-4-column-8.jpg` — Standard2 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard2/row-4-column-9.jpg` — Standard2 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard2/row-5-column-1.jpg` — Standard2 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard2/row-5-column-10.jpg` — Standard2 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard2/row-5-column-11.jpg` — Standard2 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard2/row-5-column-12.jpg` — Standard2 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard2/row-5-column-2.jpg` — Standard2 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard2/row-5-column-3.jpg` — Standard2 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard2/row-5-column-4.jpg` — Standard2 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard2/row-5-column-5.jpg` — Standard2 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard2/row-5-column-6.jpg` — Standard2 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard2/row-5-column-7.jpg` — Standard2 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard2/row-5-column-8.jpg` — Standard2 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard2/row-5-column-9.jpg` — Standard2 student portrait image used by portal Yearbook (positional mapping).
+
+### Assets/images/Standard3/
+- `Assets/images/Standard3/row-1-column-1.jpg` — Standard3 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard3/row-1-column-10.jpg` — Standard3 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard3/row-1-column-11.jpg` — Standard3 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard3/row-1-column-12.jpg` — Standard3 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard3/row-1-column-2.jpg` — Standard3 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard3/row-1-column-3.jpg` — Standard3 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard3/row-1-column-4.jpg` — Standard3 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard3/row-1-column-5.jpg` — Standard3 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard3/row-1-column-6.jpg` — Standard3 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard3/row-1-column-7.jpg` — Standard3 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard3/row-1-column-8.jpg` — Standard3 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard3/row-1-column-9.jpg` — Standard3 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard3/row-2-column-1.jpg` — Standard3 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard3/row-2-column-10.jpg` — Standard3 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard3/row-2-column-11.jpg` — Standard3 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard3/row-2-column-12.jpg` — Standard3 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard3/row-2-column-2.jpg` — Standard3 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard3/row-2-column-3.jpg` — Standard3 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard3/row-2-column-4.jpg` — Standard3 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard3/row-2-column-5.jpg` — Standard3 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard3/row-2-column-6.jpg` — Standard3 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard3/row-2-column-7.jpg` — Standard3 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard3/row-2-column-8.jpg` — Standard3 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard3/row-2-column-9.jpg` — Standard3 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard3/row-3-column-1.jpg` — Standard3 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard3/row-3-column-10.jpg` — Standard3 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard3/row-3-column-11.jpg` — Standard3 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard3/row-3-column-12.jpg` — Standard3 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard3/row-3-column-2.jpg` — Standard3 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard3/row-3-column-3.jpg` — Standard3 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard3/row-3-column-4.jpg` — Standard3 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard3/row-3-column-5.jpg` — Standard3 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard3/row-3-column-6.jpg` — Standard3 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard3/row-3-column-7.jpg` — Standard3 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard3/row-3-column-8.jpg` — Standard3 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard3/row-3-column-9.jpg` — Standard3 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard3/row-4-column-1.jpg` — Standard3 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard3/row-4-column-10.jpg` — Standard3 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard3/row-4-column-11.jpg` — Standard3 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard3/row-4-column-12.jpg` — Standard3 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard3/row-4-column-2.jpg` — Standard3 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard3/row-4-column-3.jpg` — Standard3 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard3/row-4-column-4.jpg` — Standard3 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard3/row-4-column-5.jpg` — Standard3 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard3/row-4-column-6.jpg` — Standard3 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard3/row-4-column-7.jpg` — Standard3 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard3/row-4-column-8.jpg` — Standard3 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard3/row-4-column-9.jpg` — Standard3 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard3/row-5-column-1.jpg` — Standard3 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard3/row-5-column-10.jpg` — Standard3 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard3/row-5-column-11.jpg` — Standard3 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard3/row-5-column-12.jpg` — Standard3 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard3/row-5-column-2.jpg` — Standard3 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard3/row-5-column-3.jpg` — Standard3 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard3/row-5-column-4.jpg` — Standard3 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard3/row-5-column-5.jpg` — Standard3 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard3/row-5-column-6.jpg` — Standard3 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard3/row-5-column-7.jpg` — Standard3 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard3/row-5-column-8.jpg` — Standard3 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard3/row-5-column-9.jpg` — Standard3 student portrait image used by portal Yearbook (positional mapping).
+
+### Assets/images/Standard4/
+- `Assets/images/Standard4/row-1-column-1.jpg` — Standard4 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard4/row-1-column-10.jpg` — Standard4 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard4/row-1-column-11.jpg` — Standard4 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard4/row-1-column-12.jpg` — Standard4 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard4/row-1-column-2.jpg` — Standard4 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard4/row-1-column-3.jpg` — Standard4 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard4/row-1-column-4.jpg` — Standard4 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard4/row-1-column-5.jpg` — Standard4 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard4/row-1-column-6.jpg` — Standard4 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard4/row-1-column-7.jpg` — Standard4 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard4/row-1-column-8.jpg` — Standard4 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard4/row-1-column-9.jpg` — Standard4 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard4/row-2-column-1.jpg` — Standard4 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard4/row-2-column-10.jpg` — Standard4 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard4/row-2-column-11.jpg` — Standard4 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard4/row-2-column-12.jpg` — Standard4 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard4/row-2-column-2.jpg` — Standard4 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard4/row-2-column-3.jpg` — Standard4 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard4/row-2-column-4.jpg` — Standard4 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard4/row-2-column-5.jpg` — Standard4 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard4/row-2-column-6.jpg` — Standard4 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard4/row-2-column-7.jpg` — Standard4 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard4/row-2-column-8.jpg` — Standard4 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard4/row-2-column-9.jpg` — Standard4 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard4/row-3-column-1.jpg` — Standard4 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard4/row-3-column-10.jpg` — Standard4 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard4/row-3-column-11.jpg` — Standard4 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard4/row-3-column-12.jpg` — Standard4 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard4/row-3-column-2.jpg` — Standard4 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard4/row-3-column-3.jpg` — Standard4 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard4/row-3-column-4.jpg` — Standard4 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard4/row-3-column-5.jpg` — Standard4 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard4/row-3-column-6.jpg` — Standard4 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard4/row-3-column-7.jpg` — Standard4 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard4/row-3-column-8.jpg` — Standard4 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard4/row-3-column-9.jpg` — Standard4 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard4/row-4-column-1.jpg` — Standard4 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard4/row-4-column-10.jpg` — Standard4 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard4/row-4-column-11.jpg` — Standard4 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard4/row-4-column-12.jpg` — Standard4 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard4/row-4-column-2.jpg` — Standard4 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard4/row-4-column-3.jpg` — Standard4 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard4/row-4-column-4.jpg` — Standard4 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard4/row-4-column-5.jpg` — Standard4 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard4/row-4-column-6.jpg` — Standard4 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard4/row-4-column-7.jpg` — Standard4 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard4/row-4-column-8.jpg` — Standard4 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard4/row-4-column-9.jpg` — Standard4 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard4/row-5-column-1.jpg` — Standard4 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard4/row-5-column-10.jpg` — Standard4 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard4/row-5-column-11.jpg` — Standard4 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard4/row-5-column-12.jpg` — Standard4 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard4/row-5-column-2.jpg` — Standard4 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard4/row-5-column-3.jpg` — Standard4 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard4/row-5-column-4.jpg` — Standard4 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard4/row-5-column-5.jpg` — Standard4 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard4/row-5-column-6.jpg` — Standard4 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard4/row-5-column-7.jpg` — Standard4 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard4/row-5-column-8.jpg` — Standard4 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard4/row-5-column-9.jpg` — Standard4 student portrait image used by portal Yearbook (positional mapping).
+
+### Assets/images/Standard5/
+- `Assets/images/Standard5/row-1-column-1.jpg` — Standard5 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard5/row-1-column-10.jpg` — Standard5 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard5/row-1-column-11.jpg` — Standard5 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard5/row-1-column-2.jpg` — Standard5 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard5/row-1-column-3.jpg` — Standard5 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard5/row-1-column-4.jpg` — Standard5 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard5/row-1-column-5.jpg` — Standard5 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard5/row-1-column-6.jpg` — Standard5 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard5/row-1-column-7.jpg` — Standard5 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard5/row-1-column-8.jpg` — Standard5 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard5/row-1-column-9.jpg` — Standard5 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard5/row-2-column-1.jpg` — Standard5 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard5/row-2-column-10.jpg` — Standard5 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard5/row-2-column-11.jpg` — Standard5 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard5/row-2-column-2.jpg` — Standard5 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard5/row-2-column-3.jpg` — Standard5 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard5/row-2-column-4.jpg` — Standard5 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard5/row-2-column-5.jpg` — Standard5 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard5/row-2-column-6.jpg` — Standard5 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard5/row-2-column-7.jpg` — Standard5 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard5/row-2-column-8.jpg` — Standard5 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard5/row-2-column-9.jpg` — Standard5 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard5/row-3-column-1.jpg` — Standard5 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard5/row-3-column-10.jpg` — Standard5 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard5/row-3-column-11.jpg` — Standard5 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard5/row-3-column-2.jpg` — Standard5 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard5/row-3-column-3.jpg` — Standard5 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard5/row-3-column-4.jpg` — Standard5 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard5/row-3-column-5.jpg` — Standard5 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard5/row-3-column-6.jpg` — Standard5 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard5/row-3-column-7.jpg` — Standard5 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard5/row-3-column-8.jpg` — Standard5 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard5/row-3-column-9.jpg` — Standard5 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard5/row-4-column-1.jpg` — Standard5 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard5/row-4-column-10.jpg` — Standard5 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard5/row-4-column-11.jpg` — Standard5 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard5/row-4-column-2.jpg` — Standard5 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard5/row-4-column-3.jpg` — Standard5 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard5/row-4-column-4.jpg` — Standard5 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard5/row-4-column-5.jpg` — Standard5 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard5/row-4-column-6.jpg` — Standard5 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard5/row-4-column-7.jpg` — Standard5 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard5/row-4-column-8.jpg` — Standard5 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard5/row-4-column-9.jpg` — Standard5 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard5/row-5-column-1.jpg` — Standard5 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard5/row-5-column-10.jpg` — Standard5 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard5/row-5-column-11.jpg` — Standard5 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard5/row-5-column-2.jpg` — Standard5 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard5/row-5-column-3.jpg` — Standard5 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard5/row-5-column-4.jpg` — Standard5 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard5/row-5-column-5.jpg` — Standard5 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard5/row-5-column-6.jpg` — Standard5 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard5/row-5-column-7.jpg` — Standard5 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard5/row-5-column-8.jpg` — Standard5 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard5/row-5-column-9.jpg` — Standard5 student portrait image used by portal Yearbook (positional mapping).
+
+### Assets/images/Standard6/
+- `Assets/images/Standard6/row-1-column-1.jpg` — Standard6 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard6/row-1-column-10.jpg` — Standard6 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard6/row-1-column-11.jpg` — Standard6 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard6/row-1-column-12.jpg` — Standard6 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard6/row-1-column-13.jpg` — Standard6 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard6/row-1-column-14.jpg` — Standard6 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard6/row-1-column-2.jpg` — Standard6 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard6/row-1-column-3.jpg` — Standard6 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard6/row-1-column-4.jpg` — Standard6 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard6/row-1-column-5.jpg` — Standard6 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard6/row-1-column-6.jpg` — Standard6 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard6/row-1-column-7.jpg` — Standard6 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard6/row-1-column-8.jpg` — Standard6 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard6/row-1-column-9.jpg` — Standard6 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard6/row-2-column-1.jpg` — Standard6 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard6/row-2-column-10.jpg` — Standard6 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard6/row-2-column-11.jpg` — Standard6 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard6/row-2-column-12.jpg` — Standard6 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard6/row-2-column-13.jpg` — Standard6 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard6/row-2-column-14.jpg` — Standard6 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard6/row-2-column-2.jpg` — Standard6 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard6/row-2-column-3.jpg` — Standard6 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard6/row-2-column-4.jpg` — Standard6 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard6/row-2-column-5.jpg` — Standard6 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard6/row-2-column-6.jpg` — Standard6 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard6/row-2-column-7.jpg` — Standard6 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard6/row-2-column-8.jpg` — Standard6 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard6/row-2-column-9.jpg` — Standard6 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard6/row-3-column-1.jpg` — Standard6 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard6/row-3-column-10.jpg` — Standard6 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard6/row-3-column-11.jpg` — Standard6 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard6/row-3-column-12.jpg` — Standard6 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard6/row-3-column-13.jpg` — Standard6 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard6/row-3-column-14.jpg` — Standard6 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard6/row-3-column-2.jpg` — Standard6 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard6/row-3-column-3.jpg` — Standard6 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard6/row-3-column-4.jpg` — Standard6 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard6/row-3-column-5.jpg` — Standard6 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard6/row-3-column-6.jpg` — Standard6 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard6/row-3-column-7.jpg` — Standard6 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard6/row-3-column-8.jpg` — Standard6 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard6/row-3-column-9.jpg` — Standard6 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard6/row-4-column-1.jpg` — Standard6 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard6/row-4-column-10.jpg` — Standard6 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard6/row-4-column-11.jpg` — Standard6 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard6/row-4-column-12.jpg` — Standard6 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard6/row-4-column-13.jpg` — Standard6 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard6/row-4-column-14.jpg` — Standard6 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard6/row-4-column-2.jpg` — Standard6 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard6/row-4-column-3.jpg` — Standard6 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard6/row-4-column-4.jpg` — Standard6 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard6/row-4-column-5.jpg` — Standard6 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard6/row-4-column-6.jpg` — Standard6 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard6/row-4-column-7.jpg` — Standard6 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard6/row-4-column-8.jpg` — Standard6 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard6/row-4-column-9.jpg` — Standard6 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard6/row-5-column-1.jpg` — Standard6 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard6/row-5-column-10.jpg` — Standard6 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard6/row-5-column-11.jpg` — Standard6 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard6/row-5-column-12.jpg` — Standard6 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard6/row-5-column-13.jpg` — Standard6 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard6/row-5-column-14.jpg` — Standard6 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard6/row-5-column-2.jpg` — Standard6 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard6/row-5-column-3.jpg` — Standard6 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard6/row-5-column-4.jpg` — Standard6 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard6/row-5-column-5.jpg` — Standard6 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard6/row-5-column-6.jpg` — Standard6 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard6/row-5-column-7.jpg` — Standard6 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard6/row-5-column-8.jpg` — Standard6 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard6/row-5-column-9.jpg` — Standard6 student portrait image used by portal Yearbook (positional mapping).
+
+### Assets/images/Standard7/
+- `Assets/images/Standard7/row-1-column-1.jpg` — Standard7 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard7/row-1-column-10.jpg` — Standard7 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard7/row-1-column-11.jpg` — Standard7 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard7/row-1-column-2.jpg` — Standard7 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard7/row-1-column-3.jpg` — Standard7 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard7/row-1-column-4.jpg` — Standard7 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard7/row-1-column-5.jpg` — Standard7 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard7/row-1-column-6.jpg` — Standard7 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard7/row-1-column-7.jpg` — Standard7 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard7/row-1-column-8.jpg` — Standard7 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard7/row-1-column-9.jpg` — Standard7 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard7/row-2-column-1.jpg` — Standard7 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard7/row-2-column-10.jpg` — Standard7 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard7/row-2-column-11.jpg` — Standard7 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard7/row-2-column-2.jpg` — Standard7 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard7/row-2-column-3.jpg` — Standard7 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard7/row-2-column-4.jpg` — Standard7 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard7/row-2-column-5.jpg` — Standard7 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard7/row-2-column-6.jpg` — Standard7 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard7/row-2-column-7.jpg` — Standard7 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard7/row-2-column-8.jpg` — Standard7 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard7/row-2-column-9.jpg` — Standard7 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard7/row-3-column-1.jpg` — Standard7 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard7/row-3-column-10.jpg` — Standard7 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard7/row-3-column-11.jpg` — Standard7 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard7/row-3-column-2.jpg` — Standard7 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard7/row-3-column-3.jpg` — Standard7 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard7/row-3-column-4.jpg` — Standard7 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard7/row-3-column-5.jpg` — Standard7 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard7/row-3-column-6.jpg` — Standard7 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard7/row-3-column-7.jpg` — Standard7 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard7/row-3-column-8.jpg` — Standard7 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard7/row-3-column-9.jpg` — Standard7 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard7/row-4-column-1.jpg` — Standard7 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard7/row-4-column-10.jpg` — Standard7 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard7/row-4-column-11.jpg` — Standard7 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard7/row-4-column-2.jpg` — Standard7 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard7/row-4-column-3.jpg` — Standard7 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard7/row-4-column-4.jpg` — Standard7 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard7/row-4-column-5.jpg` — Standard7 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard7/row-4-column-6.jpg` — Standard7 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard7/row-4-column-7.jpg` — Standard7 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard7/row-4-column-8.jpg` — Standard7 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard7/row-4-column-9.jpg` — Standard7 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard7/row-5-column-1.jpg` — Standard7 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard7/row-5-column-10.jpg` — Standard7 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard7/row-5-column-11.jpg` — Standard7 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard7/row-5-column-2.jpg` — Standard7 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard7/row-5-column-3.jpg` — Standard7 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard7/row-5-column-4.jpg` — Standard7 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard7/row-5-column-5.jpg` — Standard7 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard7/row-5-column-6.jpg` — Standard7 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard7/row-5-column-7.jpg` — Standard7 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard7/row-5-column-8.jpg` — Standard7 student portrait image used by portal Yearbook (positional mapping).
+- `Assets/images/Standard7/row-5-column-9.jpg` — Standard7 student portrait image used by portal Yearbook (positional mapping).
+
+### Assets/logos/
+- `Assets/logos/favicon.ico` — Favicon/icon asset.
+
+## School Arena/
+- `School Arena/activities_about.html` — School Arena activities browser (info/rules/trivia etc.); loads and merges ../data/activities/*.json into inline catalog (with ID aliases).
+- `School Arena/activities_info.json` — Activities info/rules data JSON used by School Arena (source/reference data).
+- `School Arena/competition-types.js` — School Arena competition type definitions/logic (JS).
+- `School Arena/school_arena_main.html` — School Arena main/scorecard entry page.
+- `School Arena/scorecard-engine.js` — School Arena scorecard engine logic (JS).
+- `School Arena/scorecard-formats.json` — School Arena scorecard format definitions (JSON).
+- `School Arena/scorecard-sample-data.json` — School Arena sample scorecard data (JSON).
+
+## School Portal/
+- `School Portal/0-School_Portal_Main.html` — Main school portal: hub/launcher, notice board, yearbook, calendar/events and school data loading (IndexedDB) with bundled fallbacks from data/.
+- `School Portal/1_Dictionary_App.html` — Dictionary app (portal sub-app); syncs/loads English dictionary from portal IDB or bundled English_dictionary.json; back to portal.
+- `School Portal/2_Admin_dashboard_portal.html` — Portal dashboard page (2 Admin dashboard portal).
+- `School Portal/2_Coach_dashboard_portal.html` — Portal dashboard page (2 Coach dashboard portal).
+- `School Portal/2_Parent_dashboard_portal.html` — Portal dashboard page (2 Parent dashboard portal).
+- `School Portal/2_Sickbay_and_health_dashboard_portal.html` — Portal dashboard page (2 Sickbay and health dashboard portal).
+- `School Portal/2_Student_dashboard_portal.html` — Portal dashboard page (2 Student dashboard portal).
+- `School Portal/2_Teacher_dashboard_portal.html` — Portal dashboard page (2 Teacher dashboard portal).
+- `School Portal/2_Transport_dashboard_portal.html` — Portal dashboard page (2 Transport dashboard portal).
+- `School Portal/3_School_houses.html` — Portal school houses page.
+- `School Portal/English_dictionary.json` — Bundled English dictionary JSON used by Dictionary app fallback/sync.
+
+### School Portal/HUB/
+- `School Portal/HUB/10_Word_Scramble.html` — HUB game: Word Scramble.
+- `School Portal/HUB/11_Spelling_Bee.html` — HUB game: Spelling Bee.
+- `School Portal/HUB/12_Synonym_Antonym_Challenge.html` — HUB game: Synonym/Antonym Challenge.
+- `School Portal/HUB/13_Word_Builder.html` — HUB game: Word Builder.
+- `School Portal/HUB/14_Times_Tables_Arena.html` — HUB game: Times Tables Arena.
+- `School Portal/HUB/15_Fraction_Workshop.html` — HUB game: Fraction Workshop.
+- `School Portal/HUB/16_Number_Sequences.html` — HUB game: Number Sequences.
+- `School Portal/HUB/17_Equation_Quest.html` — HUB game: Equation Quest.
+- `School Portal/HUB/2_Game_Word_Match.html` — HUB game: Word Match (legacy/stub page kept in place).
+- `School Portal/HUB/2_Game_Wordplay.html` — HUB game: Wordplay (uses word game data from portal/IDB packs).
+- `School Portal/HUB/3_Game_Math_Sprint.html` — HUB game: Math Sprint (legacy/stub page kept in place).
+- `School Portal/HUB/3_Game_Mathsplay.html` — HUB game: Mathsplay (uses math drills/game data).
+- `School Portal/HUB/4_Game_Fact_Trivia.html` — HUB game: Fact/Trivia.
+- `School Portal/HUB/5_Study_Notes_And_Sheets.html` — HUB tool: Study notes and sheets.
+- `School Portal/HUB/6_Homework_And_Prep.html` — HUB tool: Homework and prep (can load school homework/assessments).
+- `School Portal/HUB/7_Study_Timer.html` — HUB tool: Study timer.
+- `School Portal/HUB/8_Kit_Checklist.html` — HUB tool: Kit checklist (can load kit checklist data).
+- `School Portal/HUB/9_Exam_Countdown.html` — HUB tool: Exam countdown.
+- `School Portal/HUB/assessments.json` — HUB/school pack data: assessments JSON.
+- `School Portal/HUB/kit_checklist.json` — HUB pack data: kit checklist items JSON.
+- `School Portal/HUB/math_drills.json` — HUB game data: math drills JSON.
+- `School Portal/HUB/math_games.json` — HUB game data: math games JSON.
+- `School Portal/HUB/README.txt` — HUB folder readme/notes.
+- `School Portal/HUB/student_homework.json` — HUB/school pack data: student homework JSON.
+- `School Portal/HUB/study_notes.json` — HUB pack data: study notes JSON.
+- `School Portal/HUB/trivia_questions.json` — HUB game data: trivia questions JSON.
+- `School Portal/HUB/word_games.json` — HUB game data: word games JSON.
+- `School Portal/HUB/word_match.json` — HUB game data: word match JSON.
+- `School Portal/HUB/WORD_MATH_GAME_DATA_GUIDE.txt` — Guide for word/math HUB game data formats.
+
+### School Portal/waterfalls_school-noticeboard_flyers/
+- `School Portal/waterfalls_school-noticeboard_flyers/After-School Chess Club.jpg` — Portal notice-board flyer image asset (waterfalls/portal copy).
+- `School Portal/waterfalls_school-noticeboard_flyers/Custom Birthday Cakes & Party Treats.jpg` — Portal notice-board flyer image asset (waterfalls/portal copy).
+- `School Portal/waterfalls_school-noticeboard_flyers/Ethan English Medium.jpg` — Portal notice-board flyer image asset (waterfalls/portal copy).
+- `School Portal/waterfalls_school-noticeboard_flyers/ethan_school_notice_board_flyers.json` — Portal notice-board flyers JSON (waterfalls/portal copy).
+- `School Portal/waterfalls_school-noticeboard_flyers/Holiday Camps & Sports Clinics.jpg` — Portal notice-board flyer image asset (waterfalls/portal copy).
+- `School Portal/waterfalls_school-noticeboard_flyers/Home Catering & Family Meal Prep.jpg` — Portal notice-board flyer image asset (waterfalls/portal copy).
+- `School Portal/waterfalls_school-noticeboard_flyers/Lost & Found Photo Roundup.jpg` — Portal notice-board flyer image asset (waterfalls/portal copy).
+- `School Portal/waterfalls_school-noticeboard_flyers/Music, Art & Drama Workshops.jpg` — Portal notice-board flyer image asset (waterfalls/portal copy).
+- `School Portal/waterfalls_school-noticeboard_flyers/One-on-One & Small-Group Private Tutoring.jpg` — Portal notice-board flyer image asset (waterfalls/portal copy).
+- `School Portal/waterfalls_school-noticeboard_flyers/School Bus & Commuter Carpool Routes.jpg` — Portal notice-board flyer image asset (waterfalls/portal copy).
+- `School Portal/waterfalls_school-noticeboard_flyers/School Uniforms, Shoes & Second-Hand Swap.jpg` — Portal notice-board flyer image asset (waterfalls/portal copy).
+- `School Portal/waterfalls_school-noticeboard_flyers/Term Dates, Exam Timetables & PTA Meetings.jpg` — Portal notice-board flyer image asset (waterfalls/portal copy).
+
+## School Viewer/
+- `School Viewer/School_View.html` — School Viewer app: browse/search school directories; loads bundled Botswana (data/botswana_all_schools.js) and Zimbabwe (data/zimbabwe_all_schools.js.json) data with manual import support; stores data in IndexedDB/local storage.
+- `School Viewer/shamisai-template-botswana.json` — Botswana school data template/sample JSON for School Viewer import/format reference.
+
+## data/
+- `data/academic_awards.json` — School data: academic awards records (portal data store).
+- `data/academic_year.json` — School data: academic year/term settings.
+
+### data/activities/
+- `data/activities/ACT-3X3-BASKETBALL.json` — Activity detail JSON (info/rules/trivia/official) merged into activities_about.html catalog by id/alias on load.
+- `data/activities/ACT-BADMINTON.json` — Activity detail JSON (info/rules/trivia/official) merged into activities_about.html catalog by id/alias on load.
+- `data/activities/ACT-BJJ-KICKBOXING-MUAYTHAI.json` — Activity detail JSON (info/rules/trivia/official) merged into activities_about.html catalog by id/alias on load.
+- `data/activities/ACT-BOXING.json` — Activity detail JSON (info/rules/trivia/official) merged into activities_about.html catalog by id/alias on load.
+- `data/activities/ACT-CAPOEIRA-AIKIDO-TAICHI.json` — Activity detail JSON (info/rules/trivia/official) merged into activities_about.html catalog by id/alias on load.
+- `data/activities/ACT-COMBINED-EVENTS.json` — Activity detail JSON (info/rules/trivia/official) merged into activities_about.html catalog by id/alias on load.
+- `data/activities/ACT-CROSS-COUNTRY.json` — Activity detail JSON (info/rules/trivia/official) merged into activities_about.html catalog by id/alias on load.
+- `data/activities/ACT-DODGEBALL.json` — Activity detail JSON (info/rules/trivia/official) merged into activities_about.html catalog by id/alias on load.
+- `data/activities/ACT-DUATHLON.json` — Activity detail JSON (info/rules/trivia/official) merged into activities_about.html catalog by id/alias on load.
+- `data/activities/ACT-FENCING.json` — Activity detail JSON (info/rules/trivia/official) merged into activities_about.html catalog by id/alias on load.
+- `data/activities/ACT-GOLF.json` — Activity detail JSON (info/rules/trivia/official) merged into activities_about.html catalog by id/alias on load.
+- `data/activities/ACT-HORIZONTAL-JUMPS.json` — Activity detail JSON (info/rules/trivia/official) merged into activities_about.html catalog by id/alias on load.
+- `data/activities/ACT-JUDO.json` — Activity detail JSON (info/rules/trivia/official) merged into activities_about.html catalog by id/alias on load.
+- `data/activities/ACT-KARATE.json` — Activity detail JSON (info/rules/trivia/official) merged into activities_about.html catalog by id/alias on load.
+- `data/activities/ACT-KHO-KHO.json` — Activity detail JSON (info/rules/trivia/official) merged into activities_about.html catalog by id/alias on load.
+- `data/activities/ACT-LASER-RUN.json` — Activity detail JSON (info/rules/trivia/official) merged into activities_about.html catalog by id/alias on load.
+- `data/activities/ACT-OBSTACLE-TAG.json` — Activity detail JSON (info/rules/trivia/official) merged into activities_about.html catalog by id/alias on load.
+- `data/activities/ACT-OPEN-WATER.json` — Activity detail JSON (info/rules/trivia/official) merged into activities_about.html catalog by id/alias on load.
+- `data/activities/ACT-PETANQUE-BOCCE.json` — Activity detail JSON (info/rules/trivia/official) merged into activities_about.html catalog by id/alias on load.
+- `data/activities/ACT-PICKLEBALL.json` — Activity detail JSON (info/rules/trivia/official) merged into activities_about.html catalog by id/alias on load.
+- `data/activities/ACT-POOL-RELAYS-GALA.json` — Activity detail JSON (info/rules/trivia/official) merged into activities_about.html catalog by id/alias on load.
+- `data/activities/ACT-POOL-STROKES-IM.json` — Activity detail JSON (info/rules/trivia/official) merged into activities_about.html catalog by id/alias on load.
+- `data/activities/ACT-RACE-WALKING.json` — Activity detail JSON (info/rules/trivia/official) merged into activities_about.html catalog by id/alias on load.
+- `data/activities/ACT-ROAD-RUNNING.json` — Activity detail JSON (info/rules/trivia/official) merged into activities_about.html catalog by id/alias on load.
+- `data/activities/ACT-ROUNDERS-SOFTBALL.json` — Activity detail JSON (info/rules/trivia/official) merged into activities_about.html catalog by id/alias on load.
+- `data/activities/ACT-ROUNDNET.json` — Activity detail JSON (info/rules/trivia/official) merged into activities_about.html catalog by id/alias on load.
+- `data/activities/ACT-TABLE-TENNIS.json` — Activity detail JSON (info/rules/trivia/official) merged into activities_about.html catalog by id/alias on load.
+- `data/activities/ACT-TAEKWONDO.json` — Activity detail JSON (info/rules/trivia/official) merged into activities_about.html catalog by id/alias on load.
+- `data/activities/ACT-TEAM-HANDBALL.json` — Activity detail JSON (info/rules/trivia/official) merged into activities_about.html catalog by id/alias on load.
+- `data/activities/ACT-THROWS.json` — Activity detail JSON (info/rules/trivia/official) merged into activities_about.html catalog by id/alias on load.
+- `data/activities/ACT-TOUCH-RUGBY.json` — Activity detail JSON (info/rules/trivia/official) merged into activities_about.html catalog by id/alias on load.
+- `data/activities/ACT-TRACK-RELAYS.json` — Activity detail JSON (info/rules/trivia/official) merged into activities_about.html catalog by id/alias on load.
+- `data/activities/ACT-TRACK-SPRINT-HURDLES.json` — Activity detail JSON (info/rules/trivia/official) merged into activities_about.html catalog by id/alias on load.
+- `data/activities/ACT-TRAIL-BUSH.json` — Activity detail JSON (info/rules/trivia/official) merged into activities_about.html catalog by id/alias on load.
+- `data/activities/ACT-TRIATHLON-AQUATHLON.json` — Activity detail JSON (info/rules/trivia/official) merged into activities_about.html catalog by id/alias on load.
+- `data/activities/ACT-ULTIMATE.json` — Activity detail JSON (info/rules/trivia/official) merged into activities_about.html catalog by id/alias on load.
+- `data/activities/ACT-VERTICAL-JUMPS.json` — Activity detail JSON (info/rules/trivia/official) merged into activities_about.html catalog by id/alias on load.
+- `data/activities/ACT-WATER-POLO.json` — Activity detail JSON (info/rules/trivia/official) merged into activities_about.html catalog by id/alias on load.
+- `data/activities/ACT-WRESTLING.json` — Activity detail JSON (info/rules/trivia/official) merged into activities_about.html catalog by id/alias on load.
+- `data/activities/ACT-WUSHU.json` — Activity detail JSON (info/rules/trivia/official) merged into activities_about.html catalog by id/alias on load.
+- `data/activities/CLB-ART.json` — Activity detail JSON (info/rules/trivia/official) merged into activities_about.html catalog by id/alias on load.
+- `data/activities/CLB-CHESS.json` — Activity detail JSON (info/rules/trivia/official) merged into activities_about.html catalog by id/alias on load.
+- `data/activities/CLB-DEBATE.json` — Activity detail JSON (info/rules/trivia/official) merged into activities_about.html catalog by id/alias on load.
+- `data/activities/CLB-DRAMA.json` — Activity detail JSON (info/rules/trivia/official) merged into activities_about.html catalog by id/alias on load.
+- `data/activities/CLB-GAMES.json` — Activity detail JSON (info/rules/trivia/official) merged into activities_about.html catalog by id/alias on load.
+- `data/activities/CLB-GARDEN.json` — Activity detail JSON (info/rules/trivia/official) merged into activities_about.html catalog by id/alias on load.
+- `data/activities/CLB-MEDIA.json` — Activity detail JSON (info/rules/trivia/official) merged into activities_about.html catalog by id/alias on load.
+- `data/activities/CLB-MUSIC.json` — Activity detail JSON (info/rules/trivia/official) merged into activities_about.html catalog by id/alias on load.
+- `data/activities/CLB-READING.json` — Activity detail JSON (info/rules/trivia/official) merged into activities_about.html catalog by id/alias on load.
+- `data/activities/CLB-SPELL.json` — Activity detail JSON (info/rules/trivia/official) merged into activities_about.html catalog by id/alias on load.
+- `data/activities/SOC-ECO.json` — Activity detail JSON (info/rules/trivia/official) merged into activities_about.html catalog by id/alias on load.
+- `data/activities/SOC-ENTERPRISE.json` — Activity detail JSON (info/rules/trivia/official) merged into activities_about.html catalog by id/alias on load.
+- `data/activities/SOC-HISTORY.json` — Activity detail JSON (info/rules/trivia/official) merged into activities_about.html catalog by id/alias on load.
+- `data/activities/SOC-MUN.json` — Activity detail JSON (info/rules/trivia/official) merged into activities_about.html catalog by id/alias on load.
+- `data/activities/SOC-SCIENCE.json` — Activity detail JSON (info/rules/trivia/official) merged into activities_about.html catalog by id/alias on load.
+- `data/activities/SOC-SERVICE.json` — Activity detail JSON (info/rules/trivia/official) merged into activities_about.html catalog by id/alias on load.
+- `data/activities/SOC-STEM.json` — Activity detail JSON (info/rules/trivia/official) merged into activities_about.html catalog by id/alias on load.
+- `data/activities/SOC-WELLNESS.json` — Activity detail JSON (info/rules/trivia/official) merged into activities_about.html catalog by id/alias on load.
+- `data/activities/TEAM-ATHLETICS.json` — Activity detail JSON (info/rules/trivia/official) merged into activities_about.html catalog by id/alias on load.
+- `data/activities/TEAM-BASKETBALL.json` — Activity detail JSON (info/rules/trivia/official) merged into activities_about.html catalog by id/alias on load.
+- `data/activities/TEAM-CHESS.json` — Activity detail JSON (chess/team chess). Loaded by activities_about.html as data-only (not shown in UI catalog; chess removed from Sports).
+- `data/activities/TEAM-CRICKET.json` — Activity detail JSON (info/rules/trivia/official) merged into activities_about.html catalog by id/alias on load.
+- `data/activities/TEAM-FOOTBALL.json` — Activity detail JSON (info/rules/trivia/official) merged into activities_about.html catalog by id/alias on load.
+- `data/activities/TEAM-HOCKEY.json` — Activity detail JSON (info/rules/trivia/official) merged into activities_about.html catalog by id/alias on load.
+- `data/activities/TEAM-NETBALL.json` — Activity detail JSON (info/rules/trivia/official) merged into activities_about.html catalog by id/alias on load.
+- `data/activities/TEAM-RACQUET-TARGET.json` — Activity detail JSON (info/rules/trivia/official) merged into activities_about.html catalog by id/alias on load.
+- `data/activities/TEAM-RUGBY.json` — Activity detail JSON (info/rules/trivia/official) merged into activities_about.html catalog by id/alias on load.
+- `data/activities/TEAM-VOLLEYBALL.json` — Activity detail JSON (info/rules/trivia/official) merged into activities_about.html catalog by id/alias on load.
+- `data/activity_instructors.json` — School data: activity/sport instructors.
+- `data/Administration.json` — School data: administration/staff records used by portal admin/staff views.
+- `data/Assessments.json` — School data: assessments; also consumed by HUB Homework/Prep fallback.
+- `data/Attendants.json` — School data: attendants/staff records.
+- `data/botswana_all_schools.js` — Botswana schools dataset (ESM export BOTSWANA_SCHOOLS, 955 entries) loaded by School Viewer.
+- `data/Campuses.json` — School data: campus records.
+- `data/Class_enrollments.json` — School data: class enrollment records linking students to classes.
+- `data/Class_teachers.json` — School data: class-teacher assignments used by portal/yearbook.
+- `data/Classes.json` — School data: class definitions used by portal/yearbook.
+- `data/club_schedules.json` — School data: club schedules.
+- `data/Clubs.json` — School data: clubs list/details.
+- `data/Departments.json` — School data: departments.
+- `data/duty_roster.json` — School data: duty roster.
+- `data/Events_registration.json` — School data: event registrations.
+- `data/Guardians.json` — School data: guardians/parents linked to students.
+- `data/Lost_and_found.json` — School data: lost and found items.
+- `data/Notice_attachments.json` — School data: notice-board attachments metadata.
+- `data/Notice_authors.json` — School data: notice-board author records.
+- `data/Notice_categories.json` — School data: notice-board categories.
+- `data/Notice_comments.json` — School data: notice-board comments.
+- `data/Notice_posts.json` — School data: notice-board posts/flyers records.
+- `data/Parent_businesses.json` — School data: parent business listings.
+- `data/report_cards.json` — School data: report card records.
+- `data/room_allocations.json` — School data: room allocations.
+- `data/Rooms.json` — School data: rooms/spaces.
+- `data/School_calender.json` — School data: school calendar entries.
+- `data/school_events.json` — School data: school events used by portal calendar/events views.
+- `data/school_periods.json` — School data: school period/timetable period definitions.
+- `data/school_settings.json` — School data: school settings/config.
+- `data/School.json` — School data: core school profile/info.
+- `data/sports_fixtures.json` — School data: sports fixtures.
+- `data/sports_teams.json` — School data: sports teams.
+- `data/Staff_roles.json` — School data: staff role definitions.
+- `data/student_marks.json` — School data: student marks/grades.
+- `data/Students.json` — School data: student records used by portal/yearbook.
+- `data/Subjects.json` — School data: subjects.
+- `data/substitution_roster.json` — School data: substitution roster.
+- `data/Support_staff.json` — School data: support staff records.
+- `data/teacher_assignments.json` — School data: teacher-subject/class assignments.
+- `data/teacher_qualifications.json` — School data: teacher qualifications.
+- `data/teacher_timetables.json` — School data: teacher timetables.
+- `data/Teachers.json` — School data: teacher records used by portal/yearbook.
+- `data/timetables.json` — School data: class timetables.
+- `data/zimbabwe_all_schools.js.json` — Zimbabwe schools dataset (JSON array; Schoolnumber/Name/Province/District/SchoolLevel/Grant_Class) loaded by School Viewer.

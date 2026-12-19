@@ -1,0 +1,65 @@
+{
+  "businesses": [
+    {
+      "business_id":"PB-0001","business_name":"Bogatsu Bakes & Treats","owner_guardian_id":"GRD-0015","owner_display_name":"Mpho Bogatsu","owner_student_ids":["STU-0015"],
+      "category":"bakery","description":"Home bakery specialising in birthday cakes, cupcakes and party favour boxes for children's events.",
+      "services":["Birthday cakes","Theme cupcakes","Party favour boxes","Egg-free options"],
+      "price_range":"P45 – P320",
+      "service_area":"Extension 12, Block 8, Gaborone West",
+      "contact_phone":"+267 71 200 015","contact_email":"mpho.bogatsu@example.bw","whatsapp":"+267 71 200 015",
+      "linked_post_id":"POST-2027-0001","linked_attachment_ids":["ATT-0001","ATT-0002"],
+      "approval_status":"approved","moderated_by":"ADM-0004","approved_at":"2027-05-08",
+      "operating_hours":"Mon–Sat 08:00–17:00. Closed Sundays.",
+      "notes":"Orders 48 hours in advance; 1 week for custom themes."
+    },
+    {
+      "business_id":"PB-0002","business_name":"Modise Academic Support","owner_guardian_id":"GRD-0043","owner_display_name":"Kabo Modise","owner_student_ids":["STU-0043"],
+      "category":"tutoring","description":"After-school small-group tutoring in English and Mathematics, Standards 3–7.",
+      "services":["English (Std 3–7)","Mathematics (Std 3–7)","PSLE preparation"],
+      "price_range":"P150/session, P1,100/month",
+      "service_area":"Extension 12 community hall (10 min from school)",
+      "contact_phone":"+267 71 200 043","contact_email":"kabo.modise@example.bw","whatsapp":null,
+      "linked_post_id":"POST-2027-0002","linked_attachment_ids":[],
+      "approval_status":"approved","moderated_by":"ADM-0004","approved_at":"2027-05-10",
+      "operating_hours":"Tue & Thu 16:00–17:00. Sat morning on request.",
+      "notes":"Free first trial session offered to all new learners."
+    },
+    {
+      "business_id":"PB-0003","business_name":"Setilo Uniforms & Swap","owner_guardian_id":"GRD-0056","owner_display_name":"Bontle Setilo","owner_student_ids":["STU-0056"],
+      "category":"uniform_supplier","description":"New uniform stock at official-supplier prices plus a free monthly second-hand uniform swap.",
+      "services":["New uniform stock","Free monthly swap event","Second-hand uniform collection"],
+      "price_range":"P120 – P320",
+      "service_area":"Extension 12 (stock) · School gate parking (monthly swap)",
+      "contact_phone":"+267 71 200 056","contact_email":"bontle.setilo@example.bw","whatsapp":"+267 71 200 056",
+      "linked_post_id":"POST-2027-0004","linked_attachment_ids":["ATT-0004"],
+      "approval_status":"approved","moderated_by":"ADM-0004","approved_at":"2027-05-14",
+      "operating_hours":"Swap: last Saturday of month, 09:00–11:00. Stock: by appointment.",
+      "notes":"All new stock matches the current school uniform policy."
+    },
+    {
+      "business_id":"PB-0004","business_name":"Setlhare Family Transport","owner_guardian_id":"GRD-0027","owner_display_name":"Moagi Setlhare","owner_student_ids":["STU-0027"],
+      "category":"transport","description":"Parent-run carpool service covering Extension 12, Block 8, Broadhurst and Gaborone West. NOT the school bus.",
+      "services":["Rotating carpool (Mon–Fri)","Morning drop-off","Afternoon pick-up (incl. club days)"],
+      "price_range":"Free — rotating roster",
+      "service_area":"Extension 12, Block 8, Broadhurst, Gaborone West",
+      "contact_phone":"+267 71 200 027","contact_email":"moagi.setlhare@example.bw","whatsapp":"+267 71 200 027",
+      "linked_post_id":"POST-2027-0005","linked_attachment_ids":[],
+      "approval_status":"approved","moderated_by":"ADM-0004","approved_at":"2027-05-16",
+      "operating_hours":"Mon–Fri school days only.",
+      "notes":"Two seats open for Term 3. Meet required before adding a family to the roster. Independent of the official school bus — families wanting the school bus should contact the admissions office."
+    },
+    {
+      "business_id":"PB-0005","business_name":"Tshukudu Family Kitchen","owner_guardian_id":"GRD-0035","owner_display_name":"Baruti Tshukudu","owner_student_ids":["STU-0035"],
+      "category":"catering","description":"Home catering for family meal prep and small events. Setswana and continental menus.",
+      "services":["Weekly family meal prep","Small-event catering (birthdays, family gatherings)","Nut-free kitchen"],
+      "price_range":"P80/portion · P1,200+ for 20-person events",
+      "service_area":"Extension 12, Block 8, Broadhurst, Gaborone West",
+      "contact_phone":"+267 71 200 035","contact_email":"baruti.tshukudu@example.bw","whatsapp":"+267 71 200 035",
+      "linked_post_id":"POST-2027-0008","linked_attachment_ids":[],
+      "approval_status":"approved","moderated_by":"ADM-0004","approved_at":"2027-05-20",
+      "operating_hours":"Meal prep orders by Sunday 15:00. Event catering by arrangement.",
+      "notes":"Weekly menu posted on WhatsApp Sunday mornings."
+    }
+  ],
+  "totals": {"businesses": 5, "by_category": {"bakery": 1, "tutoring": 1, "uniform_supplier": 1, "transport": 1, "catering": 1}}
+}

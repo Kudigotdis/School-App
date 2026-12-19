@@ -1,0 +1,138 @@
+{
+  "id": "ACT-BOXING",
+  "name": "Amateur Boxing",
+  "kind": "sport",
+  "group": "Martial Arts",
+  "info": {
+    "quick_glance": {
+      "participants": "1v1; non-contact skills can be individual / stations",
+      "equipment_tier": "Gloves, wraps, pads, mouthguard and ring / marked area for authorised bouts",
+      "surface": "Boxing ring or padded training floor",
+      "school_match_format": "Technical rounds; official bout duration varies by age / competition"
+    },
+    "context": "Amateur boxing develops footwork, conditioning, timing and defensive awareness through structured training and, in competition, controlled punches to permitted target areas. For school clubs, non-contact shadow boxing and pad work are the default; competitive sparring is not a general school activity.",
+    "setup": {
+      "recommended_dimensions": "Use a spacious padded training area with clearly separated pad stations; a regulation ring is only for sanctioned events and specialist programmes.",
+      "markings_and_layout": "Mark shadow-boxing lanes, coach pad stations, waiting line and equipment storage; ring ropes / posts must be professionally installed.",
+      "low_resource_alternative": "Run shadow boxing and low-intensity pad work in a clear hall; do not improvise a ring or allow learner-versus-learner punching.",
+      "diagram": {
+        "kind": "boxing_training",
+        "labels": [
+          "Shadow boxing lane",
+          "Coach pad station",
+          "Waiting line",
+          "Equipment zone",
+          "No-contact boundary"
+        ],
+        "caption": "School boxing fitness / technique station layout.",
+        "not_to_scale": true,
+        "render_hint": "Render as a simple labelled SVG schematic; never use the diagram as a measurement drawing."
+      }
+    },
+    "equipment": [
+      "Hand wraps",
+      "Properly fitted gloves",
+      "Focus pads held by trained adult",
+      "Mouthguard for any authorised contact",
+      "First aid"
+    ],
+    "roles": [
+      "Boxer / learner",
+      "Qualified boxing coach",
+      "Pad holder",
+      "Referee / ringside officials for sanctioned event"
+    ],
+    "skills": [
+      {
+        "name": "Footwork",
+        "level": 5
+      },
+      {
+        "name": "Coordination",
+        "level": 5
+      },
+      {
+        "name": "Cardio fitness",
+        "level": 5
+      },
+      {
+        "name": "Defensive awareness",
+        "level": 4
+      },
+      {
+        "name": "Self-control",
+        "level": 5
+      }
+    ],
+    "inclusion_note": "Offer adapted roles and equipment so every learner can participate meaningfully."
+  },
+  "rules": {
+    "objective": "In a sanctioned bout, score more legal clean punches under the governing amateur rules; in school training, the objective is technical skill, fitness and control—not hitting another learner.",
+    "how_to_play": [
+      {
+        "step": 1,
+        "title": "Brief",
+        "description": "Explain that school sessions are non-contact unless a separately approved specialist programme authorises otherwise."
+      },
+      {
+        "step": 2,
+        "title": "Warm up",
+        "description": "Complete movement, footwork and conditioning drills."
+      },
+      {
+        "step": 3,
+        "title": "Shadow box",
+        "description": "Practise stance, guard, straight punches and defensive movement without contact."
+      },
+      {
+        "step": 4,
+        "title": "Pad work",
+        "description": "Strike coach-held pads only on command using controlled technique."
+      },
+      {
+        "step": 5,
+        "title": "Cool down",
+        "description": "Remove equipment safely, check hands and reflect on control."
+      }
+    ],
+    "scoring_or_outcomes": "School fitness sessions do not use bout scoring. In sanctioned amateur competition, judges score legal scoring blows and ring conduct under the current boxing federation rules.",
+    "school_variations": {
+      "primary": {
+        "label": "Primary / younger learners",
+        "format": "Short rounds, simple instructions and flexible team sizes",
+        "modifications": [
+          "Shadow boxing, movement games and coach-held pad taps only; no sparring or head contact."
+        ],
+        "teacher_check": "Treat the ordinary school activity as non-contact boxing skills; do not present sparring as a normal selectable school rule."
+      },
+      "secondary": {
+        "label": "Secondary / older learners",
+        "format": "Longer rounds and more complete tactical or technical rules",
+        "modifications": [
+          "Fitness / technique and pads remain default; contact sparring only through an independently governed, approved programme meeting all medical and federation safeguards."
+        ],
+        "teacher_check": "Treat the ordinary school activity as non-contact boxing skills; do not present sparring as a normal selectable school rule."
+      },
+      "mixed_age": {
+        "label": "Mixed-age / inclusive group",
+        "format": "Balanced participation with adjustable roles and challenge",
+        "modifications": [
+          "Seated shadow boxing, rhythm / footwork stations and non-impact pad touch; participation can be non-contact."
+        ],
+        "teacher_check": "Treat the ordinary school activity as non-contact boxing skills; do not present sparring as a normal selectable school rule."
+      }
+    },
+    "fouls_and_penalties": [
+      "In training, any punch directed at another learner is prohibited.",
+      "In authorised competition, low blows, holding, hitting after stop command, headbutting or dangerous conduct are fouls.",
+      "Unsafe equipment or uncontrolled power: stop session."
+    ],
+    "safety": [
+      "No learner-to-learner sparring in an ordinary school club.",
+      "Any sanctioned contact programme requires qualified boxing leadership, medical clearance processes, age / weight matching, full protection and parent / guardian consent.",
+      "No head-contact activity for primary school; stop immediately for headache, dizziness or suspected concussion."
+    ],
+    "rules_basis": "School-ready guidance. Agree the activity format and local rules before play.",
+    "official_rule_sources": []
+  }
+}

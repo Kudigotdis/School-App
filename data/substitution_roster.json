@@ -1,0 +1,33 @@
+{
+  "term_id": "TERM-2027-2",
+  "week_commencing": "2027-05-18",
+  "rotation_week": "B",
+  "substitutions": [
+    {"sub_id":"SUB-2027-05-18-01","date":"2027-05-18","period":1,"class_id":"CLS-STD3A","subject_id":"SUB-ENG","absent_teacher_id":"TCH-0015","substitute_teacher_id":"TCH-0001","reason":"sick_leave","room_id":"ROOM-203","notes":"English cover — reading comprehension lesson prepared in advance."},
+    {"sub_id":"SUB-2027-05-18-02","date":"2027-05-18","period":2,"class_id":"CLS-STD3A","subject_id":"SUB-ENG","absent_teacher_id":"TCH-0015","substitute_teacher_id":"TCH-0001","reason":"sick_leave","room_id":"ROOM-203"},
+    {"sub_id":"SUB-2027-05-18-03","date":"2027-05-18","period":3,"class_id":"CLS-STD3A","subject_id":"SUB-MATH","absent_teacher_id":"TCH-0015","substitute_teacher_id":"TCH-0017","reason":"sick_leave","room_id":"ROOM-203"},
+    {"sub_id":"SUB-2027-05-18-04","date":"2027-05-18","period":4,"class_id":"CLS-STD3A","subject_id":"SUB-SET","absent_teacher_id":"TCH-0015","substitute_teacher_id":"TCH-0025","reason":"sick_leave","room_id":"ROOM-203"},
+    {"sub_id":"SUB-2027-05-18-05","date":"2027-05-18","period":5,"class_id":"CLS-STD3A","subject_id":"SUB-SCI","absent_teacher_id":"TCH-0015","substitute_teacher_id":"TCH-0019","reason":"sick_leave","room_id":"ROOM-203"},
+    {"sub_id":"SUB-2027-05-18-06","date":"2027-05-18","period":6,"class_id":"CLS-STD3A","subject_id":"SUB-SST","absent_teacher_id":"TCH-0015","substitute_teacher_id":"TCH-0004","reason":"sick_leave","room_id":"ROOM-203"},
+    {"sub_id":"SUB-2027-05-19-01","date":"2027-05-19","period":3,"class_id":"CLS-STD6B","subject_id":"SUB-MATH","absent_teacher_id":"TCH-0023","substitute_teacher_id":"TCH-0002","reason":"official_leave_workshop","room_id":"ROOM-402"},
+    {"sub_id":"SUB-2027-05-19-02","date":"2027-05-19","period":4,"class_id":"CLS-STD6B","subject_id":"SUB-SCI","absent_teacher_id":"TCH-0023","substitute_teacher_id":"TCH-0003","reason":"official_leave_workshop","room_id":"ROOM-SCI"},
+    {"sub_id":"SUB-2027-05-19-03","date":"2027-05-19","period":5,"class_id":"CLS-STD6B","subject_id":"SUB-SET","absent_teacher_id":"TCH-0022","substitute_teacher_id":"TCH-0024","reason":"official_leave_workshop","room_id":"ROOM-402"},
+    {"sub_id":"SUB-2027-05-20-01","date":"2027-05-20","period":1,"class_id":"CLS-STD5A","subject_id":"SUB-ENG","absent_teacher_id":"TCH-0001","substitute_teacher_id":"TCH-0018","reason":"medical_appointment","room_id":"ROOM-303"}
+  ],
+  "cover_policy": {
+    "priority_1": "Same-subject teacher in the same department if available.",
+    "priority_2": "Department head (if not teaching).",
+    "priority_3": "Any available teacher with capacity under 30 periods/week.",
+    "priority_4": "Combine two classes under one teacher in the hall (max 2 classes).",
+    "priority_5": "If no cover available, class is released with a supervised task sheet and duty teacher monitors.",
+    "max_cover_per_teacher_per_week": 5,
+    "must_not_cover_own_class": true,
+    "must_not_cover_own_department_head_duty_day": true
+  },
+  "absence_register": [
+    {"teacher_id":"TCH-0015","absence_type":"sick_leave","date_from":"2027-05-18","date_to":"2027-05-18","days_absent":1,"approved_by":"ADM-0002","substitute_cover_arranged":true},
+    {"teacher_id":"TCH-0023","absence_type":"official_leave_workshop","date_from":"2027-05-19","date_to":"2027-05-19","days_absent":1,"approved_by":"ADM-0001","substitute_cover_arranged":true},
+    {"teacher_id":"TCH-0001","absence_type":"medical_appointment","date_from":"2027-05-20","date_to":"2027-05-20","days_absent":1,"approved_by":"ADM-0002","substitute_cover_arranged":true}
+  ],
+  "academic_year_id": "AY-2027"
+}

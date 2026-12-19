@@ -1,0 +1,28 @@
+{
+  "classes": [
+    { "class_id": "CLS-RECA",  "name": "Reception A",  "level": "Reception",  "stream": "A", "campus_id": "CAM-BROADHURST", "home_room_id": "ROOM-101", "class_teacher_id": "TCH-0009", "capacity": 15, "enrolled": 15, "academic_year_id": "AY-2027", "status": "active", "level_band": "reception" },
+    { "class_id": "CLS-RECB",  "name": "Reception B",  "level": "Reception",  "stream": "B", "campus_id": "CAM-BROADHURST", "home_room_id": "ROOM-102", "class_teacher_id": "TCH-0010", "capacity": 15, "enrolled": 15, "academic_year_id": "AY-2027", "status": "active", "level_band": "reception" },
+
+    { "class_id": "CLS-STD1A", "name": "Standard 1A", "level": "Standard 1", "stream": "A", "campus_id": "CAM-BROADHURST", "home_room_id": "ROOM-103", "class_teacher_id": "TCH-0011", "capacity": 15, "enrolled": 15, "academic_year_id": "AY-2027", "status": "active", "level_band": "lower_primary" },
+    { "class_id": "CLS-STD1B", "name": "Standard 1B", "level": "Standard 1", "stream": "B", "campus_id": "CAM-BROADHURST", "home_room_id": "ROOM-104", "class_teacher_id": "TCH-0012", "capacity": 15, "enrolled": 15, "academic_year_id": "AY-2027", "status": "active", "level_band": "lower_primary" },
+
+    { "class_id": "CLS-STD2A", "name": "Standard 2A", "level": "Standard 2", "stream": "A", "campus_id": "CAM-BROADHURST", "home_room_id": "ROOM-201", "class_teacher_id": "TCH-0013", "capacity": 15, "enrolled": 15, "academic_year_id": "AY-2027", "status": "active", "level_band": "lower_primary" },
+    { "class_id": "CLS-STD2B", "name": "Standard 2B", "level": "Standard 2", "stream": "B", "campus_id": "CAM-BROADHURST", "home_room_id": "ROOM-202", "class_teacher_id": "TCH-0014", "capacity": 15, "enrolled": 15, "academic_year_id": "AY-2027", "status": "active", "level_band": "lower_primary" },
+
+    { "class_id": "CLS-STD3A", "name": "Standard 3A", "level": "Standard 3", "stream": "A", "campus_id": "CAM-BROADHURST", "home_room_id": "ROOM-203", "class_teacher_id": "TCH-0015", "capacity": 15, "enrolled": 15, "academic_year_id": "AY-2027", "status": "active", "level_band": "lower_primary" },
+    { "class_id": "CLS-STD3B", "name": "Standard 3B", "level": "Standard 3", "stream": "B", "campus_id": "CAM-BROADHURST", "home_room_id": "ROOM-204", "class_teacher_id": "TCH-0016", "capacity": 15, "enrolled": 15, "academic_year_id": "AY-2027", "status": "active", "level_band": "lower_primary" },
+
+    { "class_id": "CLS-STD4A", "name": "Standard 4A", "level": "Standard 4", "stream": "A", "campus_id": "CAM-BROADHURST", "home_room_id": "ROOM-301", "class_teacher_id": "TCH-0017", "capacity": 15, "enrolled": 15, "academic_year_id": "AY-2027", "status": "active", "level_band": "upper_primary" },
+    { "class_id": "CLS-STD4B", "name": "Standard 4B", "level": "Standard 4", "stream": "B", "campus_id": "CAM-BROADHURST", "home_room_id": "ROOM-302", "class_teacher_id": "TCH-0018", "capacity": 15, "enrolled": 15, "academic_year_id": "AY-2027", "status": "active", "level_band": "upper_primary" },
+
+    { "class_id": "CLS-STD5A", "name": "Standard 5A", "level": "Standard 5", "stream": "A", "campus_id": "CAM-BROADHURST", "home_room_id": "ROOM-303", "class_teacher_id": "TCH-0019", "capacity": 15, "enrolled": 15, "academic_year_id": "AY-2027", "status": "active", "level_band": "upper_primary" },
+    { "class_id": "CLS-STD5B", "name": "Standard 5B", "level": "Standard 5", "stream": "B", "campus_id": "CAM-BROADHURST", "home_room_id": "ROOM-304", "class_teacher_id": "TCH-0020", "capacity": 15, "enrolled": 15, "academic_year_id": "AY-2027", "status": "active", "level_band": "upper_primary" },
+
+    { "class_id": "CLS-STD6A", "name": "Standard 6A", "level": "Standard 6", "stream": "A", "campus_id": "CAM-BROADHURST", "home_room_id": "ROOM-401", "class_teacher_id": "TCH-0021", "capacity": 15, "enrolled": 15, "academic_year_id": "AY-2027", "status": "active", "level_band": "upper_primary" },
+    { "class_id": "CLS-STD6B", "name": "Standard 6B", "level": "Standard 6", "stream": "B", "campus_id": "CAM-BROADHURST", "home_room_id": "ROOM-402", "class_teacher_id": "TCH-0022", "capacity": 15, "enrolled": 15, "academic_year_id": "AY-2027", "status": "active", "level_band": "upper_primary" },
+
+    { "class_id": "CLS-STD7A", "name": "Standard 7A", "level": "Standard 7", "stream": "A", "campus_id": "CAM-BROADHURST", "home_room_id": "ROOM-403", "class_teacher_id": "TCH-0023", "capacity": 15, "enrolled": 15, "academic_year_id": "AY-2027", "status": "active", "level_band": "upper_primary", "psle_exam_class": true },
+    { "class_id": "CLS-STD7B", "name": "Standard 7B", "level": "Standard 7", "stream": "B", "campus_id": "CAM-BROADHURST", "home_room_id": "ROOM-404", "class_teacher_id": "TCH-0024", "capacity": 15, "enrolled": 15, "academic_year_id": "AY-2027", "status": "active", "level_band": "upper_primary", "psle_exam_class": true }
+  ],
+  "totals": { "classes": 16, "capacity": 240, "enrolled": 240, "campus_id": "CAM-BROADHURST" }
+}

@@ -1,0 +1,165 @@
+{
+  "id": "ACT-TRACK-RELAYS",
+  "name": "Track Relays",
+  "kind": "sport",
+  "group": "Athletics Disciplines",
+  "info": {
+    "quick_glance": {
+      "participants": "Teams of 4; mixed and medley formats vary",
+      "equipment_tier": "Baton or soft relay marker",
+      "surface": "Marked athletics track",
+      "school_match_format": "4 × 100 m, 4 × 400 m, mixed or medley; school distances adjusted"
+    },
+    "context": "Relay races combine individual running with a team handover, making communication and timing as important as speed. They are popular in school sports days because learners contribute to one shared result and can be placed in balanced teams.",
+    "setup": {
+      "recommended_dimensions": "Standard track is 400 m; exchange zones and staggered starts depend on relay event. Short school relays can use a 100–200 m straight with a marked handover zone.",
+      "markings_and_layout": "Mark each leg’s start, exchange zone and finish; identify outgoing runner’s acceleration area and safe waiting lane.",
+      "low_resource_alternative": "Use a baton, rolled paper tube or soft foam marker and mark a 10–20 m exchange area with cones.",
+      "diagram": {
+        "kind": "relay_track",
+        "labels": [
+          "Leg 1",
+          "Exchange zone 1",
+          "Leg 2",
+          "Exchange zone 2",
+          "Finish"
+        ],
+        "caption": "Relay exchange zones along a track.",
+        "not_to_scale": true,
+        "render_hint": "Render as a simple labelled SVG schematic; never use the diagram as a measurement drawing."
+      }
+    },
+    "equipment": [
+      "Relay baton / safe marker",
+      "Track cones",
+      "Stopwatch",
+      "Team lists"
+    ],
+    "roles": [
+      "Four runners",
+      "Outgoing / incoming runner",
+      "Starter",
+      "Exchange / finish judge"
+    ],
+    "skills": [
+      {
+        "name": "Speed",
+        "level": 5
+      },
+      {
+        "name": "Coordination",
+        "level": 5
+      },
+      {
+        "name": "Communication",
+        "level": 5
+      },
+      {
+        "name": "Teamwork",
+        "level": 5
+      },
+      {
+        "name": "Timing",
+        "level": 4
+      }
+    ],
+    "inclusion_note": "Offer adapted roles and equipment so every learner can participate meaningfully."
+  },
+  "rules": {
+    "objective": "Complete the team distance in the shortest valid time while making each baton exchange within the designated zone.",
+    "how_to_play": [
+      {
+        "step": 1,
+        "title": "Order",
+        "description": "Teams submit runner order and lane; runners report to assigned exchange zones."
+      },
+      {
+        "step": 2,
+        "title": "Start",
+        "description": "First runner begins on the signal and carries the baton."
+      },
+      {
+        "step": 3,
+        "title": "Exchange",
+        "description": "Incoming runner approaches; baton is passed hand-to-hand within the marked zone."
+      },
+      {
+        "step": 4,
+        "title": "Continue",
+        "description": "Each runner completes their leg; the baton remains with the team and is not thrown."
+      },
+      {
+        "step": 5,
+        "title": "Finish",
+        "description": "Final runner crosses the line with the baton; record time and any exchange infringement."
+      }
+    ],
+    "scoring_or_outcomes": "Team time is measured from start signal to final runner’s finish. Rank by valid time; a dropped baton may be retrieved if it does not obstruct others and the rule allows it.",
+    "school_variations": {
+      "primary": {
+        "label": "Primary / younger learners",
+        "format": "Short rounds, simple instructions and flexible team sizes",
+        "modifications": [
+          "Shorter 4 × 50 m / 4 × 60 m, walking or jogging relay and larger exchange zone."
+        ],
+        "teacher_check": "State the relay format and exchange-zone rule; do not use one generic exchange diagram for every event."
+      },
+      "secondary": {
+        "label": "Secondary / older learners",
+        "format": "Longer rounds and more complete tactical or technical rules",
+        "modifications": [
+          "Use correct exchange zone and lane rules for chosen relay; allow mixed-gender teams under school policy."
+        ],
+        "teacher_check": "State the relay format and exchange-zone rule; do not use one generic exchange diagram for every event."
+      },
+      "mixed_age": {
+        "label": "Mixed-age / inclusive group",
+        "format": "Balanced participation with adjustable roles and challenge",
+        "modifications": [
+          "Allow a stationary exchange, larger zone and walking / assisted relay roles."
+        ],
+        "teacher_check": "State the relay format and exchange-zone rule; do not use one generic exchange diagram for every event."
+      }
+    },
+    "fouls_and_penalties": [
+      "Passing outside the exchange zone or running out of assigned lane where required: disqualification.",
+      "Throwing the baton, obstructing another team or cutting in unsafely: penalty / disqualification.",
+      "Leaving exchange area early may be penalised under the event rules."
+    ],
+    "safety": [
+      "Use soft batons for younger learners; teach safe hand-to-hand exchange before speed.",
+      "Separate waiting runners from the race; no crossing active lanes.",
+      "Warm up and provide a clear deceleration / finish area."
+    ],
+    "rules_basis": "School-ready guidance, not a substitute for the current governing-body rulebook. The organiser must name the code, age group and local competition rules before play.",
+    "official_rule_sources": [
+      {
+        "organisation": "World Athletics – 2026 Competition & Technical Rules",
+        "url": "https://worldathletics.org/download/download?filename=e7faf2e8-0385-4686-bbd0-acdb5d958e8f.pdf&urlslug=Competition%2520and%2520Technical%2520Rules%2520%E2%80%93%202026%20Edition"
+      }
+    ]
+  },
+  "requires_subdiscipline_selection": true,
+  "sub_disciplines": [
+    {
+      "id": "4x100m",
+      "name": "4 × 100 m Relay",
+      "rules_note": "Four legs with baton exchange in the designated zone."
+    },
+    {
+      "id": "4x400m",
+      "name": "4 × 400 m Relay",
+      "rules_note": "Four longer legs with lane and break-line rules."
+    },
+    {
+      "id": "mixed-4x400m",
+      "name": "Mixed 4 × 400 m Relay",
+      "rules_note": "Mixed-team composition and running order must follow the announced competition rules."
+    },
+    {
+      "id": "medley-relay",
+      "name": "Medley Relay",
+      "rules_note": "Leg distances and order must be published before the event."
+    }
+  ]
+}

@@ -1,0 +1,148 @@
+{
+  "id": "ACT-OPEN-WATER",
+  "name": "Open-Water Distance Swimming",
+  "kind": "sport",
+  "group": "Swimming & Aquatics",
+  "info": {
+    "quick_glance": {
+      "participants": "Individual swimmers; relay events optional",
+      "equipment_tier": "Approved swimwear, cap, goggles and rescue support craft",
+      "surface": "Controlled lake / dam / sea venue only",
+      "school_match_format": "Age-graded distance with marked buoy course"
+    },
+    "context": "Open-water swimming takes place in a natural body of water and adds navigation, currents, temperature and weather to the demands of swimming. It is a specialist event and should not be an ordinary school activity unless an experienced organiser, qualified water-safety team and formal risk plan are in place.",
+    "setup": {
+      "recommended_dimensions": "Course length and layout depend on venue and conditions; use a clearly buoyed loop in a controlled venue with safe entry / exit and rescue access. No universal school dimension.",
+      "markings_and_layout": "Mark start / finish, visible buoys, turn points, safety craft route, exit / recovery area and spectator boundary; assess currents and water quality.",
+      "low_resource_alternative": "Do not improvise an open-water race. If specialist supervision and rescue support are unavailable, use a lifeguarded pool swim or dry-land navigation activity instead.",
+      "diagram": {
+        "kind": "open_water_course",
+        "labels": [
+          "Start / exit",
+          "Buoy 1",
+          "Turn buoy",
+          "Buoy 2",
+          "Rescue / safety craft"
+        ],
+        "caption": "Open-water course schematic; actual route requires site-specific safety plan.",
+        "not_to_scale": true,
+        "render_hint": "Render as a simple labelled SVG schematic; never use the diagram as a measurement drawing."
+      }
+    },
+    "equipment": [
+      "Qualified open-water organiser",
+      "Lifeguards / rescue craft",
+      "Visible swim caps",
+      "Buoys / course markers",
+      "Emergency communication and first aid"
+    ],
+    "roles": [
+      "Swimmer",
+      "Safety kayaker / paddle craft",
+      "Lifeguard",
+      "Race marshal",
+      "Medical lead"
+    ],
+    "skills": [
+      {
+        "name": "Endurance",
+        "level": 5
+      },
+      {
+        "name": "Navigation",
+        "level": 5
+      },
+      {
+        "name": "Pacing",
+        "level": 5
+      },
+      {
+        "name": "Cold / heat awareness",
+        "level": 4
+      },
+      {
+        "name": "Risk awareness",
+        "level": 5
+      }
+    ],
+    "inclusion_note": "Offer adapted roles and equipment so every learner can participate meaningfully."
+  },
+  "rules": {
+    "objective": "Complete the marked course in the shortest valid time while staying within the safety envelope and following all water-safety instructions.",
+    "how_to_play": [
+      {
+        "step": 1,
+        "title": "Approve venue",
+        "description": "Assess water quality, current, temperature, weather, entry / exit, visibility and rescue access."
+      },
+      {
+        "step": 2,
+        "title": "Check swimmers",
+        "description": "Verify competence, medical / consent requirements and age-appropriate distance."
+      },
+      {
+        "step": 3,
+        "title": "Brief",
+        "description": "Explain course, buoy turns, stop signal, withdrawal procedure and safety craft instructions."
+      },
+      {
+        "step": 4,
+        "title": "Swim",
+        "description": "Follow the buoy line, remain visible and accept assistance / withdrawal if directed."
+      },
+      {
+        "step": 5,
+        "title": "Finish / account",
+        "description": "Exit at the designated point, report to timing and complete a head count."
+      }
+    ],
+    "scoring_or_outcomes": "Finish time determines placing. Any swimmer who withdraws or is removed by safety staff is recorded as did-not-finish; safety decisions override race status.",
+    "school_variations": {
+      "primary": {
+        "label": "Primary / younger learners",
+        "format": "Short rounds, simple instructions and flexible team sizes",
+        "modifications": [
+          "No open-water competition for primary learners; use lifeguarded pool events or land-based water-safety education."
+        ],
+        "teacher_check": "If any specialist safety requirement is missing, the school must not run an open-water swim."
+      },
+      "secondary": {
+        "label": "Secondary / older learners",
+        "format": "Longer rounds and more complete tactical or technical rules",
+        "modifications": [
+          "Only advanced competent swimmers in a specialist approved event with formal safeguarding, rescue and medical systems."
+        ],
+        "teacher_check": "If any specialist safety requirement is missing, the school must not run an open-water swim."
+      },
+      "mixed_age": {
+        "label": "Mixed-age / inclusive group",
+        "format": "Balanced participation with adjustable roles and challenge",
+        "modifications": [
+          "Provide pool alternative, short safe distance under specialist event policy or non-swimming support role; never force entry."
+        ],
+        "teacher_check": "If any specialist safety requirement is missing, the school must not run an open-water swim."
+      }
+    },
+    "fouls_and_penalties": [
+      "Course cutting, unsafe interference or ignoring marshal direction may cause disqualification.",
+      "Failure to follow safety-craft direction or leaving the marked safety area results in immediate withdrawal.",
+      "Unsafe contact, unsporting conduct or false start may be penalised under the organiser rules."
+    ],
+    "safety": [
+      "Do not run this as an informal school event. Requires qualified open-water event organiser, lifeguards / rescue craft, medical support, water quality checks and a written emergency plan.",
+      "Age-appropriate verified swimmers only; no non-swimmer, novice or unaccompanied learner in open water.",
+      "Cancel for unsafe currents, water quality, lightning, poor visibility, low temperature or other adverse conditions."
+    ],
+    "rules_basis": "School-ready guidance, not a substitute for the current governing-body rulebook. The organiser must name the code, age group and local competition rules before play.",
+    "official_rule_sources": [
+      {
+        "organisation": "World Aquatics – Competition Regulations",
+        "url": "https://www.worldaquatics.com/rules/competition-regulations"
+      },
+      {
+        "organisation": "World Aquatics – Swimming Rules",
+        "url": "https://www.worldaquatics.com/swimming/rules"
+      }
+    ]
+  }
+}

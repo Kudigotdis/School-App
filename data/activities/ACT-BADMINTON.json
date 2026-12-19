@@ -1,0 +1,139 @@
+{
+  "id": "ACT-BADMINTON",
+  "name": "Badminton",
+  "kind": "sport",
+  "group": "Additional Sports",
+  "info": {
+    "quick_glance": {
+      "participants": "Singles 1v1 or doubles 2v2",
+      "equipment_tier": "Racquets and shuttlecock",
+      "surface": "Indoor hall preferred; outdoor calm area for recreation",
+      "school_match_format": "Best of 3 games to 21 points"
+    },
+    "context": "Badminton is a net racquet sport in which players hit a shuttlecock over the net and try to land it inside the opponent’s court. It develops reaction time, balance and precision, and is easy to run as singles or doubles stations.",
+    "setup": {
+      "recommended_dimensions": "Doubles court: 13.4 m × 6.1 m; singles court is 13.4 m × 5.18 m. Net height at posts is 1.55 m and at centre 1.524 m.",
+      "markings_and_layout": "Mark singles / doubles sidelines, short and long service lines, centre line and net; use correct service courts.",
+      "low_resource_alternative": "Use a taped smaller court, lower rope net and slower plastic shuttle; choose a wide clear area away from wind.",
+      "diagram": {
+        "kind": "badminton_court",
+        "labels": [
+          "Back boundary",
+          "Long service line",
+          "Net",
+          "Short service line",
+          "Singles / doubles side lines"
+        ],
+        "caption": "Badminton court and service lines.",
+        "not_to_scale": true,
+        "render_hint": "Render as a simple labelled SVG schematic; never use the diagram as a measurement drawing."
+      }
+    },
+    "equipment": [
+      "Racquets",
+      "Feather or plastic shuttlecocks",
+      "Net and posts",
+      "Court tape / markers",
+      "Eye protection where risk assessed"
+    ],
+    "roles": [
+      "Server",
+      "Receiver",
+      "Singles opponent / doubles partners",
+      "Umpire / line judge"
+    ],
+    "skills": [
+      {
+        "name": "Reaction speed",
+        "level": 5
+      },
+      {
+        "name": "Footwork",
+        "level": 5
+      },
+      {
+        "name": "Coordination",
+        "level": 5
+      },
+      {
+        "name": "Precision",
+        "level": 5
+      },
+      {
+        "name": "Endurance",
+        "level": 4
+      }
+    ],
+    "inclusion_note": "Offer adapted roles and equipment so every learner can participate meaningfully."
+  },
+  "rules": {
+    "objective": "Win rallies by hitting the shuttle over the net so it lands inside the opponent’s court or they commit a fault.",
+    "how_to_play": [
+      {
+        "step": 1,
+        "title": "Start",
+        "description": "Use a toss or rally to decide first serve; server serves diagonally into the correct service court."
+      },
+      {
+        "step": 2,
+        "title": "Rally",
+        "description": "Players hit the shuttle once per side and move to return it before it lands."
+      },
+      {
+        "step": 3,
+        "title": "Score",
+        "description": "A rally awards a point; serve alternates according to who wins the rally."
+      },
+      {
+        "step": 4,
+        "title": "Change ends",
+        "description": "Players change ends at the required game interval under the selected format."
+      },
+      {
+        "step": 5,
+        "title": "Win",
+        "description": "First to 21, leading by 2, wins the game; best of 3 games wins the match, subject to cap."
+      }
+    ],
+    "scoring_or_outcomes": "Rally-point scoring to 21, win by 2; at 29-all, the side scoring the 30th point wins. School formats may shorten to 11 or 15.",
+    "school_variations": {
+      "primary": {
+        "label": "Primary / younger learners",
+        "format": "Short rounds, simple instructions and flexible team sizes",
+        "modifications": [
+          "Use slower plastic shuttle, lower net and smaller groups; allow a bounce / catch introduction before standard rally."
+        ],
+        "teacher_check": "Maintain clear space behind and beside each player and store racquets safely."
+      },
+      "secondary": {
+        "label": "Secondary / older learners",
+        "format": "Longer rounds and more complete tactical or technical rules",
+        "modifications": [
+          "Use full service-court and rally rules with umpire / line calls; school games may be shortened."
+        ],
+        "teacher_check": "Maintain clear space behind and beside each player and store racquets safely."
+      },
+      "mixed_age": {
+        "label": "Mixed-age / inclusive group",
+        "format": "Balanced participation with adjustable roles and challenge",
+        "modifications": [
+          "Use shorter racquet, larger / slower shuttle and a wider target; seated badminton is possible with adapted court."
+        ],
+        "teacher_check": "Maintain clear space behind and beside each player and store racquets safely."
+      }
+    },
+    "fouls_and_penalties": [
+      "Serve above / below the legal service height or from the wrong service court: service fault.",
+      "Shuttle lands out, fails to cross net or player touches net: rally lost.",
+      "Double hit or carrying / slinging shuttle: fault.",
+      "Distraction or obstructing an opponent: let or fault as appropriate."
+    ],
+    "safety": [
+      "Use eye-safe racquets and keep adjacent courts spaced; no swinging while another player passes.",
+      "Indoor play is preferred because wind alters shuttle flight.",
+      "Use warm-up, secure net posts and stop if the floor becomes slippery."
+    ],
+    "rules_basis": "School-ready guidance. Agree the activity format and local rules before play.",
+    "official_rule_sources": []
+  }
+}

@@ -1,0 +1,133 @@
+{
+  "id": "CLB-MEDIA",
+  "name": "Media Club",
+  "kind": "club",
+  "group": "Clubs",
+  "info": {
+    "quick_glance": {
+      "participants": "Individual members and small working groups",
+      "equipment_tier": "School-approved camera / phone, computer, microphone, notebooks and editing tools.",
+      "surface": "Classroom / media corner with a quiet recording zone and secure device storage.",
+      "school_match_format": "Weekly meeting, workshop or project cycle; showcase or review each term"
+    },
+    "context": "Media Club teaches learners to plan and produce school news, photography, audio, video, posters or digital stories responsibly. It develops communication and media literacy while teaching verification, privacy and ethical publishing.",
+    "setup": {
+      "recommended_dimensions": "Classroom / media corner with a quiet recording zone and secure device storage.",
+      "markings_and_layout": "Arrange a safe, accessible meeting area with a visible agenda, shared materials station and space for individual or team work. The layout changes with the session.",
+      "low_resource_alternative": "Create a paper newsletter, storyboard, school noticeboard or audio bulletin with one shared device.",
+      "diagram": {
+        "kind": "club_room",
+        "labels": [
+          "Welcome / agenda",
+          "Shared resources",
+          "Team workspace",
+          "Showcase / reflection"
+        ],
+        "caption": "Example meeting-room zones; adapt to room size and learner needs.",
+        "not_to_scale": true,
+        "render_hint": "Render as a simple labelled SVG schematic; never use the diagram as a measurement drawing."
+      }
+    },
+    "equipment": "School-approved camera / phone, computer, microphone, notebooks and editing tools.",
+    "roles": [
+      "Media mentor / editor",
+      "Reporter",
+      "Photographer / designer",
+      "Fact-checker",
+      "Production / archive steward"
+    ],
+    "skills": [
+      {
+        "name": "Media literacy",
+        "level": 5
+      },
+      {
+        "name": "Research",
+        "level": 5
+      },
+      {
+        "name": "Writing",
+        "level": 4
+      },
+      {
+        "name": "Digital production",
+        "level": 4
+      },
+      {
+        "name": "Ethics",
+        "level": 5
+      }
+    ],
+    "inclusion_note": "Use rotating roles, accessible materials, varied ways to contribute and clear opt-in choices. Never make public speaking, performance or physical ability the only route to recognition."
+  },
+  "rules": {
+    "objective": "Produce accurate, age-appropriate school media and improve research, interviewing, editing and ethical judgement.",
+    "how_to_play": [
+      {
+        "step": 1,
+        "title": "Pitch",
+        "description": "Agree a school-relevant story idea and identify who needs to approve it."
+      },
+      {
+        "step": 2,
+        "title": "Research",
+        "description": "Check facts with more than one reliable source and prepare interview questions."
+      },
+      {
+        "step": 3,
+        "title": "Create",
+        "description": "Record or design content while obtaining consent and protecting personal data."
+      },
+      {
+        "step": 4,
+        "title": "Edit / verify",
+        "description": "Check names, dates, captions, permissions and context before publication."
+      },
+      {
+        "step": 5,
+        "title": "Publish / reflect",
+        "description": "Teacher approves release; store or delete raw files under school policy."
+      }
+    ],
+    "scoring_or_outcomes": "There is no universal score. Record attendance, completed tasks, skills practised, project milestones and a short learner reflection. Any friendly challenge must use transparent criteria agreed before it starts.",
+    "school_variations": {
+      "primary": {
+        "label": "Primary / younger learners",
+        "format": "Short rounds, simple instructions and flexible team sizes",
+        "modifications": [
+          "Use 20–30 minute sessions, short guided tasks, visual instructions and buddy groups. Every learner gets a small role; sharing work is optional."
+        ],
+        "teacher_check": "Teacher mentor checks safeguarding, inclusion, equipment, permissions and age-appropriate workload."
+      },
+      "secondary": {
+        "label": "Secondary / older learners",
+        "format": "Longer rounds and more complete tactical or technical rules",
+        "modifications": [
+          "Use a term plan, rotating leadership, independent tasks and a public showcase only with consent. Members document sources and process."
+        ],
+        "teacher_check": "Teacher mentor checks safeguarding, inclusion, equipment, permissions and age-appropriate workload."
+      },
+      "mixed_age": {
+        "label": "Mixed-age / inclusive group",
+        "format": "Balanced participation with adjustable roles and challenge",
+        "modifications": [
+          "Offer multiple contribution modes (speaking, drawing, organising, making, observing); rotate roles and adapt task complexity."
+        ],
+        "teacher_check": "Teacher mentor checks safeguarding, inclusion, equipment, permissions and age-appropriate workload."
+      }
+    },
+    "fouls_and_penalties": [
+      "No recording or publishing a learner without permission and school approval.",
+      "Do not reveal private contact details, addresses, medical information or live locations.",
+      "Verify claims; correct errors visibly and promptly.",
+      "Do not use copyrighted music, images or footage without a suitable licence / permission."
+    ],
+    "safety": [
+      "Follow school safeguarding and supervision requirements.",
+      "Use tools, equipment, online accounts and public spaces only with permission.",
+      "Respect privacy, copyright, personal boundaries and each learner’s right to pass on an activity."
+    ],
+    "rules_basis": "These are recommended school-club participation rules. School safeguarding, child-protection, privacy and relevant subject policies take precedence.",
+    "official_rule_sources": []
+  }
+}

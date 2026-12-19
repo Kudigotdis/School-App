@@ -1,0 +1,154 @@
+{
+  "id": "ACT-CAPOEIRA-AIKIDO-TAICHI",
+  "name": "Capoeira, Aikido & Tai Chi",
+  "kind": "sport",
+  "group": "Martial Arts",
+  "info": {
+    "quick_glance": {
+      "participants": "Capoeira roda / pairs; Aikido partner drills; Tai Chi individual / group",
+      "equipment_tier": "Open floor, mats for relevant drills, music optional",
+      "surface": "Clear studio / hall; mats for safe Aikido work",
+      "school_match_format": "Forms / sequences and supervised practice sessions"
+    },
+    "context": "Capoeira blends movement, rhythm, music and a cooperative game in the roda; Aikido studies redirection and controlled partner movement; Tai Chi practises slow, balanced sequences. These are distinct traditions, not one competition ruleset, so the page should let the school choose a strand and present the matching etiquette and safety guidance.",
+    "setup": {
+      "recommended_dimensions": "A clear circular or rectangular practice space; Capoeira roda needs a circle, Aikido partner drills need a matted area, and Tai Chi needs room for slow movement.",
+      "markings_and_layout": "Choose one strand, then lay out circle / mat / sequence space; remove furniture, loose objects and slippery mats.",
+      "low_resource_alternative": "Practise Tai Chi sequence or Capoeira rhythm / ginga in a clear classroom; do not attempt Aikido throws without proper mats and instructor.",
+      "diagram": {
+        "kind": "martial_traditions",
+        "labels": [
+          "Capoeira roda",
+          "Aikido mat area",
+          "Tai Chi sequence space",
+          "Clear perimeter"
+        ],
+        "caption": "Three different practice layouts; show only the chosen strand.",
+        "not_to_scale": true,
+        "render_hint": "Render as a simple labelled SVG schematic; never use the diagram as a measurement drawing."
+      }
+    },
+    "equipment": [
+      "Comfortable training clothes",
+      "Clean open floor",
+      "Mats for Aikido rolls / falls",
+      "Music instruments only for Capoeira if available"
+    ],
+    "roles": [
+      "Practitioner",
+      "Qualified tradition-specific instructor",
+      "Partner / roda participants",
+      "Music lead / facilitator where relevant"
+    ],
+    "skills": [
+      {
+        "name": "Balance",
+        "level": 5
+      },
+      {
+        "name": "Mobility",
+        "level": 5
+      },
+      {
+        "name": "Rhythm",
+        "level": 4
+      },
+      {
+        "name": "Body awareness",
+        "level": 5
+      },
+      {
+        "name": "Respect",
+        "level": 5
+      }
+    ],
+    "inclusion_note": "Offer adapted roles and equipment so every learner can participate meaningfully."
+  },
+  "rules": {
+    "objective": "Complete the chosen tradition’s form, sequence or cooperative practice with control, attention and respect; there is no single combined competition winner.",
+    "how_to_play": [
+      {
+        "step": 1,
+        "title": "Choose strand",
+        "description": "Select Capoeira, Aikido or Tai Chi; explain cultural context and what learners will practise."
+      },
+      {
+        "step": 2,
+        "title": "Prepare",
+        "description": "Warm up and agree contact boundaries, movement range and stop signal."
+      },
+      {
+        "step": 3,
+        "title": "Learn pattern",
+        "description": "Practise ginga / roda rhythm, Aikido movement or Tai Chi sequence as applicable."
+      },
+      {
+        "step": 4,
+        "title": "Partner / group",
+        "description": "Use only cooperative partner practice appropriate to the strand and instructor; no competitive sparring by default."
+      },
+      {
+        "step": 5,
+        "title": "Reflect",
+        "description": "Cool down, acknowledge partners and discuss focus, balance and tradition."
+      }
+    ],
+    "scoring_or_outcomes": "Assessment is based on participation, sequence memory, control and learning goals. Do not invent one scoring system across all three traditions.",
+    "school_variations": {
+      "primary": {
+        "label": "Primary / younger learners",
+        "format": "Short rounds, simple instructions and flexible team sizes",
+        "modifications": [
+          "Tai Chi-inspired slow balance sequence or basic Capoeira rhythm / footwork; no throws or contact."
+        ],
+        "teacher_check": "Make this an umbrella selector with three separate sub-pages or a required `subdiscipline` field; the rules must change with the strand."
+      },
+      "secondary": {
+        "label": "Secondary / older learners",
+        "format": "Longer rounds and more complete tactical or technical rules",
+        "modifications": [
+          "Offer tradition-specific syllabus and partner work only under qualified instruction; do not combine Aikido, Capoeira and Tai Chi scoring."
+        ],
+        "teacher_check": "Make this an umbrella selector with three separate sub-pages or a required `subdiscipline` field; the rules must change with the strand."
+      },
+      "mixed_age": {
+        "label": "Mixed-age / inclusive group",
+        "format": "Balanced participation with adjustable roles and challenge",
+        "modifications": [
+          "Use low-impact or seated Tai Chi patterns, rhythm / clapping roles or observation; all partner tasks opt-in."
+        ],
+        "teacher_check": "Make this an umbrella selector with three separate sub-pages or a required `subdiscipline` field; the rules must change with the strand."
+      }
+    },
+    "fouls_and_penalties": [
+      "Disrespecting cultural practices or using movements to intimidate others: stop and coach.",
+      "Unsafe throws, joint manipulation, acrobatic kicks or forced partner contact: prohibited without specific instructor approval.",
+      "Ignoring stop signal or moving beyond agreed range: immediate reset."
+    ],
+    "safety": [
+      "Each strand requires a competent instructor familiar with that tradition; do not mix techniques as generic self-defence.",
+      "Aikido throws / breakfalls require proper mats and close supervision; Capoeira kicks must remain controlled and spaced; Tai Chi must be low-impact and optional.",
+      "No learner is forced into partner contact."
+    ],
+    "rules_basis": "School-ready guidance. Agree the activity format and local rules before play.",
+    "official_rule_sources": []
+  },
+  "requires_subdiscipline_selection": true,
+  "sub_disciplines": [
+    {
+      "id": "capoeira",
+      "name": "Capoeira",
+      "rules_note": "Roda, movement, rhythm and cooperative game; use a competent capoeira instructor."
+    },
+    {
+      "id": "aikido",
+      "name": "Aikido",
+      "rules_note": "Partner movement and redirection; throws / breakfalls require proper mats and supervision."
+    },
+    {
+      "id": "tai-chi",
+      "name": "Tai Chi",
+      "rules_note": "Slow sequence, balance and body awareness; can be adapted for low-impact participation."
+    }
+  ]
+}

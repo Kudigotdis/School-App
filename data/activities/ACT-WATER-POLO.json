@@ -1,0 +1,162 @@
+{
+  "id": "ACT-WATER-POLO",
+  "name": "Water Polo & Aquatic Multisport Legs",
+  "kind": "sport",
+  "group": "Swimming & Aquatics",
+  "info": {
+    "quick_glance": {
+      "participants": "Water polo: 7 in water per team including goalkeeper; school 4v4–5v5",
+      "equipment_tier": "Water polo ball, goals, caps and lifeguard / referee system",
+      "surface": "Pool with suitable depth and marked playing area",
+      "school_match_format": "Short quarters or timed rounds; aquatic multisport legs separately specified"
+    },
+    "context": "Water polo is a team invasion game played in water, where players pass and shoot a ball into a floating or fixed goal. It requires swimming ability and strong supervision; school formats should use shallow-water passing games only when depth and non-swimmer safety are controlled, and must separate water polo rules from triathlon swim legs.",
+    "setup": {
+      "recommended_dimensions": "Pool dimensions vary by level and age; define a clear playing area with two goals, safe depth for the participants and visible boundary / goal lines.",
+      "markings_and_layout": "Mark side lines, goal lines, halfway, exclusion area if used and designated substitution / waiting zone; ensure goal structures are secure and cannot trap swimmers.",
+      "low_resource_alternative": "Use a shallow-end water-ball passing activity with smaller goals only under lifeguard supervision; do not create a contest where learners cannot stand or swim confidently.",
+      "diagram": {
+        "kind": "water_polo_pool",
+        "labels": [
+          "Goal A",
+          "Halfway",
+          "Playing area",
+          "Goal B",
+          "Lifeguard zones"
+        ],
+        "caption": "Water-polo pool overview; dimensions and depth depend on age category.",
+        "not_to_scale": true,
+        "render_hint": "Render as a simple labelled SVG schematic; never use the diagram as a measurement drawing."
+      }
+    },
+    "equipment": [
+      "Water polo ball / soft ball",
+      "Secure floating / fixed goals",
+      "Team caps",
+      "Lifeguards and rescue equipment",
+      "Whistle"
+    ],
+    "roles": [
+      "Goalkeeper",
+      "Field players",
+      "Referee",
+      "Lifeguard",
+      "Timekeeper"
+    ],
+    "skills": [
+      {
+        "name": "Swimming endurance",
+        "level": 5
+      },
+      {
+        "name": "Ball handling",
+        "level": 4
+      },
+      {
+        "name": "Teamwork",
+        "level": 5
+      },
+      {
+        "name": "Spatial awareness",
+        "level": 5
+      },
+      {
+        "name": "Strength",
+        "level": 4
+      }
+    ],
+    "inclusion_note": "Offer adapted roles and equipment so every learner can participate meaningfully."
+  },
+  "rules": {
+    "objective": "Score more goals than the opponent by throwing the ball into the opposing goal while maintaining possession and avoiding prohibited contact.",
+    "how_to_play": [
+      {
+        "step": 1,
+        "title": "Check readiness",
+        "description": "Confirm each participant can swim the required distance and tread water; lifeguard checks playing depth."
+      },
+      {
+        "step": 2,
+        "title": "Start",
+        "description": "Begin with the ball at centre or the announced start position."
+      },
+      {
+        "step": 3,
+        "title": "Pass / move",
+        "description": "Players swim, pass and control the ball; only the ball carrier may be challenged under safe rules."
+      },
+      {
+        "step": 4,
+        "title": "Shoot",
+        "description": "Throw into the goal to score; after a goal, restart at centre."
+      },
+      {
+        "step": 5,
+        "title": "Restart / win",
+        "description": "Apply free throws / exclusions under the selected rules; team with most goals wins."
+      }
+    ],
+    "scoring_or_outcomes": "Each goal scores one point. A school shallow-water game may use a no-contact passing target and shorter rounds; publish whether players may stand.",
+    "school_variations": {
+      "primary": {
+        "label": "Primary / younger learners",
+        "format": "Short rounds, simple instructions and flexible team sizes",
+        "modifications": [
+          "Use shallow-water passing / target game with standing allowed, soft ball, no contact and very short rounds."
+        ],
+        "teacher_check": "Water polo requires a specific aquatic risk assessment; triathlon / aquathlon swim-leg content remains a separate activity."
+      },
+      "secondary": {
+        "label": "Secondary / older learners",
+        "format": "Longer rounds and more complete tactical or technical rules",
+        "modifications": [
+          "Use age-appropriate water polo rules and pool area; confirm swimming competency, water depth and exclusion rules."
+        ],
+        "teacher_check": "Water polo requires a specific aquatic risk assessment; triathlon / aquathlon swim-leg content remains a separate activity."
+      },
+      "mixed_age": {
+        "label": "Mixed-age / inclusive group",
+        "format": "Balanced participation with adjustable roles and challenge",
+        "modifications": [
+          "Offer shallow-water accessible passing, floating targets or land-based tactics role; do not require deep-water play."
+        ],
+        "teacher_check": "Water polo requires a specific aquatic risk assessment; triathlon / aquathlon swim-leg content remains a separate activity."
+      }
+    },
+    "fouls_and_penalties": [
+      "Holding, sinking, pulling back or striking an opponent: exclusion / penalty.",
+      "Entering restricted area, interfering with goalkeeper or unsafe contact: free throw / penalty.",
+      "Deliberate submersion of ball / dangerous play: turnover / sanction under the selected rules."
+    ],
+    "safety": [
+      "Water polo must be supervised by qualified pool staff with continuous lifeguard cover.",
+      "Only confident swimmers who can tread water / remain safe at pool depth may join; use shallow-water alternative for beginners.",
+      "No grabbing, dunking, pushing underwater or holding another swimmer.",
+      "Pool goals must be stable and free of entrapment hazards; emergency rescue plan is mandatory."
+    ],
+    "rules_basis": "School-ready guidance, not a substitute for the current governing-body rulebook. The organiser must name the code, age group and local competition rules before play.",
+    "official_rule_sources": [
+      {
+        "organisation": "World Aquatics – Competition Regulations",
+        "url": "https://www.worldaquatics.com/rules/competition-regulations"
+      },
+      {
+        "organisation": "World Aquatics – Swimming Rules",
+        "url": "https://www.worldaquatics.com/swimming/rules"
+      }
+    ]
+  },
+  "requires_subdiscipline_selection": true,
+  "sub_disciplines": [
+    {
+      "id": "water-polo",
+      "name": "Water Polo",
+      "rules_note": "Water-based team invasion game; swimmer competency and lifeguard cover are mandatory."
+    },
+    {
+      "id": "aquatic-multisport-leg",
+      "name": "Aquatic Multisport Swim Leg",
+      "rules_note": "A swim segment in a separately defined multisport course; apply that event’s swim safety rules."
+    }
+  ]
+}

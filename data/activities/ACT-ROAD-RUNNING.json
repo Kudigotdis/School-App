@@ -1,0 +1,162 @@
+{
+  "id": "ACT-ROAD-RUNNING",
+  "name": "Road Running (5K, 10K & Half Marathon)",
+  "kind": "sport",
+  "group": "Athletics Disciplines",
+  "info": {
+    "quick_glance": {
+      "participants": "Individual runners; relay / team categories optional",
+      "equipment_tier": "Course markers, timing, water and traffic control",
+      "surface": "Closed road / approved paved route",
+      "school_match_format": "Age-appropriate distance; school races generally shorter than adult events"
+    },
+    "context": "Road running tests pacing and endurance on paved routes, often over measured distances. School versions should use a closed or traffic-separated route and much shorter distances for younger learners; adult 5K, 10K and half-marathon distances are not default school events.",
+    "setup": {
+      "recommended_dimensions": "A certified road course may be 5 km, 10 km or 21.0975 km; school fun runs should be individually measured and age-graded on a closed route.",
+      "markings_and_layout": "Mark start / finish, turns, kilometre markers, water / first-aid stations and marshal-controlled road crossings.",
+      "low_resource_alternative": "Use a measured loop entirely within school grounds, park paths or a closed venue; replace road crossings with supervised cones.",
+      "diagram": {
+        "kind": "road_route",
+        "labels": [
+          "Start / finish",
+          "Course loop",
+          "Water point",
+          "Marshal crossing",
+          "First-aid point"
+        ],
+        "caption": "Road route control plan; site-specific map required.",
+        "not_to_scale": true,
+        "render_hint": "Render as a simple labelled SVG schematic; never use the diagram as a measurement drawing."
+      }
+    },
+    "equipment": [
+      "Course signs",
+      "Timing device",
+      "Water",
+      "First-aid / emergency plan",
+      "High-visibility marshal clothing"
+    ],
+    "roles": [
+      "Runner",
+      "Course marshal",
+      "Timekeeper",
+      "First-aider",
+      "Traffic / event controller"
+    ],
+    "skills": [
+      {
+        "name": "Aerobic endurance",
+        "level": 5
+      },
+      {
+        "name": "Pacing",
+        "level": 5
+      },
+      {
+        "name": "Resilience",
+        "level": 4
+      },
+      {
+        "name": "Self-management",
+        "level": 5
+      },
+      {
+        "name": "Navigation",
+        "level": 3
+      }
+    ],
+    "inclusion_note": "Offer adapted roles and equipment so every learner can participate meaningfully."
+  },
+  "rules": {
+    "objective": "Complete the measured route in the shortest valid time while staying on the approved course and following marshal instructions.",
+    "how_to_play": [
+      {
+        "step": 1,
+        "title": "Check in",
+        "description": "Confirm age-appropriate distance, course map, weather, hydration and emergency contacts."
+      },
+      {
+        "step": 2,
+        "title": "Start",
+        "description": "Runners begin in waves or together with safe spacing."
+      },
+      {
+        "step": 3,
+        "title": "Run",
+        "description": "Follow arrows and marshals; do not take shortcuts or cross open traffic."
+      },
+      {
+        "step": 4,
+        "title": "Finish",
+        "description": "Cross timing line and continue to recovery area; do not stop suddenly in the finish chute."
+      },
+      {
+        "step": 5,
+        "title": "Account",
+        "description": "Record times and check that all registered runners are accounted for."
+      }
+    ],
+    "scoring_or_outcomes": "Rank by finish time within age / category. Team points may add the placing of a fixed number of scorers; publish method before race.",
+    "school_variations": {
+      "primary": {
+        "label": "Primary / younger learners",
+        "format": "Short rounds, simple instructions and flexible team sizes",
+        "modifications": [
+          "Short fun run on closed grounds, 400 m–2 km as appropriate; walk / run option and staggered starts."
+        ],
+        "teacher_check": "Road closure, traffic marshals, medical cover and age-appropriate distance are non-negotiable."
+      },
+      "secondary": {
+        "label": "Secondary / older learners",
+        "format": "Longer rounds and more complete tactical or technical rules",
+        "modifications": [
+          "Use measured 3–5 km youth course only where trained, conditioned and fully supervised; adult distances require exceptional planning."
+        ],
+        "teacher_check": "Road closure, traffic marshals, medical cover and age-appropriate distance are non-negotiable."
+      },
+      "mixed_age": {
+        "label": "Mixed-age / inclusive group",
+        "format": "Balanced participation with adjustable roles and challenge",
+        "modifications": [
+          "Use accessible loop, walking category, buddy / support runner and marshal roles."
+        ],
+        "teacher_check": "Road closure, traffic marshals, medical cover and age-appropriate distance are non-negotiable."
+      }
+    },
+    "fouls_and_penalties": [
+      "Shortcutting or leaving route: disqualification.",
+      "Ignoring marshal / traffic control or obstructing other runners: warning / disqualification.",
+      "Unauthorised assistance may be penalised under the event policy."
+    ],
+    "safety": [
+      "No school road race on open roads without formal closure / traffic management and adult marshals.",
+      "Choose distance by age, training and weather; provide water, shade, first aid and lost-runner process.",
+      "Cancel or shorten for extreme heat, storms or poor air quality."
+    ],
+    "rules_basis": "School-ready guidance, not a substitute for the current governing-body rulebook. The organiser must name the code, age group and local competition rules before play.",
+    "official_rule_sources": [
+      {
+        "organisation": "World Athletics – 2026 Competition & Technical Rules",
+        "url": "https://worldathletics.org/download/download?filename=e7faf2e8-0385-4686-bbd0-acdb5d958e8f.pdf&urlslug=Competition%2520and%2520Technical%2520Rules%2520%E2%80%93%202026%20Edition"
+      }
+    ]
+  },
+  "requires_subdiscipline_selection": true,
+  "sub_disciplines": [
+    {
+      "id": "5k",
+      "name": "5K",
+      "rules_note": "5 kilometre road course; use age eligibility and a controlled route."
+    },
+    {
+      "id": "10k",
+      "name": "10K",
+      "rules_note": "10 kilometre course; not a default distance for younger pupils."
+    },
+    {
+      "id": "half-marathon",
+      "name": "Half Marathon",
+      "rules_note": "21.0975 kilometre course; specialist endurance event, not a routine school race."
+    }
+  ]
+}

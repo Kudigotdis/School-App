@@ -1,0 +1,133 @@
+{
+  "id": "SOC-STEM",
+  "name": "STEM Society",
+  "kind": "society",
+  "group": "Societies",
+  "info": {
+    "quick_glance": {
+      "participants": "Individual members and small working groups",
+      "equipment_tier": "Recycled materials, measuring tools, basic kits, approved devices and notebooks.",
+      "surface": "Classroom / maker space with separate build, test and presentation stations.",
+      "school_match_format": "Weekly meeting, workshop or project cycle; showcase or review each term"
+    },
+    "context": "STEM Society explores science, technology, engineering and mathematics through investigations, prototypes and problem-solving challenges. It gives learners a practical route from a question to a tested idea and encourages teamwork and evidence-based thinking.",
+    "setup": {
+      "recommended_dimensions": "Classroom / maker space with separate build, test and presentation stations.",
+      "markings_and_layout": "Arrange a safe, accessible meeting area with a visible agenda, shared materials station and space for individual or team work. The layout changes with the session.",
+      "low_resource_alternative": "Use paper prototypes, recycled cardboard, rulers, string and teacher demonstrations.",
+      "diagram": {
+        "kind": "club_room",
+        "labels": [
+          "Welcome / agenda",
+          "Shared resources",
+          "Team workspace",
+          "Showcase / reflection"
+        ],
+        "caption": "Example meeting-room zones; adapt to room size and learner needs.",
+        "not_to_scale": true,
+        "render_hint": "Render as a simple labelled SVG schematic; never use the diagram as a measurement drawing."
+      }
+    },
+    "equipment": "Recycled materials, measuring tools, basic kits, approved devices and notebooks.",
+    "roles": [
+      "STEM mentor",
+      "Project lead",
+      "Safety / materials lead",
+      "Recorder",
+      "Test / presentation team"
+    ],
+    "skills": [
+      {
+        "name": "Scientific inquiry",
+        "level": 5
+      },
+      {
+        "name": "Engineering design",
+        "level": 5
+      },
+      {
+        "name": "Numeracy",
+        "level": 4
+      },
+      {
+        "name": "Collaboration",
+        "level": 5
+      },
+      {
+        "name": "Documentation",
+        "level": 4
+      }
+    ],
+    "inclusion_note": "Use rotating roles, accessible materials, varied ways to contribute and clear opt-in choices. Never make public speaking, performance or physical ability the only route to recognition."
+  },
+  "rules": {
+    "objective": "Complete a documented investigation or prototype and communicate what the evidence does and does not show.",
+    "how_to_play": [
+      {
+        "step": 1,
+        "title": "Ask",
+        "description": "Choose a testable question or design brief."
+      },
+      {
+        "step": 2,
+        "title": "Plan",
+        "description": "Research, predict, assign roles and identify materials and risks."
+      },
+      {
+        "step": 3,
+        "title": "Build / test",
+        "description": "Create a prototype or investigation using approved procedures."
+      },
+      {
+        "step": 4,
+        "title": "Record",
+        "description": "Measure results, note failures and revise the design."
+      },
+      {
+        "step": 5,
+        "title": "Present",
+        "description": "Explain the evidence, limitations and next improvement."
+      }
+    ],
+    "scoring_or_outcomes": "There is no universal score. Record attendance, completed tasks, skills practised, project milestones and a short learner reflection. Any friendly challenge must use transparent criteria agreed before it starts.",
+    "school_variations": {
+      "primary": {
+        "label": "Primary / younger learners",
+        "format": "Short rounds, simple instructions and flexible team sizes",
+        "modifications": [
+          "Use 20–30 minute sessions, short guided tasks, visual instructions and buddy groups. Every learner gets a small role; sharing work is optional."
+        ],
+        "teacher_check": "Teacher mentor checks safeguarding, inclusion, equipment, permissions and age-appropriate workload."
+      },
+      "secondary": {
+        "label": "Secondary / older learners",
+        "format": "Longer rounds and more complete tactical or technical rules",
+        "modifications": [
+          "Use a term plan, rotating leadership, independent tasks and a public showcase only with consent. Members document sources and process."
+        ],
+        "teacher_check": "Teacher mentor checks safeguarding, inclusion, equipment, permissions and age-appropriate workload."
+      },
+      "mixed_age": {
+        "label": "Mixed-age / inclusive group",
+        "format": "Balanced participation with adjustable roles and challenge",
+        "modifications": [
+          "Offer multiple contribution modes (speaking, drawing, organising, making, observing); rotate roles and adapt task complexity."
+        ],
+        "teacher_check": "Teacher mentor checks safeguarding, inclusion, equipment, permissions and age-appropriate workload."
+      }
+    },
+    "fouls_and_penalties": [
+      "No mains electricity, chemicals, blades, heat or powered tools without approved supervision.",
+      "Do not present a guess as a proven result; keep records of tests and failures.",
+      "Respect intellectual property and credit sources / collaborators.",
+      "Do not build devices intended to harm, spy on or access systems without permission."
+    ],
+    "safety": [
+      "Follow school safeguarding and supervision requirements.",
+      "Use tools, equipment, online accounts and public spaces only with permission.",
+      "Respect privacy, copyright, personal boundaries and each learner’s right to pass on an activity."
+    ],
+    "rules_basis": "These are recommended school-club participation rules. School safeguarding, child-protection, privacy and relevant subject policies take precedence.",
+    "official_rule_sources": []
+  }
+}

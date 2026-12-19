@@ -1,0 +1,155 @@
+{
+  "id": "ACT-BJJ-KICKBOXING-MUAYTHAI",
+  "name": "BJJ, Kickboxing & Youth Muay Thai",
+  "kind": "sport",
+  "group": "Martial Arts",
+  "info": {
+    "quick_glance": {
+      "participants": "Brazilian Jiu-Jitsu: 1v1 grappling; striking sports: 1v1 only in approved programme",
+      "equipment_tier": "BJJ gi / no-gi clothing; mats; gloves / shin guards for striking drills",
+      "surface": "Proper grappling mats or padded striking floor",
+      "school_match_format": "Technique rounds; any competition bout follows federation age / weight rules"
+    },
+    "context": "Brazilian Jiu-Jitsu focuses on ground grappling, positional control and submissions; kickboxing and Muay Thai are striking arts with distinct legal techniques. These are not interchangeable: schools must choose the discipline and keep regular clubs non-contact unless a specialist programme is formally approved.",
+    "setup": {
+      "recommended_dimensions": "BJJ requires secure grappling mats; striking training requires clear pad lanes and safety perimeter. Competition areas vary by federation and age.",
+      "markings_and_layout": "Separate BJJ mat area from striking pad station; mark coach zone, waiting line and safe perimeter; never mix live grappling with pad striking space.",
+      "low_resource_alternative": "With no mats, use footwork and shadow technique only; no takedowns, ground grappling or sparring on hard floors.",
+      "diagram": {
+        "kind": "combat_training",
+        "labels": [
+          "BJJ mat zone",
+          "Striking pad lane",
+          "Coach / safety zone",
+          "Waiting area"
+        ],
+        "caption": "Separate grappling and striking stations.",
+        "not_to_scale": true,
+        "render_hint": "Render as a simple labelled SVG schematic; never use the diagram as a measurement drawing."
+      }
+    },
+    "equipment": [
+      "Appropriate gi / rashguard",
+      "Proper mats for BJJ",
+      "Gloves / shin guards / pads for approved striking",
+      "Mouthguard where required",
+      "First aid"
+    ],
+    "roles": [
+      "Practitioner",
+      "Qualified discipline-specific coach",
+      "Training partner",
+      "Referee for sanctioned competition"
+    ],
+    "skills": [
+      {
+        "name": "Balance",
+        "level": 5
+      },
+      {
+        "name": "Coordination",
+        "level": 5
+      },
+      {
+        "name": "Body awareness",
+        "level": 5
+      },
+      {
+        "name": "Conditioning",
+        "level": 4
+      },
+      {
+        "name": "Self-control",
+        "level": 5
+      }
+    ],
+    "inclusion_note": "Offer adapted roles and equipment so every learner can participate meaningfully."
+  },
+  "rules": {
+    "objective": "BJJ competitors seek legal positional control / submissions under their age rules; kickboxing and Muay Thai competitors score legal controlled strikes under their distinct rule sets. School fitness sessions aim at technique, not impact.",
+    "how_to_play": [
+      {
+        "step": 1,
+        "title": "Select discipline",
+        "description": "Name BJJ, kickboxing or youth Muay Thai; show its own legal techniques and prohibited actions."
+      },
+      {
+        "step": 2,
+        "title": "Warm up",
+        "description": "Prepare joints, footwork and safe body movement."
+      },
+      {
+        "step": 3,
+        "title": "Drill",
+        "description": "Practise BJJ positions / escapes on mats or striking combinations on coach-held pads."
+      },
+      {
+        "step": 4,
+        "title": "Partner work",
+        "description": "Use cooperative drills; live rolling or sparring only under a separately approved specialist safety programme."
+      },
+      {
+        "step": 5,
+        "title": "Stop / review",
+        "description": "Stop on tap or coach command, release immediately and review technique."
+      }
+    ],
+    "scoring_or_outcomes": "BJJ scoring generally rewards takedowns, positions and control under the selected rules; striking sports score legal techniques and bout conduct. The app must not combine their scoring, contact or protective rules.",
+    "school_variations": {
+      "primary": {
+        "label": "Primary / younger learners",
+        "format": "Short rounds, simple instructions and flexible team sizes",
+        "modifications": [
+          "Non-contact movements and coach-held pads only; no rolling, submissions, takedowns or sparring."
+        ],
+        "teacher_check": "Require explicit discipline selection and a separately approved contact-sport policy; ordinary school session stays non-contact."
+      },
+      "secondary": {
+        "label": "Secondary / older learners",
+        "format": "Longer rounds and more complete tactical or technical rules",
+        "modifications": [
+          "Technique drills; any live BJJ / striking competition only under relevant federation youth rules and specialist programme safeguards."
+        ],
+        "teacher_check": "Require explicit discipline selection and a separately approved contact-sport policy; ordinary school session stays non-contact."
+      },
+      "mixed_age": {
+        "label": "Mixed-age / inclusive group",
+        "format": "Balanced participation with adjustable roles and challenge",
+        "modifications": [
+          "Use cooperative movement, low-impact pad stations and optional non-contact roles; no forced partner activity."
+        ],
+        "teacher_check": "Require explicit discipline selection and a separately approved contact-sport policy; ordinary school session stays non-contact."
+      }
+    },
+    "fouls_and_penalties": [
+      "BJJ: dangerous joint / neck pressure, illegal slams, ignoring tap or prohibited submission for age: immediate stoppage.",
+      "Kickboxing / Muay Thai: prohibited target, uncontrolled contact, illegal strike or continuing after stop command: penalty / removal.",
+      "Any unsupervised sparring, mismatch or unsafe equipment: session stop."
+    ],
+    "safety": [
+      "Primary school default: non-contact footwork, balance, movement, escapes demonstrated without force and pad touch only.",
+      "No live submissions, chokes, head strikes or hard sparring in ordinary school clubs.",
+      "Qualified specialist coach, matched size / age / experience, clean mats, protective equipment and parent / guardian consent are mandatory for any sanctioned contact programme."
+    ],
+    "rules_basis": "School-ready guidance. Agree the activity format and local rules before play.",
+    "official_rule_sources": []
+  },
+  "requires_subdiscipline_selection": true,
+  "sub_disciplines": [
+    {
+      "id": "bjj",
+      "name": "Brazilian Jiu-Jitsu",
+      "rules_note": "Grappling and positional control; use mats and age-appropriate restrictions."
+    },
+    {
+      "id": "kickboxing",
+      "name": "Kickboxing",
+      "rules_note": "Striking discipline; school sessions default to shadow work and coach-held pads."
+    },
+    {
+      "id": "youth-muay-thai",
+      "name": "Youth Muay Thai",
+      "rules_note": "Youth-specific technique and contact limits under a specialist programme."
+    }
+  ]
+}

@@ -1,0 +1,156 @@
+{
+  "id": "ACT-TAEKWONDO",
+  "name": "Taekwondo (Poomsae & Kyorugi)",
+  "kind": "sport",
+  "group": "Martial Arts",
+  "info": {
+    "quick_glance": {
+      "participants": "Poomsae individual / pairs / teams; Kyorugi 1v1",
+      "equipment_tier": "Dobok, mats and approved body / head protection for competition",
+      "surface": "Matted dojang / sports hall",
+      "school_match_format": "Poomsae judged round; kyorugi timed rounds by age and category"
+    },
+    "context": "Taekwondo combines formal patterns called poomsae with sparring called kyorugi, known for dynamic kicking technique. School delivery should begin with movement, balance and patterns; sparring is optional and requires an accredited instructor, protective equipment and strict age-grade limits.",
+    "setup": {
+      "recommended_dimensions": "Practice on a clean matted area; competition court is a marked square with safety perimeter, with exact size and sensor / boundary setup depending on governing body.",
+      "markings_and_layout": "Mark a central square, safety zone and waiting line; keep kick practice lanes separate and ensure adequate ceiling / wall clearance.",
+      "low_resource_alternative": "Teach poomsae and low controlled pad kicks in a clear hall; do not use wall-to-wall furniture or hard floor for sparring.",
+      "diagram": {
+        "kind": "martial_mats",
+        "labels": [
+          "Poomsae practice area",
+          "Controlled pad station",
+          "Sparring square (authorised only)",
+          "Safety perimeter"
+        ],
+        "caption": "Taekwondo training zones; sparring zone used only when authorised.",
+        "not_to_scale": true,
+        "render_hint": "Render as a simple labelled SVG schematic; never use the diagram as a measurement drawing."
+      }
+    },
+    "equipment": [
+      "Training uniform",
+      "Mats",
+      "Kick pads",
+      "Approved body / head / forearm / shin protection for authorised sparring",
+      "First aid"
+    ],
+    "roles": [
+      "Athlete",
+      "Instructor",
+      "Poomsae judge",
+      "Kyorugi referee",
+      "Safety marshal"
+    ],
+    "skills": [
+      {
+        "name": "Flexibility",
+        "level": 5
+      },
+      {
+        "name": "Balance",
+        "level": 5
+      },
+      {
+        "name": "Coordination",
+        "level": 5
+      },
+      {
+        "name": "Discipline",
+        "level": 5
+      },
+      {
+        "name": "Self-control",
+        "level": 5
+      }
+    ],
+    "inclusion_note": "Offer adapted roles and equipment so every learner can participate meaningfully."
+  },
+  "rules": {
+    "objective": "Poomsae athletes demonstrate the required pattern accurately; kyorugi athletes score legal controlled techniques under the appropriate protective and age rules.",
+    "how_to_play": [
+      {
+        "step": 1,
+        "title": "Prepare",
+        "description": "Bow, check uniform and receive instruction; verify the selected task is poomsae or kyorugi."
+      },
+      {
+        "step": 2,
+        "title": "Warm up",
+        "description": "Practise flexibility, balance and footwork."
+      },
+      {
+        "step": 3,
+        "title": "Perform poomsae",
+        "description": "Follow the sequence and demonstrate stance, technique, timing and control."
+      },
+      {
+        "step": 4,
+        "title": "Partner / spar",
+        "description": "Use pads or non-contact drills; any sparring requires instructor approval, matching and protective equipment."
+      },
+      {
+        "step": 5,
+        "title": "Close",
+        "description": "Cool down, bow and review technique and respect."
+      }
+    ],
+    "scoring_or_outcomes": "Poomsae is scored by technical accuracy and presentation under the selected rules. Kyorugi uses legal body / head target and technique scoring defined by age category; do not assume adult head-kick rules apply to children.",
+    "school_variations": {
+      "primary": {
+        "label": "Primary / younger learners",
+        "format": "Short rounds, simple instructions and flexible team sizes",
+        "modifications": [
+          "Poomsae basics, balance and pad taps; no kyorugi."
+        ],
+        "teacher_check": "Display poomsae and kyorugi as separate options and disable sparring when coach / mat / protection requirements are unmet."
+      },
+      "secondary": {
+        "label": "Secondary / older learners",
+        "format": "Longer rounds and more complete tactical or technical rules",
+        "modifications": [
+          "Poomsae competition and controlled kyorugi only under federation age / weight rules and qualified supervision."
+        ],
+        "teacher_check": "Display poomsae and kyorugi as separate options and disable sparring when coach / mat / protection requirements are unmet."
+      },
+      "mixed_age": {
+        "label": "Mixed-age / inclusive group",
+        "format": "Balanced participation with adjustable roles and challenge",
+        "modifications": [
+          "Simplified poomsae, seated upper-body pattern and low-height pads; no contact requirement."
+        ],
+        "teacher_check": "Display poomsae and kyorugi as separate options and disable sparring when coach / mat / protection requirements are unmet."
+      }
+    },
+    "fouls_and_penalties": [
+      "Uncontrolled or prohibited contact, illegal target, falling / grabbing where disallowed or ignoring referee: penalty.",
+      "Leaving the competition area or unsportsmanlike action: sanction.",
+      "For poomsae, omission / incorrect sequence or unsafe technique affects score."
+    ],
+    "safety": [
+      "No sparring without an appropriately qualified coach, approved electronic / protective gear where required and a safe matted area.",
+      "Primary learners: poomsae, balance and pad work only; no head contact.",
+      "Match any authorised contact by age, size, experience and governing category; stop after suspected concussion."
+    ],
+    "rules_basis": "School-ready guidance, not a substitute for the current World Taekwondo Kyorugi or Poomsae competition rules and the applicable youth-category restrictions.",
+    "official_rule_sources": [
+      {
+        "organisation": "World Taekwondo – Competition Rules & Documents",
+        "url": "https://www.worldtaekwondo.org/inside/documents/rar/list"
+      }
+    ]
+  },
+  "requires_subdiscipline_selection": true,
+  "sub_disciplines": [
+    {
+      "id": "poomsae",
+      "name": "Poomsae",
+      "rules_note": "Pre-arranged pattern performance with technical assessment."
+    },
+    {
+      "id": "kyorugi",
+      "name": "Kyorugi",
+      "rules_note": "Sparring; requires qualified coaching, age rules and protective equipment."
+    }
+  ]
+}

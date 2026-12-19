@@ -1,0 +1,323 @@
+{
+  "school_meta": {
+    "school_name": "Ethan English Medium School",
+    "city": "Gaborone",
+    "country": "Botswana",
+    "campuses": [
+      "Broadhurst Industrial Campus (Plot 5627, Lejara Road)",
+      "Block 6 High School Campus (Universal Estate)"
+    ],
+    "official_contacts": {
+      "telephone": "+267 396 0550",
+      "whatsapp": "+267 72 971 769"
+    },
+    "currency": "BWP"
+  },
+  "notice_board_flyers": [
+    {
+      "id": "flyer_01",
+      "category": "Parent Advert",
+      "badge_label": "Parent Advert",
+      "title": "Custom Birthday Cakes & Party Treats",
+      "image_filename": "Custom Birthday Cakes & Party Treats.jpg",
+      "image_url": "Custom Birthday Cakes & Party Treats.jpg",
+      "posted_by": "Parent Baker · Broadhurst Campus Community",
+      "campus_relevance": [
+        "Broadhurst Industrial Campus",
+        "Block 6 High School Campus"
+      ],
+      "timeline_teaser": "Custom celebration cakes, cupcakes, and party boxes baked fresh for school birthdays.",
+      "detail_page": {
+        "headline": "Fresh Custom Birthday Cakes & Classroom Cupcake Boxes",
+        "description": "Make your child's school birthday effortless with freshly baked celebration cakes, themed cupcakes, and individually packed classroom treat boxes delivered directly to the Broadhurst or Block 6 school gate.",
+        "highlights": [
+          "Flavours: Vanilla Bean, Rich Chocolate, Red Velvet, Lemon Drizzle & Carrot Cake",
+          "Dietary Options: Eggless and strict nut-free classroom-safe batches available",
+          "Lead Time: Please order 5–7 days in advance for custom fondant or topper themes",
+          "Pricing: Cupcake boxes (12) from P180 · Custom 8-inch theme cakes from P380"
+        ],
+        "schedule_or_window": "Morning gate drop-off at 07:30 or afternoon collection in Broadhurst",
+        "contact": {
+          "person": "Mpho K. (Ethan Parent)",
+          "whatsapp": "+267 71 442 819",
+          "cta_label": "Order via WhatsApp"
+        }
+      }
+    },
+    {
+      "id": "flyer_02",
+      "category": "Tutor Advert",
+      "badge_label": "Private Tutoring",
+      "title": "One-on-One & Small-Group Private Tutoring",
+      "image_filename": "One-on-One & Small-Group Private Tutoring.jpg",
+      "image_url": "One-on-One & Small-Group Private Tutoring.jpg",
+      "posted_by": "Academic Enrichment Partner · Gaborone",
+      "campus_relevance": [
+        "Broadhurst Industrial Campus",
+        "Block 6 High School Campus"
+      ],
+      "timeline_teaser": "Maths, English, Setswana, and PSLE exam-prep tutoring after school or on Saturdays.",
+      "detail_page": {
+        "headline": "Targeted Afternoon & Saturday Tutoring (Standard 1–7 & Secondary)",
+        "description": "Personalised academic coaching aligned with the Botswana National Curriculum. Ideal for learners building foundational phonics and numeracy or preparing for Standard 7 PSLE and secondary assessments.",
+        "highlights": [
+          "Subjects: Mathematics, English, Setswana, Science & PSLE Revision",
+          "Formats: One-on-one home sessions, small groups (max 4), or online Zoom support",
+          "Focus: Complements Ethan's Breakthrough Literacy & STEM learning tracks",
+          "Rates: P150 per hour (1-on-1) · P90 per learner (small group session)"
+        ],
+        "schedule_or_window": "Mon–Thu (15:30 – 17:30) & Saturdays (09:00 – 13:00)",
+        "contact": {
+          "person": "Mr. K. Modise (B.Ed Qualified Tutor)",
+          "whatsapp": "+267 74 308 512",
+          "cta_label": "Book Assessment Slot"
+        }
+      }
+    },
+    {
+      "id": "flyer_03",
+      "category": "School / Club Notice",
+      "badge_label": "Club Sign-Up",
+      "title": "After-School Chess Club",
+      "image_filename": "After-School Chess Club.jpg",
+      "image_url": "After-School Chess Club.jpg",
+      "posted_by": "Ethan Extracurricular & Enrichment Desk",
+      "campus_relevance": [
+        "Broadhurst Industrial Campus",
+        "Block 6 High School Campus"
+      ],
+      "timeline_teaser": "Strategy, openings, and friendly matches—Chess Club sign-ups are open for all skill levels.",
+      "detail_page": {
+        "headline": "Sharpen Critical Thinking at Ethan After-School Chess Club",
+        "description": "Open to beginners learning piece movements as well as experienced players preparing for Gaborone inter-school tournaments. All boards, clocks, and practice sheets are provided.",
+        "highlights": [
+          "Open Levels: Lower Primary (Standard 2–4), Upper Primary (Standard 5–7) & Secondary",
+          "Focus Areas: Opening principles, tactical puzzles, endgame discipline & sportsmanship",
+          "Equipment: Tournament-standard boards and digital clocks supplied on campus",
+          "Term Fee: P200 per term (includes inter-school friendly match entry)"
+        ],
+        "schedule_or_window": "Mondays & Wednesdays · 14:15 – 15:30 (Broadhurst Hall & Block 6 Study Room)",
+        "contact": {
+          "person": "Extracurricular Coordinator",
+          "telephone": "+267 396 0550",
+          "whatsapp": "+267 72 971 769",
+          "cta_label": "Register Learner"
+        }
+      }
+    },
+    {
+      "id": "flyer_04",
+      "category": "Promo / Parent Advert",
+      "badge_label": "Uniform Swap",
+      "title": "School Uniforms, Shoes & Second-Hand Swap",
+      "image_filename": "School Uniforms, Shoes & Second-Hand Swap.jpg",
+      "image_url": "School Uniforms, Shoes & Second-Hand Swap.jpg",
+      "posted_by": "Ethan Parent Community & School Shop",
+      "campus_relevance": [
+        "Broadhurst Industrial Campus",
+        "Block 6 High School Campus"
+      ],
+      "timeline_teaser": "Term-ready brown uniforms, school shoes, and gently used outgrown kits at pocket-friendly prices.",
+      "detail_page": {
+        "headline": "Ethan Brown Uniforms, Black School Shoes & Pre-Loved Kit Exchange",
+        "description": "Get your child fitted for the new term without overspending. Browse verified second-hand Ethan blazers, jerseys, shirts, skirts, trousers, and polished school shoes—or list outgrown items in good condition.",
+        "highlights": [
+          "Available Items: Brown blazers with Ethan crest, V-neck jerseys, white shirts, trousers/skirts & sports kits",
+          "Sizes: Reception (Ages 4–6) through Standard 7 and High School sizes",
+          "Bundle Deals: Pre-loved 3-piece uniform bundles from P250 · Clean school shoes from P120",
+          "Swap Rule: All pre-loved garments must be freshly laundered with intact buttons and hems"
+        ],
+        "schedule_or_window": "Fridays 13:30 – 15:00 & Saturdays 09:00 – 11:30 at Broadhurst Plot 5627",
+        "contact": {
+          "person": "Uniform Swap Desk / School Office",
+          "telephone": "+267 396 0550",
+          "whatsapp": "+267 72 971 769",
+          "cta_label": "Check Size Availability"
+        }
+      }
+    },
+    {
+      "id": "flyer_05",
+      "category": "Parent Advert",
+      "badge_label": "School Transport",
+      "title": "School Bus & Commuter Carpool Routes",
+      "image_filename": "School Bus & Commuter Carpool Routes.jpg",
+      "image_url": "School Bus & Commuter Carpool Routes.jpg",
+      "posted_by": "Vetted Parent Commuter Network · Gaborone",
+      "campus_relevance": [
+        "Broadhurst Industrial Campus",
+        "Block 6 High School Campus"
+      ],
+      "timeline_teaser": "Reliable morning and afternoon transport spots along key Gaborone residential routes.",
+      "detail_page": {
+        "headline": "Safe, Punctual Morning & Afternoon Learner Transport",
+        "description": "Dedicated school shuttle and parent-vetted carpool seats serving both the Broadhurst Industrial (Lejara Road) and Block 6 (Universal Estate) campuses with strict gate handovers.",
+        "highlights": [
+          "Active Routes: Phakalane, Gaborone North, Broadhurst, Block 6, Block 8 & Extension 11",
+          "Morning Drop-Off: Arrives on campus by 07:15 sharp",
+          "Afternoon Pick-Up: 13:30 (Pre-Primary/Lower Primary) & 15:30 (After-School Study/Clubs)",
+          "Safety & Rates: PrDP-licensed driver, seatbelts for every learner · From P650/month (one-way) or P950/month (return)"
+        ],
+        "schedule_or_window": "Monday – Friday (Term Time)",
+        "contact": {
+          "person": "Rre T. Kgosi (Route Coordinator)",
+          "whatsapp": "+267 75 619 204",
+          "cta_label": "Reserve Seat on Route"
+        }
+      }
+    },
+    {
+      "id": "flyer_06",
+      "category": "Promo / Event",
+      "badge_label": "Holiday Camp",
+      "title": "Holiday Camps & Sports Clinics",
+      "image_filename": "Holiday Camps & Sports Clinics.jpg",
+      "image_url": "Holiday Camps & Sports Clinics.jpg",
+      "posted_by": "Ethan STEAM & Sports Enrichment",
+      "campus_relevance": [
+        "Broadhurst Industrial Campus",
+        "Block 6 High School Campus"
+      ],
+      "timeline_teaser": "Keep kids active during the break with multi-sport, art, micro-gardening, or coding holiday sessions.",
+      "detail_page": {
+        "headline": "School Break Multi-Sport, Art & STEAM Holiday Camp",
+        "description": "A structured, high-energy holiday programme blending athletics, ball sports, creative arts, micro-gardening, and beginner coding/robotics for curious young minds.",
+        "highlights": [
+          "Tracks: Football & Athletics Clinic, Creative Art & Craft, and Junior STEAM & Coding",
+          "Age Groups: Group A (Ages 5–8) & Group B (Ages 9–14)",
+          "What to Bring: Sun hat, labelled water bottle, comfortable sports shoes & packed lunch",
+          "Fees: P450 per week (Early-bird rate P380 if registered before Friday)"
+        ],
+        "schedule_or_window": "08:00 – 13:00 daily during school holidays · Broadhurst Campus Grounds",
+        "contact": {
+          "person": "Ethan Camp Registration Desk",
+          "telephone": "+267 396 0550",
+          "whatsapp": "+267 72 971 769",
+          "cta_label": "Book Holiday Spot"
+        }
+      }
+    },
+    {
+      "id": "flyer_07",
+      "category": "Official School Notice",
+      "badge_label": "Official Notice",
+      "title": "Term Dates, Exam Timetables & PTA Meetings",
+      "image_filename": "Term Dates, Exam Timetables & PTA Meetings.jpg",
+      "image_url": "Term Dates, Exam Timetables & PTA Meetings.jpg",
+      "posted_by": "Office of the Principal · Ethan English Medium School",
+      "campus_relevance": [
+        "Broadhurst Industrial Campus",
+        "Block 6 High School Campus"
+      ],
+      "timeline_teaser": "Key dates for the weeks ahead: assessment schedules, PTA check-ins, and Saturday interviews.",
+      "detail_page": {
+        "headline": "Important Academic Calendar, PSLE Prep & PTA Notice",
+        "description": "Parents and guardians are advised to note upcoming term assessment windows, Saturday admission interviews for 2027 Reception & Primary intake, and our joint campus PTA meeting.",
+        "highlights": [
+          "Mid-Term Assessments: Standard 1–7 & Secondary tests run Monday to Friday next week",
+          "PSLE Mock Revision: Extra afternoon supervised study continues for Standard 7 learners",
+          "PTA General Meeting: Saturday at 09:30 in the Broadhurst Campus Hall (Plot 5627, Lejara Road)",
+          "Dress Code: Full formal brown school uniform required on assessment and assembly days"
+        ],
+        "schedule_or_window": "Admin Office Hours: Mon–Fri 07:30 – 16:30 · Saturday Admissions: 09:00 – 12:00",
+        "contact": {
+          "person": "School Administration Office",
+          "telephone": "+267 396 0550",
+          "whatsapp": "+267 72 971 769",
+          "cta_label": "Message School Office"
+        }
+      }
+    },
+    {
+      "id": "flyer_08",
+      "category": "Parent Advert",
+      "badge_label": "Parent Advert",
+      "title": "Home Catering & Family Meal Prep",
+      "image_filename": "Home Catering & Family Meal Prep.jpg",
+      "image_url": "Home Catering & Family Meal Prep.jpg",
+      "posted_by": "Parent Kitchen · Gaborone",
+      "campus_relevance": [
+        "Broadhurst Industrial Campus",
+        "Block 6 High School Campus"
+      ],
+      "timeline_teaser": "Busy weekday? Wholesome family meal trays and event catering prepared by a school parent.",
+      "detail_page": {
+        "headline": "Homestyle Weekday Family Meal Trays & Small Event Catering",
+        "description": "Save hours in the kitchen on busy school nights. Freshly cooked, balanced family meal trays and kids' lunchbox snack packs prepared hygienically by an Ethan parent.",
+        "highlights": [
+          "Weekly Trays: Beef Stew & Bogobe/Rice, Roast Chicken & Veg, Lasagne & Fresh Stir-Fry",
+          "Portion Sizes: Family Tray (feeds 4–5) at P220 · Couple/Small Tray (feeds 2–3) at P130",
+          "Lunchbox Add-On: Weekly savoury muffin & fruit snack packs at P85",
+          "Order Cutoff: Order by 18:00 the day before for 15:30 campus gate pickup or local delivery"
+        ],
+        "schedule_or_window": "Tuesday – Friday pickups at Broadhurst & Block 6 (15:15 – 16:00)",
+        "contact": {
+          "person": "Kefilwe M. (Ethan Parent)",
+          "whatsapp": "+267 76 284 910",
+          "cta_label": "Request Weekly Menu"
+        }
+      }
+    },
+    {
+      "id": "flyer_09",
+      "category": "Enrichment / Advert",
+      "badge_label": "Arts & Music",
+      "title": "Music, Art & Drama Workshops",
+      "image_filename": "Music, Art & Drama Workshops.jpg",
+      "image_url": "Music, Art & Drama Workshops.jpg",
+      "posted_by": "Creative Arts Studio · Gaborone",
+      "campus_relevance": [
+        "Broadhurst Industrial Campus",
+        "Block 6 High School Campus"
+      ],
+      "timeline_teaser": "Guitar, keyboard, marimba, drawing, and stage confidence sessions for young creatives.",
+      "detail_page": {
+        "headline": "After-School Music, Visual Art & Public Speaking / Drama Sessions",
+        "description": "Designed to nurture creativity alongside Ethan's STEAM and Culture Day programmes. Learners build rhythm, sketching technique, and stage confidence ahead of school performances.",
+        "highlights": [
+          "Instruments & Arts: Acoustic Guitar, Keyboard, Percussion/Marimba, Drawing & Drama",
+          "Skill Groups: Beginner (Ages 6–9) & Intermediate (Ages 10–15)",
+          "Materials: Practice keyboards and art supplies provided during class; bring personal guitar if owned",
+          "Term Fee: P350 per term (8 weekly sessions + end-of-term showcase)"
+        ],
+        "schedule_or_window": "Thursdays (14:30 – 15:45) & Saturdays (10:00 – 11:30)",
+        "contact": {
+          "person": "Ms. L. Ndlovu (Creative Arts Facilitator)",
+          "whatsapp": "+267 73 891 405",
+          "cta_label": "Enrol in Workshop"
+        }
+      }
+    },
+    {
+      "id": "flyer_10",
+      "category": "Official School Notice",
+      "badge_label": "Lost & Found",
+      "title": "Lost & Found Photo Roundup",
+      "image_filename": "Lost & Found Photo Roundup.jpg",
+      "image_url": "Lost & Found Photo Roundup.jpg",
+      "posted_by": "Campus Reception · Broadhurst & Block 6",
+      "campus_relevance": [
+        "Broadhurst Industrial Campus",
+        "Block 6 High School Campus"
+      ],
+      "timeline_teaser": "Missing a brown blazer, lunchbox, water bottle, or jersey? Check the latest unclaimed items.",
+      "detail_page": {
+        "headline": "Weekly Unclaimed Uniform, Lunchbox & Stationery Roundup",
+        "description": "Several unlabelled jerseys, blazers, school shoes, lunchboxes, and pencil cases were collected from classrooms and sports fields this week. Please check reception to claim your child's belongings.",
+        "highlights": [
+          "Current Items: 4 brown school jerseys, 2 blazers, 6 lunchboxes, 5 water bottles & 3 pencil cases",
+          "Where Found: Broadhurst playground, assembly hall & Block 6 science corridor",
+          "Retention Policy: Unclaimed items are held for 30 days before clean uniforms join the School Shop swap",
+          "Parent Tip: Please stitch or write your child's full name and class inside all uniform labels"
+        ],
+        "schedule_or_window": "Collection at Campus Reception: Mon–Fri 07:30 – 16:00",
+        "contact": {
+          "person": "Campus Reception Desk",
+          "telephone": "+267 396 0550",
+          "whatsapp": "+267 72 971 769",
+          "cta_label": "Enquire at Reception"
+        }
+      }
+    }
+  ]
+}

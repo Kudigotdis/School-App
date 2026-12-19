@@ -1,0 +1,1163 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ethan English Medium · Coach Portal</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--br:#4b2e21;--brd:#2d1a12;--brl:#7a5340;--tan:#dcbc8f;--ink:#2a1b13;--mu:#6f5a4e;--ln:#eadfd2;--bad:#b23b2e;--ok:#2f6b3a;--wn:#9c5a14;--bg:#f4eee5;--sky:#2f5f8a;--gold:#b8860b}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5;min-height:100vh;font-size:15px;padding-bottom:84px}
+body.has-save{padding-bottom:160px}
+button{font:inherit;color:inherit;background:none;border:none;cursor:pointer;text-align:left}
+input,select,textarea{font:inherit;color:var(--ink)}
+.hdr{position:sticky;top:0;z-index:30;height:56px;background:#fff;display:flex;align-items:center;gap:10px;padding:0 16px;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.hdr .badge{width:36px;height:36px;border-radius:50%;background:var(--br);color:var(--tan);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:16px;font-family:Georgia,serif}
+.hdr .brand{font-weight:700;font-size:16px;color:var(--brd)}
+.main{max-width:880px;margin:0 auto;padding:16px 14px 24px}
+.eyebrow{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mu);margin:0 2px 4px;font-weight:600}
+.ptitle{font-family:Georgia,serif;font-size:24px;font-weight:700;color:var(--brd);margin:2px 2px 14px;line-height:1.2}
+.card{background:#fff;border-radius:14px;padding:16px;box-shadow:0 1px 2px rgba(0,0,0,.04);margin-bottom:14px}
+.card h2{font-size:16px;color:var(--brd);margin-bottom:10px}
+.card h3{font-size:14px;color:var(--brd);margin:12px 0 6px}
+.sub{font-size:13px;color:var(--mu);line-height:1.45}
+.meta{font-size:12px;color:var(--mu)}
+.hint{color:var(--mu);font-size:13px;margin-bottom:10px}
+.empty{padding:20px 12px;text-align:center;color:var(--mu);font-size:13px}
+.pills{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.pill{display:inline-block;font-size:11px;font-weight:600;padding:3px 9px;border-radius:12px;background:#efe4d6;color:var(--br);white-space:nowrap}
+.pill.ok{background:#e3f1e6;color:var(--ok)}.pill.wn{background:#faebd9;color:var(--wn)}.pill.bad{background:#fbe3df;color:var(--bad)}.pill.mu{background:#eee;color:var(--mu)}.pill.sky{background:#e0edf8;color:var(--sky)}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.stat{background:#fff;border-radius:14px;padding:14px;box-shadow:0 1px 2px rgba(0,0,0,.04);border-left:4px solid var(--tan)}
+.stat.warn{border-left-color:var(--wn)}.stat.bad{border-left-color:var(--bad)}.stat.ok{border-left-color:var(--ok)}.stat.sky{border-left-color:var(--sky)}
+.stat .lbl{font-size:11px;color:var(--mu);text-transform:uppercase;letter-spacing:.05em;font-weight:600}
+.stat .val{font-family:Georgia,serif;font-size:24px;font-weight:700;color:var(--brd);margin-top:2px;line-height:1.1}
+.row{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:8px 0;border-bottom:1px solid var(--ln);font-size:14px}
+.row:last-child{border-bottom:none}
+.row span{color:var(--mu);flex-shrink:0}
+.row b{text-align:right;color:var(--brd);font-weight:600}
+.rowbtn,.sqcard,.fxcard,.lcard{display:block;width:100%;background:#fff;border-radius:12px;padding:12px;border-bottom:1px solid var(--ln);cursor:pointer}
+.rowbtn:last-child{border-bottom:none}
+.rowbtn b,.sqcard .sq-name,.fx-title{display:block;font-size:15px;color:var(--brd);font-weight:700}
+.rowbtn:hover,.sqcard:hover,.fxcard:hover{background:#faf6f0}
+.sqcard,.fxcard{background:#faf6f0;margin-bottom:10px;border-left:3px solid var(--br)}
+.fxcard .fx-line{font-size:13px;color:var(--mu);margin-top:2px}
+.sqcard .sub{margin-top:2px}
+.thumbsq{width:44px;height:44px;border-radius:12px;flex-shrink:0;background:var(--br);color:var(--tan);display:flex;align-items:center;justify-content:center;font-family:Georgia,serif;font-weight:700;font-size:16px;overflow:hidden;border:none}
+.thumbsq.lg{width:72px;height:72px;font-size:24px;border-radius:16px}
+.thumbsq.xl{width:96px;height:96px;font-size:30px;border-radius:18px}
+.thumbsq.p90{width:90px;height:90px;font-size:30px;border-radius:16px}
+.thumbsq.zoomable{cursor:zoom-in}
+.thumb-row{display:flex;align-items:center;gap:12px}
+.thumb-detail{flex:1;min-width:0}
+.thumb-detail b{font-size:15px;color:var(--brd);display:block}
+.lc-top{display:flex;gap:14px;align-items:flex-start}
+.lc-id{flex:1;min-width:0}
+.lc-id b{font-size:16px;color:var(--brd);display:block}
+.lcard{background:#fff;border:1px solid var(--ln);border-radius:14px;padding:14px;margin-bottom:12px;cursor:default}
+.lcard .seg{margin-top:12px}
+.lcard .field{margin-top:10px}
+.sumline{font-size:13px;color:var(--ink);line-height:1.6}
+.search{width:100%;padding:12px 14px;border:1.5px solid var(--ln);border-radius:12px;background:#fff;font-size:15px;margin-bottom:12px;outline:none}
+.search:focus{border-color:var(--br)}
+.frow{display:block;width:100%;padding:13px 16px;border-radius:12px;background:#fff;border:1.5px solid var(--ln);font-weight:600;color:var(--mu);font-size:14px;text-align:center}
+.frow.on{background:var(--br);color:#fff;border-color:var(--br)}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--ln);margin-bottom:12px}
+.tabs button{flex:1;padding:10px 12px;font-size:14px;font-weight:600;color:var(--mu);border-bottom:2px solid transparent;text-align:center}
+.tabs button.on{color:var(--brd);border-bottom-color:var(--br)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:12px 14px;border-radius:10px;background:var(--br);color:#fff;font-weight:700;font-size:14px;min-height:44px;text-align:center}
+.btn:hover{background:var(--brl)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.ghost{background:#fff;color:var(--br);box-shadow:inset 0 0 0 1.5px var(--ln)}
+.btn.ok{background:var(--ok)}.btn.bad{background:var(--bad)}
+.btn.full{display:flex;width:100%}
+.stack{display:flex;flex-direction:column;gap:8px}
+.back{display:block;width:calc(100% - 32px);margin:18px auto 6px;padding:15px;border-radius:12px;background:var(--brd);color:#fff;font-weight:700;font-size:15px;text-align:center}
+.savebar{position:fixed;left:0;right:0;bottom:56px;z-index:29;background:var(--bg);padding:10px 14px;box-shadow:0 -2px 8px rgba(0,0,0,.08)}
+.savebar .btn{width:100%}
+.acc{background:#fff;border-radius:14px;margin-bottom:12px;box-shadow:0 1px 2px rgba(0,0,0,.04);overflow:hidden}
+.acc-h{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;padding:15px 16px;font-weight:700;color:var(--brd);font-size:15px}
+.acc-h small{font-weight:600;color:var(--mu);font-size:12px;text-align:right}
+.acc-b{padding:4px 16px 14px;border-top:1px solid var(--ln)}
+.acc-b[hidden]{display:none}
+.field{margin-bottom:12px}
+.field label{display:block;font-size:12px;font-weight:600;color:var(--brd);margin-bottom:4px}
+.field input,.field select,.field textarea{width:100%;padding:10px 12px;border:1.5px solid var(--ln);border-radius:8px;font-size:14px;background:#fff;outline:none}
+.field textarea{min-height:70px;resize:vertical}
+.field input[readonly]{background:#faf6f0;color:var(--mu)}
+.field select:disabled{background:#faf6f0;color:var(--mu)}
+.panel{background:#faf6f0;border-radius:12px;padding:14px;margin-top:12px}
+.seg{display:flex;flex-direction:column;gap:6px}
+.seg-b{width:100%;padding:12px;border-radius:10px;border:1.5px solid var(--ln);background:#fff;font-weight:600;color:var(--mu);text-align:center;font-size:14px}
+.seg-b.on.P{background:var(--ok);color:#fff;border-color:var(--ok)}
+.seg-b.on.L{background:var(--wn);color:#fff;border-color:var(--wn)}
+.seg-b.on.A{background:var(--bad);color:#fff;border-color:var(--bad)}
+.seg-b.on.E{background:var(--sky);color:#fff;border-color:var(--sky)}
+.m-status3{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px}
+.m-status3 button{padding:9px 4px;border-radius:8px;border:1.5px solid var(--ln);background:#fff;font-size:12px;font-weight:600;color:var(--mu);text-align:center}
+.m-status3 button.on.b{background:#e3f1e6;color:var(--ok);border-color:var(--ok)}
+.m-status3 button.on.a{background:#fbe3df;color:var(--bad);border-color:var(--bad)}
+.m-status3 button.on.d{background:#e0edf8;color:var(--sky);border-color:var(--sky)}
+.mrow{padding:12px 0;border-bottom:1px solid var(--ln)}
+.mrow:last-child{border-bottom:none}
+.quote{border-left:4px solid var(--br);background:#faf6f0;border-radius:10px;padding:10px 12px;margin-top:8px}
+.quote .who{font-weight:700;color:var(--brd);font-size:13px}
+.quote .when{color:var(--mu);font-size:12px}
+.quote p{margin-top:4px;font-size:13px}
+.alert{background:#fff4f0;border-left:4px solid var(--bad);padding:10px 12px;border-radius:8px;margin-bottom:8px;font-size:13px}
+.alert b{color:var(--bad)}
+.alert.gold{background:#fdf8e6;border-left-color:var(--gold)}
+.wa-btn{display:inline-flex;align-items:center;gap:6px;color:#1f9d55;font-weight:700;font-size:13px}
+.bar{height:8px;border-radius:99px;background:var(--ln);overflow:hidden;margin:10px 0 4px}
+.bar>i{display:block;height:100%;background:var(--br)}
+.prof-top{display:flex;flex-direction:column;align-items:center;gap:10px;margin-bottom:12px}
+.prof-photo{width:120px;height:120px;border-radius:20px;background:var(--br);color:var(--tan);display:flex;align-items:center;justify-content:center;font-family:Georgia,serif;font-weight:700;font-size:38px;overflow:hidden;cursor:zoom-in}
+.prof-photo img{width:100%;height:100%;object-fit:cover}
+.prof-name{font-family:Georgia,serif;font-size:21px;font-weight:700;color:var(--brd);text-align:center;margin-top:4px}
+.doccard{background:#faf6f0;border-radius:12px;padding:12px;margin-bottom:10px}
+.doc-top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
+.doc-top b{color:var(--brd);font-size:14px}
+.daybox{display:inline-flex;align-items:center;gap:6px;margin:0 8px 8px 0;font-size:14px}
+.toggle{display:flex;gap:10px;align-items:flex-start;font-size:14px;margin:10px 0;padding:10px;background:#faf6f0;border-radius:10px}
+.toggle input{margin-top:3px;width:18px;height:18px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.chip{padding:7px 12px;border-radius:16px;background:#fff;border:1px solid var(--ln);font-size:13px;font-weight:600;color:var(--mu)}
+.chip.on{background:var(--tan);color:var(--brd);border-color:var(--tan)}
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--brd);box-shadow:0 -2px 10px rgba(0,0,0,.2)}
+.navin{display:flex;width:100%;max-width:880px;margin:0 auto}
+.nb{flex:1;min-width:0;height:56px;display:flex;align-items:center;justify-content:center;color:#fff;opacity:.55;position:relative}
+.nb.on{opacity:1}
+.nb.on::after{content:'';position:absolute;bottom:0;left:30%;right:30%;height:3px;background:#fff;border-radius:3px 3px 0 0}
+.nb svg{width:24px;height:24px}
+.lb{position:fixed;inset:0;background:rgba(20,12,8,.9);z-index:700;display:flex;align-items:center;justify-content:center;padding:20px}
+.lb[hidden]{display:none}
+.lb-inner{text-align:center;color:#fff}
+.lb-av{width:min(80vw,320px);height:min(80vw,320px);border-radius:24px;background:var(--br);color:var(--tan);display:flex;align-items:center;justify-content:center;font-family:Georgia,serif;font-weight:700;font-size:96px;margin:0 auto}
+.lb-av img{width:100%;height:100%;object-fit:cover;border-radius:24px}
+.lb-name{margin-top:14px;font-size:18px;font-weight:700}
+.lb-hint{margin-top:6px;font-size:12px;opacity:.7}
+.wa-note{font-size:12px;color:var(--mu);margin-top:6px}
+.toast{position:fixed;bottom:80px;left:50%;transform:translate(-50%,20px);background:var(--brd);color:#fff;padding:12px 18px;border-radius:10px;font-size:14px;z-index:800;opacity:0;transition:opacity .2s,transform .2s;pointer-events:none;max-width:90%;text-align:center;box-shadow:0 4px 20px rgba(0,0,0,.25)}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+.launcher-back-btn{display:block;width:min(520px,calc(100% - 28px));margin:14px auto calc(14px + env(safe-area-inset-bottom));padding:12px 14px;border:1px solid #d8cabb;border-radius:12px;background:#fff;color:#4b2e21;font-size:14px;font-weight:800;text-align:center;cursor:pointer;position:relative;z-index:5}
+.launcher-back-btn:active{opacity:.85}
+</style></head>
+<body>
+
+<header class="hdr">
+  <div class="badge">E</div>
+  <div class="brand">Ethan English Medium</div>
+</header>
+
+<main class="main" id="main"></main>
+<nav class="nav" aria-label="Main"><div class="navin" id="navin"></div></nav>
+<div class="lb" id="lb" hidden></div>
+<div class="toast" id="toast"></div>
+<input type="file" id="photoFile" accept="image/*" hidden>
+<input type="file" id="docFile" accept="image/*,application/pdf" hidden>
+
+<script>
+'use strict';
+/* ================= constants & helpers ================= */
+const TODAY='2026-12-04';
+const WIN_START='2026-11-23', WIN_END='2026-12-18';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ini=n=>String(n||'?').split(/\s+/).filter(Boolean).map(w=>w[0]).join('').slice(0,2).toUpperCase();
+const clone=o=>JSON.parse(JSON.stringify(o));
+const DAYS=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+const MON=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const WEEK=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+const pd=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const longDate=s=>{const d=pd(s);return `${DAYS[d.getDay()]}, ${d.getDate()} ${MON[d.getMonth()]} ${d.getFullYear()}`};
+const shortDate=s=>{const d=pd(s);return `${DAYS[d.getDay()].slice(0,3)} ${d.getDate()} ${MON[d.getMonth()].slice(0,3)}`};
+const monthKey=s=>{const d=pd(s);return `${MON[d.getMonth()]} ${d.getFullYear()}`};
+const dayDiff=s=>Math.round((pd(s)-pd(TODAY))/864e5);
+const digits=p=>String(p||'').replace(/\D/g,'');
+const dayLabel=days=>days.length?days.map(d=>DAYS[d]).join(' and '):'';
+const thumb=(name,size='sm')=>`<div class="thumbsq ${size}">${esc(ini(name))}</div>`;
+const SV=d=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+const WA_SVG='<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-2.9.8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg>';
+
+function toast(m){const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(toast._t);toast._t=setTimeout(()=>t.classList.remove('show'),2200)}
+
+/* ================= demo data ================= */
+const STUDENTS={
+ 'STU-2026-041':{name:'Neo Kelebeng',cls:'4A',house:'Kalahari',guardian:'Lesego Kelebeng',phone:'+267 71 482 910',safety:'Asthma — inhaler before sport',allergy:'Peanut / tree nut',injury:null},
+ 'STU-2026-052':{name:'Tumelo Motsumi',cls:'4A',house:'Kalahari',guardian:'Naledi Motsumi',phone:'+267 73 220 118',safety:null,allergy:null,injury:null},
+ 'STU-2026-058':{name:'Warona Sekgoma',cls:'4A',house:'Kalahari',guardian:'Boitumelo Sekgoma',phone:'+267 74 511 002',safety:'Mild asthma',allergy:null,injury:null},
+ 'STU-2026-019':{name:'Amantle Ramasu',cls:'2B',house:'Okavango',guardian:'Keabetswe Ramasu',phone:'+267 72 915 408',safety:'Eczema — emollient',allergy:'Dairy (moderate)',injury:null},
+ 'STU-2026-024':{name:'Kagiso Pitso',cls:'2B',house:'Okavango',guardian:'Mpho Pitso',phone:'+267 72 118 440',safety:null,allergy:null,injury:null},
+ 'STU-2026-008':{name:'Aobakwe Kgare',cls:'7A',house:'Chobe',guardian:'Kgabo Kgare',phone:'+267 71 890 214',safety:null,allergy:'Shellfish (high)',injury:null},
+ 'STU-2026-012':{name:'Lesedi Ndlovu',cls:'7A',house:'Chobe',guardian:'Kelebogile Ndlovu',phone:'+267 71 604 335',safety:null,allergy:null,injury:null},
+ 'STU-2026-013':{name:'Kago Basupi',cls:'7A',house:'Chobe',guardian:'Masego Basupi',phone:'+267 75 802 991',safety:null,allergy:null,injury:null}
+};
+
+const COACHES={
+ 'C-01':{name:'Kagiso Tau',type:'Teacher-Coach',consent:true,phone:'+267 71 555 010'},
+ 'C-02':{name:'Thabo Molefe',type:'Teacher-Coach',consent:false,phone:'+267 71 555 020'},
+ 'C-03':{name:'Lorato Tlhage',type:'Teacher-Coach',consent:true,phone:'+267 71 555 030'},
+ 'C-04':{name:'Tebogo Kgosi',type:'Teacher-Coach',consent:true,phone:'+267 71 555 040'},
+ 'C-05':{name:'Lerato Mosime',type:'Visiting Coach',consent:false,phone:'+267 72 555 050'},
+ 'C-06':{name:'Mpho Ntwaagae',type:'Visiting Coach',consent:false,phone:'+267 72 555 060'},
+ 'C-07':{name:'Tumelo Dintwe',type:'Teacher-Coach',consent:false,phone:'+267 71 555 070'},
+ 'C-08':{name:'Neoentle Mokgosi',type:'Teacher-Coach',consent:true,phone:'+267 71 555 080'}
+};
+
+const SQ=[
+ {id:'foot',name:'Football U10 Squad',group:'Football',cat:'Sports',coachId:'C-04',days:[1,3],time:'15:00–16:00',venue:'Main Field',members:['STU-2026-041','STU-2026-052','STU-2026-058'],captain:'STU-2026-052',vice:'STU-2026-058',roles:{'STU-2026-041':'Goalkeeper','STU-2026-052':'Midfield','STU-2026-058':'Defender'},kit:'Boots, shin pads, house shirt'},
+ {id:'swim',name:'Learn-to-Swim (Stage 2)',group:'Swimming',cat:'Sports',coachId:'C-05',days:[5],time:'14:00–14:45',venue:'Gaborone Aquatic Club',members:['STU-2026-041'],captain:null,vice:null,roles:{},kit:'Cap, towel, costume'},
+ {id:'swim2',name:'Beginners Swimming',group:'Swimming',cat:'Sports',coachId:'C-06',days:[2],time:'15:00–15:45',venue:'Broadhurst Aquatic Centre',members:['STU-2026-019'],captain:null,vice:null,roles:{},kit:'Cap, towel'},
+ {id:'karate',name:'Karate Club',group:'Karate',cat:'Sports',coachId:'C-01',days:[1,3],time:'15:00–16:15',venue:'School Dojo',members:['STU-2026-008','STU-2026-012','STU-2026-013'],captain:'STU-2026-008',vice:'STU-2026-012',roles:{},kit:'Gi and belt'},
+ {id:'ath',name:'Athletics & House Sport',group:'Athletics',cat:'Sports',coachId:'C-03',days:[],time:'By fixture',venue:'Main Field',members:['STU-2026-041'],captain:'STU-2026-041',vice:null,roles:{},kit:'House shirt, running shoes'},
+ {id:'ath2',name:'Athletics — 100m & Hurdles',group:'Athletics',cat:'Sports',coachId:'C-04',days:[2],time:'15:00–16:00',venue:'Main Field',members:['STU-2026-008'],captain:'STU-2026-008',vice:null,roles:{},kit:'Running spikes'},
+ {id:'chess',name:'Chess Club',group:'Chess Club',cat:'Clubs',coachId:'C-02',days:[4],time:'14:30–15:30',venue:'Library',members:['STU-2026-041'],captain:'STU-2026-041',vice:null,roles:{},kit:'Notebook for opening practice'},
+ {id:'art',name:'Drawing & Painting Club',group:'Drawing & Painting',cat:'Clubs',coachId:'C-03',days:[2],time:'14:30–15:30',venue:'Art Room 2',members:['STU-2026-041'],captain:null,vice:null,roles:{},kit:'Sketchbook'},
+ {id:'dance',name:'Traditional Dance Club',group:'Traditional Dance',cat:'Clubs',coachId:'C-01',days:[1],time:'14:15–15:15',venue:'Music & Movement Hall',members:['STU-2026-019'],captain:'STU-2026-019',vice:null,roles:{},kit:'Green Okavango shirt, black pants'},
+ {id:'story',name:'Storytelling & Reading Circle',group:'Storytelling & Reading',cat:'Clubs',coachId:'C-08',days:[3],time:'14:15–15:00',venue:'Library',members:['STU-2026-019'],captain:null,vice:null,roles:{},kit:'One story read aloud each week'},
+ {id:'ment',name:'Peer Mentors & Prefects Council',group:'Peer Mentors & Prefects',cat:'Clubs',coachId:'C-07',days:[5],time:'14:15–15:00',venue:'Council Room',members:['STU-2026-008'],captain:'STU-2026-008',vice:null,roles:{},kit:'Council notebook'}
+];
+
+const FIXTURES=[
+ {id:'f1',squad:'foot',date:'2026-12-05',time:'09:00',title:'Football U10 vs Mosu Junior',venue:'Main Field',offCampus:false,address:'',opponent:'Mosu Junior',homeAway:'Home',arrival:'08:30',kit:'Boots, shin pads, house shirt',opponentContact:'Mosu Junior school office',depart:null,return:null,players:['STU-2026-041','STU-2026-052','STU-2026-058'],status:'Scheduled',result:null},
+ {id:'f2',squad:'karate',date:'2026-12-12',time:'09:00',title:'Karate Belt Grading & Captain’s Handover',venue:'School Dojo',offCampus:false,address:'',opponent:'Internal',homeAway:'Home',arrival:'08:30',kit:'Gi and belt',opponentContact:'Not applicable',depart:null,return:null,players:['STU-2026-008','STU-2026-012','STU-2026-013'],status:'Scheduled',result:null},
+ {id:'f3',squad:'chess',date:'2026-12-06',time:'09:00',title:'Inter-Schools Chess Challenge',venue:'Hall B, Mosu Junior',offCampus:true,address:'Plot 2210, Mosu Road, Gaborone',opponent:'Mosu Junior Academy',homeAway:'Away',arrival:'08:45',kit:'Notebook for opening practice',opponentContact:'Mosu Junior Academy office',depart:'08:15',return:'13:00',collect:'Collect at 12:45 from Hall B',players:['STU-2026-041'],status:'Scheduled',result:null},
+ {id:'f4',squad:'swim2',date:'2026-11-28',time:'09:00',title:'Inter-Schools Swimming Gala',venue:'Broadhurst Aquatic Centre',offCampus:true,address:'Plot 88, Broadhurst Industrial',opponent:'Inter-schools gala',homeAway:'Away',arrival:'08:30',kit:'Cap, towel',opponentContact:'Gala organisers',depart:'08:15',return:'10:30',players:['STU-2026-019'],status:'Completed',result:{pill:'3rd place',tone:'ok',scorers:'Relay team',pom:'Not recorded',notes:'Strong relay finish.'}},
+ {id:'f5',squad:'karate',date:'2026-11-21',time:'08:00',title:'Inter-Schools Karate & Kumite',venue:'Gaborone Sports Hall',offCampus:true,address:'Old Naledi, Gaborone',opponent:'Inter-schools tournament',homeAway:'Away',arrival:'07:30',kit:'Gi and belt',opponentContact:'Tournament organisers',depart:'07:00',return:'15:30',players:['STU-2026-008'],status:'Completed',result:{pill:'Gold',tone:'ok',scorers:'Kata and kumite (U13)',pom:'Aobakwe Kgare',notes:'Excellent composure under pressure.'}},
+ {id:'f6',squad:'ath',date:'2026-11-27',time:'08:00',title:'Inter-House Athletics',venue:'Main Field',offCampus:false,address:'',opponent:'Inter-house',homeAway:'Home',arrival:'07:45',kit:'House shirt, running shoes',opponentContact:'Not applicable',depart:null,return:null,players:['STU-2026-041'],status:'Completed',result:{pill:'2nd place',tone:'wn',scorers:'Relay team',pom:'Not recorded',notes:'Sprint and relay events.'}},
+ {id:'f7',squad:'dance',date:'2026-12-11',time:'14:00',title:'Cultural & Dance Performance',venue:'School Hall',offCampus:false,address:'',opponent:'Cultural Day',homeAway:'Home',arrival:'13:30',kit:'Green Okavango shirt, black pants',opponentContact:'Not applicable',depart:null,return:null,players:['STU-2026-019'],status:'Scheduled',result:null},
+ {id:'f8',squad:'art',date:'2026-12-10',time:'14:30',title:'Drawing & Painting Showcase',venue:'School Hall',offCampus:false,address:'',opponent:'Showcase',homeAway:'Home',arrival:'14:00',kit:'Sketchbook',opponentContact:'Not applicable',depart:null,return:null,players:['STU-2026-041'],status:'Scheduled',result:null},
+ {id:'f9',squad:'foot',date:'2026-11-14',time:'09:00',title:'Football U10 vs Ditshupo Primary',venue:'Main Field',offCampus:false,address:'',opponent:'Ditshupo Primary',homeAway:'Home',arrival:'08:30',kit:'Boots, shin pads, house shirt',opponentContact:'Ditshupo Primary office',depart:null,return:null,players:['STU-2026-041','STU-2026-052','STU-2026-058'],status:'Completed',result:{pill:'Won 4 to 1',tone:'ok',scorers:'Neo Kelebeng, Tumelo Motsumi, Warona Sekgoma',pom:'Tumelo Motsumi',notes:'Good wing positioning throughout.'}}
+];
+
+const TRIPS=[
+ {id:'t1',squad:'chess',date:'2026-12-06',title:'Inter-Schools Chess Challenge',venue:'Mosu Junior Academy',address:'Plot 2210, Mosu Road, Gaborone',depart:'08:15',return:'13:00',participants:['STU-2026-041'],collection:{parent:'Lesego Kelebeng',phone:'+267 71 482 910',instruction:'Collect at 12:45 from Hall B'},status:'Pending collection confirmation'},
+ {id:'t2',squad:'swim2',date:'2026-11-28',title:'Inter-Schools Swimming Gala',venue:'Broadhurst Aquatic Centre',address:'Plot 88, Broadhurst Industrial',depart:'08:15',return:'10:30',participants:['STU-2026-019'],collection:{parent:'Keabetswe Ramasu',phone:'+267 72 915 408',instruction:'Collected at 10:15'},status:'Completed'}
+];
+
+const REASONS={L:['Transport','Class commitment','Other'],A:['Sick','Family','Unexplained','Other'],E:['Injury','Illness','Approved absence']};
+const SQ_CANCEL=['Rain','Coach Unavailable','Fixture Clash','Other'];
+const FX_TONE={Scheduled:'sky',Postponed:'wn',Cancelled:'bad',Completed:'ok'};
+const SPORTS_LIST=['Football','Netball','Athletics','Chess Club','Swimming','Karate','Drawing & Painting','Traditional Dance','Storytelling & Reading','Peer Mentors'];
+const DOC_LBL={coaching:'Coaching qualification',firstaid:'First Aid Certificate',safeguarding:'Safeguarding / child protection training',police:'Police clearance or vetting',driving:'Driving licence'};
+const LBL={phone:'Mobile number',whatsapp:'WhatsApp number',dob:'Date of birth',homeAddress:'Home address',coachType:'Coach type',consent:'WhatsApp contact consent',suspended:'Suspended',contactMethod:'Preferred contact method','docs.firstaid.expiry':'First Aid expiry','docs.safeguarding.expiry':'Safeguarding expiry','docs.police.expiry':'Police clearance expiry','docs.driving.expiry':'Driving licence expiry','docs.driving.cls':'Licence class'};
+
+const P0={fullName:'Kagiso Tau',preferredName:'Kagiso',dob:'1984-03-12',phone:'+267 71 555 010',whatsapp:'',email:'k.tau@ethanenglish.example',homeAddress:'Plot 1201, Phakalane, Gaborone',ecName:'Masego Tau',ecRel:'Spouse',ecPhone:'+267 71 555 011',coachType:'Teacher-Coach',teaching:{subject:'Physical Education',dept:'Sport & Activities',classes:'4A, 7A',room:'Staff Room 3',schoolEmail:'k.tau@ethanenglish.example'},visiting:{club:'',days:'',contractStart:'',contractEnd:''},sports:['Karate','Traditional Dance','Athletics'],squadIds:['karate','dance'],years:'9',previous:'Gaborone Secondary School (PE)',playing:'Provincial 400m',bio:'',philosophy:'Discipline, respect and steady progress.',languages:'Setswana, English, Shona',specialisms:'Kata Coaching, Sprint Coaching',days:['Mon','Tue','Wed','Thu','Fri'],times:'14:00–17:00',unavailable:'',consent:true,officeHours:'07:30–08:15',contactTime:'After 14:30',contactMethod:'WhatsApp',suspended:false,docs:{coaching:{level:'Level 1',awardingBody:'Botswana Sports Council',obtained:'2019-05-10',uploaded:true,verified:true,expiry:''},firstaid:{expiry:'',uploaded:false,verified:false},safeguarding:{expiry:'2026-12-28',uploaded:true,verified:true},police:{expiry:'2026-11-30',uploaded:true,verified:true},driving:{cls:'C1',expiry:'2028-06-01',uploaded:true,verified:false}}};
+
+const NOTES0=[
+ {id:'cn1',date:'2026-11-26',squad:'karate',student:'STU-2026-008',type:'Praise',text:'Leads warm-ups and drills with strong discipline, respect and encouragement for junior belts.'},
+ {id:'cn2',date:'2026-11-21',squad:'karate',student:'STU-2026-008',type:'Performance',text:'Gold medal in kata and kumite (U13). Excellent composure under pressure.'},
+ {id:'cn3',date:'2026-11-05',squad:'art',student:'STU-2026-041',type:'Praise',text:'Excellent use of colour in the landscape painting. Keep experimenting with shading.'},
+ {id:'cn4',date:'2026-10-29',squad:'foot',student:'STU-2026-041',type:'Observation',text:'Good wing positioning in U10 training. Used inhaler before warm-up as planned.'}
+];
+const MSGS0=[
+ {id:'pm1',date:'2026-11-28',from:'Lesego Kelebeng',re:'Neo Kelebeng',subject:'Collection change for chess trip',body:'Kagiso will collect Neo from Hall B on 6 December. Please note.',read:false},
+ {id:'pm2',date:'2026-11-26',from:'Admin',re:'All coaches',subject:'Trip rosters due',body:'Submit off-campus trip rosters by Friday.',read:false}
+];
+
+/* ================= state ================= */
+const S={
+ page:'home',sub:null,stack:[],open:{},
+ q:{sq:'',fx:'',mem:'',att:''},
+ sqFilter:'my',fxFilter:'my',fxTab:'upcoming',
+ sqPanel:null,fxPanel:null,sqNotify:'Session reminder',fxMsgType:'Fixture reminder',
+ reg:{
+   'foot|2026-11-30':{'STU-2026-041':{s:'P'},'STU-2026-052':{s:'P'},'STU-2026-058':{s:'L',reason:'Transport',notes:''}},
+   'karate|2026-12-02':{'STU-2026-008':{s:'P'},'STU-2026-012':{s:'P'},'STU-2026-013':{s:'A',reason:'Sick',notes:'Parent called in'}}
+ },
+ regSaved:{},cancel:{},waFlag:{},manifest:{},
+ role:'Coach',photo:null,
+ prof:clone(P0),profSaved:clone(P0),
+ profLog:[{when:'2026-10-14 08:40',who:'Coach Kagiso Tau',field:'Mobile number',from:'+267 71 555 099',to:'+267 71 555 010'}],
+ squadRequests:[],
+ notes:clone(NOTES0),msgs:clone(MSGS0)
+};
+
+/* ================= domain helpers ================= */
+const isMine=sq=>sq.coachId==='C-01';
+const passFilter=(sq,f)=>f==='my'?isMine(sq):f==='sports'?sq.cat==='Sports':f==='clubs'?sq.cat==='Clubs':true;
+const coachName=id=>COACHES[id].name;
+const coachType=id=>id==='C-01'?S.prof.coachType:COACHES[id].type;
+const roleIn=(sq,sid)=>sq.captain===sid?'Captain':sq.vice===sid?'Vice-captain':(sq.roles&&sq.roles[sid])||'Member';
+const dirty=()=>JSON.stringify(S.prof)!==JSON.stringify(S.profSaved);
+const dirtyAlert='You have unsaved profile changes. Leave without saving?';
+
+function sessionsFor(sq){
+  const out=[];
+  for(let d=pd(WIN_START);iso(d)<=WIN_END;d.setDate(d.getDate()+1)){
+    const s=iso(d);
+    if(sq.days.includes(d.getDay())){
+      const key=sq.id+'|'+s;
+      out.push({key,sqId:sq.id,date:s,time:sq.time,venue:sq.venue,cancelled:!!(S.cancel[key]&&S.cancel[key].cancelled)});
+    }
+  }
+  return out;
+}
+function allSessions(){return SQ.flatMap(sq=>sessionsFor(sq).map(s=>({...s,sq})))}
+const nextSession=sq=>sessionsFor(sq).find(s=>!s.cancelled&&s.date>=TODAY);
+function isSaved(key,date){return key in S.regSaved?S.regSaved[key]:(date<TODAY&&key!=='foot|2026-12-02')}
+function getReg(key){S.reg[key]=S.reg[key]||{};return S.reg[key]}
+
+function statusPills(sq){
+  const ss=sessionsFor(sq).filter(s=>!s.cancelled);
+  const t=ss.find(s=>s.date===TODAY);
+  const overdue=ss.some(s=>s.date<TODAY&&s.date>='2026-11-27'&&!isSaved(s.key,s.date));
+  const next=ss.find(s=>s.date>TODAY);
+  let h='';
+  if(t)h+='<span class="pill ok">Training Today</span>';
+  if((t&&!isSaved(t.key,t.date))||overdue)h+='<span class="pill wn">Register Due</span>';
+  if(!t&&next)h+=`<span class="pill mu">Next ${esc(shortDate(next.date))}</span>`;
+  if(!ss.length)h+='<span class="pill mu">No scheduled sessions</span>';
+  return h;
+}
+
+function coachContact(sq){
+  const c=COACHES[sq.coachId];const me=sq.coachId==='C-01';
+  const type=coachType(sq.coachId);
+  const consent=me?S.prof.consent:c.consent;
+  const phone=me?S.prof.phone:c.phone;
+  const suspended=me&&S.prof.suspended;
+  if(type!=='Teacher-Coach')return '<span class="pill mu">Contact via Head of Sport</span>';
+  if(!consent||suspended)return '';
+  return `<button class="wa-btn" data-wa-coach="${esc(phone)}" aria-label="WhatsApp ${esc(c.name)}">${WA_SVG}<span>WhatsApp</span></button>`;
+}
+
+function openWA(text,phone,logKey){
+  const url='https://wa.me/'+(phone?digits(phone):'')+'?text='+encodeURIComponent(text);
+  window.open(url,'_blank','noopener');
+  if(logKey)S.waFlag[logKey]=true;
+  toast('Opened in WhatsApp');
+}
+
+function cancelMsg(sq,ns,reason){
+  return `${sq.name} training on ${longDate(ns.date)} at ${ns.time}, ${ns.venue}, has been cancelled. Reason: ${reason}. We will share details of the next session soon. Thank you. Sports & Clubs, Ethan English Medium.`;
+}
+function squadMsg(type,sq){
+  const ns=nextSession(sq);
+  const when=ns?`${longDate(ns.date)}, ${ns.time}`:'(see next session)';
+  if(type==='Cancellation')return ns?cancelMsg(sq,ns,'[reason]'):`${sq.name}: training has been cancelled. Thank you.`;
+  if(type==='Fixture'){const f=FIXTURES.find(x=>x.squad===sq.id&&x.status!=='Completed'&&x.status!=='Cancelled');return f?`${f.title}\n${longDate(f.date)}, kick-off ${f.time}\nArrive by ${f.arrival} at ${f.venue}.\nKit required: ${f.kit}.`:`${sq.name}: no upcoming fixture yet.`}
+  if(type==='Venue change')return `Venue change for ${sq.name}: please note the new venue for ${when}.`;
+  if(type==='Kit reminder')return `Kit reminder for ${sq.name}: ${sq.kit}. Thank you.`;
+  return `Reminder: ${sq.name} training ${when} at ${sq.venue}. Kit: ${sq.kit}.`;
+}
+function fxMsg(type,f){
+  if(type==='Venue change')return `Venue change for ${f.title}: ${f.venue} on ${longDate(f.date)}. Please arrive by ${f.arrival}.`;
+  if(type==='Kit reminder')return `Kit reminder for ${f.title}: ${f.kit}.`;
+  return `${f.title}\n${longDate(f.date)}, kick-off ${f.time}\nArrive by ${f.arrival} at ${f.venue}.\nKit required: ${f.kit}.`;
+}
+
+/* ================= shared UI pieces ================= */
+function acc(id,title,meta,body,def,force){
+  const o=force||(id in S.open?S.open[id]:!!def);
+  return `<div class="acc"><button class="acc-h" data-acc="${esc(id)}" aria-expanded="${o}"><span>${esc(title)}</span><small>${esc(meta||'')}</small></button><div class="acc-b"${o?'':' hidden'}>${body}</div></div>`;
+}
+const backBtn=label=>`<button class="back" data-back>‹ ${esc(label||'Back')}</button>`;
+const fieldHtml=(label,name,value,type='text')=>`<div class="field"><label>${esc(label)}</label><input name="${esc(name)}" type="${type}" value="${esc(value??'')}"></div>`;
+const taHtml=(label,name,value,ph='')=>`<div class="field"><label>${esc(label)}</label><textarea name="${esc(name)}" placeholder="${esc(ph)}">${esc(value??'')}</textarea></div>`;
+const selHtml=(label,name,opts,ph,extra='')=>`<div class="field"><label>${esc(label)}</label><select name="${esc(name)}" ${extra}>${ph!==undefined?`<option value="" disabled selected>${esc(ph)}</option>`:''}${opts.map(o=>`<option>${esc(o)}</option>`).join('')}</select></div>`;
+const statusPill=f=>`<span class="pill ${FX_TONE[f.status]}">${esc(f.status)}</span>`;
+const alertRow=(id,s)=>`<div class="alert" role="button" tabindex="0" data-open-member="${id}"><b>${esc(s.name)}</b> (${esc(s.cls)}) — ${esc([s.safety,s.allergy?'Allergy: '+s.allergy:null,s.injury?'Injury: '+s.injury:null].filter(Boolean).join(' · '))}</div>`;
+function frow(val,label,scope){
+  const cur=scope==='sq'?S.sqFilter:S.fxFilter;
+  return `<button class="frow ${cur===val?'on':''}" data-filter="${val}" data-scope="${scope}">${label}</button>`;
+}
+function fxCard(f,isRes){
+  const sq=SQ.find(s=>s.id===f.squad);
+  const pill=isRes?`<span class="pill ${f.result.tone}">${esc(f.result.pill)}</span>`:statusPill(f);
+  return `<div class="fxcard" role="button" tabindex="0" data-open-fixture="${f.id}">
+    <div class="fx-title">${esc(f.title)}</div>
+    <div class="fx-line">${longDate(f.date)}, ${esc(f.time)}</div>
+    <div class="fx-line">${esc(sq.name)}</div>
+    <div class="fx-line">${esc(f.venue)}, ${f.offCampus?'Off Campus':'On Campus'}</div>
+    <div class="pills">${pill}</div>
+  </div>`;
+}
+function sqCard(sq){
+  return `<div class="sqcard" role="button" tabindex="0" data-open-squad="${sq.id}">
+    <span class="sq-name">${esc(sq.name)}</span>
+    <div class="sub">${esc(dayLabel(sq.days)?dayLabel(sq.days)+', ':'')}${esc(sq.time)}</div>
+    <div class="sub">${esc(sq.venue)}</div>
+    <div class="sub">${esc(coachName(sq.coachId))} · ${esc(coachType(sq.coachId))}</div>
+    <div class="sub">${sq.members.length} member${sq.members.length===1?'':'s'}</div>
+    <div class="pills">${statusPills(sq)}</div>
+  </div>`;
+}
+function noteRow(n){
+  return `<div class="quote"><div class="who">${esc(n.type)} · ${esc(SQ.find(x=>x.id===n.squad)?.name||'')}</div><div class="when">${esc(n.date)} · ${esc(STUDENTS[n.student]?.name||'')}</div><p>${esc(n.text)}</p></div>`;
+}
+
+/* ================= navigation ================= */
+const NAV=[
+ ['home','Home',SV('<path d="M3 11l9-8 9 8v10H3z"/>')],
+ ['squads','Sports & Clubs',SV('<circle cx="14" cy="5" r="2"/><path d="M4 21l4-7 3 2 2-4 4 3"/>')],
+ ['fixtures','Fixtures',SV('<path d="M8 3v18M16 3v18M3 8h18M3 16h18"/>')],
+ ['members','Members',SV('<circle cx="12" cy="7" r="3"/><path d="M5 21a7 7 0 0 1 14 0"/>')],
+ ['calendar','Calendar',SV('<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>')],
+ ['performance','Performance',SV('<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>')],
+ ['notes','Coach notes',SV('<path d="M4 20h4L19 9l-4-4L4 16v4z"/>')],
+ ['trips','Trips',SV('<path d="M3 12h18M12 3v18M5 7l14 10M5 17L19 7"/>')],
+ ['messages','Messages',SV('<path d="M4 4h16v12H7l-3 3z"/>')],
+ ['reports','Reports',SV('<path d="M4 4h16v16H4z"/><path d="M8 8h8M8 12h8M8 16h5"/>')],
+ ['profile','My profile',SV('<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>')]
+];
+function renderNav(){
+  $('navin').innerHTML=NAV.map(([k,l,ic])=>`<button class="nb ${S.page===k?'on':''}" data-nav="${k}" aria-label="${l}" title="${l}">${ic}</button>`).join('');
+}
+function go(page){
+  if(page!==S.page&&S.page==='profile'&&dirty()&&!confirm(dirtyAlert))return;
+  S.page=page;S.sub=null;S.stack=[];S.sqPanel=null;S.fxPanel=null;
+  render();
+}
+function openSub(sub){
+  S.stack.push(S.sub);S.sub=sub;S.sqPanel=null;S.fxPanel=null;
+  render();
+}
+function goBack(){
+  S.sub=S.stack.pop()||null;S.sqPanel=null;S.fxPanel=null;
+  render();
+}
+
+/* ================= HOME ================= */
+function homePage(){
+  const today=allSessions().filter(s=>s.date===TODAY&&!s.cancelled);
+  const due=allSessions().filter(s=>!s.cancelled&&s.date<=TODAY&&s.date>='2026-11-27'&&!isSaved(s.key,s.date)).length;
+  const up=FIXTURES.filter(f=>f.status!=='Completed'&&dayDiff(f.date)>=0&&dayDiff(f.date)<=14);
+  const alerts=Object.entries(STUDENTS).filter(([,s])=>s.safety||s.injury||s.allergy);
+  return `
+  <div class="eyebrow">Home</div>
+  <h1 class="ptitle">Good morning, Kagiso</h1>
+  <div class="stats">
+    <div class="stat ok"><div class="lbl">Active squads &amp; clubs</div><div class="val">${SQ.length}</div></div>
+    <div class="stat"><div class="lbl">Participants</div><div class="val">${Object.keys(STUDENTS).length}</div></div>
+    <div class="stat sky"><div class="lbl">Sessions today</div><div class="val">${today.length}</div></div>
+    <div class="stat warn"><div class="lbl">Registers due</div><div class="val">${due}</div></div>
+    <div class="stat"><div class="lbl">Fixtures, 14 days</div><div class="val">${up.length}</div></div>
+    <div class="stat bad"><div class="lbl">Safety flags</div><div class="val">${alerts.length}</div></div>
+  </div>
+  <div class="card"><h2>Today's sessions</h2>
+    ${today.map(s=>`<div class="rowbtn" role="button" tabindex="0" data-open-squad="${s.sqId}"><b>${esc(s.sq.name)}</b><div class="meta">${esc(s.time)} · ${esc(s.venue)}</div><div class="pills">${isSaved(s.key,s.date)?'<span class="pill ok">Register saved</span>':'<span class="pill wn">Register Due</span>'}</div></div>`).join('')||'<div class="empty">No sessions today.</div>'}
+  </div>
+  <div class="card"><h2>Safety alerts (limited view)</h2>
+    <p class="hint">Only safety-relevant information. Full medical records are held by the School Nurse.</p>
+    ${alerts.map(([id,s])=>alertRow(id,s)).join('')||'<div class="empty">No alerts.</div>'}
+  </div>
+  <div class="card"><h2>Upcoming fixtures</h2>${up.map(f=>fxCard(f,false)).join('')||'<div class="empty">None in the next 14 days.</div>'}</div>`;
+}
+
+/* ================= SPORTS & CLUBS ================= */
+function squadsPage(){
+  return `
+  <div class="eyebrow">Sports &amp; Clubs</div>
+  <h1 class="ptitle">Sessions and Attendance</h1>
+  <input class="search" id="sqQ" placeholder="Search sport, club, squad, coach or learner" value="${esc(S.q.sq)}">
+  <div class="stack" style="margin-bottom:14px">${frow('my','My Squads and Clubs','sq')}${frow('sports','All Sports','sq')}${frow('clubs','All Clubs','sq')}</div>
+  <div id="sqList">${squadsList()}</div>`;
+}
+function squadsList(){
+  const q=S.q.sq.trim().toLowerCase();
+  const groups={};
+  SQ.forEach(sq=>{
+    if(!passFilter(sq,S.sqFilter))return;
+    if(q){
+      const hay=[sq.name,sq.group,sq.cat,coachName(sq.coachId),sq.venue,...sq.members.map(id=>STUDENTS[id].name)].join(' ').toLowerCase();
+      if(!hay.includes(q))return;
+    }
+    (groups[sq.group]=groups[sq.group]||[]).push(sq);
+  });
+  const keys=Object.keys(groups);
+  if(!keys.length)return '<div class="empty">No squads or clubs match.</div>';
+  return keys.map(g=>{
+    const list=groups[g];
+    const members=list.reduce((n,s)=>n+s.members.length,0);
+    return acc('g-'+g,g,`${list.length} squad${list.length>1?'s':''} · ${members} member${members===1?'':'s'}`,list.map(sqCard).join(''),false,!!q);
+  }).join('');
+}
+
+function squadPage(id){
+  const sq=SQ.find(x=>x.id===id);
+  const next=nextSession(sq);
+  const past=sessionsFor(sq).filter(s=>s.date<TODAY).reverse();
+  const fx=FIXTURES.filter(f=>f.squad===id);
+  const contact=coachContact(sq);
+  return `
+  <div class="eyebrow">${esc(sq.group)} · ${esc(sq.cat)}</div>
+  <h1 class="ptitle">${esc(sq.name)}</h1>
+  <div class="pills" style="margin-bottom:12px">${statusPills(sq)}</div>
+
+  <div class="card"><h2>Squad details</h2>
+    <div class="row"><span>Coach</span><b>${esc(coachName(sq.coachId))}</b></div>
+    <div class="row"><span>Coach type</span><b>${esc(coachType(sq.coachId))}</b></div>
+    <div class="row"><span>Contact</span><b>${contact||'—'}</b></div>
+    <div class="row"><span>Training</span><b>${esc(dayLabel(sq.days)?dayLabel(sq.days)+', ':'')}${esc(sq.time)}</b></div>
+    <div class="row"><span>Venue</span><b>${esc(sq.venue)}</b></div>
+  </div>
+
+  <div class="card"><h2>Next Session</h2>
+    ${next?`<div class="row"><span>Date</span><b>${longDate(next.date)}</b></div>
+    <div class="row"><span>Time</span><b>${esc(next.time)}</b></div>
+    <div class="row"><span>Venue</span><b>${esc(next.venue)}</b></div>
+    <div class="row"><span>Coach</span><b>${esc(coachName(sq.coachId))}</b></div>`:'<div class="empty">No upcoming session.</div>'}
+  </div>
+
+  <div class="card"><h2>Members</h2>
+    ${sq.members.map(mid=>`<div class="rowbtn" role="button" tabindex="0" data-open-member="${mid}"><div class="thumb-row">${thumb(STUDENTS[mid].name,'sm')}<div class="thumb-detail"><b>${esc(STUDENTS[mid].name)}</b><div class="meta">${esc(STUDENTS[mid].cls)} · ${esc(roleIn(sq,mid))}</div></div></div></div>`).join('')||'<div class="empty">No members yet.</div>'}
+  </div>
+
+  <div class="card"><h2>Fixtures and Matches</h2>
+    ${fx.map(f=>fxCard(f,f.status==='Completed')).join('')||'<div class="empty">No fixtures for this squad.</div>'}
+  </div>
+
+  <div class="card"><h2>Attendance History</h2>
+    ${past.map(s=>{
+      const reg=S.reg[s.key]||{};
+      const c={P:0,L:0,A:0,E:0};Object.values(reg).forEach(r=>{if(r.s)c[r.s]++});
+      const st=s.cancelled?'<span class="pill bad">Cancelled</span>':isSaved(s.key,s.date)?'<span class="pill ok">Register saved</span>':'<span class="pill wn">Register Due</span>';
+      return `<div class="rowbtn" role="button" tabindex="0" data-open-attend="${s.sqId}|${s.date}"><b>${longDate(s.date)}</b><div class="meta">${esc(s.time)} · P ${c.P} · L ${c.L} · A ${c.A} · E ${c.E}</div><div class="pills">${st}</div></div>`;
+    }).join('')||'<div class="empty">No past sessions.</div>'}
+  </div>
+
+  <div class="card"><h2>Actions</h2>
+    <div class="stack">
+      <button class="btn full" data-take="${sq.id}">Take Attendance</button>
+      <button class="btn ghost full" data-sqpanel="add">Add Member</button>
+      <button class="btn ghost full" data-sqpanel="remove">Remove Member</button>
+      <button class="btn ghost full" data-sqpanel="cancel">Cancel Session</button>
+      <button class="btn ghost full" data-sqpanel="notify">Notify Parents</button>
+    </div>
+    ${sqPanelHtml(sq)}
+  </div>
+  ${backBtn('Sports & Clubs')}`;
+}
+
+function sqPanelHtml(sq){
+  const p=S.sqPanel;if(!p)return '';
+  if(p==='add'){
+    const opts=Object.keys(STUDENTS).filter(id=>!sq.members.includes(id));
+    return `<form class="panel" data-form="sqadd" data-sq="${sq.id}">
+      ${opts.length?`<div class="field"><label>Learner</label><select name="sid" required>${opts.map(id=>`<option value="${id}">${esc(STUDENTS[id].name)} (${esc(STUDENTS[id].cls)})</option>`).join('')}</select></div><button class="btn full" type="submit">Add to squad</button>`:'<div class="sub">All learners are already in this squad.</div>'}
+    </form>`;
+  }
+  if(p==='remove'){
+    return `<form class="panel" data-form="sqremove" data-sq="${sq.id}">
+      <div class="field"><label>Learner to remove</label><select name="sid" required>${sq.members.map(id=>`<option value="${id}">${esc(STUDENTS[id].name)}</option>`).join('')}</select></div>
+      <button class="btn bad full" type="submit">Remove from squad</button>
+    </form>`;
+  }
+  if(p==='cancel'){
+    const ns=nextSession(sq);
+    if(!ns)return '<div class="panel"><div class="sub">There is no upcoming session to cancel.</div></div>';
+    return `<form class="panel" data-form="sqcancel" data-sq="${sq.id}">
+      <div class="sub" style="margin-bottom:8px">Next session: ${longDate(ns.date)}, ${esc(ns.time)}</div>
+      <div class="field"><label>Reason (required)</label><select name="reason" required data-cancelreason data-sq="${sq.id}"><option value="" disabled selected>Choose a reason</option>${SQ_CANCEL.map(r=>`<option>${esc(r)}</option>`).join('')}</select></div>
+      <div class="field"><label>Message to squad parent group</label><textarea name="msg" data-cancelmsg placeholder="Choose a reason to compile the message"></textarea></div>
+      <button class="btn bad full" type="submit">Cancel session and open WhatsApp</button>
+    </form>`;
+  }
+  if(p==='notify'){
+    const type=S.sqNotify;
+    const types=['Session reminder','Cancellation','Fixture','Venue change','Kit reminder'];
+    return `<form class="panel" data-form="sqnotify" data-sq="${sq.id}">
+      <div class="field"><label>Message type</label><select name="type" data-notifytype>${types.map(t=>`<option ${t===type?'selected':''}>${esc(t)}</option>`).join('')}</select></div>
+      <div class="field"><label>Prefilled message</label><textarea name="msg">${esc(squadMsg(type,sq))}</textarea></div>
+      <button class="btn full" type="submit">Open in WhatsApp (squad parent group)</button>
+      ${S.waFlag['sqn|'+sq.id]?'<div class="wa-note">Opened in WhatsApp</div>':''}
+    </form>`;
+  }
+  return '';
+}
+
+/* ================= ATTENDANCE ================= */
+function attendPage(sid,date){
+  const sq=SQ.find(x=>x.id===sid);
+  const key=sid+'|'+date;
+  return `
+  <div class="eyebrow">Take attendance</div>
+  <h1 class="ptitle">${esc(sq.name)}</h1>
+  <div class="card">
+    <div class="row"><span>Date</span><b>${longDate(date)}</b></div>
+    <div class="row"><span>Time</span><b>${esc(sq.time)}</b></div>
+    <div class="row"><span>Venue</span><b>${esc(sq.venue)}</b></div>
+    <div class="pills">${isSaved(key,date)?'<span class="pill ok">Register saved</span>':'<span class="pill wn">Register Due</span>'}</div>
+  </div>
+  <div class="card">
+    <div id="attSummary"></div>
+    <div class="stack" style="margin:12px 0"><button class="btn ok full" data-markall="${key}">Mark All Present</button></div>
+    <input class="search" id="attQ" placeholder="Search within squad" value="${esc(S.q.att)}">
+  </div>
+  <div id="attList"></div>
+  ${backBtn('Back to squad')}
+  <div class="savebar"><button class="btn" id="attSave" data-saveatt="${key}" style="width:100%">Save Attendance</button></div>`;
+}
+function paintAtt(){
+  const sid=S.sub.squadId,date=S.sub.date,key=sid+'|'+date;
+  const sq=SQ.find(x=>x.id===sid);const reg=getReg(key);
+  const c={P:0,L:0,A:0,E:0,N:0};
+  sq.members.forEach(m=>{const st=reg[m]&&reg[m].s;st?c[st]++:c.N++});
+  $('attSummary').innerHTML=`<div class="sumline"><b>${sq.members.length} Members</b> · ${c.P} Present · ${c.L} Late · ${c.A} Absent · ${c.E} Excused · ${c.N} Not Marked</div>`;
+  const q=S.q.att.trim().toLowerCase();
+  const list=sq.members.filter(m=>!q||STUDENTS[m].name.toLowerCase().includes(q));
+  $('attList').innerHTML=list.map(m=>learnerCard(sq,m,key,reg[m]||{})).join('')||'<div class="empty">No learners match.</div>';
+  const save=$('attSave');
+  if(save)save.disabled=c.N>0;
+}
+function learnerCard(sq,sid,key,r){
+  const s=STUDENTS[sid];const st=r.s;
+  const pills=[s.safety?`<span class="pill wn">${esc(s.safety)}</span>`:'',s.allergy?`<span class="pill bad">Allergy: ${esc(s.allergy)}</span>`:'',s.injury?`<span class="pill bad">Injury: ${esc(s.injury)}</span>`:''].join('');
+  const btn=(c,l)=>`<button class="seg-b ${st===c?'on '+c:''}" data-mark="${c}" data-sid="${sid}">${l}</button>`;
+  const reasons=REASONS[st]||[];
+  const flagged=S.waFlag[key+'|'+sid];
+  return `<div class="lcard">
+    <div class="lc-top">
+      <button class="thumbsq p90 zoomable" data-zoom="${esc(s.name)}" aria-label="Enlarge photo of ${esc(s.name)}">${esc(ini(s.name))}</button>
+      <div class="lc-id"><b>${esc(s.name)}</b><div class="meta">${esc(s.cls)} · ${esc(roleIn(sq,sid))}</div><div class="pills">${pills}</div></div>
+    </div>
+    <div class="seg">${btn('P','Present')}${btn('L','Late')}${btn('A','Absent')}${btn('E','Excused')}</div>
+    ${st&&st!=='P'?`
+      <div class="field"><label>Reason</label><select data-reason="${sid}"><option value="">Select reason</option>${reasons.map(x=>`<option ${r.reason===x?'selected':''}>${esc(x)}</option>`).join('')}</select></div>
+      <div class="field"><label>Notes</label><textarea data-note="${sid}" placeholder="Optional notes">${esc(r.notes||'')}</textarea></div>
+      ${st==='A'||st==='E'?`<button class="btn ghost full" data-guardian="${sid}">Message guardian on WhatsApp</button>${flagged?'<div class="wa-note">Opened in WhatsApp</div>':''}`:''}
+    `:''}
+  </div>`;
+}
+
+/* ================= FIXTURES ================= */
+function fixturesPage(){
+  return `
+  <div class="eyebrow">Fixtures</div>
+  <h1 class="ptitle">Competitions and Matches</h1>
+  <input class="search" id="fxQ" placeholder="Search sport, squad, club, opponent or venue" value="${esc(S.q.fx)}">
+  <div class="tabs">${['upcoming','results'].map(t=>`<button class="${S.fxTab===t?'on':''}" data-fxtab="${t}">${t==='upcoming'?'Upcoming':'Results'}</button>`).join('')}</div>
+  <div class="stack" style="margin-bottom:14px">${frow('my','My Squads and Clubs','fx')}${frow('sports','All Sports','fx')}${frow('clubs','All Clubs','fx')}</div>
+  <div id="fxList">${fixturesList()}</div>`;
+}
+function fixturesList(){
+  const q=S.q.fx.trim().toLowerCase();
+  const isRes=S.fxTab==='results';
+  const list=FIXTURES.filter(f=>{
+    const sq=SQ.find(s=>s.id===f.squad);
+    if(isRes!==(f.status==='Completed'))return false;
+    if(!passFilter(sq,S.fxFilter))return false;
+    if(q){const hay=[f.title,sq.name,sq.group,sq.cat,f.opponent,f.venue,f.address].join(' ').toLowerCase();if(!hay.includes(q))return false}
+    return true;
+  }).sort((a,b)=>isRes?b.date.localeCompare(a.date):a.date.localeCompare(b.date)||a.time.localeCompare(b.time));
+  if(!list.length)return '<div class="empty">No fixtures here.</div>';
+  const months={};
+  list.forEach(f=>{const k=monthKey(f.date);(months[k]=months[k]||[]).push(f)});
+  return Object.keys(months).map(k=>acc('fxm-'+k,k,`${months[k].length} fixture${months[k].length>1?'s':''}`,months[k].map(f=>fxCard(f,isRes)).join(''),false,!!q)).join('');
+}
+
+function fixturePage(id){
+  const f=FIXTURES.find(x=>x.id===id);const sq=SQ.find(s=>s.id===f.squad);
+  const away=f.homeAway==='Away';
+  return `
+  <div class="eyebrow">${esc(sq.group)} · ${esc(sq.cat)}</div>
+  <h1 class="ptitle">${esc(f.title)}</h1>
+  <div class="pills" style="margin-bottom:12px">${statusPill(f)}</div>
+
+  <div class="card"><h2>Match Details</h2>
+    <div class="row"><span>Date</span><b>${longDate(f.date)}</b></div>
+    <div class="row"><span>Kick-off</span><b>${esc(f.time)}</b></div>
+    <div class="row"><span>Arrival time</span><b>${esc(f.arrival)}</b></div>
+    <div class="row"><span>Venue</span><b>${esc(f.venue)}${f.offCampus?'<br><span class="meta">'+esc(f.address)+'</span>':''}</b></div>
+    <div class="row"><span>Home or away</span><b>${esc(f.homeAway)}</b></div>
+    <div class="row"><span>Opponent contact</span><b>${esc(f.opponentContact)}</b></div>
+  </div>
+
+  <div class="card"><h2>Squad</h2>
+    ${f.players.map(pid=>`<div class="lc-top" style="margin-bottom:14px"><button class="thumbsq p90 zoomable" data-zoom="${esc(STUDENTS[pid].name)}" aria-label="Enlarge photo">${esc(ini(STUDENTS[pid].name))}</button><div class="lc-id"><b>${esc(STUDENTS[pid].name)}</b><div class="meta">${esc(STUDENTS[pid].cls)}</div><div class="meta">${esc(roleIn(sq,pid))}</div></div></div>`).join('')}
+  </div>
+
+  <div class="card"><h2>Transport</h2>
+    ${away?`<div class="row"><span>Departure</span><b>${esc(f.depart)}</b></div><div class="row"><span>Return</span><b>${esc(f.return)}</b></div><div class="row"><span>Address</span><b>${esc(f.address)}</b></div>${f.collect?`<div class="row"><span>Collection</span><b>${esc(f.collect)}</b></div>`:''}`:'<div class="empty">Home fixture. No transport needed.</div>'}
+  </div>
+
+  ${f.result?`<div class="card"><h2>Result</h2>
+    <div class="pills" style="margin-bottom:6px"><span class="pill ${f.result.tone}">${esc(f.result.pill)}</span></div>
+    <div class="row"><span>Scorers</span><b>${esc(f.result.scorers)}</b></div>
+    <div class="row"><span>Player of the match</span><b>${esc(f.result.pom)}</b></div>
+    <div class="row"><span>Coach notes</span><b>${esc(f.result.notes)}</b></div>
+  </div>`:''}
+
+  <div class="card"><h2>Actions</h2>
+    <div class="stack">
+      <button class="btn ghost full" data-fxpanel="edit">Edit Fixture</button>
+      <button class="btn ghost full" data-fxpanel="postpone">Postpone</button>
+      <button class="btn ghost full" data-fxpanel="cancel">Cancel</button>
+      <button class="btn ghost full" data-fxpanel="result">Enter Result</button>
+      <button class="btn full" data-fxpanel="notify">Notify Parents</button>
+    </div>
+    ${fxPanelHtml(f)}
+  </div>
+  ${backBtn('Fixtures')}`;
+}
+function fxPanelHtml(f){
+  const p=S.fxPanel;if(!p)return '';
+  if(p==='edit')return `<form class="panel" data-form="fxedit" data-id="${f.id}">
+    ${fieldHtml('Title','title',f.title)}${fieldHtml('Date','date',f.date,'date')}${fieldHtml('Kick-off time','time',f.time)}
+    ${fieldHtml('Venue','venue',f.venue)}${fieldHtml('Arrival time','arrival',f.arrival)}${fieldHtml('Kit required','kit',f.kit)}
+    <button class="btn full" type="submit">Save fixture</button></form>`;
+  if(p==='postpone')return `<form class="panel" data-form="fxpost" data-id="${f.id}">
+    ${fieldHtml('New date','date','','date')}${fieldHtml('New kick-off time','time','')}
+    ${selHtml('Reason (required)','reason',['Rain','Pitch unavailable','Opponent request','Other'],'Choose a reason','required')}
+    <button class="btn full" type="submit">Confirm postpone</button></form>`;
+  if(p==='cancel')return `<form class="panel" data-form="fxcancel" data-id="${f.id}">
+    ${selHtml('Reason (required)','reason',['Rain','Pitch unavailable','Opponent withdrew','Other'],'Choose a reason','required')}
+    <div class="sub" style="margin-bottom:10px">This marks the fixture as Cancelled. Use Notify Parents to inform families.</div>
+    <button class="btn bad full" type="submit">Confirm cancellation</button></form>`;
+  if(p==='result')return `<form class="panel" data-form="fxresult" data-id="${f.id}">
+    ${selHtml('Outcome','outcome',['Won','Drew','Lost'])}
+    <div class="field"><label>Our score</label><input name="us" type="number" min="0" value="0"></div>
+    <div class="field"><label>Their score</label><input name="them" type="number" min="0" value="0"></div>
+    ${fieldHtml('Placing (optional, for non-score events, e.g. 2nd place)','placing','')}
+    ${taHtml('Scorers','scorers','')}${fieldHtml('Player of the match','pom','')}${taHtml('Coach notes','notes','')}
+    <button class="btn full" type="submit">Save result</button></form>`;
+  if(p==='notify'){
+    const types=['Fixture reminder','Venue change','Kit reminder'];
+    return `<form class="panel" data-form="fxnotify" data-id="${f.id}">
+      <div class="field"><label>Message type</label><select name="type" data-fxnotifytype>${types.map(t=>`<option ${t===S.fxMsgType?'selected':''}>${esc(t)}</option>`).join('')}</select></div>
+      <div class="field"><label>Prefilled message</label><textarea name="msg">${esc(fxMsg(S.fxMsgType,f))}</textarea></div>
+      <button class="btn full" type="submit">Open in WhatsApp (squad parent group)</button>
+      ${S.waFlag['fxn|'+f.id]?'<div class="wa-note">Opened in WhatsApp</div>':''}
+    </form>`;
+  }
+  return '';
+}
+
+/* ================= MEMBERS ================= */
+function membersPage(){
+  return `<div class="eyebrow">Members</div><h1 class="ptitle">Participant directory</h1>
+  <input class="search" id="memberQ" placeholder="Search name or student ID" value="${esc(S.q.mem)}">
+  <div id="memList">${membersList()}</div>`;
+}
+function membersList(){
+  const q=S.q.mem.trim().toLowerCase();
+  const rows=Object.entries(STUDENTS).filter(([id,s])=>!q||s.name.toLowerCase().includes(q)||id.toLowerCase().includes(q)).map(([id,s])=>{
+    const n=SQ.filter(x=>x.members.includes(id)).length;
+    const flag=s.safety||s.injury||s.allergy;
+    return `<div class="rowbtn" role="button" tabindex="0" data-open-member="${id}"><div class="thumb-row">${thumb(s.name,'sm')}<div class="thumb-detail"><b>${esc(s.name)}</b><div class="meta">${esc(s.cls)} · ${n} squad${n===1?'':'s'}</div></div>${flag?'<span class="pill wn">Safety flag</span>':''}</div></div>`;
+  });
+  return `<div class="card">${rows.join('')||'<div class="empty">No matches.</div>'}</div>`;
+}
+function memberPage(id){
+  const s=STUDENTS[id];
+  const sqs=SQ.filter(q=>q.members.includes(id));
+  const notes=S.notes.filter(n=>n.student===id);
+  const flags=[s.safety&&['Safety flag',s.safety],s.allergy&&['Allergy',s.allergy],s.injury&&['Injury',s.injury]].filter(Boolean);
+  return `
+  <div class="eyebrow">Participant</div>
+  <div class="card">
+    <div class="thumb-row"><button class="thumbsq xl zoomable" data-zoom="${esc(s.name)}" aria-label="Enlarge photo">${esc(ini(s.name))}</button>
+      <div class="thumb-detail"><b style="font-size:18px">${esc(s.name)}</b><div class="meta">${esc(s.cls)} · ${esc(s.house)} House · ${esc(id)}</div></div></div>
+    <div class="row" style="margin-top:12px"><span>Guardian</span><b>${esc(s.guardian)}</b></div>
+    <div class="row"><span>Guardian phone</span><b>${esc(s.phone)}</b></div>
+  </div>
+  <div class="card"><h2>Safety alerts (limited view)</h2>
+    ${flags.map(([l,v])=>`<div class="alert"><b>${esc(l)}</b> — ${esc(v)}</div>`).join('')||'<div class="empty">No safety flags on record.</div>'}
+    <p class="sub" style="margin-top:8px">Full medical information is held by the School Nurse and is not accessible from the coach portal.</p>
+  </div>
+  ${acc('m-teams','Teams and clubs',sqs.length,sqs.map(q=>`<div class="row"><span>${esc(q.name)}</span><b>${esc(q.cat)}</b></div>`).join('')||'<div class="empty">None</div>',false)}
+  ${acc('m-notes','Coach notes',notes.length,notes.map(noteRow).join('')+`
+    <h3 style="margin-top:14px">Add a note</h3>
+    <form data-form="note" data-student="${esc(id)}">
+      <div class="field"><label>Squad or club</label><select name="squad">${sqs.map(q=>`<option value="${q.id}">${esc(q.name)}</option>`).join('')}</select></div>
+      <div class="field"><label>Type</label><select name="type"><option>Praise</option><option>Performance</option><option>Observation</option><option>Discipline</option></select></div>
+      <div class="field"><label>Note</label><textarea name="text" required></textarea></div>
+      <button class="btn full" type="submit">Save note (demo)</button>
+    </form>`,false)}
+  ${backBtn('Members')}`;
+}
+
+/* ================= CALENDAR, PERFORMANCE, NOTES, TRIPS, MESSAGES, REPORTS ================= */
+function calendarPage(){
+  const list=[...FIXTURES].sort((a,b)=>a.date.localeCompare(b.date)||a.time.localeCompare(b.time));
+  const months={};list.forEach(f=>{const k=monthKey(f.date);(months[k]=months[k]||[]).push(f)});
+  return `<div class="eyebrow">Calendar</div><h1 class="ptitle">Activities and events</h1>
+  ${Object.keys(months).map(k=>acc('cal-'+k,k,months[k].length+' events',months[k].map(f=>`<div class="rowbtn" role="button" tabindex="0" data-open-fixture="${f.id}"><b>${esc(f.title)}</b><div class="meta">${longDate(f.date)}, ${esc(f.time)}</div><div class="meta">${esc(f.venue)}</div><div class="pills">${statusPill(f)}</div></div>`).join(''),false)).join('')}`;
+}
+function performancePage(){
+  const rows=[...new Set(SQ.flatMap(s=>s.members))];
+  return `<div class="eyebrow">Performance</div><h1 class="ptitle">Individual and team performance</h1>
+  ${acc('pf-squads','Squad snapshot',SQ.length+' squads',SQ.map(sq=>{const fx=FIXTURES.filter(f=>f.squad===sq.id);return `<div class="row"><span>${esc(sq.name)}</span><b>${fx.length} fixtures · ${fx.filter(f=>f.status==='Completed').length} completed</b></div>`}).join(''),false)}
+  ${acc('pf-people','Participants',rows.length,rows.map(id=>`<div class="rowbtn" role="button" tabindex="0" data-open-member="${id}"><b>${esc(STUDENTS[id].name)}</b><div class="meta">${SQ.filter(s=>s.members.includes(id)).map(s=>esc(s.name)).join(' · ')}</div></div>`).join(''),false)}
+  ${acc('pf-obs','Coach observations',S.notes.length,S.notes.map(noteRow).join(''),false)}`;
+}
+function notesPage(){
+  return `<div class="eyebrow">Coach notes</div><h1 class="ptitle">Observations and feedback</h1>
+  <div class="card">${S.notes.map(noteRow).join('')||'<div class="empty">No notes yet.</div>'}</div>`;
+}
+function tripsPage(){
+  return `<div class="eyebrow">Trips</div><h1 class="ptitle">Off-campus activities</h1>
+  ${TRIPS.map(t=>`<div class="sqcard" role="button" tabindex="0" data-open-trip="${t.id}"><span class="sq-name">${esc(t.title)}</span><div class="sub">${longDate(t.date)} · ${esc(t.depart)} to ${esc(t.return)}</div><div class="sub">${esc(t.venue)}</div><div class="pills"><span class="pill ${t.status==='Completed'?'ok':'wn'}">${esc(t.status)}</span><span class="pill mu">${t.participants.length} participant${t.participants.length===1?'':'s'}</span></div></div>`).join('')}`;
+}
+function tripPage(tid){
+  const t=TRIPS.find(x=>x.id===tid);
+  const msg=`${t.title}: ${longDate(t.date)}. Depart ${t.depart}, return ${t.return}. ${t.venue}, ${t.address}.`;
+  return `
+  <div class="eyebrow">Trip</div>
+  <h1 class="ptitle">${esc(t.title)}</h1>
+  <div class="pills" style="margin-bottom:12px"><span class="pill ${t.status==='Completed'?'ok':'wn'}">${esc(t.status)}</span></div>
+  <div class="card"><h2>Trip details</h2>
+    <div class="row"><span>Date</span><b>${longDate(t.date)}</b></div>
+    <div class="row"><span>Departure</span><b>${esc(t.depart)}</b></div>
+    <div class="row"><span>Return</span><b>${esc(t.return)}</b></div>
+    <div class="row"><span>Venue</span><b>${esc(t.venue)}</b></div>
+    <div class="row"><span>Address</span><b>${esc(t.address)}</b></div>
+  </div>
+  <div class="card"><h2>Participants</h2>
+    ${t.participants.map(pid=>`<div class="mrow"><div class="thumb-row">${thumb(STUDENTS[pid].name,'sm')}<div class="thumb-detail"><b>${esc(STUDENTS[pid].name)}</b><div class="meta">${esc(STUDENTS[pid].cls)} · Guardian: ${esc(STUDENTS[pid].guardian)}</div></div></div>
+      <div class="m-status3">
+        ${['Boarded','Absent','Collected'].map(st=>{const cur=S.manifest[t.id+'|'+pid]||'';const cls=st==='Boarded'?'b':st==='Absent'?'a':'d';return `<button class="${cur===st?'on '+cls:''}" data-trip-mark="${st}" data-tid="${t.id}" data-pid="${pid}">${st}</button>`}).join('')}
+      </div></div>`).join('')}
+  </div>
+  <div class="card"><h2>Collection instruction</h2>
+    ${t.collection?`<div class="row"><span>Parent</span><b>${esc(t.collection.parent)}</b></div><div class="row"><span>Phone</span><b>${esc(t.collection.phone)}</b></div><div class="row"><span>Note</span><b>${esc(t.collection.instruction||'—')}</b></div>`:'<div class="empty">No collection instruction.</div>'}
+  </div>
+  <div class="card"><h2>Notify Parents</h2>
+    <p class="sub">Compiles departure and return details into a message for the squad parent group.</p>
+    <button class="btn ghost full" style="margin-top:10px" data-trip-notify="${t.id}" data-msg="${esc(msg)}">Open in WhatsApp (parent group)</button>
+    ${S.waFlag['trip|'+t.id]?'<div class="wa-note">Opened in WhatsApp</div>':''}
+  </div>
+  ${backBtn('Trips')}`;
+}
+function messagesPage(){
+  return `<div class="eyebrow">Messages</div><h1 class="ptitle">Parent and school communication</h1>
+  <div class="card">${S.msgs.map(m=>`<div class="mrow"><div class="sline" style="display:flex;justify-content:space-between;gap:8px"><b style="color:var(--brd)">${esc(m.subject)}</b>${!m.read?'<span class="pill wn">New</span>':''}</div><div class="sub">${esc(m.from)} · re: ${esc(m.re)} · ${esc(m.date)}</div><p style="font-size:13px;margin-top:4px">${esc(m.body)}</p></div>`).join('')}</div>
+  <div class="card"><h2>Send a message</h2>
+    <form data-form="msg">
+      <div class="field"><label>To</label><select name="to">${Object.values(STUDENTS).map(s=>`<option>${esc(s.guardian)} (${esc(s.name)})</option>`).join('')}</select></div>
+      <div class="field"><label>Subject</label><input name="subject" required></div>
+      <div class="field"><label>Message</label><textarea name="body" required></textarea></div>
+      <button class="btn full" type="submit">Send (demo)</button>
+    </form>
+  </div>`;
+}
+function reportsPage(){
+  return `<div class="eyebrow">Reports</div><h1 class="ptitle">Participation and performance</h1>
+  ${acc('rp-sq','By squad and club',SQ.length,SQ.map(sq=>`<div class="row"><span>${esc(sq.name)}</span><b>${sq.members.length} members · ${esc(coachName(sq.coachId))}</b></div>`).join(''),false)}
+  ${acc('rp-fx','By fixture',FIXTURES.length,FIXTURES.map(f=>`<div class="row"><span>${esc(f.title)}</span><b>${esc(f.status)}${f.result?' · '+esc(f.result.pill):''}</b></div>`).join(''),false)}`;
+}
+
+/* ================= COACH PROFILE ================= */
+function getPath(o,p){return p.split('.').reduce((a,k)=>a==null?a:a[k],o)}
+function setPath(o,p,v){const ks=p.split('.');let x=o;ks.slice(0,-1).forEach(k=>x=x[k]);x[ks[ks.length-1]]=v}
+function flat(o,pre='',out={}){for(const k in o){const v=o[k],p=pre?pre+'.'+k:k;if(v&&typeof v==='object'&&!Array.isArray(v))flat(v,p,out);else out[p]=Array.isArray(v)?v.join(', '):v}return out}
+function diffProfile(a,b){
+  const fa=flat(a),fb=flat(b),out=[];
+  Object.keys(fb).forEach(k=>{
+    if(String(fa[k]??'')!==String(fb[k]??''))out.push({field:LBL[k]||k,from:String(fa[k]??'')||'—',to:String(fb[k]??'')||'—'});
+  });
+  return out;
+}
+function docStatus(d){
+  if(!d.uploaded)return['Not uploaded','mu'];
+  if(d.expiry&&dayDiff(d.expiry)<0)return['Expired','bad'];
+  if(!d.verified)return['Pending Verification','wn'];
+  if(d.expiry&&dayDiff(d.expiry)<=30)return['Expiring Soon','wn'];
+  return['Valid','ok'];
+}
+function completeness(p){
+  const items=[['Full name',p.fullName],['Preferred name',p.preferredName],['Date of birth',p.dob],['Phone number',p.phone],['Email address',p.email],['Home address',p.homeAddress],['Emergency contact',p.ecName&&p.ecPhone],['Years coaching',p.years],['Bio',p.bio],['Languages',p.languages],['Availability',p.days.length],['Coaching qualification',p.docs.coaching.uploaded],['First Aid Certificate',p.docs.firstaid.uploaded],['Safeguarding training',p.docs.safeguarding.uploaded],['Police clearance',p.docs.police.uploaded]];
+  const missing=items.filter(([,v])=>!v).map(([l])=>l);
+  return{pct:Math.round((items.length-missing.length)/items.length*100),missing};
+}
+function expiryAlerts(p){
+  const out=[];
+  Object.entries(p.docs).forEach(([k,d])=>{
+    if(!d.expiry)return;
+    const diff=dayDiff(d.expiry);
+    if(diff<0)out.push(`${DOC_LBL[k]} expired on ${shortDate(d.expiry)}. Coach and Head of Sport notified.`);
+    else if(diff<=30)out.push(`${DOC_LBL[k]} expires ${shortDate(d.expiry)}. Renew within 30 days.`);
+  });
+  return out;
+}
+function fld(path,label,type='text'){
+  return `<div class="field"><label>${esc(label)}</label><input type="${type}" data-pf="${path}" value="${esc(getPath(S.prof,path)??'')}"></div>`;
+}
+function fta(path,label,ph=''){
+  return `<div class="field"><label>${esc(label)}</label><textarea data-pf="${path}" placeholder="${esc(ph)}">${esc(getPath(S.prof,path)??'')}</textarea></div>`;
+}
+function fsel(path,label,opts,disabled){
+  const v=getPath(S.prof,path);
+  return `<div class="field"><label>${esc(label)}</label><select data-pf="${path}" ${disabled?'disabled':''}>${opts.map(o=>`<option ${o===v?'selected':''}>${esc(o)}</option>`).join('')}</select></div>`;
+}
+const ro=(label,val)=>`<div class="row"><span>${esc(label)}</span><b>${esc(val||'—')}</b></div>`;
+
+function personalHtml(p){
+  return `<p class="hint">Date of birth and home address are visible to the Head of Sport and school office only, never to parents or learners.</p>
+  ${fld('fullName','Full name')}${fld('preferredName','Preferred name')}${fld('dob','Date of birth','date')}
+  ${fld('phone','Phone number','tel')}${fld('whatsapp','WhatsApp number (if different)','tel')}${fld('email','Email address','email')}
+  ${fta('homeAddress','Home address')}
+  <h3>Emergency contact</h3>
+  ${fld('ecName','Name')}${fld('ecRel','Relationship')}${fld('ecPhone','Phone number','tel')}`;
+}
+function typeHtml(p,admin){
+  const lock=admin?'':'<p class="hint">Set by Head of Sport and locked for the coach, because it controls permissions.</p>';
+  return `${lock}${fsel('coachType','Coach type',['Teacher-Coach','Visiting Coach'],!admin)}
+  ${p.coachType==='Teacher-Coach'?`<h3>From staff profile (read only)</h3>
+    ${ro('Teaching subject',p.teaching.subject)}${ro('Department',p.teaching.dept)}${ro('Classes taught',p.teaching.classes)}${ro('Classroom or office',p.teaching.room)}${ro('School email',p.teaching.schoolEmail)}`
+    :`<h3>Visiting coach details (read only)</h3>
+    ${ro('Club or organisation',p.visiting.club||'Gaborone Aquatic Club')}${ro('Days attending school',p.visiting.days||'Tue, Fri')}${ro('Contract start',p.visiting.contractStart||'2026-01-12')}${ro('Contract end',p.visiting.contractEnd||'2027-11-30')}`}`;
+}
+function sportsHtml(p,admin){
+  const assigned=p.squadIds.map(id=>SQ.find(s=>s.id===id)).filter(Boolean);
+  const unassigned=SQ.filter(s=>!p.squadIds.includes(s.id));
+  return `<h3>Sports coached</h3>
+  <div class="chips">${SPORTS_LIST.map(s=>`<button class="chip ${p.sports.includes(s)?'on':''}" data-sport="${esc(s)}">${esc(s)}</button>`).join('')}</div>
+  <h3>Squads assigned</h3>
+  ${assigned.map(sq=>`<div class="row" style="display:block"><div style="display:flex;justify-content:space-between;gap:8px"><b>${esc(sq.name)}</b><span class="pill ${sq.coachId==='C-01'?'ok':'mu'}">${sq.coachId==='C-01'?'Head Coach':'Assistant Coach'}</span></div><div class="meta">${esc(dayLabel(sq.days)||'By fixture')}, ${esc(sq.time)} · ${esc(sq.venue)}</div>${admin?`<button class="btn ghost sm" style="margin-top:6px" data-remove-squad="${sq.id}">Remove squad</button>`:''}</div>`).join('')||'<div class="empty">No squads assigned.</div>'}
+  ${admin?`<h3>Assign squad</h3>
+    <div class="field"><label>Squad</label><select id="assignSel">${unassigned.map(s=>`<option value="${s.id}">${esc(s.name)}</option>`).join('')}</select></div>
+    <button class="btn full" data-assign>Assign squad</button>`
+  :`<h3>Request a new squad</h3>
+    <p class="hint">New squad assignments need Head of Sport approval. You cannot assign yourself.</p>
+    <button class="btn ghost full" data-req-squad>Add Squad request</button>
+    ${S.squadRequests.map(r=>`<div class="meta" style="margin-top:6px">Requested: ${esc(r)} · Pending approval</div>`).join('')}`}`;
+}
+function docCard(key,d,admin){
+  const [st,cls]=docStatus(d);
+  return `<div class="doccard">
+    <div class="doc-top"><b>${esc(DOC_LBL[key])}</b><span class="pill ${cls}">${esc(st)}</span></div>
+    ${key==='coaching'?`${fld('docs.coaching.level','Level')}${fld('docs.coaching.awardingBody','Awarding body')}${fld('docs.coaching.obtained','Date obtained','date')}`:''}
+    ${key==='driving'?fld('docs.driving.cls','Licence class'):''}
+    ${key!=='coaching'?fld('docs.'+key+'.expiry','Expiry date','date'):''}
+    <div class="stack" style="margin-top:6px">
+      <button class="btn ghost full" data-doc="${key}">${d.uploaded?'Replace certificate':'Upload certificate'}</button>
+      ${admin?`<button class="btn ${d.verified?'ok':''} full" data-verify="${key}">${d.verified?'Verified (tap to unverify)':'Mark as verified'}</button>`:''}
+    </div>
+  </div>`;
+}
+function qualsHtml(p,admin){
+  return `<p class="hint">Upload or replace certificates at any time. Head of Sport verifies documents. Expiry alerts go to you and the Head of Sport 30 days before expiry.</p>
+  ${['coaching','firstaid','safeguarding','police','driving'].map(k=>docCard(k,p.docs[k],admin)).join('')}`;
+}
+function expHtml(p){
+  return `${fld('years','Years coaching')}${fta('previous','Previous schools or clubs')}${fta('playing','Playing experience')}
+  ${fta('bio','Short bio (visible to parents)','A short introduction for parents')}
+  ${fta('philosophy','Coaching philosophy')}${fld('languages','Languages spoken')}${fld('specialisms','Specialisms, e.g. Goalkeeper Training')}`;
+}
+function availHtml(p){
+  return `<h3>Days available</h3>
+  <div>${WEEK.map(d=>`<label class="daybox"><input type="checkbox" data-pfday="${d}" ${p.days.includes(d)?'checked':''}> ${d}</label>`).join('')}</div>
+  ${fld('times','Times available')}${fta('unavailable','Unavailable dates')}
+  <label class="toggle"><input type="checkbox" data-pf="consent" ${p.consent?'checked':''}><span>Allow parents to contact me directly on WhatsApp</span></label>
+  <p class="hint">Turning this off hides the WhatsApp icon immediately. Visiting coaches always show Contact via Head of Sport.</p>
+  ${fld('officeHours','Office hours')}${fld('contactTime','Preferred contact times')}
+  ${fsel('contactMethod','Preferred contact method',['WhatsApp','Phone','Email','In person'])}`;
+}
+function previewHtml(p){
+  const valid=Object.values(p.docs).filter(d=>docStatus(d)[0]==='Valid').length;
+  const squads=p.squadIds.map(id=>SQ.find(s=>s.id===id)).filter(Boolean);
+  const showWA=p.coachType==='Teacher-Coach'&&p.consent&&!p.suspended;
+  return `<div class="card" style="margin:0;box-shadow:none;background:#faf6f0">
+    <div class="thumb-row"><div class="thumbsq lg">${esc(ini(p.fullName))}</div><div class="thumb-detail"><b>${esc(p.preferredName||p.fullName)}</b><div class="pills"><span class="pill ${p.coachType==='Teacher-Coach'?'ok':'sky'}">${esc(p.coachType)}</span></div></div></div>
+    <div class="row" style="margin-top:10px"><span>Sports</span><b>${esc(p.sports.join(', '))}</b></div>
+    <div class="row"><span>Squads</span><b>${esc(squads.map(s=>s.name).join(', '))}</b></div>
+    <div class="row"><span>Training</span><b>${esc(squads.map(s=>(dayLabel(s.days)||'By fixture')+' '+s.time+' at '+s.venue).join('; '))}</b></div>
+    <div class="row"><span>Qualifications</span><b>${valid} valid certificate${valid===1?'':'s'}</b></div>
+    <div class="row"><span>Bio</span><b>${esc(p.bio||'Not yet written')}</b></div>
+    ${showWA?`<div style="margin-top:10px">${WA_SVG}</div>`:''}
+    <p class="meta" style="margin-top:8px">Phone, email, home address, date of birth, emergency contact and compliance documents are never shown here.</p>
+  </div>`;
+}
+function adminHtml(p){
+  return `<p class="hint">Head of Sport controls. Changes apply when you save the profile and are logged below.</p>
+  <label class="toggle"><input type="checkbox" data-pf="suspended" ${p.suspended?'checked':''}><span>Suspend coach (removes from squads and hides WhatsApp icon)</span></label>
+  <h3>Profile change history</h3>
+  ${S.profLog.map(l=>`<div class="row"><span>${esc(l.when)}<br>${esc(l.who)}</span><b>${esc(l.field)}: ${esc(l.from)} → ${esc(l.to)}</b></div>`).join('')||'<div class="empty">No changes yet.</div>'}`;
+}
+function profilePage(){
+  const p=S.prof;const admin=S.role==='Head of Sport';
+  const comp=completeness(p);const alerts=expiryAlerts(p);
+  const docsOk=Object.values(p.docs).filter(d=>docStatus(d)[0]==='Valid').length;
+  return `
+  <div class="eyebrow">Coach profile</div>
+  <h1 class="ptitle">My profile</h1>
+  <div class="card">
+    <div class="prof-top">
+      <button class="prof-photo" data-zoom-photo aria-label="Enlarge photo">${S.photo?`<img src="${S.photo}" alt="">`:esc(ini(p.fullName))}</button>
+      <button class="btn ghost full" data-change-photo>Change Photo</button>
+    </div>
+    <div class="prof-name">${esc(p.fullName)}</div>
+    <div class="pills" style="justify-content:center"><span class="pill ${p.coachType==='Teacher-Coach'?'ok':'sky'}">${esc(p.coachType)}</span>${p.suspended?'<span class="pill bad">Suspended</span>':''}</div>
+    <div class="row" style="margin-top:10px"><span>Sports coached</span><b>${p.sports.length}</b></div>
+    <div class="row"><span>Squads coached</span><b>${p.squadIds.length}</b></div>
+    <div class="bar"><i style="width:${comp.pct}%"></i></div>
+    <div class="sub">Profile ${comp.pct} percent complete${comp.missing.length?'. Missing: '+esc(comp.missing.join(', ')):''}</div>
+    <div style="margin-top:10px">${alerts.map(a=>`<div class="alert gold">${esc(a)}</div>`).join('')}</div>
+    <div class="field" style="margin-top:10px;margin-bottom:0"><label>Demo: viewing as</label>
+      <select id="roleSel"><option ${S.role==='Coach'?'selected':''}>Coach</option><option ${S.role==='Head of Sport'?'selected':''}>Head of Sport</option></select></div>
+  </div>
+  ${acc('pf-personal','Personal Information','',personalHtml(p),false)}
+  ${acc('pf-type','Coach Type and School Role',p.coachType,typeHtml(p,admin),false)}
+  ${acc('pf-sports','Sports and Squads',p.sports.length+' sports',sportsHtml(p,admin),false)}
+  ${acc('pf-quals','Qualifications and Compliance',docsOk+' valid',qualsHtml(p,admin),false)}
+  ${acc('pf-exp','Experience and Bio','',expHtml(p),false)}
+  ${acc('pf-avail','Availability and Contact Preferences','',availHtml(p),false)}
+  ${acc('pf-preview','What parents and learners see','',previewHtml(p),false)}
+  ${admin?acc('pf-admin','Admin controls (Head of Sport)','',adminHtml(p),false):''}
+  <div class="savebar"><button class="btn" data-saveprofile style="width:100%">Save Profile</button></div>`;
+}
+function saveProfile(){
+  const logs=diffProfile(S.profSaved,S.prof);
+  if(!logs.length){toast('No changes to save');return}
+  const who=S.role==='Head of Sport'?'Head of Sport':'Coach Kagiso Tau';
+  logs.forEach(l=>S.profLog.unshift({when:'2026-12-04 09:10',who,...l}));
+  S.profSaved=clone(S.prof);
+  toast('Profile saved (demo)');
+  render(true);
+}
+
+/* ================= router & render ================= */
+const PAGES={home:homePage,squads:squadsPage,fixtures:fixturesPage,members:membersPage,calendar:calendarPage,performance:performancePage,notes:notesPage,trips:tripsPage,messages:messagesPage,reports:reportsPage,profile:profilePage};
+function subPage(){
+  const s=S.sub;
+  switch(s.type){
+    case 'squad':return squadPage(s.id);
+    case 'attend':return attendPage(s.squadId,s.date);
+    case 'member':return memberPage(s.id);
+    case 'fixture':return fixturePage(s.id);
+    case 'trip':return tripPage(s.id);
+  }
+  return '';
+}
+function render(keep){
+  $('main').innerHTML=S.sub?subPage():PAGES[S.page]();
+  renderNav();
+  document.body.classList.toggle('has-save',!!$('main').querySelector('.savebar'));
+  if(S.sub&&S.sub.type==='attend')paintAtt();
+  if(!keep)window.scrollTo(0,0);
+}
+function zoom(html){const lb=$('lb');lb.innerHTML=`<div class="lb-inner">${html}<div class="lb-hint">Tap to close</div></div>`;lb.hidden=false}
+
+/* ================= events ================= */
+document.addEventListener('click',e=>{
+  const t=e.target;
+  if(!$('lb').hidden&&t.closest('#lb')){$('lb').hidden=true;return}
+  let el;
+  if(el=t.closest('[data-nav]')){go(el.dataset.nav);return}
+  if(el=t.closest('[data-acc]')){const b=el.nextElementSibling;const nowOpen=b.hidden;b.hidden=!nowOpen;el.setAttribute('aria-expanded',String(nowOpen));S.open[el.dataset.acc]=nowOpen;return}
+  if(t.closest('[data-back]')){goBack();return}
+  if(el=t.closest('[data-filter]')){if(el.dataset.scope==='sq')S.sqFilter=el.dataset.filter;else S.fxFilter=el.dataset.filter;render(true);return}
+  if(el=t.closest('[data-fxtab]')){S.fxTab=el.dataset.fxtab;render(true);return}
+  if(el=t.closest('[data-open-squad]')){openSub({type:'squad',id:el.dataset.openSquad});return}
+  if(el=t.closest('[data-open-member]')){openSub({type:'member',id:el.dataset.openMember});return}
+  if(el=t.closest('[data-open-fixture]')){openSub({type:'fixture',id:el.dataset.openFixture});return}
+  if(el=t.closest('[data-open-trip]')){openSub({type:'trip',id:el.dataset.openTrip});return}
+  if(el=t.closest('[data-open-attend]')){const [sid,date]=el.dataset.openAttend.split('|');openSub({type:'attend',squadId:sid,date});return}
+  if(el=t.closest('[data-take]')){const sq=SQ.find(x=>x.id===el.dataset.take);const ns=nextSession(sq);if(!ns){toast('No session to register');return}openSub({type:'attend',squadId:sq.id,date:ns.date});return}
+  if(el=t.closest('[data-sqpanel]')){const v=el.dataset.sqpanel;S.sqPanel=S.sqPanel===v?null:v;render(true);return}
+  if(el=t.closest('[data-fxpanel]')){const v=el.dataset.fxpanel;S.fxPanel=S.fxPanel===v?null:v;render(true);return}
+  if(el=t.closest('[data-mark]')){
+    const key=S.sub.squadId+'|'+S.sub.date;const reg=getReg(key);const sid=el.dataset.sid;const v=el.dataset.mark;const cur=reg[sid]||{};
+    reg[sid]=v==='P'?{s:'P'}:{s:v,reason:(REASONS[v]||[]).includes(cur.reason)?cur.reason:'',notes:cur.notes||''};
+    paintAtt();return;
+  }
+  if(el=t.closest('[data-markall]')){const sq=SQ.find(x=>x.id===S.sub.squadId);const reg=getReg(S.sub.squadId+'|'+S.sub.date);sq.members.forEach(m=>reg[m]={s:'P'});paintAtt();return}
+  if(el=t.closest('[data-guardian]')){
+    const sid=el.dataset.guardian;const st=STUDENTS[sid];const sq=SQ.find(x=>x.id===S.sub.squadId);const r=getReg(S.sub.squadId+'|'+S.sub.date)[sid]||{};
+    const label={A:'absent',E:'excused'}[r.s]||'marked';
+    const msg=`Dear ${st.guardian}, ${st.name} was marked ${label} for ${sq.name} on ${longDate(S.sub.date)}${r.reason?' ('+r.reason+')':''}. Please contact the coach if you have any questions. Ethan English Medium Sports & Clubs.`;
+    openWA(msg,st.phone,S.sub.squadId+'|'+S.sub.date+'|'+sid);
+    paintAtt();return;
+  }
+  if(el=t.closest('[data-saveatt]')){if(el.disabled)return;S.regSaved[S.sub.squadId+'|'+S.sub.date]=true;toast('Attendance saved (demo)');render(true);return}
+  if(el=t.closest('[data-zoom]')){zoom(`<div class="lb-av">${esc(ini(el.dataset.zoom))}</div><div class="lb-name">${esc(el.dataset.zoom)}</div>`);return}
+  if(el=t.closest('[data-zoom-photo]')){zoom(`<div class="lb-av">${S.photo?`<img src="${S.photo}" alt="">`:esc(ini(S.prof.fullName))}</div><div class="lb-name">${esc(S.prof.fullName)}</div>`);return}
+  if(el=t.closest('[data-wa-coach]')){openWA('',el.dataset.waCoach);return}
+  if(el=t.closest('[data-trip-mark]')){S.manifest[el.dataset.tid+'|'+el.dataset.pid]=el.dataset.tripMark;render(true);return}
+  if(el=t.closest('[data-trip-notify]')){openWA(el.dataset.msg,null,'trip|'+el.dataset.tripNotify);render(true);return}
+  if(el=t.closest('[data-sport]')){const s=el.dataset.sport;const a=S.prof.sports;S.prof.sports=a.includes(s)?a.filter(x=>x!==s):[...a,s];render(true);return}
+  if(el=t.closest('[data-doc]')){const fi=$('docFile');fi.dataset.key=el.dataset.doc;fi.click();return}
+  if(el=t.closest('[data-verify]')){const d=S.prof.docs[el.dataset.verify];d.verified=!d.verified;render(true);return}
+  if(el=t.closest('[data-change-photo]')){$('photoFile').click();return}
+  if(t.closest('[data-req-squad]')){S.squadRequests.push('Squad request '+(S.squadRequests.length+1));toast('Request sent to Head of Sport for approval');render(true);return}
+  if(el=t.closest('[data-remove-squad]')){S.prof.squadIds=S.prof.squadIds.filter(x=>x!==el.dataset.removeSquad);render(true);return}
+  if(t.closest('[data-assign]')){const sel=$('assignSel');if(sel&&sel.value){S.prof.squadIds.push(sel.value);render(true)}return}
+  if(t.closest('[data-saveprofile]')){saveProfile();return}
+  if(el=t.closest('[data-open-attend-from]')){return}
+});
+
+document.addEventListener('input',e=>{
+  const el=e.target;
+  if(el.id==='sqQ'){S.q.sq=el.value;$('sqList').innerHTML=squadsList();return}
+  if(el.id==='fxQ'){S.q.fx=el.value;$('fxList').innerHTML=fixturesList();return}
+  if(el.id==='memberQ'){S.q.mem=el.value;$('memList').innerHTML=membersList();return}
+  if(el.id==='attQ'){S.q.att=el.value;paintAtt();return}
+  if(el.dataset.note!==undefined){const reg=getReg(S.sub.squadId+'|'+S.sub.date);reg[el.dataset.note]={...(reg[el.dataset.note]||{}),notes:el.value};return}
+  if(el.dataset.pf&&el.tagName!=='SELECT'&&el.type!=='checkbox'){setPath(S.prof,el.dataset.pf,el.value);return}
+});
+
+document.addEventListener('change',e=>{
+  const el=e.target;
+  if(el.dataset.reason!==undefined){const reg=getReg(S.sub.squadId+'|'+S.sub.date);reg[el.dataset.reason]={...(reg[el.dataset.reason]||{}),reason:el.value};return}
+  if(el.dataset.notifytype!==undefined){S.sqNotify=el.value;render(true);return}
+  if(el.dataset.fxnotifytype!==undefined){S.fxMsgType=el.value;render(true);return}
+  if(el.dataset.cancelreason!==undefined){const sq=SQ.find(x=>x.id===el.dataset.sq);const ns=nextSession(sq);const ta=document.querySelector('[data-cancelmsg]');if(ta)ta.value=ns?cancelMsg(sq,ns,el.value):'';return}
+  if(el.dataset.pfday!==undefined){const d=el.dataset.pfday;const a=S.prof.days;S.prof.days=el.checked?[...a.filter(x=>x!==d),d]:a.filter(x=>x!==d);render(true);return}
+  if(el.dataset.pf){setPath(S.prof,el.dataset.pf,el.type==='checkbox'?el.checked:el.value);if(el.tagName==='SELECT'||el.type==='checkbox')render(true);return}
+  if(el.id==='roleSel'){S.role=el.value;render(true);return}
+  if(el.id==='photoFile'){if(el.files&&el.files[0]){S.photo=URL.createObjectURL(el.files[0]);render(true)}el.value='';return}
+  if(el.id==='docFile'){const d=S.prof.docs[el.dataset.key];if(el.files&&el.files[0]){d.uploaded=true;d.verified=false;toast('Certificate uploaded. Awaiting Head of Sport verification');render(true)}el.value='';return}
+});
+
+document.addEventListener('submit',e=>{
+  const f=e.target;const kind=f.dataset.form;if(!kind)return;
+  e.preventDefault();
+  const fd=new FormData(f);
+  if(kind==='sqadd'){const sq=SQ.find(x=>x.id===f.dataset.sq);const sid=fd.get('sid');if(sid&&!sq.members.includes(sid))sq.members.push(sid);S.sqPanel=null;toast('Learner added (demo)');render(true);return}
+  if(kind==='sqremove'){
+    const sq=SQ.find(x=>x.id===f.dataset.sq);const sid=fd.get('sid');
+    if(!confirm('Remove '+STUDENTS[sid].name+' from '+sq.name+'?'))return;
+    sq.members=sq.members.filter(x=>x!==sid);if(sq.captain===sid)sq.captain=null;if(sq.vice===sid)sq.vice=null;
+    S.sqPanel=null;toast('Learner removed (demo)');render(true);return;
+  }
+  if(kind==='sqcancel'){
+    const sq=SQ.find(x=>x.id===f.dataset.sq);const ns=nextSession(sq);
+    if(!ns){toast('No upcoming session');return}
+    S.cancel[ns.key]={cancelled:true,reason:fd.get('reason')};
+    openWA(fd.get('msg'),null,'sqc|'+sq.id);
+    S.sqPanel=null;render(true);return;
+  }
+  if(kind==='sqnotify'){const sq=SQ.find(x=>x.id===f.dataset.sq);openWA(fd.get('msg'),null,'sqn|'+sq.id);render(true);return}
+  if(kind==='fxedit'){
+    const fx=FIXTURES.find(x=>x.id===f.dataset.id);
+    ['title','venue','arrival','kit','time'].forEach(k=>{fx[k]=fd.get(k)||fx[k]});
+    fx.date=fd.get('date')||fx.date;S.fxPanel=null;toast('Fixture updated (demo)');render(true);return;
+  }
+  if(kind==='fxpost'){
+    const fx=FIXTURES.find(x=>x.id===f.dataset.id);
+    fx.status='Postponed';fx.date=fd.get('date')||fx.date;fx.time=fd.get('time')||fx.time;fx.note='Postponed: '+fd.get('reason');
+    S.fxPanel=null;toast('Fixture postponed (demo)');render(true);return;
+  }
+  if(kind==='fxcancel'){
+    const fx=FIXTURES.find(x=>x.id===f.dataset.id);
+    fx.status='Cancelled';fx.note='Cancelled: '+fd.get('reason');
+    S.fxPanel=null;toast('Fixture cancelled (demo)');render(true);return;
+  }
+  if(kind==='fxresult'){
+    const fx=FIXTURES.find(x=>x.id===f.dataset.id);
+    const outcome=fd.get('outcome');const placing=(fd.get('placing')||'').trim();
+    const pill=placing||`${outcome} ${fd.get('us')} to ${fd.get('them')}`;
+    const tone=placing||outcome==='Won'?'ok':outcome==='Drew'?'wn':'bad';
+    fx.result={pill,tone,scorers:fd.get('scorers')||'—',pom:fd.get('pom')||'—',notes:fd.get('notes')||'—'};
+    fx.status='Completed';S.fxPanel=null;toast('Result saved (demo)');render(true);return;
+  }
+  if(kind==='fxnotify'){const fx=FIXTURES.find(x=>x.id===f.dataset.id);openWA(fd.get('msg'),null,'fxn|'+fx.id);render(true);return}
+  if(kind==='note'){
+    S.notes.unshift({id:'n'+Date.now(),date:TODAY,squad:fd.get('squad'),student:f.dataset.student,type:fd.get('type'),text:fd.get('text')});
+    S.open['m-notes']=true;toast('Coach note saved (demo)');render(true);return;
+  }
+  if(kind==='msg'){toast('Message sent (demo)');f.reset();return}
+});
+
+document.addEventListener('keydown',e=>{
+  if(e.key==='Enter'&&e.target.getAttribute&&e.target.getAttribute('role')==='button')e.target.click();
+});
+window.addEventListener('beforeunload',e=>{if(dirty()){e.preventDefault();e.returnValue=''}});
+
+render();
+</script>
+
+<button type="button" class="launcher-back-btn" data-launcher-back onclick="if(history.length>1){history.back();}else{location.href='../index.html';}">Back</button>
+</body></html>

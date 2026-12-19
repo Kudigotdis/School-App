@@ -1,0 +1,1101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<title>Ethan English Medium — Houses</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --brown:#4b2e21;
+  --brown-d:#2d1a12;
+  --brown-l:#7a5340;
+  --tan:#dcbc8f;
+  --cream:#fbf6ee;
+  --ink:#2a1b13;
+  --muted:#8b7163;
+  --line:#eadfd2;
+  --danger:#b23b2e;
+  --ok:#2f6b3a;
+}
+[hidden]{display:none!important}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--brown);color:#fff;min-height:100vh;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
+input,select,textarea{font:inherit;color:var(--ink)}
+img{display:block;max-width:100%}
+
+/* ---------- Sticky Header ---------- */
+.hdr{position:sticky;top:0;z-index:30;height:62px;background:#fff;color:var(--brown-d);display:flex;align-items:center;gap:8px;padding:0 14px;box-shadow:0 1px 6px rgba(0,0,0,.2)}
+.hdr-l{display:flex;align-items:center;gap:4px;flex-shrink:0}
+.back{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--brown-d)}
+.back:active{background:#f1ece7}
+.back svg{width:24px;height:24px}
+.badge{width:44px;height:44px;border-radius:50%;overflow:hidden;display:flex;align-items:center;justify-content:center;background:var(--brown);color:var(--tan);font-weight:700;font-size:20px;flex-shrink:0}
+.badge img{width:100%;height:100%;object-fit:contain}
+.badge.big{width:88px;height:88px;font-size:32px;border:3px solid var(--tan)}
+.hdr-name{margin-left:auto;font-weight:700;font-size:15px;color:var(--brown-d);text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+
+/* ---------- Layout & Bottom Nav ---------- */
+.main{max-width:520px;margin:0 auto;padding:16px 12px 96px}
+.pagetitle{font-family:Georgia,"Times New Roman",serif;font-size:24px;font-weight:700;color:#fff;margin:4px 2px 12px}
+.bottom{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--brown-d);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom,0px);box-shadow:0 -2px 12px rgba(0,0,0,.25)}
+#nav{display:flex;width:100%;max-width:520px}
+.nav-btn{flex:1;height:58px;display:flex;align-items:center;justify-content:center;color:#fff;opacity:.5;position:relative}
+.nav-btn.on{opacity:1}
+.nav-btn.on::after{content:'';position:absolute;bottom:0;left:28%;right:28%;height:3px;border-radius:3px 3px 0 0;background:#fff}
+.nav-btn svg{width:25px;height:25px}
+
+/* ---------- Cards, Forms, Lists ---------- */
+.sec{background:var(--cream);color:var(--ink);border-radius:16px;padding:16px;margin-bottom:12px}
+.sec h2{font-size:16px;color:var(--brown-d);margin-bottom:4px;font-family:Georgia,"Times New Roman",serif}
+.hint{font-size:13px;color:var(--muted);line-height:1.5;margin-bottom:12px}
+.sub{font-size:12px;color:var(--muted)}
+.btn{display:inline-block;padding:11px 16px;border-radius:10px;background:var(--brown);color:#fff;font-weight:600;font-size:14px;text-align:center}
+.btn.small{padding:7px 12px;font-size:12px;border-radius:8px}
+.btn.ghost{background:#fff;color:var(--brown);box-shadow:inset 0 0 0 1.5px var(--brown)}
+.btn.danger{background:var(--danger)}
+.btn.tan{background:var(--tan);color:var(--brown-d)}
+.btn.full{display:block;width:100%;margin-top:8px}
+.btn-row{display:flex;gap:8px;flex-wrap:wrap}
+.field{margin-bottom:11px}
+.field>label{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:700;margin-bottom:4px}
+.field input,.field select,.field textarea{width:100%;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:#fff;outline:none;font-size:14px}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--brown)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.list-row{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
+.list-row:last-child{border-bottom:none}
+.list-row b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row2{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px;gap:8px}
+.row2:last-child{border-bottom:none}
+.row2 span{color:var(--muted)}
+.grow{flex:1;min-width:0}
+.tag{display:inline-block;font-size:11px;font-weight:600;background:#efe4d6;color:var(--brown);padding:2px 8px;border-radius:20px;margin-top:4px;margin-right:4px}
+.tag.light{background:rgba(255,255,255,.16);color:#fff}
+.tag.ok{background:#dfeee2;color:var(--ok)}
+.tag.warn{background:#fbe3df;color:var(--danger)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
+.stat{background:#fff;border-radius:10px;padding:10px 6px;text-align:center}
+.stat b{display:block;font-size:19px;color:var(--brown-d)}
+.stat span{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+pre{background:#1f130d;color:#f1e6da;padding:12px;border-radius:10px;font-size:11px;max-height:240px;overflow:auto;white-space:pre-wrap;word-break:break-word;margin:8px 0 12px}
+
+/* ---------- Segmented Control, Pills, Search ---------- */
+.seg{display:flex;background:rgba(255,255,255,.12);border-radius:12px;padding:4px;margin-bottom:12px}
+.seg button{flex:1;padding:9px 6px;border-radius:9px;font-size:13px;font-weight:600;color:#fff;opacity:.75}
+.seg button.on{background:#fff;color:var(--brown-d);opacity:1}
+.pills{display:flex;gap:6px;overflow-x:auto;padding-bottom:10px;scrollbar-width:none}
+.pills::-webkit-scrollbar{display:none}
+.pill{padding:7px 13px;border-radius:20px;font-size:12px;font-weight:600;white-space:nowrap;background:rgba(255,255,255,.14);color:#fff}
+.pill.on{background:var(--tan);color:var(--brown-d)}
+.search input{width:100%;padding:11px 14px;border-radius:12px;border:none;background:#fff;outline:none;font-size:14px;margin-bottom:12px}
+
+/* ---------- House Standings & Logo Thumbnail Grid ---------- */
+.stand-row{margin-bottom:11px}
+.stand-row:last-child{margin-bottom:0}
+.stand-top{display:flex;align-items:center;gap:8px;margin-bottom:5px;font-size:14px}
+.rank-dot{width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#fff;flex-shrink:0}
+.bar-bg{height:8px;border-radius:99px;background:#eadfd2;overflow:hidden}
+.bar-fill{height:100%;border-radius:99px;transition:width .35s ease}
+
+.hgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:12px}
+.htile{background:var(--cream);color:var(--ink);border-radius:16px;padding:14px 12px;text-align:center;display:flex;flex-direction:column;align-items:center;position:relative;overflow:hidden;box-shadow:0 3px 10px rgba(0,0,0,.18)}
+.htile::before{content:'';position:absolute;top:0;left:0;right:0;height:5px;background:var(--hc,var(--brown))}
+.htile-logo{width:68px;height:68px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#fff;border:3px solid var(--hc,var(--tan));overflow:hidden;margin:4px 0 8px;font-family:Georgia,serif;font-size:24px;font-weight:700;color:var(--hc,var(--brown-d))}
+.htile-logo img{width:100%;height:100%;object-fit:cover}
+.htile-name{font-family:Georgia,serif;font-size:17px;font-weight:700;color:var(--brown-d)}
+.htile-motto{font-size:11px;color:var(--muted);margin:2px 0 8px;line-height:1.3}
+.htile-pts{font-size:12px;font-weight:700;padding:3px 10px;border-radius:20px;color:#fff;background:var(--hc,var(--brown))}
+
+/* ---------- Person, Fixture & Achievement Cards ---------- */
+.person{display:flex;align-items:center;gap:12px;background:var(--cream);color:var(--ink);border-radius:14px;padding:12px;margin-bottom:10px}
+.person .nm{font-weight:600;font-size:15px}
+.av{width:48px;height:48px;border-radius:50%;overflow:hidden;background:var(--brown);color:var(--tan);display:flex;align-items:center;justify-content:center;font-weight:700;font-family:Georgia,serif;font-size:16px;flex-shrink:0}
+.av img{width:100%;height:100%;object-fit:cover}
+.hero{text-align:center;padding:4px 0 14px}
+.hero .hn{font-family:Georgia,serif;font-size:24px;font-weight:700;margin:8px 0 4px}
+.hero .hm{font-size:13px;opacity:.85;margin-bottom:8px}
+
+.fix-card{background:var(--cream);color:var(--ink);border-radius:14px;padding:14px;margin-bottom:10px}
+.fix-head{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:6px}
+.fix-title{font-family:Georgia,serif;font-size:16px;font-weight:700;color:var(--brown-d)}
+.fix-date{font-size:11px;font-weight:700;background:var(--brown);color:#fff;padding:3px 8px;border-radius:8px;white-space:nowrap}
+.podium{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
+.pod-item{background:#fff;border-radius:8px;padding:6px 8px;font-size:12px;display:flex;align-items:center;gap:6px}
+.pod-sw{width:10px;height:10px;border-radius:50%;flex-shrink:0}
+
+.ach{display:flex;gap:12px;background:var(--cream);color:var(--ink);border-radius:14px;padding:14px;margin-bottom:10px}
+.ach .ic{width:46px;height:46px;border-radius:12px;background:var(--brown);display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0}
+
+.empty{text-align:center;color:rgba(255,255,255,.85);padding:44px 20px;font-size:14px;line-height:1.5}
+.empty .em{font-size:40px;margin-bottom:8px}
+
+/* ---------- Toast ---------- */
+.toast{position:fixed;top:74px;left:50%;transform:translate(-50%,-6px);background:var(--brown-d);color:#fff;padding:10px 16px;border-radius:10px;font-size:14px;z-index:200;opacity:0;transition:opacity .25s,transform .25s;pointer-events:none;max-width:90%;text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.toast.error{background:#7b241c}
+.toast.success{background:#2f6b3a}
+
+.launcher-back-btn{display:block;width:min(520px,calc(100% - 28px));margin:14px auto calc(14px + env(safe-area-inset-bottom));padding:12px 14px;border:1px solid #d8cabb;border-radius:12px;background:#fff;color:#4b2e21;font-size:14px;font-weight:800;text-align:center;cursor:pointer;position:relative;z-index:5}
+.launcher-back-btn:active{opacity:.85}
+</style>
+</head>
+<body>
+
+<header class="hdr">
+  <div class="hdr-l">
+    <button class="back" id="backBtn" data-a="back" aria-label="Back" hidden></button>
+    <div class="badge" id="badge">H</div>
+  </div>
+  <div class="hdr-name" id="hdrTitle">Inter-House Portal</div>
+</header>
+
+<main class="main" id="main"></main>
+
+
+<button type="button" class="launcher-back-btn" data-launcher-back onclick="if(history.length>1){history.back();}else{location.href='../index.html';}">Back</button>
+<nav class="bottom"><div id="nav"></div></nav>
+
+<div class="toast" id="toast"></div>
+
+<input type="file" id="folderInput" webkitdirectory multiple hidden>
+<input type="file" id="houseLogoInput" accept="image/*" hidden>
+
+<script>
+'use strict';
+
+/* ============================================================
+   ICONS & SEED DATA
+   ============================================================ */
+const svg = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+const ICON = {
+  shield:  svg('<path d="M12 3l7 3v6c0 4.5-3 7.8-7 9-4-1.2-7-4.5-7-9V6l7-3z"/>'),
+  cal:     svg('<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>'),
+  users:   svg('<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.5a5.5 5.5 0 0 1 5.5 5.5"/>'),
+  trophy:  svg('<path d="M6 4h12v5a6 6 0 0 1-12 0V4z"/><path d="M6 6H4a2 2 0 0 0 0 4h2M18 6h2a2 2 0 0 1 0 4h-2M12 15v4M8 21h8"/>'),
+  sliders: svg('<path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/>'),
+  back:    svg('<path d="M15 18l-6-6 6-6"/>')
+};
+
+const SEED = {
+  houses: [
+    { id: 'kudu', name: 'Kudu', color: '#b23b2e', motto: 'Swift & Resilient', kit: 'Crimson PE shirt, white shorts, crimson socks', chant: 'Kudu run, never yield, masters of the track and field!', logo: 'kudu.png' },
+    { id: 'eagle', name: 'Eagle', color: '#1f5a8a', motto: 'Soar Above All', kit: 'Royal blue PE shirt, navy shorts, blue socks', chant: 'Eyes on high, wings spread wide, Eagle spirit is our pride!', logo: 'eagle.png' },
+    { id: 'lion', name: 'Lion', color: '#c4841d', motto: 'Courage & Honour', kit: 'Gold PE shirt, black shorts, gold trim socks', chant: 'Hear the roar, stand tall, Lion House conquers all!', logo: 'lion.png' },
+    { id: 'baobab', name: 'Baobab', color: '#2f6b3a', motto: 'Deep Roots, Strong Future', kit: 'Emerald green PE shirt, white shorts, green socks', chant: 'Rooted deep, standing strong, Baobab leads all term long!', logo: 'baobab.png' }
+  ],
+  house_staff: [
+    { id: 'st1', name: 'Mr. T. Moyo', house_id: 'kudu', role: 'Head of House', subject: 'Physical Education' },
+    { id: 'st2', name: 'Ms. R. Dube', house_id: 'kudu', role: 'Assistant House Patron', subject: 'Mathematics' },
+    { id: 'st3', name: 'Mrs. N. Khumalo', house_id: 'eagle', role: 'Head of House', subject: 'English Literature' },
+    { id: 'st4', name: 'Mr. P. Sithole', house_id: 'eagle', role: 'Assistant House Patron', subject: 'Integrated Science' },
+    { id: 'st5', name: 'Mr. B. Ndlovu', house_id: 'lion', role: 'Head of House', subject: 'History & Heritage' },
+    { id: 'st6', name: 'Ms. C. Phiri', house_id: 'lion', role: 'Assistant House Patron', subject: 'Art & Design' },
+    { id: 'st7', name: 'Mrs. L. Ncube', house_id: 'baobab', role: 'Head of House', subject: 'Biology' },
+    { id: 'st8', name: 'Mr. K. Chitate', house_id: 'baobab', role: 'Assistant House Patron', subject: 'ICT & Coding' }
+  ],
+  house_students: [
+    { id: 's1', name: 'Tinashe Moyo', house_id: 'kudu', class_name: 'Form 4', role: 'House Captain (Boys)' },
+    { id: 's2', name: 'Rudo Banda', house_id: 'kudu', class_name: 'Form 4', role: 'House Captain (Girls)' },
+    { id: 's3', name: 'Kudzai Chikwanda', house_id: 'kudu', class_name: 'Standard 7', role: 'Junior Prefect' },
+    { id: 's4', name: 'Anesu Sibanda', house_id: 'kudu', class_name: 'Standard 5', role: 'Member' },
+    { id: 's5', name: 'Tariro Gumbo', house_id: 'eagle', class_name: 'Form 4', role: 'House Captain (Girls)' },
+    { id: 's6', name: 'Panashe Mutasa', house_id: 'eagle', class_name: 'Form 4', role: 'House Captain (Boys)' },
+    { id: 's7', name: 'Munashe Zvobgo', house_id: 'eagle', class_name: 'Standard 6', role: 'Member' },
+    { id: 's8', name: 'Chiedza Nyoni', house_id: 'lion', class_name: 'Form 4', role: 'House Captain (Girls)' },
+    { id: 's9', name: 'Takudzwa Mpofu', house_id: 'lion', class_name: 'Form 4', role: 'House Captain (Boys)' },
+    { id: 's10', name: 'Nyasha Mapfumo', house_id: 'lion', class_name: 'Standard 4', role: 'Member' },
+    { id: 's11', name: 'Rutendo Hove', house_id: 'baobab', class_name: 'Form 4', role: 'House Captain (Girls)' },
+    { id: 's12', name: 'Farai Gono', house_id: 'baobab', class_name: 'Form 4', role: 'House Captain (Boys)' },
+    { id: 's13', name: 'Tanaka Shumba', house_id: 'baobab', class_name: 'Standard 7', role: 'Junior Captain' }
+  ],
+  house_fixtures: [
+    {
+      id: 'fx1', title: 'Inter-House Cross Country', category: 'Athletics', date: '2026-11-20', time: '08:00',
+      venue: 'School Perimeter Track', format: 'All 4 Houses', coordinator: 'Mr. T. Moyo', status: 'completed',
+      results: [
+        { house_id: 'kudu', place: '1st', points: 50 },
+        { house_id: 'baobab', place: '2nd', points: 35 },
+        { house_id: 'eagle', place: '3rd', points: 25 },
+        { house_id: 'lion', place: '4th', points: 15 }
+      ]
+    },
+    {
+      id: 'fx2', title: 'Senior Inter-House Quiz Bowl', category: 'Academics & Quiz', date: '2026-11-28', time: '14:00',
+      venue: 'Main Assembly Hall', format: 'All 4 Houses', coordinator: 'Mrs. N. Khumalo', status: 'completed',
+      results: [
+        { house_id: 'eagle', place: '1st', points: 50 },
+        { house_id: 'lion', place: '2nd', points: 35 },
+        { house_id: 'baobab', place: '3rd', points: 25 },
+        { house_id: 'kudu', place: '4th', points: 15 }
+      ]
+    },
+    {
+      id: 'fx3', title: 'Inter-House Swimming Gala', category: 'Swimming', date: '2026-12-11', time: '08:30',
+      venue: 'Ethan Aquatic Pool', format: 'All 4 Houses', coordinator: 'Mrs. L. Ncube', status: 'upcoming', results: []
+    },
+    {
+      id: 'fx4', title: 'Junior & Senior Netball / Football Finals', category: 'Ball Sports', date: '2026-12-16', time: '13:30',
+      venue: 'Main Sports Fields', format: 'Round-Robin Knockouts', coordinator: 'Mr. B. Ndlovu', status: 'planned', results: []
+    }
+  ],
+  house_points: [
+    { id: 'pt1', house_id: 'kudu', reason: 'Cross Country — 1st Place', category: 'Athletics', points: 50, date: '2026-11-20' },
+    { id: 'pt2', house_id: 'baobab', reason: 'Cross Country — 2nd Place', category: 'Athletics', points: 35, date: '2026-11-20' },
+    { id: 'pt3', house_id: 'eagle', reason: 'Cross Country — 3rd Place', category: 'Athletics', points: 25, date: '2026-11-20' },
+    { id: 'pt4', house_id: 'lion', reason: 'Cross Country — 4th Place', category: 'Athletics', points: 15, date: '2026-11-20' },
+    { id: 'pt5', house_id: 'eagle', reason: 'Senior Quiz Bowl — 1st Place', category: 'Academics & Quiz', points: 50, date: '2026-11-28' },
+    { id: 'pt6', house_id: 'lion', reason: 'Senior Quiz Bowl — 2nd Place', category: 'Academics & Quiz', points: 35, date: '2026-11-28' },
+    { id: 'pt7', house_id: 'baobab', reason: 'Uniform & Punctuality Inspection', category: 'Spirit & Conduct', points: 20, date: '2026-12-01' },
+    { id: 'pt8', house_id: 'kudu', reason: 'Assembly Singing & Spirit Award', category: 'Spirit & Conduct', points: 15, date: '2026-12-02' }
+  ],
+  house_achievements: [
+    { id: 'ac1', house_id: 'kudu', title: 'Victor Ludorum Athletics Shield', term: 'Term 3 · 2026', category: 'Athletics', icon: '🏃', note: 'Won 14 out of 22 track events.' },
+    { id: 'ac2', house_id: 'eagle', title: 'Academic Excellence Cup', term: 'Term 3 · 2026', category: 'Academics', icon: '📚', note: 'Highest combined term average & quiz champions.' },
+    { id: 'ac3', house_id: 'baobab', title: 'Clean Campus & Eco Trophy', term: 'Term 2 · 2026', category: 'Spirit & Duty', icon: '🌿', note: 'Zero demerits during house duty weeks.' },
+    { id: 'ac4', house_id: 'lion', title: 'Inter-House Choir & Drama Shield', term: 'Term 2 · 2026', category: 'Culture & Arts', icon: '🎭', note: 'Best original choral arrangement.' }
+  ],
+  house_duties: [
+    { week: 'Week 12 (Current)', dates: '30 Nov – 4 Dec 2026', house_id: 'baobab', duty: 'Morning Assembly Ushering, Bell Duty & Grounds Inspection' },
+    { week: 'Week 13 (Next)', dates: '7 Dec – 11 Dec 2026', house_id: 'kudu', duty: 'Swimming Gala Poolside Setup & Visitor Hospitality' }
+  ]
+};
+
+const S = {
+  files: {},
+  blobs: {},
+  urls: {},
+  localFixtures: [],
+  localPoints: [],
+  stack: [{ v: 'houses' }],
+  detailTab: 'leadership',
+  detailClass: 'All',
+  fixSeg: 'upcoming',
+  fixCat: 'All',
+  regSeg: 'students',
+  regHouse: 'All',
+  regClass: 'All',
+  regQ: '',
+  awardHouse: 'All',
+  logoTargetHouse: null
+};
+
+/* ============================================================
+   HELPERS
+   ============================================================ */
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm = s => String(s ?? '').toLowerCase().replace(/\.[^.]+$/, '').replace(/[^a-z0-9]+/g, ' ').trim();
+const initials = n => String(n || '?').replace(/^(mr|mrs|ms|dr|prof)\.?\s+/i, '').split(/\s+/).map(w => w[0] || '').join('').slice(0, 2).toUpperCase();
+const todayISO = () => new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+
+function fmtDate(s) {
+  if (!s) return '';
+  const d = new Date(String(s).length <= 10 ? s + 'T12:00:00' : s);
+  return isNaN(d) ? String(s) : d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+}
+
+function toast(msg, type = 'info') {
+  const t = $('toast');
+  t.textContent = msg;
+  t.className = 'toast show ' + (type === 'info' ? '' : type);
+  clearTimeout(toast._t);
+  toast._t = setTimeout(() => t.classList.remove('show'), 2600);
+}
+
+function classRank(n) {
+  const x = String(n).toLowerCase();
+  if (/reception/.test(x)) return 0;
+  const m = x.match(/(?:standard|std|grade|form)\s*(\d+)\s*([a-z]?)/);
+  if (m) return 10 + parseInt(m[1], 10) * 100 + (m[2] ? m[2].charCodeAt(0) - 96 : 0);
+  return 9999;
+}
+
+/* ============================================================
+   INDEXEDDB STORAGE
+   ============================================================ */
+let dbPromise = null;
+function openDB() {
+  if (!dbPromise) dbPromise = new Promise((res, rej) => {
+    const r = indexedDB.open('ethan_houses_v1', 1);
+    r.onupgradeneeded = () => r.result.createObjectStore('kv');
+    r.onsuccess = () => res(r.result);
+    r.onerror = () => rej(r.error);
+  });
+  return dbPromise;
+}
+function tx(mode, fn) {
+  return openDB().then(db => new Promise((res, rej) => {
+    const t = db.transaction('kv', mode);
+    const req = fn(t.objectStore('kv'));
+    t.oncomplete = () => res(req ? req.result : undefined);
+    t.onerror = () => rej(t.error);
+  }));
+}
+function listPrefix(prefix) {
+  return openDB().then(db => new Promise((res, rej) => {
+    const out = [];
+    const t = db.transaction('kv', 'readonly');
+    const rq = t.objectStore('kv').openCursor(IDBKeyRange.bound(prefix, prefix + '\uffff'));
+    rq.onsuccess = () => {
+      const c = rq.result;
+      if (c) { out.push({ key: c.key, value: c.value }); c.continue(); } else res(out);
+    };
+    rq.onerror = () => rej(rq.error);
+  }));
+}
+
+async function loadAll() {
+  for (const { key, value } of await listPrefix('file:')) S.files[key.slice(5)] = value;
+  for (const { value } of await listPrefix('blob:')) addBlob(value);
+  for (const { value } of await listPrefix('fix:')) S.localFixtures.push(value);
+  for (const { value } of await listPrefix('pts:')) S.localPoints.push(value);
+}
+
+function addBlob(rec) {
+  if (S.urls[rec.id]) URL.revokeObjectURL(S.urls[rec.id]);
+  S.blobs[rec.id] = rec;
+  S.urls[rec.id] = URL.createObjectURL(rec.blob);
+}
+
+async function storeImage(file, customName) {
+  const name = customName || file.name;
+  const ex = Object.values(S.blobs).find(b => norm(b.name) === norm(name));
+  if (ex) {
+    ex.blob = file;
+    ex.name = name;
+    await tx('readwrite', s => s.put(ex, 'blob:' + ex.id));
+    addBlob(ex);
+    return ex;
+  }
+  const id = 'img_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+  const rec = { id, name, type: file.type, blob: file };
+  await tx('readwrite', s => s.put(rec, 'blob:' + id));
+  addBlob(rec);
+  return rec;
+}
+
+function findImage(ref, fallbackName) {
+  const candidates = [ref, fallbackName].filter(Boolean);
+  const list = Object.values(S.blobs);
+  for (const c of candidates) {
+    if (/^(https?:|data:|blob:)/i.test(c)) return c;
+    const nc = norm(c);
+    const hit = list.find(b => norm(b.name) === nc) || list.find(b => nc.length >= 4 && norm(b.name).includes(nc));
+    if (hit) return S.urls[hit.id];
+  }
+  return null;
+}
+
+/* ============================================================
+   DATA ACCESSORS (JSON Folder + Seed Fallback + Local Additions)
+   ============================================================ */
+function dataset(key) {
+  const loaded = S.files[key];
+  if (Array.isArray(loaded) && loaded.length) return loaded;
+  if (loaded && typeof loaded === 'object') {
+    for (const v of Object.values(loaded)) if (Array.isArray(v) && v.length) return v;
+  }
+  return SEED[key] || [];
+}
+
+function getPoints() {
+  return [...dataset('house_points'), ...S.localPoints];
+}
+
+function getHouses() {
+  const pts = getPoints();
+  const list = dataset('houses').map(h => {
+    const id = String(h.id || norm(h.name));
+    const total = pts
+      .filter(p => norm(p.house_id || p.house) === norm(id) || norm(p.house_id || p.house) === norm(h.name))
+      .reduce((sum, p) => sum + (Number(p.points) || 0), 0);
+    return {
+      id,
+      name: h.name || 'House',
+      color: h.color || '#4b2e21',
+      motto: h.motto || '',
+      kit: h.kit || h.kit_info || '',
+      chant: h.chant || '',
+      logo: h.logo || h.image || '',
+      points: total
+    };
+  });
+  return list.sort((a, b) => b.points - a.points || a.name.localeCompare(b.name));
+}
+
+function houseById(id) {
+  const n = norm(id);
+  return getHouses().find(h => norm(h.id) === n || norm(h.name) === n) || { id, name: String(id || 'House'), color: '#4b2e21', points: 0 };
+}
+
+function getHouseStaff() {
+  // Supports dedicated house_staff.json OR teachers.json with a "house" / "house_id" field
+  const raw = S.files.house_staff ? dataset('house_staff') : (S.files.teachers ? dataset('teachers').filter(t => t.house || t.house_id) : SEED.house_staff);
+  return raw.map((s, i) => ({
+    id: String(s.id ?? i),
+    name: s.name || 'Staff Member',
+    house_id: s.house_id || s.house || '',
+    role: s.house_role || s.role || 'House Staff',
+    subject: s.subject || s.department || '',
+    photo: s.photo || ''
+  }));
+}
+
+function getHouseStudents() {
+  // Supports dedicated house_students.json OR students.json with a "house" / "house_id" field
+  const raw = S.files.house_students ? dataset('house_students') : (S.files.students ? dataset('students').filter(s => s.house || s.house_id) : SEED.house_students);
+  return raw.map((s, i) => ({
+    id: String(s.id ?? i),
+    name: s.name || 'Learner',
+    house_id: s.house_id || s.house || '',
+    class_name: s.class_name || s.class || s.grade || 'Unassigned',
+    role: s.house_role || s.role || 'Member',
+    photo: s.photo || ''
+  }));
+}
+
+function getFixtures() {
+  return [...dataset('house_fixtures'), ...S.localFixtures].sort((a, b) => String(a.date || '').localeCompare(String(b.date || '')));
+}
+
+function getAchievements() {
+  return dataset('house_achievements');
+}
+
+function getDuties() {
+  return dataset('house_duties');
+}
+
+/* ============================================================
+   NAVIGATION & RENDERING
+   ============================================================ */
+const TABS = [
+  ['houses', 'Houses & Standings', 'shield'],
+  ['fixtures', 'Fixtures & Planner', 'cal'],
+  ['register', 'House Register', 'users'],
+  ['awards', 'Achievements', 'trophy'],
+  ['manage', 'Manage & Data', 'sliders']
+];
+
+function renderNav() {
+  const root = S.stack[0].v;
+  $('nav').innerHTML = TABS.map(([id, label, ic]) =>
+    `<button class="nav-btn ${root === id ? 'on' : ''}" data-a="tab" data-v="${id}" aria-label="${label}" title="${label}">${ICON[ic]}</button>`
+  ).join('');
+}
+
+function goTab(v) {
+  S.stack = [{ v }];
+  render();
+  window.scrollTo(0, 0);
+}
+
+function openHouse(id) {
+  S.detailTab = 'leadership';
+  S.detailClass = 'All';
+  S.stack.push({ v: 'house_detail', id });
+  render();
+  window.scrollTo(0, 0);
+}
+
+function goBack() {
+  if (S.stack.length > 1) {
+    S.stack.pop();
+    render();
+    window.scrollTo(0, 0);
+  }
+}
+
+function render() {
+  const top = S.stack[S.stack.length - 1];
+  const root = S.stack[0].v;
+  $('backBtn').hidden = S.stack.length < 2;
+  $('backBtn').innerHTML = ICON.back;
+  renderNav();
+
+  if (top.v === 'house_detail') {
+    const h = houseById(top.id);
+    $('hdrTitle').textContent = `${h.name} House`;
+    $('main').innerHTML = viewHouseDetail(h);
+    return;
+  }
+
+  $('hdrTitle').textContent = 'Ethan English Medium · Houses';
+  const views = {
+    houses: viewHouses,
+    fixtures: viewFixtures,
+    register: viewRegister,
+    awards: viewAwards,
+    manage: viewManage
+  };
+  $('main').innerHTML = (views[root] || viewHouses)();
+}
+
+/* ============================================================
+   VIEW 1: HOUSES MAIN PAGE (Thumbnails + Standings + Duty)
+   ============================================================ */
+function viewHouses() {
+  const houses = getHouses();
+  const maxPts = Math.max(1, ...houses.map(h => h.points));
+  const duties = getDuties();
+  const nextFix = getFixtures().filter(f => f.status !== 'completed').slice(0, 2);
+
+  return `
+    <h1 class="pagetitle">School Houses</h1>
+
+    <div class="sec">
+      <h2>Live House Standings</h2>
+      <p class="hint">Combined points from sports, academics, culture, and conduct.</p>
+      ${houses.map((h, idx) => {
+        const pct = Math.round((h.points / maxPts) * 100);
+        return `<div class="stand-row">
+          <div class="stand-top">
+            <span class="rank-dot" style="background:${esc(h.color)}">${idx + 1}</span>
+            <b class="grow">${esc(h.name)}</b>
+            <b>${h.points} pts</b>
+          </div>
+          <div class="bar-bg"><div class="bar-fill" style="width:${pct}%;background:${esc(h.color)}"></div></div>
+        </div>`;
+      }).join('')}
+    </div>
+
+    <div class="hgrid">
+      ${houses.map((h, idx) => {
+        const logoUrl = findImage(h.logo, h.name);
+        return `<button class="htile" style="--hc:${esc(h.color)}" data-a="house" data-v="${esc(h.id)}">
+          <div class="htile-logo">${logoUrl ? `<img src="${esc(logoUrl)}" alt="${esc(h.name)} logo">` : esc(initials(h.name))}</div>
+          <div class="htile-name">${esc(h.name)}</div>
+          <div class="htile-motto">${esc(h.motto || 'Tap to view house')}</div>
+          <span class="htile-pts">#${idx + 1} · ${h.points} pts</span>
+        </button>`;
+      }).join('')}
+    </div>
+
+    ${duties.length ? `<div class="sec">
+      <h2>Weekly House Duty Roster</h2>
+      ${duties.map(d => {
+        const h = houseById(d.house_id);
+        return `<div class="list-row">
+          <span class="rank-dot" style="background:${esc(h.color)}">${esc(h.name[0])}</span>
+          <div class="grow">
+            <b>${esc(h.name)} House · ${esc(d.week)}</b>
+            <div class="sub">${esc(d.dates)} — ${esc(d.duty)}</div>
+          </div>
+        </div>`;
+      }).join('')}
+    </div>` : ''}
+
+    ${nextFix.length ? `<div class="sec">
+      <div class="row2" style="border:none;padding-top:0">
+        <h2 style="margin:0">Next Inter-House Fixtures</h2>
+        <button class="btn small ghost" data-a="tab" data-v="fixtures">All</button>
+      </div>
+      ${nextFix.map(f => `<div class="list-row">
+        <div class="grow"><b>${esc(f.title)}</b><div class="sub">${esc(fmtDate(f.date))} · ${esc(f.time)} · ${esc(f.venue)}</div></div>
+        <span class="tag">${esc(f.category)}</span>
+      </div>`).join('')}
+    </div>` : ''}`;
+}
+
+/* ============================================================
+   VIEW 1B: HOUSE DETAIL DRILL-DOWN
+   ============================================================ */
+function viewHouseDetail(h) {
+  const logoUrl = findImage(h.logo, h.name);
+  const staff = getHouseStaff().filter(s => norm(s.house_id) === norm(h.id) || norm(s.house_id) === norm(h.name));
+  const heads = staff.filter(s => /head|patron/i.test(s.role));
+  const otherStaff = staff.filter(s => !/head|patron/i.test(s.role));
+  const students = getHouseStudents().filter(s => norm(s.house_id) === norm(h.id) || norm(s.house_id) === norm(h.name));
+  const captains = students.filter(s => /captain|prefect/i.test(s.role));
+  const ptsLog = getPoints().filter(p => norm(p.house_id || p.house) === norm(h.id) || norm(p.house_id || p.house) === norm(h.name));
+  const awards = getAchievements().filter(a => norm(a.house_id || a.house) === norm(h.id) || norm(a.house_id || a.house) === norm(h.name));
+
+  const seg = `<div class="seg">
+    <button data-a="dtab" data-v="leadership" class="${S.detailTab === 'leadership' ? 'on' : ''}">Leaders & Staff</button>
+    <button data-a="dtab" data-v="students" class="${S.detailTab === 'students' ? 'on' : ''}">Students (${students.length})</button>
+    <button data-a="dtab" data-v="points" class="${S.detailTab === 'points' ? 'on' : ''}">Points & Cups</button>
+  </div>`;
+
+  let body = '';
+  if (S.detailTab === 'leadership') {
+    body = `
+      <div class="sec">
+        <h2>Heads of House & Patrons</h2>
+        ${heads.length ? heads.map(s => personRow(s, h.color)).join('') : '<div class="sub">No Head of House listed yet.</div>'}
+      </div>
+      <div class="sec">
+        <h2>House Captains & Prefects</h2>
+        ${captains.length ? captains.map(s => personRow(s, h.color, s.class_name)).join('') : '<div class="sub">No captains listed yet.</div>'}
+      </div>
+      <div class="sec">
+        <h2>Assigned House Staff (${staff.length})</h2>
+        ${staff.length ? staff.map(s => `<div class="list-row">
+          <div class="grow"><b>${esc(s.name)}</b><div class="sub">${esc(s.role)}${s.subject ? ' · ' + esc(s.subject) : ''}</div></div>
+        </div>`).join('') : '<div class="sub">No staff assigned yet.</div>'}
+      </div>
+      <div class="sec">
+        <h2>House Identity & Kit</h2>
+        ${h.kit ? `<div class="row2"><span>PE & Sports Kit</span><b style="text-align:right">${esc(h.kit)}</b></div>` : ''}
+        ${h.chant ? `<div style="margin-top:8px"><div class="sub" style="font-weight:700;text-transform:uppercase;letter-spacing:.05em">House Chant</div><p style="font-style:italic;font-size:14px;margin-top:4px;color:var(--brown-d)">“${esc(h.chant)}”</p></div>` : ''}
+      </div>`;
+  } else if (S.detailTab === 'students') {
+    const classes = ['All', ...[...new Set(students.map(s => s.class_name))].sort((a, b) => classRank(a) - classRank(b))];
+    if (!classes.includes(S.detailClass)) S.detailClass = 'All';
+    const filtered = students
+      .filter(s => S.detailClass === 'All' || s.class_name === S.detailClass)
+      .sort((a, b) => classRank(a.class_name) - classRank(b.class_name) || a.name.localeCompare(b.name));
+    body = `
+      <div class="pills">${classes.map(c => `<button class="pill ${S.detailClass === c ? 'on' : ''}" data-a="dclass" data-v="${esc(c)}">${esc(c)}</button>`).join('')}</div>
+      <div class="sec">
+        <h2>${esc(h.name)} Learners · ${filtered.length}</h2>
+        ${filtered.length ? filtered.map(s => `<div class="list-row">
+          <div class="av" style="width:40px;height:40px;font-size:14px;background:${esc(h.color)};color:#fff">${esc(initials(s.name))}</div>
+          <div class="grow"><b>${esc(s.name)}</b><div class="sub">${esc(s.class_name)}${s.role && s.role !== 'Member' ? ' · ' + esc(s.role) : ''}</div></div>
+        </div>`).join('') : '<div class="sub">No learners in this standard/form.</div>'}
+      </div>`;
+  } else {
+    body = `
+      <div class="sec">
+        <h2>Points Log (${h.points} total)</h2>
+        ${ptsLog.length ? ptsLog.slice().reverse().map(p => `<div class="list-row">
+          <div class="grow"><b>${esc(p.reason)}</b><div class="sub">${esc(fmtDate(p.date))} · ${esc(p.category)}</div></div>
+          <span class="tag ok">+${p.points} pts</span>
+        </div>`).join('') : '<div class="sub">No points recorded yet.</div>'}
+      </div>
+      <div class="sec">
+        <h2>House Trophies & Achievements</h2>
+        ${awards.length ? awards.map(a => `<div class="list-row">
+          <div style="font-size:24px">${esc(a.icon || '🏆')}</div>
+          <div class="grow"><b>${esc(a.title)}</b><div class="sub">${esc(a.term || '')}${a.note ? ' — ' + esc(a.note) : ''}</div></div>
+        </div>`).join('') : '<div class="sub">No trophies recorded yet.</div>'}
+      </div>`;
+  }
+
+  return `
+    <div class="hero">
+      <div class="badge big" style="margin:0 auto;border-color:${esc(h.color)};background:#fff;color:${esc(h.color)}">
+        ${logoUrl ? `<img src="${esc(logoUrl)}" alt="${esc(h.name)}">` : esc(initials(h.name))}
+      </div>
+      <div class="hn">${esc(h.name)} House</div>
+      <div class="hm">${esc(h.motto)}</div>
+      <span class="tag light" style="background:${esc(h.color)}">${h.points} Points</span>
+    </div>
+    ${seg}
+    ${body}`;
+}
+
+function personRow(p, color, extra) {
+  const url = findImage(p.photo, p.name);
+  return `<div class="list-row">
+    <div class="av" style="background:${esc(color)};color:#fff">${url ? `<img src="${esc(url)}" alt="">` : esc(initials(p.name))}</div>
+    <div class="grow">
+      <b>${esc(p.name)}</b>
+      <div class="sub">${esc(p.role)}${extra ? ' · ' + esc(extra) : ''}${p.subject ? ' · ' + esc(p.subject) : ''}</div>
+    </div>
+  </div>`;
+}
+
+/* ============================================================
+   VIEW 2: FIXTURES & FIXTURE PLANNER
+   ============================================================ */
+function viewFixtures() {
+  const all = getFixtures();
+  const cats = ['All', ...new Set(all.map(f => f.category).filter(Boolean))];
+  const seg = `<div class="seg">
+    <button data-a="fseg" data-v="upcoming" class="${S.fixSeg === 'upcoming' ? 'on' : ''}">Upcoming</button>
+    <button data-a="fseg" data-v="completed" class="${S.fixSeg === 'completed' ? 'on' : ''}">Results</button>
+    <button data-a="fseg" data-v="planner" class="${S.fixSeg === 'planner' ? 'on' : ''}">Fixture Planner</button>
+  </div>`;
+
+  if (S.fixSeg === 'planner') {
+    const planned = all.filter(f => f.status !== 'completed');
+    return `<h1 class="pagetitle">Fixtures</h1>${seg}
+      <div class="sec">
+        <h2>Plan New Inter-House Fixture</h2>
+        <p class="hint">Schedule an upcoming event or match. Saved offline in this browser and exportable as JSON.</p>
+        <div class="field"><label>Event / Match Title</label><input id="fxTitle" placeholder="e.g. U15 Inter-House Athletics"></div>
+        <div class="grid2">
+          <div class="field"><label>Category</label>
+            <select id="fxCat">
+              <option>Athletics</option><option>Ball Sports</option><option>Swimming</option>
+              <option>Academics & Quiz</option><option>Debate & Culture</option><option>Spirit & Conduct</option>
+            </select>
+          </div>
+          <div class="field"><label>Format</label>
+            <select id="fxFormat">
+              <option>All 4 Houses</option><option>Round-Robin Knockouts</option>
+              <option>Boys & Girls Divisions</option><option>Junior & Senior Heats</option>
+            </select>
+          </div>
+        </div>
+        <div class="grid2">
+          <div class="field"><label>Date</label><input type="date" id="fxDate" value="${todayISO()}"></div>
+          <div class="field"><label>Start Time</label><input type="time" id="fxTime" value="09:00"></div>
+        </div>
+        <div class="grid2">
+          <div class="field"><label>Venue / Field</label><input id="fxVenue" placeholder="e.g. Main Sports Field"></div>
+          <div class="field"><label>Teacher Coordinator</label><input id="fxCoord" placeholder="e.g. Mr. T. Moyo"></div>
+        </div>
+        <button class="btn full" data-a="add-fixture">Save to Fixture Schedule</button>
+      </div>
+
+      <div class="sec">
+        <h2>Planned Term Timeline (${planned.length})</h2>
+        <p class="hint">Check dates and venues below to avoid double-booking grounds or houses.</p>
+        ${planned.length ? planned.map(f => `<div class="list-row">
+          <div class="grow">
+            <b>${esc(f.title)}</b>
+            <div class="sub">${esc(fmtDate(f.date))} · ${esc(f.time)} · ${esc(f.venue)} (${esc(f.format)})</div>
+            ${f.coordinator ? `<div class="sub">Coordinator: ${esc(f.coordinator)}</div>` : ''}
+          </div>
+          <span class="tag">${esc(f.category)}</span>
+        </div>`).join('') : '<div class="sub">No upcoming fixtures planned yet.</div>'}
+      </div>`;
+  }
+
+  const list = all.filter(f =>
+    (S.fixSeg === 'completed' ? f.status === 'completed' : f.status !== 'completed') &&
+    (S.fixCat === 'All' || f.category === S.fixCat)
+  );
+
+  return `<h1 class="pagetitle">Fixtures</h1>${seg}
+    <div class="pills">${cats.map(c => `<button class="pill ${S.fixCat === c ? 'on' : ''}" data-a="fcat" data-v="${esc(c)}">${esc(c)}</button>`).join('')}</div>
+    ${list.length ? list.map(f => `
+      <div class="fix-card">
+        <div class="fix-head">
+          <div>
+            <div class="fix-title">${esc(f.title)}</div>
+            <div class="sub">${esc(f.venue)} · ${esc(f.format)}</div>
+          </div>
+          <span class="fix-date">${esc(fmtDate(f.date))} · ${esc(f.time)}</span>
+        </div>
+        <div>
+          <span class="tag">${esc(f.category)}</span>
+          ${f.coordinator ? `<span class="tag">Coord: ${esc(f.coordinator)}</span>` : ''}
+          <span class="tag ${f.status === 'completed' ? 'ok' : ''}">${esc(f.status)}</span>
+        </div>
+        ${Array.isArray(f.results) && f.results.length ? `<div class="podium">
+          ${f.results.map(r => {
+            const h = houseById(r.house_id);
+            return `<div class="pod-item">
+              <span class="pod-sw" style="background:${esc(h.color)}"></span>
+              <b class="grow">${esc(r.place)} · ${esc(h.name)}</b>
+              <span>+${r.points}</span>
+            </div>`;
+          }).join('')}
+        </div>` : ''}
+      </div>`).join('') : `<div class="empty"><div class="em">📅</div>No ${S.fixSeg} fixtures in this category.</div>`}`;
+}
+
+/* ============================================================
+   VIEW 3: HOUSE REGISTER (Students by Standard/Form + Staff)
+   ============================================================ */
+function viewRegister() {
+  const houses = getHouses();
+  const isStaff = S.regSeg === 'staff';
+  const people = isStaff ? getHouseStaff() : getHouseStudents();
+  const classes = isStaff ? [] : ['All', ...[...new Set(people.map(s => s.class_name))].sort((a, b) => classRank(a) - classRank(b))];
+  if (!isStaff && !classes.includes(S.regClass)) S.regClass = 'All';
+
+  const q = norm(S.regQ);
+  const filtered = people.filter(p => {
+    const h = houseById(p.house_id);
+    const houseOk = S.regHouse === 'All' || norm(h.id) === norm(S.regHouse) || norm(h.name) === norm(S.regHouse);
+    const classOk = isStaff || S.regClass === 'All' || p.class_name === S.regClass;
+    const qOk = !q || norm(p.name + ' ' + (p.role || '') + ' ' + (p.class_name || '')).includes(q);
+    return houseOk && classOk && qOk;
+  }).sort((a, b) => {
+    if (!isStaff) {
+      const cr = classRank(a.class_name) - classRank(b.class_name);
+      if (cr !== 0) return cr;
+    }
+    return a.name.localeCompare(b.name);
+  });
+
+  return `<h1 class="pagetitle">House Register</h1>
+    <div class="seg">
+      <button data-a="rseg" data-v="students" class="${!isStaff ? 'on' : ''}">Students by Class</button>
+      <button data-a="rseg" data-v="staff" class="${isStaff ? 'on' : ''}">Staff Houses</button>
+    </div>
+
+    <div class="pills">
+      <button class="pill ${S.regHouse === 'All' ? 'on' : ''}" data-a="rhouse" data-v="All">All Houses</button>
+      ${houses.map(h => `<button class="pill ${norm(S.regHouse) === norm(h.id) ? 'on' : ''}" data-a="rhouse" data-v="${esc(h.id)}">${esc(h.name)}</button>`).join('')}
+    </div>
+
+    ${!isStaff ? `<div class="pills">
+      ${classes.map(c => `<button class="pill ${S.regClass === c ? 'on' : ''}" data-a="rclass" data-v="${esc(c)}">${esc(c)}</button>`).join('')}
+    </div>` : ''}
+
+    <div class="search"><input id="regQ" placeholder="Search ${isStaff ? 'staff' : 'learners'} by name or role" value="${esc(S.regQ)}"></div>
+
+    <div class="sub" style="color:rgba(255,255,255,.85);margin:0 2px 10px">Showing ${filtered.length} ${isStaff ? 'staff member(s)' : 'learner(s)'}</div>
+
+    ${filtered.length ? filtered.map(p => {
+      const h = houseById(p.house_id);
+      const url = findImage(p.photo, p.name);
+      return `<div class="person">
+        <div class="av" style="background:${esc(h.color)};color:#fff">${url ? `<img src="${esc(url)}" alt="">` : esc(initials(p.name))}</div>
+        <div class="grow">
+          <div class="nm">${esc(p.name)}</div>
+          <div class="sub">${isStaff ? esc(p.subject || 'Staff') : esc(p.class_name)}${p.role && p.role !== 'Member' ? ' · ' + esc(p.role) : ''}</div>
+          <span class="tag" style="background:${esc(h.color)};color:#fff">${esc(h.name)}</span>
+          ${/captain|head|patron/i.test(p.role) ? `<span class="tag">${esc(p.role)}</span>` : ''}
+        </div>
+      </div>`;
+    }).join('') : '<div class="empty"><div class="em">🔍</div>No matching records found.</div>'}`;
+}
+
+/* ============================================================
+   VIEW 4: ACHIEVEMENTS & POINTS RULES
+   ============================================================ */
+function viewAwards() {
+  const houses = getHouses();
+  const list = getAchievements().filter(a => {
+    if (S.awardHouse === 'All') return true;
+    const h = houseById(a.house_id || a.house);
+    return norm(h.id) === norm(S.awardHouse);
+  });
+
+  return `<h1 class="pagetitle">Achievements</h1>
+    <div class="pills">
+      <button class="pill ${S.awardHouse === 'All' ? 'on' : ''}" data-a="ahouse" data-v="All">All Houses</button>
+      ${houses.map(h => `<button class="pill ${norm(S.awardHouse) === norm(h.id) ? 'on' : ''}" data-a="ahouse" data-v="${esc(h.id)}">${esc(h.name)}</button>`).join('')}
+    </div>
+
+    ${list.length ? list.map(a => {
+      const h = houseById(a.house_id || a.house);
+      return `<div class="ach">
+        <div class="ic" style="background:${esc(h.color)}">${esc(a.icon || '🏆')}</div>
+        <div class="grow">
+          <div style="font-weight:700;color:var(--brown-d)">${esc(a.title)}</div>
+          <div class="sub">${esc(a.term || '')}${a.note ? ' · ' + esc(a.note) : ''}</div>
+          <span class="tag" style="background:${esc(h.color)};color:#fff">${esc(h.name)}</span>
+          ${a.category ? `<span class="tag">${esc(a.category)}</span>` : ''}
+        </div>
+      </div>`;
+    }).join('') : '<div class="empty"><div class="em">🏆</div>No achievements for this filter.</div>'}
+
+    <div class="sec">
+      <h2>Standard Points Scoring Matrix</h2>
+      <div class="row2"><span>1st Place (Major Inter-House Event)</span><b>+50 pts</b></div>
+      <div class="row2"><span>2nd Place (Major Inter-House Event)</span><b>+35 pts</b></div>
+      <div class="row2"><span>3rd Place (Major Inter-House Event)</span><b>+25 pts</b></div>
+      <div class="row2"><span>4th Place / Full House Participation</span><b>+15 pts</b></div>
+      <div class="row2"><span>Uniform, Spirit & Duty Excellence</span><b>+10 to +20 pts</b></div>
+    </div>`;
+}
+
+/* ============================================================
+   VIEW 5: MANAGE, POINTS AWARD & FOLDER LOADER
+   ============================================================ */
+function viewManage() {
+  const houses = getHouses();
+  const files = Object.keys(S.files).sort();
+  return `<h1 class="pagetitle">Manage Houses</h1>
+
+    <div class="sec">
+      <h2>Award House Points</h2>
+      <p class="hint">Add points from an event, quiz, or conduct inspection. Totals update immediately.</p>
+      <div class="grid2">
+        <div class="field"><label>House</label>
+          <select id="ptHouse">${houses.map(h => `<option value="${esc(h.id)}">${esc(h.name)}</option>`).join('')}</select>
+        </div>
+        <div class="field"><label>Points (+/-)</label><input type="number" id="ptVal" value="25"></div>
+      </div>
+      <div class="field"><label>Reason / Event</label><input id="ptReason" placeholder="e.g. Junior Relay — 2nd Place"></div>
+      <div class="grid2">
+        <div class="field"><label>Category</label>
+          <select id="ptCat"><option>Athletics</option><option>Ball Sports</option><option>Swimming</option><option>Academics & Quiz</option><option>Culture & Arts</option><option>Spirit & Conduct</option></select>
+        </div>
+        <div class="field"><label>Date</label><input type="date" id="ptDate" value="${todayISO()}"></div>
+      </div>
+      <button class="btn full" data-a="add-points">Record Points</button>
+    </div>
+
+    <div class="sec">
+      <h2>House Crest Logos</h2>
+      <p class="hint">Upload crest images for each house, or include matching files (e.g. kudu.png) in your data folder.</p>
+      ${houses.map(h => {
+        const u = findImage(h.logo, h.name);
+        return `<div class="list-row">
+          <div class="av" style="width:40px;height:40px;background:${esc(h.color)};color:#fff">${u ? `<img src="${esc(u)}" alt="">` : esc(initials(h.name))}</div>
+          <div class="grow"><b>${esc(h.name)} House</b><div class="sub">${esc(h.logo || h.id + '.png')}</div></div>
+          <button class="btn small ghost" data-a="pick-hlogo" data-v="${esc(h.id)}">Upload Logo</button>
+        </div>`;
+      }).join('')}
+    </div>
+
+    <div class="sec">
+      <h2>School Data Folder & Backup</h2>
+      <p class="hint">Load <code>houses.json</code>, <code>house_staff.json</code>, <code>house_students.json</code>, <code>house_fixtures.json</code>, <code>house_points.json</code>, and logo photos from your device.</p>
+      <div class="btn-row">
+        <button class="btn" data-a="folder">Load Data Folder</button>
+        <button class="btn ghost" data-a="export">Export JSON Backup</button>
+      </div>
+      <div class="stats">
+        <div class="stat"><b>${houses.length}</b><span>Houses</span></div>
+        <div class="stat"><b>${getHouseStudents().length}</b><span>Learners</span></div>
+        <div class="stat"><b>${getHouseStaff().length}</b><span>Staff</span></div>
+      </div>
+      ${files.length ? files.map(f => `<div class="list-row"><div class="grow"><b>${esc(f)}.json</b></div><span class="tag ok">Loaded</span></div>`).join('') : '<div class="sub">Using built-in sample data until a folder is loaded.</div>'}
+    </div>
+
+    <div class="sec">
+      <h2>Reset Local Data</h2>
+      <button class="btn danger" data-a="clear">Clear Saved Data</button>
+    </div>`;
+}
+
+/* ============================================================
+   ACTIONS & EVENT WIRING
+   ============================================================ */
+async function addFixture() {
+  const title = $('fxTitle').value.trim();
+  if (!title) { toast('Enter an event or match title', 'error'); return; }
+  const item = {
+    id: 'fx_' + Date.now().toString(36),
+    title,
+    category: $('fxCat').value,
+    format: $('fxFormat').value,
+    date: $('fxDate').value || todayISO(),
+    time: $('fxTime').value || '09:00',
+    venue: $('fxVenue').value.trim() || 'Main Grounds',
+    coordinator: $('fxCoord').value.trim(),
+    status: 'planned',
+    results: []
+  };
+  S.localFixtures.push(item);
+  await tx('readwrite', s => s.put(item, 'fix:' + item.id));
+  S.fixSeg = 'upcoming';
+  render();
+  toast('Fixture added to schedule', 'success');
+}
+
+async function addPoints() {
+  const reason = $('ptReason').value.trim();
+  const points = parseInt($('ptVal').value, 10);
+  if (!reason || isNaN(points)) { toast('Enter a valid reason and points value', 'error'); return; }
+  const item = {
+    id: 'pt_' + Date.now().toString(36),
+    house_id: $('ptHouse').value,
+    reason,
+    category: $('ptCat').value,
+    points,
+    date: $('ptDate').value || todayISO()
+  };
+  S.localPoints.push(item);
+  await tx('readwrite', s => s.put(item, 'pts:' + item.id));
+  render();
+  toast(`Recorded ${points > 0 ? '+' + points : points} pts`, 'success');
+}
+
+async function importFolder(input) {
+  const list = [...input.files];
+  input.value = '';
+  if (!list.length) return;
+  let nJson = 0, nImg = 0;
+  for (const f of list) {
+    if (f.name.startsWith('.')) continue;
+    try {
+      if (/\.json$/i.test(f.name)) {
+        const obj = JSON.parse(await f.text());
+        const key = f.name.replace(/\.json$/i, '');
+        S.files[key] = obj;
+        await tx('readwrite', s => s.put(obj, 'file:' + key));
+        nJson++;
+      } else if (/^image\//.test(f.type) || /\.(jpe?g|png|gif|webp)$/i.test(f.name)) {
+        await storeImage(f);
+        nImg++;
+      }
+    } catch (e) { /* skip invalid file */ }
+  }
+  render();
+  toast(`Loaded ${nJson} JSON file(s) and ${nImg} image(s)`, 'success');
+}
+
+function exportBackup() {
+  const payload = {
+    houses: getHouses(),
+    house_staff: getHouseStaff(),
+    house_students: getHouseStudents(),
+    house_fixtures: getFixtures(),
+    house_points: getPoints(),
+    house_achievements: getAchievements(),
+    house_duties: getDuties()
+  };
+  const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `ethan_houses_backup_${todayISO()}.json`;
+  a.click();
+  URL.revokeObjectURL(a.href);
+  toast('Backup JSON downloaded', 'success');
+}
+
+async function clearAll() {
+  if (!confirm('Clear all uploaded files, logos, planned fixtures, and points from this browser?')) return;
+  await tx('readwrite', s => s.clear());
+  Object.keys(S.urls).forEach(id => URL.revokeObjectURL(S.urls[id]));
+  S.files = {}; S.blobs = {}; S.urls = {}; S.localFixtures = []; S.localPoints = [];
+  S.stack = [{ v: 'houses' }];
+  render();
+  toast('Reset to default house data');
+}
+
+document.addEventListener('click', e => {
+  const el = e.target.closest('[data-a]');
+  if (!el) return;
+  const a = el.dataset.a, v = el.dataset.v;
+  switch (a) {
+    case 'tab': return goTab(v);
+    case 'back': return goBack();
+    case 'house': return openHouse(v);
+    case 'dtab': S.detailTab = v; return render();
+    case 'dclass': S.detailClass = v; return render();
+    case 'fseg': S.fixSeg = v; return render();
+    case 'fcat': S.fixCat = v; return render();
+    case 'rseg': S.regSeg = v; return render();
+    case 'rhouse': S.regHouse = v; return render();
+    case 'rclass': S.regClass = v; return render();
+    case 'ahouse': S.awardHouse = v; return render();
+    case 'add-fixture': return addFixture();
+    case 'add-points': return addPoints();
+    case 'folder': return $('folderInput').click();
+    case 'pick-hlogo': S.logoTargetHouse = v; return $('houseLogoInput').click();
+    case 'export': return exportBackup();
+    case 'clear': return clearAll();
+  }
+});
+
+document.addEventListener('input', e => {
+  if (e.target.id === 'regQ') {
+    S.regQ = e.target.value;
+    const pos = e.target.selectionStart;
+    render();
+    const inp = $('regQ');
+    if (inp) { inp.focus(); inp.setSelectionRange(pos, pos); }
+  }
+});
+
+$('folderInput').addEventListener('change', e => importFolder(e.target));
+
+$('houseLogoInput').addEventListener('change', async e => {
+  const f = e.target.files[0];
+  e.target.value = '';
+  if (!f || !S.logoTargetHouse) return;
+  const h = houseById(S.logoTargetHouse);
+  await storeImage(f, h.logo || h.id + '.png');
+  S.logoTargetHouse = null;
+  render();
+  toast(`${h.name} logo updated`, 'success');
+});
+
+(async function init() {
+  try { await loadAll(); } catch (e) { /* session-only fallback */ }
+  render();
+})();
+</script>
+</body>
+</html>

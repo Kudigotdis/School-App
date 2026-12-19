@@ -1,0 +1,83 @@
+{
+  "settings_version": "1.0.0",
+  "academic_year_id": "AY-2027",
+  "academic": {
+    "grading_scale": [
+      { "grade": "A", "min": 80, "max": 100, "label": "Excellent", "points": 4, "color": "#2E7D32" },
+      { "grade": "B", "min": 70, "max": 79, "label": "Very Good", "points": 3.5, "color": "#66BB6A" },
+      { "grade": "C", "min": 60, "max": 69, "label": "Good", "points": 3, "color": "#FBC02D" },
+      { "grade": "D", "min": 50, "max": 59, "label": "Satisfactory", "points": 2, "color": "#FB8C00" },
+      { "grade": "E", "min": 40, "max": 49, "label": "Needs Improvement", "points": 1, "color": "#E53935" },
+      { "grade": "U", "min": 0, "max": 39, "label": "Unsatisfactory", "points": 0, "color": "#B71C1C" }
+    ],
+    "pass_mark": 50,
+    "excellence_threshold": 80,
+    "promotion_threshold": 50,
+    "assessment_weighting": {
+      "classwork": 10,
+      "homework": 10,
+      "tests": 20,
+      "projects": 10,
+      "end_of_term_exam": 50
+    }
+  },
+  "attendance": {
+    "school_start": "07:30",
+    "lateness_threshold": "07:45",
+    "school_end": "14:05",
+    "minimum_attendance_percent": 80,
+    "absence_requires_note_after_days": 2,
+    "auto_flag_absent_after_minutes": 30,
+    "attendance_statuses": ["present", "late", "absent", "excused", "sick", "suspended"]
+  },
+  "timetable": {
+    "periods_per_day": 8,
+    "period_duration_minutes": 40,
+    "lesson_days": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+    "breaks": [
+      { "name": "Morning Break", "after_period": 3, "duration_minutes": 20 },
+      { "name": "Lunch", "after_period": 6, "duration_minutes": 40 }
+    ],
+    "reception_adapted": {
+      "periods_per_day": 6,
+      "period_duration_minutes": 30,
+      "additional_play_breaks": 2,
+      "max_continuous_instruction_minutes": 60
+    }
+  },
+  "reporting": {
+    "report_frequency": "termly",
+    "report_types": ["progress_report", "term_report", "annual_report"],
+    "include_attendance": true,
+    "include_behavior": true,
+    "include_teacher_comment": true,
+    "comment_min_length": 40,
+    "comment_max_length": 500
+  },
+  "communication": {
+    "notice_moderation": true,
+    "notice_auto_expire_days": 60,
+    "max_notice_attachments": 5,
+    "allow_parent_comments": true,
+    "allow_parent_business_listings": true,
+    "comment_profanity_filter": true
+  },
+  "system": {
+    "data_source": "json_files",
+    "storage": "browser_localstorage",
+    "backup_enabled": true,
+    "backup_interval_days": 7,
+    "max_upload_size_mb": 10,
+    "allowed_file_extensions": [".json"],
+    "validation_strict_mode": true
+  },
+  "branding": {
+    "theme": "light",
+    "primary_color": "#1F3A5F",
+    "secondary_color": "#E8B23A",
+    "accent_color": "#0F766E",
+    "danger_color": "#B91C1C",
+    "success_color": "#15803D",
+    "font_family": "Inter, system-ui, sans-serif"
+  }
+}

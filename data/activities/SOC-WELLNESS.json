@@ -1,0 +1,133 @@
+{
+  "id": "SOC-WELLNESS",
+  "name": "Wellness Society",
+  "kind": "society",
+  "group": "Societies",
+  "info": {
+    "quick_glance": {
+      "participants": "Individual members and small working groups",
+      "equipment_tier": "Wellbeing activity cards, journals, art materials, approved information and referral contacts.",
+      "surface": "Calm supervised room with a circle of chairs and optional quiet reflection corner.",
+      "school_match_format": "Weekly meeting, workshop or project cycle; showcase or review each term"
+    },
+    "context": "Wellness Society promotes healthy school routines, positive relationships, stress-management skills and awareness of where to seek support. It is educational and peer-supportive, not a counselling or medical service.",
+    "setup": {
+      "recommended_dimensions": "Calm supervised room with a circle of chairs and optional quiet reflection corner.",
+      "markings_and_layout": "Arrange a safe, accessible meeting area with a visible agenda, shared materials station and space for individual or team work. The layout changes with the session.",
+      "low_resource_alternative": "Use a teacher-led check-in, wellbeing information posters and simple optional reflection cards.",
+      "diagram": {
+        "kind": "club_room",
+        "labels": [
+          "Welcome / agenda",
+          "Shared resources",
+          "Team workspace",
+          "Showcase / reflection"
+        ],
+        "caption": "Example meeting-room zones; adapt to room size and learner needs.",
+        "not_to_scale": true,
+        "render_hint": "Render as a simple labelled SVG schematic; never use the diagram as a measurement drawing."
+      }
+    },
+    "equipment": "Wellbeing activity cards, journals, art materials, approved information and referral contacts.",
+    "roles": [
+      "Teacher / designated wellbeing lead",
+      "Session facilitator",
+      "Resource checker",
+      "Activities lead",
+      "Members"
+    ],
+    "skills": [
+      {
+        "name": "Self-awareness",
+        "level": 4
+      },
+      {
+        "name": "Empathy",
+        "level": 5
+      },
+      {
+        "name": "Communication",
+        "level": 4
+      },
+      {
+        "name": "Help-seeking literacy",
+        "level": 5
+      },
+      {
+        "name": "Community care",
+        "level": 5
+      }
+    ],
+    "inclusion_note": "Use rotating roles, accessible materials, varied ways to contribute and clear opt-in choices. Never make public speaking, performance or physical ability the only route to recognition."
+  },
+  "rules": {
+    "objective": "Improve wellbeing literacy, supportive peer culture and knowledge of trusted adult / professional support pathways.",
+    "how_to_play": [
+      {
+        "step": 1,
+        "title": "Set a theme",
+        "description": "Choose a non-stigmatising topic such as sleep habits, movement, friendship or managing exam stress."
+      },
+      {
+        "step": 2,
+        "title": "Learn",
+        "description": "Use age-appropriate, evidence-informed information from approved sources."
+      },
+      {
+        "step": 3,
+        "title": "Practise",
+        "description": "Try a brief, optional activity such as breathing, gratitude, movement or planning."
+      },
+      {
+        "step": 4,
+        "title": "Connect",
+        "description": "Share support pathways and remind members that sensitive concerns go to a trusted adult."
+      },
+      {
+        "step": 5,
+        "title": "Review",
+        "description": "Collect anonymous feedback and plan the next educational session."
+      }
+    ],
+    "scoring_or_outcomes": "There is no universal score. Record attendance, completed tasks, skills practised, project milestones and a short learner reflection. Any friendly challenge must use transparent criteria agreed before it starts.",
+    "school_variations": {
+      "primary": {
+        "label": "Primary / younger learners",
+        "format": "Short rounds, simple instructions and flexible team sizes",
+        "modifications": [
+          "Use 20–30 minute sessions, short guided tasks, visual instructions and buddy groups. Every learner gets a small role; sharing work is optional."
+        ],
+        "teacher_check": "Teacher mentor checks safeguarding, inclusion, equipment, permissions and age-appropriate workload."
+      },
+      "secondary": {
+        "label": "Secondary / older learners",
+        "format": "Longer rounds and more complete tactical or technical rules",
+        "modifications": [
+          "Use a term plan, rotating leadership, independent tasks and a public showcase only with consent. Members document sources and process."
+        ],
+        "teacher_check": "Teacher mentor checks safeguarding, inclusion, equipment, permissions and age-appropriate workload."
+      },
+      "mixed_age": {
+        "label": "Mixed-age / inclusive group",
+        "format": "Balanced participation with adjustable roles and challenge",
+        "modifications": [
+          "Offer multiple contribution modes (speaking, drawing, organising, making, observing); rotate roles and adapt task complexity."
+        ],
+        "teacher_check": "Teacher mentor checks safeguarding, inclusion, equipment, permissions and age-appropriate workload."
+      }
+    },
+    "fouls_and_penalties": [
+      "Do not diagnose, counsel, promise secrecy or collect private health stories.",
+      "A learner may pass on any activity without explanation.",
+      "Disclosures of harm or risk must be referred immediately through school safeguarding procedures.",
+      "Do not promote diets, supplements, body comparison or unverified health claims."
+    ],
+    "safety": [
+      "Follow school safeguarding and supervision requirements.",
+      "Use tools, equipment, online accounts and public spaces only with permission.",
+      "Respect privacy, copyright, personal boundaries and each learner’s right to pass on an activity."
+    ],
+    "rules_basis": "These are recommended school-club participation rules. School safeguarding, child-protection, privacy and relevant subject policies take precedence.",
+    "official_rule_sources": []
+  }
+}

@@ -1,0 +1,79 @@
+{
+  "specialist_room_usage": {
+    "ROOM-SCI": {
+      "type": "laboratory",
+      "booked_slots": [
+        {"class_id":"CLS-STD4A","day":"Monday","period":4,"teacher_id":"TCH-0017"},
+        {"class_id":"CLS-STD4A","day":"Wednesday","period":6,"teacher_id":"TCH-0017"},
+        {"class_id":"CLS-STD4A","day":"Thursday","period":4,"teacher_id":"TCH-0017"},
+        {"class_id":"CLS-STD4B","day":"Monday","period":4,"teacher_id":"TCH-0003"},
+        {"class_id":"CLS-STD4B","day":"Wednesday","period":6,"teacher_id":"TCH-0003"},
+        {"class_id":"CLS-STD7A","day":"Monday","period":4,"teacher_id":"TCH-0023"},
+        {"class_id":"CLS-STD7A","day":"Thursday","period":4,"teacher_id":"TCH-0023"},
+        {"class_id":"CLS-STD7B","day":"Monday","period":4,"teacher_id":"TCH-0019"},
+        {"class_id":"CLS-STD7B","day":"Wednesday","period":6,"teacher_id":"TCH-0019"},
+        {"class_id":"CLS-STD7B","day":"Thursday","period":4,"teacher_id":"TCH-0019"}
+      ],
+      "utilisation_percent": 25,
+      "notes": "Science 4-7 uses lab for 2 of 4 weekly periods. Remaining 2 periods are in home room. See `timetables.json` for exact slots."
+    },
+    "ROOM-ICT": {
+      "type": "computer_lab",
+      "booked_slots": [
+        {"class_id":"CLS-STD1A","day":"Tuesday","period":6,"teacher_id":"TCH-0028"},
+        {"class_id":"CLS-STD1B","day":"Wednesday","period":5,"teacher_id":"TCH-0028"},
+        {"class_id":"CLS-STD4A","day":"Wednesday","period":7,"teacher_id":"TCH-0028"},
+        {"class_id":"CLS-STD4A","day":"Wednesday","period":8,"teacher_id":"TCH-0028"},
+        {"class_id":"CLS-STD4B","day":"Tuesday","period":7,"teacher_id":"TCH-0028"},
+        {"class_id":"CLS-STD4B","day":"Tuesday","period":8,"teacher_id":"TCH-0028"},
+        {"class_id":"CLS-STD7A","day":"Monday","period":8,"teacher_id":"TCH-0007"},
+        {"class_id":"CLS-STD7A","day":"Tuesday","period":8,"teacher_id":"TCH-0007"},
+        {"class_id":"CLS-STD7B","day":"Monday","period":8,"teacher_id":"TCH-0028"},
+        {"class_id":"CLS-STD7B","day":"Friday","period":7,"teacher_id":"TCH-0028"}
+      ],
+      "utilisation_percent": 55,
+      "notes": "Full 22-period ICT bookings run across the week. Staggered per stream to avoid TCH-0028 double-booking. Lower-primary uses 1 period, upper 2."
+    },
+    "ROOM-PLAY": {
+      "type": "outdoor",
+      "booked_slots_summary": "26 PE periods across 16 classes. Times staggered by band and stream. Full slot list derivable from timetables.json by filtering subject_id=SUB-PE.",
+      "utilisation_percent": 65,
+      "weather_policy": "In rain, PE moves to ROOM-HALL (multi-purpose) or covered play area. Alternative slots listed in school_policies.json."
+    },
+    "ROOM-HALL": {
+      "type": "hall",
+      "recurring_uses": [
+        {"use":"Monday assembly","day":"Monday","period":"assembly","duration_minutes":15},
+        {"use":"Music rotation (SUB-MUS)","day":"Wednesday","period":7,"frequency":"weekly","notes":"SUB-MUS delivered via rotation with Creative Arts"},
+        {"use":"Inter-house events","day":"variable","frequency":"termly"}
+      ]
+    },
+    "ROOM-LIB": {
+      "type": "library",
+      "recurring_uses": [
+        {"use":"Reading periods (English extension)","day":"Thursday","period":7,"classes":["CLS-STD1A","CLS-STD1B","CLS-STD2A","CLS-STD2B"]},
+        {"use":"Reference and project research","day":"Friday","period":4,"classes":["CLS-STD5A","CLS-STD5B","CLS-STD6A","CLS-STD6B"]}
+      ],
+      "notes": "Optional reading slots; not counted in the 544-slot master grid — library periods run as rotations by class teacher."
+    }
+  },
+  "home_room_assignments": [
+    {"class_id":"CLS-RECA","room_id":"ROOM-101"},
+    {"class_id":"CLS-RECB","room_id":"ROOM-102"},
+    {"class_id":"CLS-STD1A","room_id":"ROOM-103"},
+    {"class_id":"CLS-STD1B","room_id":"ROOM-104"},
+    {"class_id":"CLS-STD2A","room_id":"ROOM-201"},
+    {"class_id":"CLS-STD2B","room_id":"ROOM-202"},
+    {"class_id":"CLS-STD3A","room_id":"ROOM-203"},
+    {"class_id":"CLS-STD3B","room_id":"ROOM-204"},
+    {"class_id":"CLS-STD4A","room_id":"ROOM-301"},
+    {"class_id":"CLS-STD4B","room_id":"ROOM-302"},
+    {"class_id":"CLS-STD5A","room_id":"ROOM-303"},
+    {"class_id":"CLS-STD5B","room_id":"ROOM-304"},
+    {"class_id":"CLS-STD6A","room_id":"ROOM-401"},
+    {"class_id":"CLS-STD6B","room_id":"ROOM-402"},
+    {"class_id":"CLS-STD7A","room_id":"ROOM-403"},
+    {"class_id":"CLS-STD7B","room_id":"ROOM-404"}
+  ],
+  "academic_year_id": "AY-2027"
+}

@@ -1,0 +1,136 @@
+{
+  "id": "ACT-ROUNDNET",
+  "name": "Roundnet (Spikeball)",
+  "kind": "sport",
+  "group": "Additional Sports",
+  "info": {
+    "quick_glance": {
+      "participants": "2v2 teams",
+      "equipment_tier": "Roundnet frame and small ball",
+      "surface": "Grass, sand or indoor hall",
+      "school_match_format": "Timed games or sets to 11 / 15 / 21"
+    },
+    "context": "Roundnet is a 2v2 net sport in which a team uses up to three touches to bounce the ball off a circular horizontal net toward the other team. It is compact and energetic, but school play needs clear spacing and no-contact rules around the frame.",
+    "setup": {
+      "recommended_dimensions": "Playing space is a circular clear zone around a frame approximately 1 m across; allow at least 3 m clear radius for school beginners.",
+      "markings_and_layout": "Place the roundnet frame centrally and mark a large safety circle; teams start on opposite sides and may move 360 degrees after serve.",
+      "low_resource_alternative": "Use a soft ball and improvised low tension target only if stable; a real roundnet kit is preferred; do not use wire or sharp DIY frames.",
+      "diagram": {
+        "kind": "roundnet",
+        "labels": [
+          "Circular net",
+          "Team A start",
+          "Team B start",
+          "Clear 3 m zone"
+        ],
+        "caption": "Roundnet top-down playing area.",
+        "not_to_scale": true,
+        "render_hint": "Render as a simple labelled SVG schematic; never use the diagram as a measurement drawing."
+      }
+    },
+    "equipment": [
+      "Roundnet frame and net",
+      "Small soft ball",
+      "Boundary cones",
+      "Score sheet"
+    ],
+    "roles": [
+      "Server",
+      "Receiver",
+      "Two-player team",
+      "Coach / scorekeeper"
+    ],
+    "skills": [
+      {
+        "name": "Reaction speed",
+        "level": 5
+      },
+      {
+        "name": "Agility",
+        "level": 5
+      },
+      {
+        "name": "Hand-eye coordination",
+        "level": 5
+      },
+      {
+        "name": "Communication",
+        "level": 5
+      },
+      {
+        "name": "Spatial awareness",
+        "level": 4
+      }
+    ],
+    "inclusion_note": "Offer adapted roles and equipment so every learner can participate meaningfully."
+  },
+  "rules": {
+    "objective": "Win points by bouncing the ball off the net so the opposing team cannot return it within the allowed touches.",
+    "how_to_play": [
+      {
+        "step": 1,
+        "title": "Serve",
+        "description": "Server strikes the ball down onto the net toward the opposing team."
+      },
+      {
+        "step": 2,
+        "title": "Receive",
+        "description": "Receiving team controls the ball; it may use up to three touches to return."
+      },
+      {
+        "step": 3,
+        "title": "Attack",
+        "description": "Last touch sends ball onto the net; ball must bounce cleanly off the mesh."
+      },
+      {
+        "step": 4,
+        "title": "Rotate",
+        "description": "After the serve, players can move around the frame; avoid contact and obstruction."
+      },
+      {
+        "step": 5,
+        "title": "Score",
+        "description": "A fault or unreturned ball awards a point; reach the announced score and win by 2 if required."
+      }
+    ],
+    "scoring_or_outcomes": "Common play uses rally scoring to 11, 15 or 21, win by 2. Announce target and serve rotation before the game.",
+    "school_variations": {
+      "primary": {
+        "label": "Primary / younger learners",
+        "format": "Short rounds, simple instructions and flexible team sizes",
+        "modifications": [
+          "Use a larger / softer ball, no diving and a smaller target score; permit a catch-and-toss practice stage."
+        ],
+        "teacher_check": "Inspect net tension and frame stability; enforce a no-contact, no-dangerous-dive school rule."
+      },
+      "secondary": {
+        "label": "Secondary / older learners",
+        "format": "Longer rounds and more complete tactical or technical rules",
+        "modifications": [
+          "Use standard 2v2, three-touch and serve procedure after briefing."
+        ],
+        "teacher_check": "Inspect net tension and frame stability; enforce a no-contact, no-dangerous-dive school rule."
+      },
+      "mixed_age": {
+        "label": "Mixed-age / inclusive group",
+        "format": "Balanced participation with adjustable roles and challenge",
+        "modifications": [
+          "Expand the safety circle, allow a bounce before return and offer a stationary feeder role."
+        ],
+        "teacher_check": "Inspect net tension and frame stability; enforce a no-contact, no-dangerous-dive school rule."
+      }
+    },
+    "fouls_and_penalties": [
+      "More than three team touches, double hit by one player or ball hits rim / ground: point to opponent.",
+      "Serve fault or illegal obstruction: replay / point as announced.",
+      "Deliberately contacting or blocking an opponent: fault."
+    ],
+    "safety": [
+      "Keep ample clearance around the frame; no hard surfaces, glass or furniture nearby.",
+      "Use a soft ball, teach controlled diving / no-diving school rule and avoid stepping on the frame.",
+      "Stop if the net loosens or frame shifts."
+    ],
+    "rules_basis": "School-ready guidance. Agree the activity format and local rules before play.",
+    "official_rule_sources": []
+  }
+}

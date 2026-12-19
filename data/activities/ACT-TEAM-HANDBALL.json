@@ -1,0 +1,145 @@
+{
+  "id": "ACT-TEAM-HANDBALL",
+  "name": "Team Handball",
+  "kind": "sport",
+  "group": "Additional Sports",
+  "info": {
+    "quick_glance": {
+      "participants": "7 per side including goalkeeper; school 4v4–6v6",
+      "equipment_tier": "Handball or soft ball and goals",
+      "surface": "Indoor hall or safe outdoor court",
+      "school_match_format": "2 halves of 10–20 minutes school format"
+    },
+    "context": "Team handball is a fast goal-scoring game in which players pass, dribble and throw a ball into the opposing goal. It provides frequent participation and develops hand-eye coordination, fast transitions and spatial awareness.",
+    "setup": {
+      "recommended_dimensions": "Standard court 40 m × 20 m; school court can be reduced to 28 m × 15 m with proportionate goal area and safe goals.",
+      "markings_and_layout": "Mark side / end lines, halfway line, goal area line and substitution zone; goal area is reserved for the goalkeeper.",
+      "low_resource_alternative": "Use cones for a smaller rectangular court and soft ball; goals may be flat cone gates for a beginner passing game.",
+      "diagram": {
+        "kind": "handball_court",
+        "labels": [
+          "Goal area",
+          "Goal A",
+          "Halfway",
+          "Goal area",
+          "Goal B"
+        ],
+        "caption": "Handball court with goal-area arcs.",
+        "not_to_scale": true,
+        "render_hint": "Render as a simple labelled SVG schematic; never use the diagram as a measurement drawing."
+      }
+    },
+    "equipment": [
+      "Age-appropriate handball",
+      "Safe goals",
+      "Cones / boundary markers",
+      "Bibs",
+      "Whistle"
+    ],
+    "roles": [
+      "Goalkeeper",
+      "Wings",
+      "Backcourt players",
+      "Pivot",
+      "Referee / scorer"
+    ],
+    "skills": [
+      {
+        "name": "Throwing accuracy",
+        "level": 5
+      },
+      {
+        "name": "Agility",
+        "level": 5
+      },
+      {
+        "name": "Speed",
+        "level": 4
+      },
+      {
+        "name": "Teamwork",
+        "level": 5
+      },
+      {
+        "name": "Decision making",
+        "level": 5
+      }
+    ],
+    "inclusion_note": "Offer adapted roles and equipment so every learner can participate meaningfully."
+  },
+  "rules": {
+    "objective": "Score more goals than the opponent by throwing the ball into the goal while following the steps and contact restrictions.",
+    "how_to_play": [
+      {
+        "step": 1,
+        "title": "Start",
+        "description": "Begin with a throw-off from centre after the whistle."
+      },
+      {
+        "step": 2,
+        "title": "Possess",
+        "description": "Pass, catch and dribble to advance; players may hold the ball only for the allowed count of steps and seconds."
+      },
+      {
+        "step": 3,
+        "title": "Attack",
+        "description": "Create space and shoot from outside the goal area; only the goalkeeper may stand inside the goal area."
+      },
+      {
+        "step": 4,
+        "title": "Defend",
+        "description": "Intercept passes and block safely; do not hold, push or hit an opponent."
+      },
+      {
+        "step": 5,
+        "title": "Restart / win",
+        "description": "After a goal, restart at centre; apply free throws / throw-ins for infringements; most goals wins."
+      }
+    ],
+    "scoring_or_outcomes": "Each goal = one point. The higher score at the end of two halves wins.",
+    "school_variations": {
+      "primary": {
+        "label": "Primary / younger learners",
+        "format": "Short rounds, simple instructions and flexible team sizes",
+        "modifications": [
+          "4v4 or 5v5; smaller ball / court; soft ball; permit a limited extra step while learning; no contact tackles."
+        ],
+        "teacher_check": "Inspect goals and floor, and define goalkeeper protection and no-contact policy before play."
+      },
+      "secondary": {
+        "label": "Secondary / older learners",
+        "format": "Longer rounds and more complete tactical or technical rules",
+        "modifications": [
+          "Use 6v6 or 7v7 and published step / dribble / goal-area rules; school halves shortened."
+        ],
+        "teacher_check": "Inspect goals and floor, and define goalkeeper protection and no-contact policy before play."
+      },
+      "mixed_age": {
+        "label": "Mixed-age / inclusive group",
+        "format": "Balanced participation with adjustable roles and challenge",
+        "modifications": [
+          "Allow a no-contact defence, larger target goals and rotating goalkeeper; offer seated passing variations."
+        ],
+        "teacher_check": "Inspect goals and floor, and define goalkeeper protection and no-contact policy before play."
+      }
+    },
+    "fouls_and_penalties": [
+      "More than three steps or holding too long: free throw to opponent.",
+      "Entering the goal area as an outfield player: goalkeeper throw / free throw depending on situation.",
+      "Holding, pushing, striking or dangerous contact: free throw / penalty and possible suspension.",
+      "Illegal dribble or playing the ball with the lower leg / foot: turnover."
+    ],
+    "safety": [
+      "Use soft balls and stable goals; no hanging from goal frames.",
+      "Primary school should limit contact to safe interception and block positions; prohibit body-checking.",
+      "Goalkeeper must have suitable protection and a clear landing area; keep jewellery secured."
+    ],
+    "rules_basis": "School-ready guidance, not a substitute for the current governing-body rulebook. The organiser must name the code, age group and local competition rules before play.",
+    "official_rule_sources": [
+      {
+        "organisation": "handball",
+        "url": "https://www.ihf.info/sites/default/files/2025-02/09A%20-%20Rules%20of%20the%20Game_Indoor%20Handball_E.pdf"
+      }
+    ]
+  }
+}

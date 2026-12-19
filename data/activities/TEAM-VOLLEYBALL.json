@@ -1,0 +1,147 @@
+{
+  "id": "TEAM-VOLLEYBALL",
+  "name": "Volleyball",
+  "kind": "sport",
+  "group": "Sports",
+  "info": {
+    "quick_glance": {
+      "participants": "6 per side; school versions 2v2–4v4",
+      "equipment_tier": "Single ball / net",
+      "surface": "Indoor hall, grass or sand",
+      "school_match_format": "Best of 3 sets; school sets to 15 or 21 points"
+    },
+    "context": "Volleyball is a net game in which two teams send the ball over a net and try to make it land in the opposing court. It is effective for mixed-ability school groups because the rally can be lengthened through softer balls, catches in beginner play and smaller teams.",
+    "setup": {
+      "recommended_dimensions": "Standard court: 18 m × 9 m, split into 9 m × 9 m halves; free zone around court is required. Net height varies by competition category.",
+      "markings_and_layout": "Mark sidelines, end lines, centre line under the net and attack lines; set the net securely at the correct age-group height.",
+      "low_resource_alternative": "Use a rope or ribbon net at safe height and chalk a smaller 12 m × 6 m court; use a soft beach ball for introductory passing.",
+      "diagram": {
+        "kind": "volleyball_court",
+        "labels": [
+          "Team A half",
+          "Net / centre line",
+          "Attack line",
+          "Team B half",
+          "Service zone"
+        ],
+        "caption": "Volleyball court split by a centre net.",
+        "not_to_scale": true,
+        "render_hint": "Render as a simple labelled SVG schematic; never use the diagram as a measurement drawing."
+      }
+    },
+    "equipment": [
+      "Volleyball or soft training ball",
+      "Net and stable posts",
+      "Boundary markers",
+      "Knee pads optional",
+      "Whistle / score sheet"
+    ],
+    "roles": [
+      "Setter",
+      "Outside hitter",
+      "Middle blocker",
+      "Opposite hitter",
+      "Libero / defensive specialist",
+      "Referee"
+    ],
+    "skills": [
+      {
+        "name": "Reaction speed",
+        "level": 4
+      },
+      {
+        "name": "Coordination",
+        "level": 5
+      },
+      {
+        "name": "Jumping power",
+        "level": 4
+      },
+      {
+        "name": "Teamwork",
+        "level": 5
+      },
+      {
+        "name": "Communication",
+        "level": 5
+      }
+    ],
+    "inclusion_note": "Offer adapted roles and equipment so every learner can participate meaningfully."
+  },
+  "rules": {
+    "objective": "Win rallies by sending the ball over the net so it lands in the opponent’s court or forces an opponent fault.",
+    "how_to_play": [
+      {
+        "step": 1,
+        "title": "Start",
+        "description": "Teams line up; the serving team puts the ball into play from behind its end line."
+      },
+      {
+        "step": 2,
+        "title": "Rally",
+        "description": "A team may use up to three contacts to return the ball; a block contact is treated according to the chosen rules."
+      },
+      {
+        "step": 3,
+        "title": "Rotate",
+        "description": "When the receiving team wins the right to serve, its players rotate one position clockwise in the standard 6-a-side game."
+      },
+      {
+        "step": 4,
+        "title": "Score",
+        "description": "A point is awarded on every rally under rally-point scoring."
+      },
+      {
+        "step": 5,
+        "title": "Set / match",
+        "description": "Win a set at the announced target and lead; win the required number of sets to take the match."
+      }
+    ],
+    "scoring_or_outcomes": "Rally point: every rally awards one point. Common school format: best of 3 sets to 15 or 21, win by 2, with a cap announced in advance.",
+    "school_variations": {
+      "primary": {
+        "label": "Primary / younger learners",
+        "format": "Short rounds, simple instructions and flexible team sizes",
+        "modifications": [
+          "2v2–4v4, lower net, lighter ball, catch-and-throw or two-bounce introduction before standard contacts.",
+          "Allow a serve from closer to the net for beginners."
+        ],
+        "teacher_check": "Check post padding, net tension, boundary space, ball pressure and floor condition."
+      },
+      "secondary": {
+        "label": "Secondary / older learners",
+        "format": "Longer rounds and more complete tactical or technical rules",
+        "modifications": [
+          "6v6 and standard three-contact structure; use rotation, rally scoring and age-appropriate service line."
+        ],
+        "teacher_check": "Check post padding, net tension, boundary space, ball pressure and floor condition."
+      },
+      "mixed_age": {
+        "label": "Mixed-age / inclusive group",
+        "format": "Balanced participation with adjustable roles and challenge",
+        "modifications": [
+          "Use inclusive rotation, seated volleyball or a lowered net where suitable; allow an extra contact as an announced adaptation."
+        ],
+        "teacher_check": "Check post padding, net tension, boundary space, ball pressure and floor condition."
+      }
+    },
+    "fouls_and_penalties": [
+      "Four team hits (or more than the allowed contacts): point to opponent.",
+      "Catch, lift or throw in standard play: point to opponent; beginner catch-volley versions should be labelled modified.",
+      "Net contact interfering with play, centre-line interference or foot fault on serve: point to opponent.",
+      "Rotation / service order fault: point to opponent."
+    ],
+    "safety": [
+      "Use a stable net system, secure posts and adequate run-off space.",
+      "Use a soft ball for beginners; teach calling, spacing and safe landing to avoid collisions.",
+      "Do not play below a loose net cable or where posts create exposed hazards."
+    ],
+    "rules_basis": "School-ready guidance, not a substitute for the current governing-body rulebook. The organiser must name the code, age group and local competition rules before play.",
+    "official_rule_sources": [
+      {
+        "organisation": "volleyball",
+        "url": "https://www.fivb.com/volleyball/the-game/official-volleyball-rules/"
+      }
+    ]
+  }
+}

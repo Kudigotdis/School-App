@@ -1,0 +1,45 @@
+{
+  "title": "Ethan School Kit Lists",
+  "items": [
+    {
+      "category": "School Bag Essentials",
+      "item": "School ID card / learner card"
+    },
+    {
+      "category": "School Bag Essentials",
+      "item": "Library book due for return"
+    },
+    {
+      "category": "PE & Sports Day",
+      "item": "Sports shirt and shorts"
+    },
+    {
+      "category": "PE & Sports Day",
+      "item": "Trainers / sports shoes"
+    },
+    {
+      "category": "PE & Sports Day",
+      "item": "Socks and water bottle"
+    },
+    {
+      "category": "Maths & Science",
+      "item": "Scientific calculator (if required)"
+    },
+    {
+      "category": "Maths & Science",
+      "item": "Geometry set and ruler"
+    },
+    {
+      "category": "Maths & Science",
+      "item": "Science notebook"
+    },
+    {
+      "category": "Art / Practical",
+      "item": "Apron or protective clothing"
+    },
+    {
+      "category": "Art / Practical",
+      "item": "Glue and scissors (if permitted)"
+    }
+  ]
+}

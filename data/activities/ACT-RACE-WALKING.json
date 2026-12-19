@@ -1,0 +1,144 @@
+{
+  "id": "ACT-RACE-WALKING",
+  "name": "Race Walking (3000 m / 5000 m)",
+  "kind": "sport",
+  "group": "Athletics Disciplines",
+  "info": {
+    "quick_glance": {
+      "participants": "Individual walkers; team / relay option",
+      "equipment_tier": "Measured track / loop and timing",
+      "surface": "Athletics track or flat measured loop",
+      "school_match_format": "3000 m or 5000 m, adjusted for age and school programme"
+    },
+    "context": "Race walking is an endurance event with a distinctive technique: the athlete maintains visible contact with the ground and the advancing leg straightens according to the applicable rule. It teaches rhythm and controlled effort, but technical judging should be taught positively at school level.",
+    "setup": {
+      "recommended_dimensions": "Use a 400 m track or flat 500–1000 m loop; exact race distance and judging method must match age and meet policy.",
+      "markings_and_layout": "Mark the loop and finish; place judges so they can observe walking technique without obstructing athletes.",
+      "low_resource_alternative": "Teach technique over a 50–200 m straight or short loop before attempting a longer timed distance.",
+      "diagram": {
+        "kind": "race_walk_loop",
+        "labels": [
+          "Start / finish",
+          "Measured loop",
+          "Technique judge",
+          "Lap counter",
+          "Recovery zone"
+        ],
+        "caption": "Race-walking track / loop.",
+        "not_to_scale": true,
+        "render_hint": "Render as a simple labelled SVG schematic; never use the diagram as a measurement drawing."
+      }
+    },
+    "equipment": [
+      "Measured course",
+      "Stopwatch / lap counter",
+      "Cones",
+      "Judge flags / recording sheet",
+      "Water"
+    ],
+    "roles": [
+      "Race walker",
+      "Starter",
+      "Technique judge",
+      "Lap counter",
+      "Timekeeper"
+    ],
+    "skills": [
+      {
+        "name": "Aerobic endurance",
+        "level": 5
+      },
+      {
+        "name": "Rhythm",
+        "level": 5
+      },
+      {
+        "name": "Posture",
+        "level": 4
+      },
+      {
+        "name": "Concentration",
+        "level": 5
+      },
+      {
+        "name": "Self-control",
+        "level": 5
+      }
+    ],
+    "inclusion_note": "Offer adapted roles and equipment so every learner can participate meaningfully."
+  },
+  "rules": {
+    "objective": "Complete the measured distance in the shortest valid time while maintaining the required race-walking technique.",
+    "how_to_play": [
+      {
+        "step": 1,
+        "title": "Teach",
+        "description": "Demonstrate posture, forward progression and the contact / straightened-knee requirements in age-appropriate language."
+      },
+      {
+        "step": 2,
+        "title": "Start",
+        "description": "Walkers begin on the signal and stay on the marked route."
+      },
+      {
+        "step": 3,
+        "title": "Maintain",
+        "description": "Keep a walking action; do not break into running when accelerating."
+      },
+      {
+        "step": 4,
+        "title": "Judge",
+        "description": "Officials observe technique and give educational feedback or warnings according to the school format."
+      },
+      {
+        "step": 5,
+        "title": "Finish",
+        "description": "Complete the distance; record time and any formal penalties under the announced rules."
+      }
+    ],
+    "scoring_or_outcomes": "Fastest valid time wins. Beginner sessions may be skill challenges without disqualification; formal races use the published judging and penalty process.",
+    "school_variations": {
+      "primary": {
+        "label": "Primary / younger learners",
+        "format": "Short rounds, simple instructions and flexible team sizes",
+        "modifications": [
+          "Short 100–400 m technique walks, no formal disqualification, focus on rhythm and posture."
+        ],
+        "teacher_check": "Publish whether this is a technique lesson or a judged race; do not mix informal warnings with formal disqualification."
+      },
+      "secondary": {
+        "label": "Secondary / older learners",
+        "format": "Longer rounds and more complete tactical or technical rules",
+        "modifications": [
+          "Use 3000 m / 5000 m only where age-appropriate and adopt the recognised judging rule."
+        ],
+        "teacher_check": "Publish whether this is a technique lesson or a judged race; do not mix informal warnings with formal disqualification."
+      },
+      "mixed_age": {
+        "label": "Mixed-age / inclusive group",
+        "format": "Balanced participation with adjustable roles and challenge",
+        "modifications": [
+          "Allow shorter loop, walking aids / accessible route and non-competitive technique stations."
+        ],
+        "teacher_check": "Publish whether this is a technique lesson or a judged race; do not mix informal warnings with formal disqualification."
+      }
+    },
+    "fouls_and_penalties": [
+      "Visible loss of ground contact or bent advancing knee contrary to the chosen rule: warning / penalty.",
+      "Leaving the course, obstruction or running: warning / disqualification under formal competition.",
+      "Ignoring judge instructions or unsafe passing: event stoppage."
+    ],
+    "safety": [
+      "Introduce technique with short distances; do not force long events before learners are conditioned.",
+      "Use a flat, even route and hydration plan; stop for pain, heat stress or dizziness.",
+      "Judging in school should be instructional, consistent and non-humiliating."
+    ],
+    "rules_basis": "School-ready guidance, not a substitute for the current governing-body rulebook. The organiser must name the code, age group and local competition rules before play.",
+    "official_rule_sources": [
+      {
+        "organisation": "World Athletics – 2026 Competition & Technical Rules",
+        "url": "https://worldathletics.org/download/download?filename=e7faf2e8-0385-4686-bbd0-acdb5d958e8f.pdf&urlslug=Competition%2520and%2520Technical%2520Rules%2520%E2%80%93%202026%20Edition"
+      }
+    ]
+  }
+}

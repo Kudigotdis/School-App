@@ -1,0 +1,144 @@
+{
+  "id": "ACT-TOUCH-RUGBY",
+  "name": "Touch Rugby / Tag Rugby",
+  "kind": "sport",
+  "group": "Additional Sports",
+  "info": {
+    "quick_glance": {
+      "participants": "6–8 per side common school format",
+      "equipment_tier": "Oval ball and touch belts / tags where used",
+      "surface": "Grass field",
+      "school_match_format": "Two halves of 7–12 minutes or short festival games"
+    },
+    "context": "Touch and tag rugby preserve rugby’s running, passing and teamwork while replacing tackles with a touch or removable tag. They are a safer entry point for schools and mixed-age groups when rules are explicit and contact is removed.",
+    "setup": {
+      "recommended_dimensions": "A school pitch about 50 m × 30 m for 6-a-side is a workable starting layout; scale to age and numbers with clear in-goal zones.",
+      "markings_and_layout": "Mark side lines, halfway, try lines and in-goal areas; define touch / tag count before a turnover.",
+      "low_resource_alternative": "Use cones for a 30 m × 20 m field and tags made for sport; if tags are unavailable, use a two-hand touch at the hips / upper thigh.",
+      "diagram": {
+        "kind": "touch_rugby_field",
+        "labels": [
+          "Try zone",
+          "Halfway",
+          "Touch line",
+          "Try zone",
+          "Tag / touch count"
+        ],
+        "caption": "Touch / tag rugby school field.",
+        "not_to_scale": true,
+        "render_hint": "Render as a simple labelled SVG schematic; never use the diagram as a measurement drawing."
+      }
+    },
+    "equipment": [
+      "Rugby ball",
+      "Tag belts or agreed touch method",
+      "Cones",
+      "Bibs",
+      "Whistle"
+    ],
+    "roles": [
+      "Ball carrier",
+      "Support runners",
+      "Defenders / taggers",
+      "Referee / timekeeper"
+    ],
+    "skills": [
+      {
+        "name": "Speed",
+        "level": 4
+      },
+      {
+        "name": "Agility",
+        "level": 5
+      },
+      {
+        "name": "Passing",
+        "level": 4
+      },
+      {
+        "name": "Teamwork",
+        "level": 5
+      },
+      {
+        "name": "Decision making",
+        "level": 5
+      }
+    ],
+    "inclusion_note": "Offer adapted roles and equipment so every learner can participate meaningfully."
+  },
+  "rules": {
+    "objective": "Score tries by carrying the ball into the opponent’s in-goal zone while avoiding legal tags / touches and maintaining backward or lateral passing.",
+    "how_to_play": [
+      {
+        "step": 1,
+        "title": "Start",
+        "description": "Begin with a tap or kick start as agreed; defenders retreat the required distance."
+      },
+      {
+        "step": 2,
+        "title": "Advance",
+        "description": "Run with the ball and pass sideways or backwards; forward passes are not allowed."
+      },
+      {
+        "step": 3,
+        "title": "Tag / touch",
+        "description": "Defender removes one tag or makes the agreed gentle touch; ball carrier stops and restarts within the allowed time."
+      },
+      {
+        "step": 4,
+        "title": "Count / turnover",
+        "description": "After the agreed number of tags / touches, possession changes; knock-on or forward pass may also cause turnover."
+      },
+      {
+        "step": 5,
+        "title": "Score",
+        "description": "Ground or carry the ball over the try line under the chosen format; most tries wins."
+      }
+    ],
+    "scoring_or_outcomes": "Common school scoring: one try = one point, with no conversion. The team with the most tries at the end wins.",
+    "school_variations": {
+      "primary": {
+        "label": "Primary / younger learners",
+        "format": "Short rounds, simple instructions and flexible team sizes",
+        "modifications": [
+          "5v5 or 6v6; 4 touches then turnover; no kicking; one-hand gentle tag / hip touch; short field."
+        ],
+        "teacher_check": "School organisers must choose either a touch-rugby or tag-rugby ruleset; do not combine tag-removal and touch counts mid-match."
+      },
+      "secondary": {
+        "label": "Secondary / older learners",
+        "format": "Longer rounds and more complete tactical or technical rules",
+        "modifications": [
+          "Use a published touch or tag code and consistent count; rolling substitutions and short halves."
+        ],
+        "teacher_check": "School organisers must choose either a touch-rugby or tag-rugby ruleset; do not combine tag-removal and touch counts mid-match."
+      },
+      "mixed_age": {
+        "label": "Mixed-age / inclusive group",
+        "format": "Balanced participation with adjustable roles and challenge",
+        "modifications": [
+          "Use walking rugby, two-hand touch, wider field and mixed ability teams; allow a neutral support player."
+        ],
+        "teacher_check": "School organisers must choose either a touch-rugby or tag-rugby ruleset; do not combine tag-removal and touch counts mid-match."
+      }
+    },
+    "fouls_and_penalties": [
+      "Forward pass or knock-on: turnover.",
+      "Failure to stop / restart after a tag or touch: penalty / turnover.",
+      "Offside or not retreating the required distance: penalty.",
+      "Grabbing, tackling, pushing or stripping the ball from hands: prohibited."
+    ],
+    "safety": [
+      "No tackling, diving, scrums, mauls or contested lineouts.",
+      "Use soft / age-appropriate ball and safe tags; do not attach tags in a way that risks fingers or clothing entanglement.",
+      "Teach controlled stopping and keep defenders from crowding the ball carrier."
+    ],
+    "rules_basis": "School-ready guidance, not a substitute for the current governing-body rulebook. The organiser must name the code, age group and local competition rules before play.",
+    "official_rule_sources": [
+      {
+        "organisation": "tag_rugby",
+        "url": "https://passport.world.rugby/laws-of-the-game/modified-forms-t1-xrugby-beach-touch-tag/tag-rugby/"
+      }
+    ]
+  }
+}

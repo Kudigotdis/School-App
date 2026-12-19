@@ -1,0 +1,133 @@
+{
+  "id": "CLB-READING",
+  "name": "Reading Club",
+  "kind": "club",
+  "group": "Clubs",
+  "info": {
+    "quick_glance": {
+      "participants": "Individual members and small working groups",
+      "equipment_tier": "Books, short texts, reading logs, bookmarks and optional dictionaries.",
+      "surface": "Library corner or quiet classroom with accessible seating and shelves / book crates.",
+      "school_match_format": "Weekly meeting, workshop or project cycle; showcase or review each term"
+    },
+    "context": "Reading Club makes reading social through shared books, read-alouds, book talks and quiet reading. It strengthens comprehension, vocabulary and curiosity while allowing learners to choose texts that match their interests and reading level.",
+    "setup": {
+      "recommended_dimensions": "Library corner or quiet classroom with accessible seating and shelves / book crates.",
+      "markings_and_layout": "Arrange a safe, accessible meeting area with a visible agenda, shared materials station and space for individual or team work. The layout changes with the session.",
+      "low_resource_alternative": "Use a teacher read-aloud, donated / library books and shared short texts.",
+      "diagram": {
+        "kind": "club_room",
+        "labels": [
+          "Welcome / agenda",
+          "Shared resources",
+          "Team workspace",
+          "Showcase / reflection"
+        ],
+        "caption": "Example meeting-room zones; adapt to room size and learner needs.",
+        "not_to_scale": true,
+        "render_hint": "Render as a simple labelled SVG schematic; never use the diagram as a measurement drawing."
+      }
+    },
+    "equipment": "Books, short texts, reading logs, bookmarks and optional dictionaries.",
+    "roles": [
+      "Reading mentor",
+      "Book selector",
+      "Discussion facilitator",
+      "Library / lending steward",
+      "Members"
+    ],
+    "skills": [
+      {
+        "name": "Comprehension",
+        "level": 5
+      },
+      {
+        "name": "Vocabulary",
+        "level": 5
+      },
+      {
+        "name": "Critical thinking",
+        "level": 4
+      },
+      {
+        "name": "Listening",
+        "level": 5
+      },
+      {
+        "name": "Creative response",
+        "level": 4
+      }
+    ],
+    "inclusion_note": "Use rotating roles, accessible materials, varied ways to contribute and clear opt-in choices. Never make public speaking, performance or physical ability the only route to recognition."
+  },
+  "rules": {
+    "objective": "Build a supportive reading community and a record of books explored, ideas discussed and personal reading growth.",
+    "how_to_play": [
+      {
+        "step": 1,
+        "title": "Choose",
+        "description": "Select a book or text at a comfortable level and interest."
+      },
+      {
+        "step": 2,
+        "title": "Read",
+        "description": "Read silently, in pairs or aloud by choice."
+      },
+      {
+        "step": 3,
+        "title": "Discuss",
+        "description": "Share a character, idea, question or useful new word."
+      },
+      {
+        "step": 4,
+        "title": "Create",
+        "description": "Make a review, illustration, recommendation or alternative ending."
+      },
+      {
+        "step": 5,
+        "title": "Recommend",
+        "description": "Return books and suggest the next shared reading theme."
+      }
+    ],
+    "scoring_or_outcomes": "There is no universal score. Record attendance, completed tasks, skills practised, project milestones and a short learner reflection. Any friendly challenge must use transparent criteria agreed before it starts.",
+    "school_variations": {
+      "primary": {
+        "label": "Primary / younger learners",
+        "format": "Short rounds, simple instructions and flexible team sizes",
+        "modifications": [
+          "Use 20–30 minute sessions, short guided tasks, visual instructions and buddy groups. Every learner gets a small role; sharing work is optional."
+        ],
+        "teacher_check": "Teacher mentor checks safeguarding, inclusion, equipment, permissions and age-appropriate workload."
+      },
+      "secondary": {
+        "label": "Secondary / older learners",
+        "format": "Longer rounds and more complete tactical or technical rules",
+        "modifications": [
+          "Use a term plan, rotating leadership, independent tasks and a public showcase only with consent. Members document sources and process."
+        ],
+        "teacher_check": "Teacher mentor checks safeguarding, inclusion, equipment, permissions and age-appropriate workload."
+      },
+      "mixed_age": {
+        "label": "Mixed-age / inclusive group",
+        "format": "Balanced participation with adjustable roles and challenge",
+        "modifications": [
+          "Offer multiple contribution modes (speaking, drawing, organising, making, observing); rotate roles and adapt task complexity."
+        ],
+        "teacher_check": "Teacher mentor checks safeguarding, inclusion, equipment, permissions and age-appropriate workload."
+      }
+    },
+    "fouls_and_penalties": [
+      "Never shame reading speed, accent, disability or book choice.",
+      "Handle borrowed books carefully and return them on time.",
+      "Do not spoil a story for others without checking.",
+      "Respect different interpretations when supported by the text."
+    ],
+    "safety": [
+      "Follow school safeguarding and supervision requirements.",
+      "Use tools, equipment, online accounts and public spaces only with permission.",
+      "Respect privacy, copyright, personal boundaries and each learner’s right to pass on an activity."
+    ],
+    "rules_basis": "These are recommended school-club participation rules. School safeguarding, child-protection, privacy and relevant subject policies take precedence.",
+    "official_rule_sources": []
+  }
+}

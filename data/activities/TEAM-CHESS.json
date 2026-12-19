@@ -1,0 +1,143 @@
+{
+  "id": "TEAM-CHESS",
+  "name": "Chess (Team Competition)",
+  "kind": "sport",
+  "group": "Sports",
+  "info": {
+    "quick_glance": {
+      "participants": "1v1 boards; teams usually 3–5+ boards",
+      "equipment_tier": "Chess set / clock optional",
+      "surface": "Quiet classroom or hall",
+      "school_match_format": "Rounds by board; rapid or classical school time controls"
+    },
+    "context": "Chess is a turn-based strategy game in which each player tries to checkmate the opponent’s king. Team chess makes an individual thinking game collaborative: learners prepare together, represent their house and practise concentration, planning and respectful competition.",
+    "setup": {
+      "recommended_dimensions": "One standard board has 8 × 8 equal squares; allow a quiet table for each board and clear space between players.",
+      "markings_and_layout": "Orient each board with a light square at each player’s right-hand corner; arrange team boards in a row and label board numbers.",
+      "low_resource_alternative": "Draw an 8 × 8 grid on paper or cardboard; use improvised distinct pieces only for teaching, not for official scoring.",
+      "diagram": {
+        "kind": "chess_board",
+        "labels": [
+          "8 × 8 squares",
+          "White side",
+          "Black side",
+          "Board 1 / Board 2"
+        ],
+        "caption": "Chessboard and team-board arrangement.",
+        "not_to_scale": true,
+        "render_hint": "Render as a simple labelled SVG schematic; never use the diagram as a measurement drawing."
+      }
+    },
+    "equipment": [
+      "Chess sets",
+      "Boards and spare pieces",
+      "Clocks if timed",
+      "Pairing sheet / score sheets",
+      "Quiet tables"
+    ],
+    "roles": [
+      "White player",
+      "Black player",
+      "Team captain",
+      "Arbiter / teacher"
+    ],
+    "skills": [
+      {
+        "name": "Strategic thinking",
+        "level": 5
+      },
+      {
+        "name": "Concentration",
+        "level": 5
+      },
+      {
+        "name": "Pattern recognition",
+        "level": 5
+      },
+      {
+        "name": "Patience",
+        "level": 5
+      },
+      {
+        "name": "Sportsmanship",
+        "level": 4
+      }
+    ],
+    "inclusion_note": "Offer adapted roles and equipment so every learner can participate meaningfully."
+  },
+  "rules": {
+    "objective": "Checkmate the opposing king, or achieve a draw by an agreed legal draw condition; the team with the most board points wins the match.",
+    "how_to_play": [
+      {
+        "step": 1,
+        "title": "Set up",
+        "description": "Place pieces in the standard starting position; White moves first."
+      },
+      {
+        "step": 2,
+        "title": "Take turns",
+        "description": "Players move one piece per turn according to its legal movement; a move is complete when released and, where used, the clock is pressed."
+      },
+      {
+        "step": 3,
+        "title": "Attack / defend",
+        "description": "Check must be answered; a king may not move into check."
+      },
+      {
+        "step": 4,
+        "title": "Finish",
+        "description": "Win by checkmate, resignation or a rules-based time forfeit; a draw may occur by stalemate or other agreed draw condition."
+      },
+      {
+        "step": 5,
+        "title": "Team result",
+        "description": "Record each board as win, draw or loss; add points using the announced scoring system."
+      }
+    ],
+    "scoring_or_outcomes": "Common school team scoring: win = 1 board point, draw = 0.5, loss = 0; add all boards. Tournament organisers may use match points separately.",
+    "school_variations": {
+      "primary": {
+        "label": "Primary / younger learners",
+        "format": "Short rounds, simple instructions and flexible team sizes",
+        "modifications": [
+          "Friendly untimed games; allow a move reminder sheet; teach piece moves before clocks and formal touch-move."
+        ],
+        "teacher_check": "Confirm board order, time control, touch-move and draw procedures before the round."
+      },
+      "secondary": {
+        "label": "Secondary / older learners",
+        "format": "Longer rounds and more complete tactical or technical rules",
+        "modifications": [
+          "Use clocks, notation and formal touch-move only after a rules briefing; team match with fixed board order."
+        ],
+        "teacher_check": "Confirm board order, time control, touch-move and draw procedures before the round."
+      },
+      "mixed_age": {
+        "label": "Mixed-age / inclusive group",
+        "format": "Balanced participation with adjustable roles and challenge",
+        "modifications": [
+          "Pair by experience or use handicap time / guided games only when announced; provide tactile boards or large pieces if needed."
+        ],
+        "teacher_check": "Confirm board order, time control, touch-move and draw procedures before the round."
+      }
+    },
+    "fouls_and_penalties": [
+      "Illegal move: correct or penalise according to the published time-control rules.",
+      "Touch-move: if the formal rule is adopted, a touched piece that can legally move must be moved; teach this before play.",
+      "Clock misuse, distraction or outside assistance: warning or arbiter intervention.",
+      "Do not capture the king; the game ends at checkmate."
+    ],
+    "safety": [
+      "Keep the playing area quiet and well lit; ensure tables and chairs are stable.",
+      "Allow breaks and age-appropriate time controls; never use a clock as a source of humiliation.",
+      "Teach respectful post-game conduct and avoid giving move advice during a game."
+    ],
+    "rules_basis": "School-ready guidance, not a substitute for the current governing-body rulebook. The organiser must name the code, age group and local competition rules before play.",
+    "official_rule_sources": [
+      {
+        "organisation": "chess",
+        "url": "https://handbook.fide.com/chapter/E012023"
+      }
+    ]
+  }
+}

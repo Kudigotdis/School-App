@@ -1,0 +1,302 @@
+{
+  "schemaVersion": 1,
+  "application": "School Arena",
+  "purpose": "Illustrative fixture.scorecard records. These examples are not auto-imported into the app.",
+  "examples": [
+    {
+      "fixtureId": "FX-DEMO-FOOTBALL",
+      "activityId": "TEAM-FOOTBALL",
+      "format": "League Round",
+      "homeName": "Ethan Eagles",
+      "awayName": "Notwane Primary School",
+      "homeScore": 2,
+      "awayScore": 1,
+      "summary": "Ethan scored the winner in the second half.",
+      "scorecard": {
+        "templateId": "periods",
+        "templateLabel": "Football match scorecard",
+        "scoring": "numeric",
+        "displayHome": "2",
+        "displayAway": "1",
+        "countsForStandings": true,
+        "data": {
+          "periods": [
+            { "label": "First half", "home": 1, "away": 1 },
+            { "label": "Second half", "home": 1, "away": 0 }
+          ],
+          "events": [
+            { "period": "First half", "team": "home", "teamName": "Ethan Eagles", "player": "Thabo Molefe", "event": "Goal", "time": "18'" },
+            { "period": "First half", "team": "away", "teamName": "Notwane Primary School", "player": "K. Dube", "event": "Goal", "time": "27'" },
+            { "period": "Second half", "team": "home", "teamName": "Ethan Eagles", "player": "Kago Phiri", "event": "Goal", "time": "54'" }
+          ],
+          "details": "Yellow card: Ethan Eagles, 42'."
+        }
+      }
+    },
+    {
+      "fixtureId": "FX-DEMO-NETBALL",
+      "activityId": "TEAM-NETBALL",
+      "format": "League Round",
+      "homeName": "Ethan Eagles Netball",
+      "awayName": "Notwane Primary School",
+      "homeScore": 31,
+      "awayScore": 26,
+      "summary": "Ethan led by three at half-time and extended the lead in the final quarter.",
+      "scorecard": {
+        "templateId": "periods",
+        "templateLabel": "Netball match scorecard",
+        "scoring": "numeric",
+        "displayHome": "31",
+        "displayAway": "26",
+        "countsForStandings": true,
+        "data": {
+          "periods": [
+            { "label": "1st quarter", "home": 8, "away": 6 },
+            { "label": "2nd quarter", "home": 7, "away": 7 },
+            { "label": "3rd quarter", "home": 8, "away": 6 },
+            { "label": "4th quarter", "home": 8, "away": 7 }
+          ],
+          "events": [
+            { "period": "4th quarter", "team": "home", "teamName": "Ethan Eagles Netball", "player": "GS · Lerato Ndlovu", "event": "Goal", "time": "Q4" }
+          ],
+          "details": "Shooting notes and substitutions recorded by the scorer."
+        }
+      }
+    },
+    {
+      "fixtureId": "FX-DEMO-BASKETBALL",
+      "activityId": "TEAM-BASKETBALL",
+      "format": "Knockout",
+      "homeName": "Ethan Eagles Basketball",
+      "awayName": "Maru-a-pula Primary School",
+      "homeScore": 54,
+      "awayScore": 49,
+      "summary": "Ethan won by five points.",
+      "scorecard": {
+        "templateId": "periods",
+        "templateLabel": "Basketball match scorecard",
+        "scoring": "numeric",
+        "displayHome": "54",
+        "displayAway": "49",
+        "countsForStandings": true,
+        "data": {
+          "periods": [
+            { "label": "1st quarter", "home": 14, "away": 10 },
+            { "label": "2nd quarter", "home": 12, "away": 15 },
+            { "label": "3rd quarter", "home": 16, "away": 12 },
+            { "label": "4th quarter", "home": 12, "away": 12 }
+          ],
+          "events": [
+            { "period": "2nd quarter", "team": "home", "teamName": "Ethan Eagles Basketball", "player": "Kago Phiri", "event": "3-point field goal", "time": "06:12" }
+          ],
+          "details": "Player box-score totals can be added in the notes."
+        }
+      }
+    },
+    {
+      "fixtureId": "FX-DEMO-VOLLEYBALL",
+      "activityId": "TEAM-VOLLEYBALL",
+      "format": "League Round",
+      "homeName": "Ethan Eagles Volleyball",
+      "awayName": "Westwood International School",
+      "homeScore": 3,
+      "awayScore": 1,
+      "summary": "Ethan won the match 3 sets to 1.",
+      "scorecard": {
+        "templateId": "sets",
+        "templateLabel": "Volleyball match scorecard",
+        "scoring": "numeric",
+        "displayHome": "3",
+        "displayAway": "1",
+        "countsForStandings": true,
+        "data": {
+          "sets": [
+            { "label": "Set 1", "home": 25, "away": 20 },
+            { "label": "Set 2", "home": 21, "away": 25 },
+            { "label": "Set 3", "home": 25, "away": 22 },
+            { "label": "Set 4", "home": 25, "away": 19 }
+          ],
+          "details": "Match decided in four sets."
+        }
+      }
+    },
+    {
+      "fixtureId": "FX-DEMO-CRICKET",
+      "activityId": "TEAM-CRICKET",
+      "format": "League Round",
+      "homeName": "Ethan Eagles Cricket",
+      "awayName": "Molepolole Primary School",
+      "homeScore": 145,
+      "awayScore": 132,
+      "summary": "Ethan won by 13 runs.",
+      "scorecard": {
+        "templateId": "cricket",
+        "templateLabel": "Cricket innings scorecard",
+        "scoring": "numeric",
+        "displayHome": "145/6 (20.0 ov)",
+        "displayAway": "132/9 (20.0 ov)",
+        "countsForStandings": true,
+        "data": {
+          "homeRuns": 145,
+          "homeWickets": 6,
+          "homeOvers": "20.0",
+          "homeExtras": 9,
+          "homeBatters": [
+            { "name": "Thabo Molefe", "runs": 48, "balls": 34, "fours": 5, "sixes": 1, "dismissal": "c Dube b Moyo" },
+            { "name": "Kago Phiri", "runs": 31, "balls": 24, "fours": 3, "sixes": 0, "dismissal": "run out" }
+          ],
+          "homeBowlers": [
+            { "name": "Lerato Ndlovu", "overs": "4.0", "maidens": 0, "runs": 21, "wickets": 2 }
+          ],
+          "awayRuns": 132,
+          "awayWickets": 9,
+          "awayOvers": "20.0",
+          "awayExtras": 7,
+          "awayBatters": [
+            { "name": "K. Dube", "runs": 39, "balls": 30, "fours": 4, "sixes": 0, "dismissal": "c Molefe b Ndlovu" }
+          ],
+          "awayBowlers": [
+            { "name": "Kago Phiri", "overs": "4.0", "maidens": 0, "runs": 18, "wickets": 3 }
+          ],
+          "details": "Fall of wickets: 52/1, 87/2, 110/4, 133/5, 140/6."
+        }
+      }
+    },
+    {
+      "fixtureId": "FX-DEMO-CHESS",
+      "activityId": "TEAM-CHESS",
+      "format": "Swiss System Tournament",
+      "homeName": "Ethan Eagles Chess",
+      "awayName": "St Joseph's College",
+      "homeScore": 4.5,
+      "awayScore": 3.5,
+      "summary": "Ethan won the team match by one board point.",
+      "scorecard": {
+        "templateId": "chess",
+        "templateLabel": "Chess team match scorecard",
+        "scoring": "numeric",
+        "displayHome": "4.5",
+        "displayAway": "3.5",
+        "countsForStandings": true,
+        "data": {
+          "boards": [
+            { "board": 1, "home": "Thabo Molefe", "away": "K. Dube", "result": 1 },
+            { "board": 2, "home": "Kago Phiri", "away": "T. Kgosi", "result": 0.5 },
+            { "board": 3, "home": "Lerato Ndlovu", "away": "A. Moyo", "result": 1 },
+            { "board": 4, "home": "Amara Dube", "away": "P. Ndlovu", "result": 0 }
+          ],
+          "details": "Rapid time control."
+        }
+      }
+    },
+    {
+      "fixtureId": "FX-DEMO-ATHLETICS",
+      "activityId": "TEAM-ATHLETICS",
+      "format": "Inter-House Athletics Day",
+      "homeName": "Inter-House",
+      "awayName": "Ethan Eagles Athletics",
+      "homeScore": 8,
+      "awayScore": 5,
+      "summary": "Kudu House placed first overall.",
+      "scorecard": {
+        "templateId": "athletics",
+        "templateLabel": "Athletics meet scorecard",
+        "scoring": "numeric",
+        "displayHome": "8",
+        "displayAway": "5",
+        "countsForStandings": true,
+        "data": {
+          "teamNames": ["Kudu House", "Eagle House", "Lion House", "Baobab House"],
+          "events": [
+            { "event": "100m", "athlete": "Thabo Molefe", "team": 0, "teamName": "Kudu House", "mark": "12.4", "unit": "s", "place": 1, "points": 5 },
+            { "event": "200m", "athlete": "Kago Phiri", "team": 1, "teamName": "Eagle House", "mark": "25.1", "unit": "s", "place": 1, "points": 5 },
+            { "event": "Long jump", "athlete": "Lerato Ndlovu", "team": 0, "teamName": "Kudu House", "mark": "4.10", "unit": "m", "place": 2, "points": 3 }
+          ],
+          "teamTotals": [
+            { "name": "Kudu House", "points": 8 },
+            { "name": "Eagle House", "points": 5 },
+            { "name": "Lion House", "points": 0 },
+            { "name": "Baobab House", "points": 0 }
+          ],
+          "details": "Points shown are based on the meet's chosen place allocation."
+        }
+      }
+    },
+    {
+      "fixtureId": "FX-DEMO-RACQUET",
+      "activityId": "TEAM-RACQUET-TARGET",
+      "format": "Knockout",
+      "homeName": "Ethan Eagles",
+      "awayName": "Westwood International School",
+      "homeScore": 2,
+      "awayScore": 1,
+      "summary": "Ethan won the tennis match 2 sets to 1.",
+      "scorecard": {
+        "templateId": "racquet",
+        "templateLabel": "Racquet & target scorecard",
+        "scoring": "numeric",
+        "displayHome": "2",
+        "displayAway": "1",
+        "countsForStandings": true,
+        "data": {
+          "discipline": "Tennis",
+          "sets": [
+            { "label": "Set 1", "home": 6, "away": 3 },
+            { "label": "Set 2", "home": 4, "away": 6 },
+            { "label": "Set 3", "home": 6, "away": 4 }
+          ],
+          "details": "School singles fixture."
+        }
+      }
+    },
+    {
+      "fixtureId": "FX-DEMO-DEBATE",
+      "activityId": "CLB-DEBATE",
+      "format": "Judged Contest",
+      "homeName": "Kudu House",
+      "awayName": "Eagle House",
+      "homeScore": 50,
+      "awayScore": 45,
+      "summary": "Kudu House won the adjudicated debate.",
+      "scorecard": {
+        "templateId": "rubric",
+        "templateLabel": "Debate adjudication scorecard",
+        "scoring": "numeric",
+        "displayHome": "50",
+        "displayAway": "45",
+        "countsForStandings": true,
+        "data": {
+          "criteria": [
+            { "label": "Argument and evidence", "home": 9, "away": 8 },
+            { "label": "Organisation", "home": 8, "away": 8 },
+            { "label": "Rebuttal", "home": 9, "away": 7 },
+            { "label": "Delivery and clarity", "home": 8, "away": 8 },
+            { "label": "Teamwork", "home": 8, "away": 7 },
+            { "label": "Time management", "home": 8, "away": 7 }
+          ],
+          "details": "Scores are out of 10 per criterion."
+        }
+      }
+    },
+    {
+      "fixtureId": "FX-DEMO-SHOWCASE",
+      "activityId": "CLB-ART",
+      "format": "Showcase / Exhibition",
+      "homeName": "Creative Art Club",
+      "awayName": "Participating learners",
+      "summary": "End-of-term art exhibition.",
+      "scorecard": {
+        "templateId": "showcase",
+        "templateLabel": "Showcase / exhibition record",
+        "scoring": "none",
+        "countsForStandings": false,
+        "displayHome": "",
+        "displayAway": "",
+        "data": {
+          "participants": "Standard 4–7 art projects",
+          "details": "Display only. No league points are awarded."
+        }
+      }
+    }
+  ]
+}

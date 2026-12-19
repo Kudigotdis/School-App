@@ -1,0 +1,145 @@
+{
+  "id": "TEAM-HOCKEY",
+  "name": "Hockey (Field Hockey)",
+  "kind": "sport",
+  "group": "Sports",
+  "info": {
+    "quick_glance": {
+      "participants": "11 per side; school versions 5v5–7v7",
+      "equipment_tier": "Sticks, ball, goals and protective kit",
+      "surface": "Synthetic turf or level grass practice area",
+      "school_match_format": "2 halves or 4 quarters; age-adjusted 8–15 minute periods"
+    },
+    "context": "Field hockey is a stick-and-ball invasion game in which teams use the flat side of the stick to move the ball and score. It develops coordination, tactical teamwork and spatial awareness, but school play must make stick height and spacing central safety priorities.",
+    "setup": {
+      "recommended_dimensions": "International pitch reference: 91.4 m × 55 m; a safe school 5v5 layout can be about 40 m × 25 m with small goals.",
+      "markings_and_layout": "Mark side and end lines, halfway line, centre spot and goal / scoring zone; add circles only where the school rules can apply them safely.",
+      "low_resource_alternative": "Use a smaller marked area, low-bounce training ball and plastic sticks; goals can be flat cone gates for introductory drills.",
+      "diagram": {
+        "kind": "hockey_field",
+        "labels": [
+          "Goal A",
+          "Halfway line",
+          "Scoring circle",
+          "Goal B",
+          "Safe run-off"
+        ],
+        "caption": "Field hockey layout with goals and scoring areas.",
+        "not_to_scale": true,
+        "render_hint": "Render as a simple labelled SVG schematic; never use the diagram as a measurement drawing."
+      }
+    },
+    "equipment": [
+      "Age-appropriate hockey sticks",
+      "Low-bounce ball",
+      "Goals / cone gates",
+      "Shin guards and mouthguards as required",
+      "Goalkeeper protective kit"
+    ],
+    "roles": [
+      "Goalkeeper",
+      "Defenders",
+      "Midfielders",
+      "Forwards",
+      "Umpire"
+    ],
+    "skills": [
+      {
+        "name": "Hand-eye coordination",
+        "level": 5
+      },
+      {
+        "name": "Agility",
+        "level": 4
+      },
+      {
+        "name": "Speed",
+        "level": 4
+      },
+      {
+        "name": "Teamwork",
+        "level": 5
+      },
+      {
+        "name": "Peripheral vision",
+        "level": 4
+      }
+    ],
+    "inclusion_note": "Offer adapted roles and equipment so every learner can participate meaningfully."
+  },
+  "rules": {
+    "objective": "Score more goals than the opposing team by using the permitted stick surface to play the ball into the goal from a valid scoring position.",
+    "how_to_play": [
+      {
+        "step": 1,
+        "title": "Start",
+        "description": "Teams take positions and start with a centre pass / agreed restart."
+      },
+      {
+        "step": 2,
+        "title": "Control",
+        "description": "Players use the flat face of the stick to receive, dribble and pass the ball."
+      },
+      {
+        "step": 3,
+        "title": "Attack",
+        "description": "Move the ball into the scoring area while keeping sticks low and avoiding obstruction or dangerous play."
+      },
+      {
+        "step": 4,
+        "title": "Score",
+        "description": "A goal is awarded when the ball is played into the goal under the announced circle / scoring-area rule."
+      },
+      {
+        "step": 5,
+        "title": "Restart",
+        "description": "After a goal or offence, restart from the agreed centre or free-hit position; higher score wins."
+      }
+    ],
+    "scoring_or_outcomes": "A valid goal counts as one. Some school small-sided formats use a marked end zone instead of the full striking circle; announce this before play.",
+    "school_variations": {
+      "primary": {
+        "label": "Primary / younger learners",
+        "format": "Short rounds, simple instructions and flexible team sizes",
+        "modifications": [
+          "5v5 or 6v6; plastic sticks; soft ball; cone goals; prohibit lifted balls and all stick contact above knee height."
+        ],
+        "teacher_check": "Inspect sticks, protective gear, ball, goals and spectator separation before play."
+      },
+      "secondary": {
+        "label": "Secondary / older learners",
+        "format": "Longer rounds and more complete tactical or technical rules",
+        "modifications": [
+          "Use full stick and circle rules with appropriately trained umpires; school may use rolling substitutions and shorter quarters."
+        ],
+        "teacher_check": "Inspect sticks, protective gear, ball, goals and spectator separation before play."
+      },
+      "mixed_age": {
+        "label": "Mixed-age / inclusive group",
+        "format": "Balanced participation with adjustable roles and challenge",
+        "modifications": [
+          "Use a walking pace or no-contact zone; permit a push-pass only and offer umpire / scoring roles."
+        ],
+        "teacher_check": "Inspect sticks, protective gear, ball, goals and spectator separation before play."
+      }
+    },
+    "fouls_and_penalties": [
+      "Using the rounded side of the stick in standard play: free hit to opponent.",
+      "High stick, dangerous swing or playing the ball dangerously: free hit / penalty and possible removal.",
+      "Obstruction, body contact or intentionally shielding illegally: free hit.",
+      "Foot / body contact that unfairly benefits a player: free hit, unless advantage is applied."
+    ],
+    "safety": [
+      "Shin guards and mouthguards should be used according to school policy; goalkeepers need suitable full protection.",
+      "No high swings, raised balls at close range or tackling from behind.",
+      "Never use broken sticks; keep spectators and waiting learners outside the playing area."
+    ],
+    "rules_basis": "School-ready guidance, not a substitute for the current governing-body rulebook. The organiser must name the code, age group and local competition rules before play.",
+    "official_rule_sources": [
+      {
+        "organisation": "hockey",
+        "url": "https://www.fih.hockey/about-fih/official-documents/rules-of-hockey"
+      }
+    ]
+  }
+}

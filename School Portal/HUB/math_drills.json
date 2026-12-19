@@ -1,0 +1,82 @@
+{
+  "title": "Ethan School Maths Drills",
+  "questions": [
+    {
+      "level": "Primary",
+      "topic": "Addition",
+      "question": "348 + 127 = ?",
+      "answer": 475,
+      "explanation": "Add the hundreds, tens and units: 348 + 127 = 475."
+    },
+    {
+      "level": "Primary",
+      "topic": "Subtraction",
+      "question": "900 − 465 = ?",
+      "answer": 435,
+      "explanation": "900 minus 465 equals 435."
+    },
+    {
+      "level": "Primary",
+      "topic": "Multiplication",
+      "question": "14 × 8 = ?",
+      "answer": 112,
+      "explanation": "14 groups of 8 make 112."
+    },
+    {
+      "level": "Primary",
+      "topic": "Division",
+      "question": "144 ÷ 12 = ?",
+      "answer": 12,
+      "explanation": "12 × 12 = 144, so the quotient is 12."
+    },
+    {
+      "level": "Primary",
+      "topic": "Fractions",
+      "question": "What is 1/2 of 86?",
+      "answer": 43,
+      "explanation": "Half of 86 is 43."
+    },
+    {
+      "level": "Primary",
+      "topic": "Decimals",
+      "question": "3.5 + 2.75 = ?",
+      "answer": 6.25,
+      "explanation": "Align decimal points before adding."
+    },
+    {
+      "level": "Secondary",
+      "topic": "Percentages",
+      "question": "15% of 240 = ?",
+      "answer": 36,
+      "explanation": "0.15 × 240 = 36."
+    },
+    {
+      "level": "Secondary",
+      "topic": "Powers",
+      "question": "6 squared = ?",
+      "answer": 36,
+      "explanation": "6² means 6 × 6."
+    },
+    {
+      "level": "Secondary",
+      "topic": "Equations",
+      "question": "5x − 7 = 28; x = ?",
+      "answer": 7,
+      "explanation": "Add 7 to get 5x = 35, then divide by 5."
+    },
+    {
+      "level": "Secondary",
+      "topic": "Fractions",
+      "question": "1/4 + 2/4 = ? (decimal)",
+      "answer": 0.75,
+      "explanation": "1/4 + 2/4 = 3/4 = 0.75."
+    },
+    {
+      "level": "Secondary",
+      "topic": "Ratios",
+      "question": "Simplify the ratio 18:24. What is the first number?",
+      "answer": 3,
+      "explanation": "Divide both parts by 6 to get 3:4."
+    }
+  ]
+}

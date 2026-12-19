@@ -1,0 +1,144 @@
+{
+  "id": "ACT-TRAIL-BUSH",
+  "name": "Trail & Bush Running",
+  "kind": "sport",
+  "group": "Athletics Disciplines",
+  "info": {
+    "quick_glance": {
+      "participants": "Individual runners; team / relay options",
+      "equipment_tier": "Course markers, hydration, first aid and navigation",
+      "surface": "Marked natural trail / bush track",
+      "school_match_format": "Short age-graded loop or timed trail event"
+    },
+    "context": "Trail and bush running take place on natural surfaces with changes in terrain, elevation and footing. It develops endurance and environmental awareness, but route inspection, navigation and learner accountability are more important than speed.",
+    "setup": {
+      "recommended_dimensions": "A school loop of 500 m–3 km may be suitable depending on age and terrain; avoid exposed cliffs, deep water, unstable slopes and remote sections.",
+      "markings_and_layout": "Mark a single direction, turn points, marshal stations, emergency access points and start / finish; use visible markers at decision points.",
+      "low_resource_alternative": "Use a short loop within school grounds or a supervised park; no unsupervised bush route or off-route exploration.",
+      "diagram": {
+        "kind": "trail_loop",
+        "labels": [
+          "Start / finish",
+          "Marked trail",
+          "Turn marker",
+          "Marshal / water",
+          "Emergency access"
+        ],
+        "caption": "Trail route with visible control points.",
+        "not_to_scale": true,
+        "render_hint": "Render as a simple labelled SVG schematic; never use the diagram as a measurement drawing."
+      }
+    },
+    "equipment": [
+      "Course tape / arrows",
+      "High-visibility markers",
+      "Water",
+      "First aid",
+      "Communication devices for marshals"
+    ],
+    "roles": [
+      "Runner",
+      "Lead marshal",
+      "Sweep marshal",
+      "Course marshal",
+      "First-aider"
+    ],
+    "skills": [
+      {
+        "name": "Endurance",
+        "level": 5
+      },
+      {
+        "name": "Balance",
+        "level": 4
+      },
+      {
+        "name": "Foot placement",
+        "level": 5
+      },
+      {
+        "name": "Navigation",
+        "level": 4
+      },
+      {
+        "name": "Risk awareness",
+        "level": 5
+      }
+    ],
+    "inclusion_note": "Offer adapted roles and equipment so every learner can participate meaningfully."
+  },
+  "rules": {
+    "objective": "Complete the marked trail safely and within the event time, following the route and all marshal instructions.",
+    "how_to_play": [
+      {
+        "step": 1,
+        "title": "Inspect",
+        "description": "Adults walk and risk-assess the route; identify hazards and emergency access."
+      },
+      {
+        "step": 2,
+        "title": "Brief",
+        "description": "Explain markers, turn points, distance, buddy rules and stop signal."
+      },
+      {
+        "step": 3,
+        "title": "Start",
+        "description": "Release runners in age groups or waves."
+      },
+      {
+        "step": 4,
+        "title": "Follow",
+        "description": "Stay on marked trail, pass safely and report hazards / injury to a marshal."
+      },
+      {
+        "step": 5,
+        "title": "Finish / account",
+        "description": "Check in at finish; sweep marshal confirms no runner remains on course."
+      }
+    ],
+    "scoring_or_outcomes": "Timed finish ranking or a cooperative completion target. School organisers may award points for safe completion and teamwork, not only speed.",
+    "school_variations": {
+      "primary": {
+        "label": "Primary / younger learners",
+        "format": "Short rounds, simple instructions and flexible team sizes",
+        "modifications": [
+          "Very short loop within school grounds, walking / jogging and paired learners; no steep sections or water crossings."
+        ],
+        "teacher_check": "The route must be inspected and fully marshalled; no learner may go off-trail or run alone."
+      },
+      "secondary": {
+        "label": "Secondary / older learners",
+        "format": "Longer rounds and more complete tactical or technical rules",
+        "modifications": [
+          "Use a planned marked trail with marshal stations, route map and medical cover; distance matched to training."
+        ],
+        "teacher_check": "The route must be inspected and fully marshalled; no learner may go off-trail or run alone."
+      },
+      "mixed_age": {
+        "label": "Mixed-age / inclusive group",
+        "format": "Balanced participation with adjustable roles and challenge",
+        "modifications": [
+          "Provide accessible trail option, guided walking group or marshal / checkpoint role."
+        ],
+        "teacher_check": "The route must be inspected and fully marshalled; no learner may go off-trail or run alone."
+      }
+    },
+    "fouls_and_penalties": [
+      "Leaving the course or bypassing marshal instructions: disqualification / return to course.",
+      "Dangerous passing, pushing or damaging trail markers: warning / removal.",
+      "Ignoring a stop signal or failing to report an injury: event stoppage."
+    ],
+    "safety": [
+      "Never send learners alone into bush; use lead and sweep marshals and controlled groups.",
+      "Inspect for wildlife, weather, thorn hazards, water crossings and unstable ground; cancel when unsafe.",
+      "Carry first-aid and communication devices; account for every learner at every checkpoint."
+    ],
+    "rules_basis": "School-ready guidance, not a substitute for the current governing-body rulebook. The organiser must name the code, age group and local competition rules before play.",
+    "official_rule_sources": [
+      {
+        "organisation": "World Athletics – 2026 Competition & Technical Rules",
+        "url": "https://worldathletics.org/download/download?filename=e7faf2e8-0385-4686-bbd0-acdb5d958e8f.pdf&urlslug=Competition%2520and%2520Technical%2520Rules%2520%E2%80%93%202026%20Edition"
+      }
+    ]
+  }
+}

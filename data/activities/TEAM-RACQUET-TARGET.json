@@ -1,0 +1,170 @@
+{
+  "id": "TEAM-RACQUET-TARGET",
+  "name": "Racquet & Target",
+  "kind": "sport",
+  "group": "Sports",
+  "info": {
+    "quick_glance": {
+      "participants": "Usually 1v1 / 2v2; target disciplines individual or team",
+      "equipment_tier": "Racquet, ball / shuttle or target equipment; discipline-dependent",
+      "surface": "Court, table, lawn or marked target lane",
+      "school_match_format": "Sets, games, timed rounds or measured accuracy series"
+    },
+    "context": "Racquet and target is an umbrella category for activities such as tennis, badminton, table tennis, pickleball, bowls and target games. It gives schools a flexible pathway for precision, timing and concentration, but each event must be selected because dimensions and rules differ substantially.",
+    "setup": {
+      "recommended_dimensions": "No single standard size applies. Choose a discipline before the session: e.g. badminton court 13.4 m × 6.1 m for doubles; table tennis table 2.74 m × 1.525 m; pickleball court 13.41 m × 6.10 m.",
+      "markings_and_layout": "Show the chosen discipline, court / table boundary, service area and target / scoring zone on the activity card; never combine dimensions from different codes.",
+      "low_resource_alternative": "Use chalk / tape court lines, a low rope net, soft balls and floor targets. A target game can use a marked scoring mat when no court exists.",
+      "diagram": {
+        "kind": "multi_court",
+        "labels": [
+          "Chosen code",
+          "Playing boundary",
+          "Service / start zone",
+          "Target / scoring area"
+        ],
+        "caption": "Generic overview only: render the selected discipline diagram in a future detailed sub-page.",
+        "not_to_scale": true,
+        "render_hint": "Render as a simple labelled SVG schematic; never use the diagram as a measurement drawing."
+      }
+    },
+    "equipment": [
+      "Equipment depends on chosen code",
+      "Net / table / target as needed",
+      "Court markers",
+      "Racquets / bats / throwing implements",
+      "Score sheet"
+    ],
+    "roles": [
+      "Singles player",
+      "Doubles partners",
+      "Opponent / opposing pair",
+      "Umpire / scorekeeper"
+    ],
+    "skills": [
+      {
+        "name": "Hand-eye coordination",
+        "level": 5
+      },
+      {
+        "name": "Precision",
+        "level": 5
+      },
+      {
+        "name": "Reaction speed",
+        "level": 4
+      },
+      {
+        "name": "Concentration",
+        "level": 5
+      },
+      {
+        "name": "Sportsmanship",
+        "level": 4
+      }
+    ],
+    "inclusion_note": "Offer adapted roles and equipment so every learner can participate meaningfully."
+  },
+  "rules": {
+    "objective": "Win the chosen discipline by scoring more points, games or successful target hits than the opponent under that discipline’s rules.",
+    "how_to_play": [
+      {
+        "step": 1,
+        "title": "Select code",
+        "description": "The organiser names the exact sport and version before distributing equipment."
+      },
+      {
+        "step": 2,
+        "title": "Set up",
+        "description": "Mark the correct court / table / target and explain service, start zone and safety boundary."
+      },
+      {
+        "step": 3,
+        "title": "Start",
+        "description": "Begin with the relevant serve, toss, roll or shooting turn."
+      },
+      {
+        "step": 4,
+        "title": "Rally / attempt",
+        "description": "Players return the ball or attempt the target; score only valid returns / hits."
+      },
+      {
+        "step": 5,
+        "title": "Finish",
+        "description": "Complete the announced games, sets or attempts; record the result and rotate participants."
+      }
+    ],
+    "scoring_or_outcomes": "Scoring is discipline-specific. The activity record must be filtered by selected child discipline before match play; do not use a generic score for tennis, badminton, table tennis, pickleball or bowls.",
+    "school_variations": {
+      "primary": {
+        "label": "Primary / younger learners",
+        "format": "Short rounds, simple instructions and flexible team sizes",
+        "modifications": [
+          "Start with a specific discipline such as balloon badminton or floor-target bowls; short games and larger targets."
+        ],
+        "teacher_check": "Do not launch this umbrella as one generic match: require a chosen sub-discipline and matching ruleset."
+      },
+      "secondary": {
+        "label": "Secondary / older learners",
+        "format": "Longer rounds and more complete tactical or technical rules",
+        "modifications": [
+          "Use full rules only after naming the selected code; score by the governing body’s current rulebook."
+        ],
+        "teacher_check": "Do not launch this umbrella as one generic match: require a chosen sub-discipline and matching ruleset."
+      },
+      "mixed_age": {
+        "label": "Mixed-age / inclusive group",
+        "format": "Balanced participation with adjustable roles and challenge",
+        "modifications": [
+          "Use cooperative rallies, adapted racquets / grips, seated options and larger target zones."
+        ],
+        "teacher_check": "Do not launch this umbrella as one generic match: require a chosen sub-discipline and matching ruleset."
+      }
+    },
+    "fouls_and_penalties": [
+      "Wrong service / order, boundary fault or illegal contact with net / table may lose a point or rally.",
+      "Dangerous swinging, throwing equipment or entering another court’s play area requires an immediate stop.",
+      "Target events must define the valid target zone and tie-break before play."
+    ],
+    "safety": [
+      "Keep courts separated and racquet swing zones clear; collect loose balls between courts.",
+      "Use child-sized racquets and soft balls; do not allow learners to retrieve equipment during a live rally.",
+      "For archery or other projectile target disciplines, use only a qualified instructor, approved equipment and a controlled range."
+    ],
+    "rules_basis": "School-ready guidance, not a substitute for the current governing-body rulebook. The organiser must name the code, age group and local competition rules before play.",
+    "official_rule_sources": [
+      {
+        "organisation": "pickleball",
+        "url": "https://usapickleball.org/rules/"
+      }
+    ]
+  },
+  "requires_subdiscipline_selection": true,
+  "sub_disciplines": [
+    {
+      "id": "tennis",
+      "name": "Tennis",
+      "rules_note": "Select court size, serve rules, scoring and singles / doubles format for tennis."
+    },
+    {
+      "id": "badminton",
+      "name": "Badminton",
+      "rules_note": "Use badminton-specific court, shuttle, service and rally scoring."
+    },
+    {
+      "id": "table-tennis",
+      "name": "Table Tennis",
+      "rules_note": "Use table-tennis service, bounce and game scoring rules."
+    },
+    {
+      "id": "pickleball",
+      "name": "Pickleball",
+      "rules_note": "Use pickleball kitchen, two-bounce and service rules."
+    },
+    {
+      "id": "target-games",
+      "name": "Target Games",
+      "rules_note": "Name the target, throwing implement, safe range and points before play."
+    }
+  ]
+}

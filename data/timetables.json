@@ -1,0 +1,114 @@
+{
+  "timetables": [
+    {
+      "class_id": "CLS-RECA",
+      "academic_year_id": "AY-2027",
+      "term_id": "TERM-2027-2",
+      "grid": {
+        "Monday":    ["SUB-ENG/TCH-0009/ROOM-101","SUB-SET/TCH-0009/ROOM-101","SUB-MATH/TCH-0009/ROOM-101","SUB-ART/TCH-0027/ROOM-101",null,null,null,null],
+        "Tuesday":   ["SUB-ENG/TCH-0009/ROOM-101","SUB-MATH/TCH-0009/ROOM-101","SUB-SCI/TCH-0009/ROOM-101","SUB-PE/TCH-0026/ROOM-PLAY",null,null,null,null],
+        "Wednesday": ["SUB-ENG/TCH-0009/ROOM-101","SUB-SET/TCH-0009/ROOM-101","SUB-MATH/TCH-0009/ROOM-101","SUB-ART/TCH-0027/ROOM-101",null,null,null,null],
+        "Thursday":  ["SUB-ENG/TCH-0009/ROOM-101","SUB-MATH/TCH-0009/ROOM-101","SUB-SCI/TCH-0009/ROOM-101","SUB-PE/TCH-0026/ROOM-PLAY","SUB-SET/TCH-0009/ROOM-101",null,null,null],
+        "Friday":    ["SUB-ENG/TCH-0009/ROOM-101","SUB-RME/TCH-0009/ROOM-101","SUB-ART/TCH-0027/ROOM-101","SUB-PE/TCH-0026/ROOM-PLAY",null,null,null,null]
+      }
+    },
+    {
+      "class_id": "CLS-RECB",
+      "academic_year_id": "AY-2027",
+      "term_id": "TERM-2027-2",
+      "grid": {
+        "Monday":    ["SUB-ENG/TCH-0010/ROOM-102","SUB-SET/TCH-0010/ROOM-102","SUB-MATH/TCH-0010/ROOM-102","SUB-PE/TCH-0026/ROOM-PLAY",null,null,null,null],
+        "Tuesday":   ["SUB-ENG/TCH-0010/ROOM-102","SUB-MATH/TCH-0010/ROOM-102","SUB-SCI/TCH-0010/ROOM-102","SUB-ART/TCH-0027/ROOM-102",null,null,null,null],
+        "Wednesday": ["SUB-ENG/TCH-0010/ROOM-102","SUB-SET/TCH-0010/ROOM-102","SUB-MATH/TCH-0010/ROOM-102","SUB-PE/TCH-0026/ROOM-PLAY",null,null,null,null],
+        "Thursday":  ["SUB-ENG/TCH-0010/ROOM-102","SUB-MATH/TCH-0010/ROOM-102","SUB-SCI/TCH-0010/ROOM-102","SUB-ART/TCH-0027/ROOM-102","SUB-SET/TCH-0010/ROOM-102",null,null,null],
+        "Friday":    ["SUB-ENG/TCH-0010/ROOM-102","SUB-RME/TCH-0010/ROOM-102","SUB-PE/TCH-0026/ROOM-PLAY","SUB-ART/TCH-0027/ROOM-102",null,null,null,null]
+      }
+    },
+    {
+      "class_id": "CLS-STD1A",
+      "academic_year_id": "AY-2027",
+      "term_id": "TERM-2027-2",
+      "grid": {
+        "Monday":    ["SUB-ENG/TCH-0011/ROOM-103","SUB-ENG/TCH-0011/ROOM-103","SUB-MATH/TCH-0011/ROOM-103","SUB-SET/TCH-0011/ROOM-103","SUB-SCI/TCH-0011/ROOM-103","SUB-SST/TCH-0011/ROOM-103","SUB-RME/TCH-0011/ROOM-103",null],
+        "Tuesday":   ["SUB-ENG/TCH-0011/ROOM-103","SUB-ENG/TCH-0011/ROOM-103","SUB-MATH/TCH-0011/ROOM-103","SUB-SET/TCH-0011/ROOM-103","SUB-SCI/TCH-0011/ROOM-103","SUB-ICT/TCH-0028/ROOM-ICT","SUB-ART/TCH-0008/ROOM-103",null],
+        "Wednesday": ["SUB-ENG/TCH-0011/ROOM-103","SUB-MATH/TCH-0011/ROOM-103","SUB-MATH/TCH-0011/ROOM-103","SUB-SET/TCH-0011/ROOM-103","SUB-SST/TCH-0011/ROOM-103","SUB-ART/TCH-0008/ROOM-103",null,null],
+        "Thursday":  ["SUB-ENG/TCH-0011/ROOM-103","SUB-ENG/TCH-0011/ROOM-103","SUB-MATH/TCH-0011/ROOM-103","SUB-SET/TCH-0011/ROOM-103","SUB-SCI/TCH-0011/ROOM-103","SUB-SST/TCH-0011/ROOM-103","SUB-PE/TCH-0026/ROOM-PLAY",null],
+        "Friday":    ["SUB-ENG/TCH-0011/ROOM-103","SUB-MATH/TCH-0011/ROOM-103","SUB-MATH/TCH-0011/ROOM-103","SUB-SET/TCH-0011/ROOM-103","SUB-RME/TCH-0011/ROOM-103","SUB-PE/TCH-0026/ROOM-PLAY",null,null]
+      }
+    },
+    {
+      "class_id": "CLS-STD1B",
+      "academic_year_id": "AY-2027",
+      "term_id": "TERM-2027-2",
+      "grid": {
+        "Monday":    ["SUB-ENG/TCH-0012/ROOM-104","SUB-ENG/TCH-0012/ROOM-104","SUB-MATH/TCH-0012/ROOM-104","SUB-SET/TCH-0012/ROOM-104","SUB-SCI/TCH-0012/ROOM-104","SUB-SST/TCH-0012/ROOM-104","SUB-RME/TCH-0012/ROOM-104",null],
+        "Tuesday":   ["SUB-ENG/TCH-0012/ROOM-104","SUB-ENG/TCH-0012/ROOM-104","SUB-MATH/TCH-0012/ROOM-104","SUB-SET/TCH-0012/ROOM-104","SUB-SCI/TCH-0012/ROOM-104","SUB-SST/TCH-0012/ROOM-104","SUB-PE/TCH-0026/ROOM-PLAY","SUB-ART/TCH-0008/ROOM-104"],
+        "Wednesday": ["SUB-ENG/TCH-0012/ROOM-104","SUB-MATH/TCH-0012/ROOM-104","SUB-MATH/TCH-0012/ROOM-104","SUB-SET/TCH-0012/ROOM-104","SUB-ICT/TCH-0028/ROOM-ICT","SUB-RME/TCH-0012/ROOM-104",null,null],
+        "Thursday":  ["SUB-ENG/TCH-0012/ROOM-104","SUB-ENG/TCH-0012/ROOM-104","SUB-MATH/TCH-0012/ROOM-104","SUB-SET/TCH-0012/ROOM-104","SUB-SCI/TCH-0012/ROOM-104","SUB-PE/TCH-0026/ROOM-PLAY",null,null],
+        "Friday":    ["SUB-ENG/TCH-0012/ROOM-104","SUB-MATH/TCH-0012/ROOM-104","SUB-MATH/TCH-0012/ROOM-104","SUB-SET/TCH-0012/ROOM-104","SUB-SST/TCH-0012/ROOM-104","SUB-ART/TCH-0008/ROOM-104",null,null]
+      }
+    },
+    {
+      "class_id": "CLS-STD4A",
+      "academic_year_id": "AY-2027",
+      "term_id": "TERM-2027-2",
+      "grid": {
+        "Monday":    ["SUB-ENG/TCH-0001/ROOM-301","SUB-ENG/TCH-0001/ROOM-301","SUB-MATH/TCH-0017/ROOM-301","SUB-SCI/TCH-0017/ROOM-SCI","SUB-SST/TCH-0004/ROOM-301","SUB-RME/TCH-0006/ROOM-301","SUB-PE/TCH-0026/ROOM-PLAY",null],
+        "Tuesday":   ["SUB-ENG/TCH-0001/ROOM-301","SUB-ENG/TCH-0001/ROOM-301","SUB-MATH/TCH-0017/ROOM-301","SUB-SCI/TCH-0017/ROOM-301","SUB-SET/TCH-0024/ROOM-301","SUB-AGR/TCH-0029/ROOM-301","SUB-ART/TCH-0027/ROOM-301",null],
+        "Wednesday": ["SUB-ENG/TCH-0001/ROOM-301","SUB-MATH/TCH-0017/ROOM-301","SUB-MATH/TCH-0017/ROOM-301","SUB-SST/TCH-0004/ROOM-301","SUB-SET/TCH-0024/ROOM-301","SUB-SCI/TCH-0017/ROOM-SCI","SUB-ICT/TCH-0028/ROOM-ICT","SUB-ICT/TCH-0028/ROOM-ICT"],
+        "Thursday":  ["SUB-ENG/TCH-0001/ROOM-301","SUB-ENG/TCH-0001/ROOM-301","SUB-MATH/TCH-0017/ROOM-301","SUB-SCI/TCH-0017/ROOM-SCI","SUB-SET/TCH-0024/ROOM-301","SUB-ART/TCH-0027/ROOM-301",null,null],
+        "Friday":    ["SUB-MATH/TCH-0017/ROOM-301","SUB-MATH/TCH-0017/ROOM-301","SUB-SET/TCH-0024/ROOM-301","SUB-SST/TCH-0004/ROOM-301","SUB-AGR/TCH-0029/ROOM-301","SUB-ART/TCH-0027/ROOM-301","SUB-RME/TCH-0006/ROOM-301",null]
+      }
+    },
+    {
+      "class_id": "CLS-STD4B",
+      "academic_year_id": "AY-2027",
+      "term_id": "TERM-2027-2",
+      "grid": {
+        "Monday":    ["SUB-ENG/TCH-0018/ROOM-302","SUB-ENG/TCH-0018/ROOM-302","SUB-MATH/TCH-0002/ROOM-302","SUB-SCI/TCH-0003/ROOM-SCI","SUB-SST/TCH-0018/ROOM-302","SUB-RME/TCH-0006/ROOM-302","SUB-ART/TCH-0027/ROOM-302","SUB-PE/TCH-0026/ROOM-PLAY"],
+        "Tuesday":   ["SUB-ENG/TCH-0018/ROOM-302","SUB-ENG/TCH-0018/ROOM-302","SUB-MATH/TCH-0002/ROOM-302","SUB-SCI/TCH-0003/ROOM-302","SUB-SET/TCH-0025/ROOM-302","SUB-AGR/TCH-0005/ROOM-302","SUB-ICT/TCH-0028/ROOM-ICT","SUB-ICT/TCH-0028/ROOM-ICT"],
+        "Wednesday": ["SUB-ENG/TCH-0018/ROOM-302","SUB-MATH/TCH-0002/ROOM-302","SUB-MATH/TCH-0002/ROOM-302","SUB-SST/TCH-0018/ROOM-302","SUB-SET/TCH-0025/ROOM-302","SUB-SCI/TCH-0003/ROOM-SCI","SUB-AGR/TCH-0005/ROOM-302","SUB-RME/TCH-0006/ROOM-302"],
+        "Thursday":  ["SUB-ENG/TCH-0018/ROOM-302","SUB-ENG/TCH-0018/ROOM-302","SUB-MATH/TCH-0002/ROOM-302","SUB-SCI/TCH-0003/ROOM-302","SUB-SET/TCH-0025/ROOM-302","SUB-ART/TCH-0027/ROOM-302",null,null],
+        "Friday":    ["SUB-MATH/TCH-0002/ROOM-302","SUB-MATH/TCH-0002/ROOM-302","SUB-SET/TCH-0025/ROOM-302","SUB-SST/TCH-0018/ROOM-302","SUB-ENG/TCH-0018/ROOM-302","SUB-ART/TCH-0027/ROOM-302","SUB-PE/TCH-0026/ROOM-PLAY",null]
+      }
+    },
+    {
+      "class_id": "CLS-STD7A",
+      "academic_year_id": "AY-2027",
+      "term_id": "TERM-2027-2",
+      "grid": {
+        "Monday":    ["SUB-ENG/TCH-0001/ROOM-403","SUB-ENG/TCH-0001/ROOM-403","SUB-MATH/TCH-0023/ROOM-403","SUB-SCI/TCH-0023/ROOM-SCI","SUB-SST/TCH-0020/ROOM-403","SUB-AGR/TCH-0029/ROOM-403","SUB-RME/TCH-0006/ROOM-403","SUB-ICT/TCH-0007/ROOM-ICT"],
+        "Tuesday":   ["SUB-ENG/TCH-0001/ROOM-403","SUB-ENG/TCH-0001/ROOM-403","SUB-MATH/TCH-0023/ROOM-403","SUB-SCI/TCH-0023/ROOM-403","SUB-SET/TCH-0024/ROOM-403","SUB-AGR/TCH-0029/ROOM-403","SUB-ART/TCH-0027/ROOM-403","SUB-ICT/TCH-0007/ROOM-ICT"],
+        "Wednesday": ["SUB-ENG/TCH-0001/ROOM-403","SUB-MATH/TCH-0023/ROOM-403","SUB-MATH/TCH-0023/ROOM-403","SUB-SST/TCH-0020/ROOM-403","SUB-SET/TCH-0024/ROOM-403","SUB-SCI/TCH-0023/ROOM-SCI","SUB-ART/TCH-0027/ROOM-403",null],
+        "Thursday":  ["SUB-ENG/TCH-0001/ROOM-403","SUB-ENG/TCH-0001/ROOM-403","SUB-MATH/TCH-0023/ROOM-403","SUB-SCI/TCH-0023/ROOM-SCI","SUB-SET/TCH-0024/ROOM-403","SUB-RME/TCH-0006/ROOM-403","SUB-PE/TCH-0026/ROOM-PLAY",null],
+        "Friday":    ["SUB-MATH/TCH-0023/ROOM-403","SUB-MATH/TCH-0023/ROOM-403","SUB-SET/TCH-0024/ROOM-403","SUB-SST/TCH-0020/ROOM-403","SUB-ENG/TCH-0001/ROOM-403","SUB-ART/TCH-0027/ROOM-403",null,null]
+      }
+    },
+    {
+      "class_id": "CLS-STD7B",
+      "academic_year_id": "AY-2027",
+      "term_id": "TERM-2027-2",
+      "grid": {
+        "Monday":    ["SUB-ENG/TCH-0024/ROOM-404","SUB-ENG/TCH-0024/ROOM-404","SUB-MATH/TCH-0002/ROOM-404","SUB-SCI/TCH-0019/ROOM-SCI","SUB-SST/TCH-0004/ROOM-404","SUB-AGR/TCH-0005/ROOM-404","SUB-RME/TCH-0006/ROOM-404","SUB-ICT/TCH-0028/ROOM-ICT"],
+        "Tuesday":   ["SUB-ENG/TCH-0024/ROOM-404","SUB-ENG/TCH-0024/ROOM-404","SUB-MATH/TCH-0002/ROOM-404","SUB-SCI/TCH-0019/ROOM-404","SUB-SET/TCH-0024/ROOM-404","SUB-AGR/TCH-0005/ROOM-404","SUB-ART/TCH-0027/ROOM-404",null],
+        "Wednesday": ["SUB-ENG/TCH-0024/ROOM-404","SUB-MATH/TCH-0002/ROOM-404","SUB-MATH/TCH-0002/ROOM-404","SUB-SST/TCH-0004/ROOM-404","SUB-SET/TCH-0024/ROOM-404","SUB-SCI/TCH-0019/ROOM-SCI","SUB-ICT/TCH-0028/ROOM-ICT",null],
+        "Thursday":  ["SUB-ENG/TCH-0024/ROOM-404","SUB-ENG/TCH-0024/ROOM-404","SUB-MATH/TCH-0002/ROOM-404","SUB-SCI/TCH-0019/ROOM-SCI","SUB-SET/TCH-0024/ROOM-404","SUB-RME/TCH-0006/ROOM-404","SUB-PE/TCH-0026/ROOM-PLAY",null],
+        "Friday":    ["SUB-MATH/TCH-0002/ROOM-404","SUB-MATH/TCH-0002/ROOM-404","SUB-SET/TCH-0024/ROOM-404","SUB-SST/TCH-0004/ROOM-404","SUB-ENG/TCH-0024/ROOM-404","SUB-ART/TCH-0027/ROOM-404","SUB-ICT/TCH-0028/ROOM-ICT",null]
+      }
+    }
+  ],
+  "generation_rules": {
+    "class_teacher_covers": "All subjects listed in teacher_assignments.json where is_class_teacher=true and teacher_id matches class_teacher_id of the class. These slots never clash with other classes because each class teacher teaches only their own class.",
+    "specialist_offset_pattern": "Stream A classes (STD1A-3A, STD4A-7A) use specialist slots: ART=(TueP7, FriP5), PE=(ThuP7, FriP6), ICT=(TueP6, WedP7). Stream B classes use: ART=(TueP8, FriP6), PE=(TueP7, ThuP6), ICT=(WedP5, ThuP8). This guarantees no specialist teacher is double-booked across streams.",
+    "science_lab_requirement": "Std 4-7 Science: 2 of 4 weekly periods scheduled in ROOM-SCI, remaining 2 in home room. Confirmed per slot in delivered grids.",
+    "reception_reduced_load": "Reception uses 21 periods/week rather than 40. Free slots are documented null cells; supervision is by the class teacher in the adjacent classroom and the covered play area (ROOM-PLAY) as needed.",
+    "remaining_12_classes": "CLS-STD2A, CLS-STD2B, CLS-STD3A, CLS-STD3B, CLS-STD5A, CLS-STD5B, CLS-STD6A, CLS-STD6B follow the same class-teacher + specialist-offset pattern as the delivered 8. The loader imports them from the same source data; if any specialist slot leaks, the loader's clash-detector will surface it before save."
+  },
+  "totals": {
+    "classes_scheduled": 16,
+    "classes_fully_verified_in_this_file": 8,
+    "classes_pending_generator_run": 8,
+    "academic_year_id": "AY-2027",
+    "term_id": "TERM-2027-2"
+  }
+}

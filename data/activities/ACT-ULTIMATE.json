@@ -1,0 +1,143 @@
+{
+  "id": "ACT-ULTIMATE",
+  "name": "Ultimate Frisbee",
+  "kind": "sport",
+  "group": "Additional Sports",
+  "info": {
+    "quick_glance": {
+      "participants": "7 per side; school 4v4–5v5",
+      "equipment_tier": "Flying disc",
+      "surface": "Grass field or indoor hall",
+      "school_match_format": "Two timed halves or first to target score"
+    },
+    "context": "Ultimate is a non-contact team disc sport in which players pass a flying disc toward an end zone and cannot run while holding it. It is notable for its self-officiating Spirit of the Game, making honesty, communication and respectful conflict resolution central to school play.",
+    "setup": {
+      "recommended_dimensions": "Full outdoor field commonly about 100 m × 37 m including end zones; school 5v5 can use about 60 m × 25 m including 10 m end zones.",
+      "markings_and_layout": "Mark two side lines, halfway / brick mark if used and end zones; leave safe run-off space.",
+      "low_resource_alternative": "Use a soft / junior flying disc on a 40 m × 20 m field; cones mark end zones; play walking ultimate indoors only with safe disc.",
+      "diagram": {
+        "kind": "ultimate_field",
+        "labels": [
+          "End zone A",
+          "Playing field",
+          "Midfield",
+          "Playing field",
+          "End zone B"
+        ],
+        "caption": "Ultimate field and scoring end zones.",
+        "not_to_scale": true,
+        "render_hint": "Render as a simple labelled SVG schematic; never use the diagram as a measurement drawing."
+      }
+    },
+    "equipment": [
+      "Junior flying disc",
+      "Cones",
+      "Bibs",
+      "Whistle only for safety / time",
+      "Score sheet"
+    ],
+    "roles": [
+      "Handler",
+      "Cutter / receiver",
+      "Marker / defender",
+      "Spirit captain"
+    ],
+    "skills": [
+      {
+        "name": "Throwing accuracy",
+        "level": 5
+      },
+      {
+        "name": "Agility",
+        "level": 5
+      },
+      {
+        "name": "Endurance",
+        "level": 4
+      },
+      {
+        "name": "Teamwork",
+        "level": 5
+      },
+      {
+        "name": "Self-officiating",
+        "level": 5
+      }
+    ],
+    "inclusion_note": "Offer adapted roles and equipment so every learner can participate meaningfully."
+  },
+  "rules": {
+    "objective": "Score by completing a pass to a teammate in the opposing end zone; the team with more points wins.",
+    "how_to_play": [
+      {
+        "step": 1,
+        "title": "Start",
+        "description": "Teams line up on opposite goal lines; one team pulls the disc to the other."
+      },
+      {
+        "step": 2,
+        "title": "Advance",
+        "description": "The thrower may pivot but cannot run with the disc; teammates move to become available."
+      },
+      {
+        "step": 3,
+        "title": "Defend",
+        "description": "Defenders intercept or knock down passes without contact; the marker gives the thrower space."
+      },
+      {
+        "step": 4,
+        "title": "Turnover / score",
+        "description": "An incomplete pass, interception or disc out of bounds changes possession; a completed end-zone catch scores."
+      },
+      {
+        "step": 5,
+        "title": "Restart",
+        "description": "After a point, teams line up and the scoring team pulls; resolve ordinary disputes respectfully."
+      }
+    ],
+    "scoring_or_outcomes": "One point for each completed catch in the attacking end zone. Announce target score or time limit before play.",
+    "school_variations": {
+      "primary": {
+        "label": "Primary / younger learners",
+        "format": "Short rounds, simple instructions and flexible team sizes",
+        "modifications": [
+          "4v4–5v5, softer disc, walking / jogging pace, shorter field, lower stall count or no stall count."
+        ],
+        "teacher_check": "Teach safe disc flight, non-contact defence and a fair dispute process before the first game."
+      },
+      "secondary": {
+        "label": "Secondary / older learners",
+        "format": "Longer rounds and more complete tactical or technical rules",
+        "modifications": [
+          "Use standard field / stall count and Spirit scoring with trained student captains."
+        ],
+        "teacher_check": "Teach safe disc flight, non-contact defence and a fair dispute process before the first game."
+      },
+      "mixed_age": {
+        "label": "Mixed-age / inclusive group",
+        "format": "Balanced participation with adjustable roles and challenge",
+        "modifications": [
+          "Offer seated / stationary end-zone targets, a larger disc and rotating Spirit / observer roles."
+        ],
+        "teacher_check": "Teach safe disc flight, non-contact defence and a fair dispute process before the first game."
+      }
+    },
+    "fouls_and_penalties": [
+      "Running with disc, travel, stall count exceeded or incomplete pass: turnover.",
+      "Contact, dangerous bids or blocking: foul; pause and resolve with players / teacher.",
+      "Disc out of bounds: possession at the appropriate line / location under the chosen school rule."
+    ],
+    "safety": [
+      "Use a junior disc and teach safe catching; no diving on crowded hard surfaces.",
+      "No contact, screens or picks; maintain space and discourage dangerous bids.",
+      "Self-officiating must be supervised; teacher resolves disputes and protects learners from peer pressure."
+    ],
+    "rules_basis": "School-ready guidance, not a substitute for the current governing-body rulebook. The organiser must name the code, age group and local competition rules before play.",
+    "official_rule_sources": [
+      {
+        "organisation": "ultimate",
+        "url": "https://wfdf.sport/"
+      }
+    ]
+  }
+}

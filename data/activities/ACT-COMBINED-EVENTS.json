@@ -1,0 +1,167 @@
+{
+  "id": "ACT-COMBINED-EVENTS",
+  "name": "Combined Events (Youth Pentathlon, Heptathlon, Octathlon / Decathlon)",
+  "kind": "sport",
+  "group": "Athletics Disciplines",
+  "info": {
+    "quick_glance": {
+      "participants": "Individual athlete across multiple disciplines; team totals optional",
+      "equipment_tier": "Event-specific athletics equipment",
+      "surface": "Track and field venue",
+      "school_match_format": "Multi-event programme over one or two days"
+    },
+    "context": "Combined events test all-round athletic ability across running, jumping and throwing disciplines, with points awarded for each performance. School multi-events can broaden participation, but the event list, age-group suitability and rest periods must be planned carefully.",
+    "setup": {
+      "recommended_dimensions": "Use a standard track and field-event facilities; exact event combination and order vary by age, sex category and competition body.",
+      "markings_and_layout": "Create a timetable and safe movement plan between event areas; each event needs its own marked competition zone and officials.",
+      "low_resource_alternative": "Offer a school pentathlon with short sprint, standing jump, safe foam throw, shuttle run and endurance run; no high-risk throws or high jump without proper facilities.",
+      "diagram": {
+        "kind": "combined_events",
+        "labels": [
+          "Sprint track",
+          "Jump area",
+          "Throw sector",
+          "Endurance event",
+          "Results desk"
+        ],
+        "caption": "Combined-event venue stations; event order varies.",
+        "not_to_scale": true,
+        "render_hint": "Render as a simple labelled SVG schematic; never use the diagram as a measurement drawing."
+      }
+    },
+    "equipment": [
+      "Equipment for each selected event",
+      "Timing / measuring tools",
+      "Results sheet",
+      "Hydration / recovery area",
+      "Qualified event staff"
+    ],
+    "roles": [
+      "Athlete",
+      "Event officials",
+      "Scorers",
+      "Timekeeper",
+      "Team manager"
+    ],
+    "skills": [
+      {
+        "name": "Versatility",
+        "level": 5
+      },
+      {
+        "name": "Speed",
+        "level": 4
+      },
+      {
+        "name": "Power",
+        "level": 4
+      },
+      {
+        "name": "Endurance",
+        "level": 4
+      },
+      {
+        "name": "Self-management",
+        "level": 5
+      }
+    ],
+    "inclusion_note": "Offer adapted roles and equipment so every learner can participate meaningfully."
+  },
+  "rules": {
+    "objective": "Earn the highest combined points total across the announced events using the published age-group scoring tables.",
+    "how_to_play": [
+      {
+        "step": 1,
+        "title": "Publish programme",
+        "description": "Announce event list, order, attempts, scoring tables and rest schedule."
+      },
+      {
+        "step": 2,
+        "title": "Register",
+        "description": "Confirm eligibility and warm-up group; athletes are assigned event order."
+      },
+      {
+        "step": 3,
+        "title": "Compete",
+        "description": "Complete each event and record valid performance using that event’s rules."
+      },
+      {
+        "step": 4,
+        "title": "Score",
+        "description": "Convert performances to points using the published table; check records before totals are final."
+      },
+      {
+        "step": 5,
+        "title": "Rank",
+        "description": "Add all event points; highest total wins, with ties resolved by the announced method."
+      }
+    ],
+    "scoring_or_outcomes": "Points are accumulated across events; use one named scoring table and version for every athlete. Do not compare totals from different tables.",
+    "school_variations": {
+      "primary": {
+        "label": "Primary / younger learners",
+        "format": "Short rounds, simple instructions and flexible team sizes",
+        "modifications": [
+          "Use a safe five-station challenge: sprint, standing jump, balance, beanbag throw and short run; award participation points."
+        ],
+        "teacher_check": "Do not publish a combined-event total unless the selected event list and exact scoring table are specified."
+      },
+      "secondary": {
+        "label": "Secondary / older learners",
+        "format": "Longer rounds and more complete tactical or technical rules",
+        "modifications": [
+          "Use the recognised youth combined-event programme and scoring table for the category."
+        ],
+        "teacher_check": "Do not publish a combined-event total unless the selected event list and exact scoring table are specified."
+      },
+      "mixed_age": {
+        "label": "Mixed-age / inclusive group",
+        "format": "Balanced participation with adjustable roles and challenge",
+        "modifications": [
+          "Offer adapted event substitutions and transparent equivalent points; allow rest and support roles."
+        ],
+        "teacher_check": "Do not publish a combined-event total unless the selected event list and exact scoring table are specified."
+      }
+    },
+    "fouls_and_penalties": [
+      "Event-specific fouls apply: false start, invalid jump / throw, lane infringement or missed attempt.",
+      "Failure to report to an event or follow the programme may mean no mark / disqualification under published rules.",
+      "Unsafe conduct or entering active event areas leads to stoppage."
+    ],
+    "safety": [
+      "Use age-grade disciplines; do not copy adult decathlon / heptathlon lists for primary children.",
+      "Separate throwing sectors and jumping facilities; schedule recovery, shade and water.",
+      "Only qualified adults supervise high-risk events; alternative event must be available to maintain participation."
+    ],
+    "rules_basis": "School-ready guidance, not a substitute for the current governing-body rulebook. The organiser must name the code, age group and local competition rules before play.",
+    "official_rule_sources": [
+      {
+        "organisation": "World Athletics – 2026 Competition & Technical Rules",
+        "url": "https://worldathletics.org/download/download?filename=e7faf2e8-0385-4686-bbd0-acdb5d958e8f.pdf&urlslug=Competition%2520and%2520Technical%2520Rules%2520%E2%80%93%202026%20Edition"
+      }
+    ]
+  },
+  "requires_subdiscipline_selection": true,
+  "sub_disciplines": [
+    {
+      "id": "youth-pentathlon",
+      "name": "Youth Pentathlon",
+      "rules_note": "Select a published age-grade five-event programme."
+    },
+    {
+      "id": "heptathlon",
+      "name": "Heptathlon",
+      "rules_note": "Use the governing body’s age and category-specific event programme."
+    },
+    {
+      "id": "octathlon",
+      "name": "Octathlon",
+      "rules_note": "Use the published age-grade event order and points table."
+    },
+    {
+      "id": "decathlon",
+      "name": "Decathlon",
+      "rules_note": "Use only for eligible older athletes under specialist competition planning."
+    }
+  ]
+}

@@ -1,0 +1,141 @@
+{
+  "id": "ACT-WRESTLING",
+  "name": "Freestyle & Greco-Roman Wrestling",
+  "kind": "sport",
+  "group": "Martial Arts",
+  "info": {
+    "quick_glance": {
+      "participants": "1v1; drilling can be partner-based",
+      "equipment_tier": "Wrestling singlet / secure sportswear and wrestling mats",
+      "surface": "Purpose-made wrestling mat",
+      "school_match_format": "Short controlled rounds by age and format"
+    },
+    "context": "Wrestling is a grappling sport in which competitors seek takedowns, control and exposure points under strict rules. Freestyle allows attacks to the legs; Greco-Roman restricts attacks below the waist, so schools must name the style and teach safe movement before any live wrestling.",
+    "setup": {
+      "recommended_dimensions": "Use a continuous wrestling mat with a marked central circle and protective safety zone; competition dimensions and scoring area are set by UWW / age rules.",
+      "markings_and_layout": "Mark central circle, passivity / edge boundary as used and safe perimeter; no gaps, hard edges or nearby furniture.",
+      "low_resource_alternative": "Without wrestling mats and qualified coach, practise stance, shadow movement and non-contact balance games only.",
+      "diagram": {
+        "kind": "wrestling_mat",
+        "labels": [
+          "Central circle",
+          "Competition area",
+          "Safety zone",
+          "Coach / referee side"
+        ],
+        "caption": "Wrestling mat zones.",
+        "not_to_scale": true,
+        "render_hint": "Render as a simple labelled SVG schematic; never use the diagram as a measurement drawing."
+      }
+    },
+    "equipment": [
+      "Proper wrestling mat",
+      "Secure sportswear / singlet",
+      "Clean mat supplies",
+      "First aid"
+    ],
+    "roles": [
+      "Wrestler",
+      "Qualified coach",
+      "Referee",
+      "Partner / training group"
+    ],
+    "skills": [
+      {
+        "name": "Strength",
+        "level": 4
+      },
+      {
+        "name": "Balance",
+        "level": 5
+      },
+      {
+        "name": "Agility",
+        "level": 5
+      },
+      {
+        "name": "Body awareness",
+        "level": 5
+      },
+      {
+        "name": "Discipline",
+        "level": 5
+      }
+    ],
+    "inclusion_note": "Offer adapted roles and equipment so every learner can participate meaningfully."
+  },
+  "rules": {
+    "objective": "Score through legal takedowns, exposure and control under the selected style; a technical superiority or pin may end a formal bout.",
+    "how_to_play": [
+      {
+        "step": 1,
+        "title": "Name style",
+        "description": "Explain whether the session is freestyle, Greco-Roman or non-contact movement."
+      },
+      {
+        "step": 2,
+        "title": "Warm up",
+        "description": "Practise stance, level changes, footwork and safe falling."
+      },
+      {
+        "step": 3,
+        "title": "Drill",
+        "description": "Use cooperative entries and controlled position drills under the coach."
+      },
+      {
+        "step": 4,
+        "title": "Live practice",
+        "description": "Only matched, trained learners may wrestle under age-approved rules and direct supervision."
+      },
+      {
+        "step": 5,
+        "title": "Stop / reset",
+        "description": "Stop on whistle or tap, release immediately and check partner safety."
+      }
+    ],
+    "scoring_or_outcomes": "Formal points differ by style and current UWW rules. School beginners should use controlled positional goals rather than adult scoring; record success only after the coach confirms it.",
+    "school_variations": {
+      "primary": {
+        "label": "Primary / younger learners",
+        "format": "Short rounds, simple instructions and flexible team sizes",
+        "modifications": [
+          "Non-contact stance, mirror movement and safe falling on proper mats; no live wrestling."
+        ],
+        "teacher_check": "The school must identify Freestyle or Greco-Roman and restrict techniques to the chosen age-grade rules."
+      },
+      "secondary": {
+        "label": "Secondary / older learners",
+        "format": "Longer rounds and more complete tactical or technical rules",
+        "modifications": [
+          "Controlled drilling and matched live practice only under UWW / national federation age-grade safeguards."
+        ],
+        "teacher_check": "The school must identify Freestyle or Greco-Roman and restrict techniques to the chosen age-grade rules."
+      },
+      "mixed_age": {
+        "label": "Mixed-age / inclusive group",
+        "format": "Balanced participation with adjustable roles and challenge",
+        "modifications": [
+          "Offer non-contact movement, adapted balance and referee / coaching roles; never force body contact."
+        ],
+        "teacher_check": "The school must identify Freestyle or Greco-Roman and restrict techniques to the chosen age-grade rules."
+      }
+    },
+    "fouls_and_penalties": [
+      "Illegal holds, dangerous slams, head / neck pressure, joint attacks or holds outside the selected style: immediate stoppage.",
+      "Leaving the mat, passivity or unsportsmanlike conduct: penalty / reset.",
+      "Continuing after whistle or tap: removal and safeguarding review."
+    ],
+    "safety": [
+      "No wrestling on hard floor, grass or improvised mats.",
+      "Qualified coach, secure mats and matched size / age / experience are essential.",
+      "Primary learners focus on stance, movement and safe falling; no live takedowns, neck holds or slams."
+    ],
+    "rules_basis": "School-ready guidance, not a substitute for the current governing-body rulebook. The organiser must name the code, age group and local competition rules before play.",
+    "official_rule_sources": [
+      {
+        "organisation": "wrestling",
+        "url": "https://uww.org/governance/regulations-olympic-wrestling"
+      }
+    ]
+  }
+}

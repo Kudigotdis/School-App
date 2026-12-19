@@ -1,0 +1,200 @@
+{
+  "title": "Ethan School Fact Trivia Pack",
+  "questions": [
+    {
+      "subject": "Science",
+      "level": "Primary",
+      "question": "Which gas do green plants take in during photosynthesis?",
+      "options": [
+        "Oxygen",
+        "Carbon dioxide",
+        "Nitrogen",
+        "Hydrogen"
+      ],
+      "correctIndex": 1,
+      "explanation": "Plants take in carbon dioxide and use light energy to make glucose."
+    },
+    {
+      "subject": "Science",
+      "level": "Primary",
+      "question": "Which organ pumps blood around the human body?",
+      "options": [
+        "Lungs",
+        "Brain",
+        "Heart",
+        "Kidney"
+      ],
+      "correctIndex": 2,
+      "explanation": "The heart pumps blood through the circulatory system."
+    },
+    {
+      "subject": "Science",
+      "level": "Primary",
+      "question": "Which state of matter has a fixed shape and fixed volume?",
+      "options": [
+        "Solid",
+        "Liquid",
+        "Gas",
+        "Vapour"
+      ],
+      "correctIndex": 0,
+      "explanation": "A solid keeps its own shape and volume under ordinary conditions."
+    },
+    {
+      "subject": "Science",
+      "level": "Secondary",
+      "question": "What is the chemical symbol for potassium?",
+      "options": [
+        "P",
+        "Pt",
+        "K",
+        "Po"
+      ],
+      "correctIndex": 2,
+      "explanation": "Potassium has the symbol K, from the Latin name kalium."
+    },
+    {
+      "subject": "Science",
+      "level": "Secondary",
+      "question": "What is the SI unit of force?",
+      "options": [
+        "Joule",
+        "Newton",
+        "Watt",
+        "Pascal"
+      ],
+      "correctIndex": 1,
+      "explanation": "Force is measured in newtons (N)."
+    },
+    {
+      "subject": "Social Studies / Geography",
+      "level": "Primary",
+      "question": "Which country lies directly south of Botswana?",
+      "options": [
+        "Zambia",
+        "Angola",
+        "South Africa",
+        "Tanzania"
+      ],
+      "correctIndex": 2,
+      "explanation": "South Africa borders Botswana to the south and southeast."
+    },
+    {
+      "subject": "Social Studies / Geography",
+      "level": "Primary",
+      "question": "Which major desert region covers much of Botswana?",
+      "options": [
+        "Sahara",
+        "Kalahari",
+        "Gobi",
+        "Atacama"
+      ],
+      "correctIndex": 1,
+      "explanation": "Much of Botswana lies within the Kalahari region."
+    },
+    {
+      "subject": "Social Studies / Geography",
+      "level": "Secondary",
+      "question": "The Okavango Delta is an example of which landform?",
+      "options": [
+        "Glacier",
+        "Inland delta",
+        "Volcano",
+        "Fjord"
+      ],
+      "correctIndex": 1,
+      "explanation": "The Okavango River spreads into an inland delta in north-western Botswana."
+    },
+    {
+      "subject": "Social Studies / Geography",
+      "level": "Secondary",
+      "question": "What is the name of the imaginary line at 0° longitude?",
+      "options": [
+        "Equator",
+        "Prime Meridian",
+        "Tropic of Capricorn",
+        "International Date Line"
+      ],
+      "correctIndex": 1,
+      "explanation": "The Prime Meridian is the reference line for 0° longitude."
+    },
+    {
+      "subject": "Setswana & Culture",
+      "level": "Primary",
+      "question": "What does “buka” mean in English?",
+      "options": [
+        "Book",
+        "Water",
+        "School",
+        "House"
+      ],
+      "correctIndex": 0,
+      "explanation": "Buka is the Setswana word for book."
+    },
+    {
+      "subject": "Setswana & Culture",
+      "level": "Primary",
+      "question": "Which phrase means “thank you” in Setswana?",
+      "options": [
+        "Dumela",
+        "Ke a leboga",
+        "Sala sentle",
+        "O kae?"
+      ],
+      "correctIndex": 1,
+      "explanation": "Ke a leboga is a common way to say thank you."
+    },
+    {
+      "subject": "Setswana & Culture",
+      "level": "Secondary",
+      "question": "In common Setswana usage, what does “botho” emphasise?",
+      "options": [
+        "Humanness and respect",
+        "Speed and strength",
+        "Wealth alone",
+        "Silence"
+      ],
+      "correctIndex": 0,
+      "explanation": "Botho is associated with humanness, dignity, care and respect."
+    },
+    {
+      "subject": "General Knowledge",
+      "level": "Primary",
+      "question": "How many sides does a hexagon have?",
+      "options": [
+        "Five",
+        "Six",
+        "Seven",
+        "Eight"
+      ],
+      "correctIndex": 1,
+      "explanation": "A hexagon is a polygon with six sides."
+    },
+    {
+      "subject": "General Knowledge",
+      "level": "Primary",
+      "question": "Which instrument measures temperature?",
+      "options": [
+        "Thermometer",
+        "Barometer",
+        "Compass",
+        "Ruler"
+      ],
+      "correctIndex": 0,
+      "explanation": "A thermometer measures temperature."
+    },
+    {
+      "subject": "General Knowledge",
+      "level": "Secondary",
+      "question": "Which planet is known for its prominent ring system?",
+      "options": [
+        "Mars",
+        "Venus",
+        "Saturn",
+        "Mercury"
+      ],
+      "correctIndex": 2,
+      "explanation": "Saturn is famous for its extensive rings made mostly of ice and rocky material."
+    }
+  ]
+}

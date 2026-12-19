@@ -1,0 +1,114 @@
+{
+  "country": "Botswana",
+  "currency": "BWP",
+  "updated": "2026-12-16",
+  "schools": [
+    {
+      "id": "bw-001",
+      "name": "Example Secondary School",
+      "sector": "Private",
+      "religion": "Anglican",
+      "curriculum": ["Cambridge", "BGCSE"],
+      "type": "Secondary School",
+      "grades": "Form 1 to Form 5",
+      "region": "South East",
+      "location": "Gaborone",
+      "address": "",
+      "phone": "",
+      "adminPhone": "",
+      "email": "",
+      "website": "",
+      "bookingLink": "",
+      "galleryUrl": "",
+      "updated": "2026-12-16",
+      "about": "",
+      "offerings": ["Science Lab", "Debate"],
+      "socials": { "facebook": "", "twitter": "", "instagram": "" },
+      "teams": [
+        {
+          "name": "Athletics & Track",
+          "category": "Sports Society",
+          "byLevel": [{ "level": "Form 1-2", "summary": "" }]
+        },
+        {
+          "name": "Chess Club",
+          "category": "Social Club",
+          "byLevel": [{ "level": "Form 1-5", "summary": "" }]
+        }
+      ],
+      "sections": {
+        "academics": {
+          "updated": "2026-12-16",
+          "galleryUrl": "",
+          "items": [
+            { "group": "Curriculum", "label": "Curriculum offered", "value": "" },
+            { "group": "Curriculum", "label": "Grade levels accepted", "value": "" },
+            { "group": "Class sizes", "label": "Student to teacher ratio", "value": "" },
+            { "group": "Academic support", "label": "Extra help for struggling students", "value": "" },
+            { "group": "Academic support", "label": "Enrichment for advanced learners", "value": "" },
+            { "group": "Academic support", "label": "Special needs support", "value": "" }
+          ]
+        },
+        "fees": {
+          "updated": "2026-12-16",
+          "galleryUrl": "",
+          "items": [
+            { "group": "Termly fees", "label": "Tuition", "value": "", "money": true },
+            { "group": "Termly fees", "label": "Building levy", "value": "", "money": true },
+            { "group": "Once-off", "label": "Registration / acceptance fee (non-refundable)", "value": "", "money": true },
+            { "group": "Once-off", "label": "Uniform (full set)", "value": "", "money": true },
+            { "group": "Once-off", "label": "Textbooks", "value": "", "money": true },
+            { "group": "Once-off", "label": "Stationery", "value": "", "money": true },
+            { "group": "Exams & trips", "label": "Exam fees", "value": "", "money": true },
+            { "group": "Exams & trips", "label": "Mandatory school trips", "value": "", "money": true },
+            { "group": "Services & extras", "label": "Tuckshop: lunch", "value": "", "money": true },
+            { "group": "Services & extras", "label": "Tuckshop: snack", "value": "", "money": true },
+            { "group": "Services & extras", "label": "Transport (per term, by zone)", "value": "", "money": true },
+            { "group": "Services & extras", "label": "Aftercare (per term)", "value": "", "money": true },
+            { "group": "Services & extras", "label": "Tutoring (per hour)", "value": "", "money": true },
+            { "group": "Services & extras", "label": "Outside activities", "value": "", "money": true },
+            { "group": "Payment terms", "label": "Payment plan / sibling discount / upfront requirement", "value": "", "money": false }
+          ]
+        },
+        "logistics": {
+          "updated": "2026-12-16",
+          "galleryUrl": "",
+          "items": [
+            { "group": "Location", "label": "Location and directions", "value": "" },
+            { "group": "Hours", "label": "School hours", "value": "" },
+            { "group": "Hours", "label": "Drop-off and pick-up times", "value": "" },
+            { "group": "Aftercare", "label": "Aftercare hours and what it includes", "value": "" },
+            { "group": "Transport", "label": "School bus service and routes", "value": "" },
+            { "group": "Transport", "label": "Peak-hour commute from main areas", "value": "" },
+            { "group": "Meals", "label": "Lunch and snacks provided", "value": "" },
+            { "group": "Meals", "label": "Tuckshop hours and rules", "value": "" }
+          ]
+        },
+        "environment": {
+          "updated": "2026-12-16",
+          "galleryUrl": "",
+          "items": [
+            { "group": "Extracurriculars", "label": "Sports", "value": "" },
+            { "group": "Extracurriculars", "label": "Clubs, music and arts", "value": "" },
+            { "group": "Facilities", "label": "Classrooms, library and labs", "value": "" },
+            { "group": "Facilities", "label": "Sports fields and bathrooms", "value": "" },
+            { "group": "Safety", "label": "Campus security", "value": "" },
+            { "group": "Safety", "label": "Medical and first-aid protocol", "value": "" },
+            { "group": "Discipline", "label": "Bullying and discipline policy", "value": "" },
+            { "group": "Communication", "label": "How parents get progress updates", "value": "" }
+          ]
+        },
+        "admissions": {
+          "updated": "2026-12-16",
+          "galleryUrl": "",
+          "items": [
+            { "group": "Deadlines", "label": "Applications open", "value": "" },
+            { "group": "Deadlines", "label": "Applications close", "value": "" },
+            { "group": "Documents", "label": "Required documents", "value": "" },
+            { "group": "Assessment", "label": "Entrance test or readiness interview", "value": "" }
+          ]
+        }
+      }
+    }
+  ]
+}

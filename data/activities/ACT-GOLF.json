@@ -1,0 +1,137 @@
+{
+  "id": "ACT-GOLF",
+  "name": "Golf",
+  "kind": "sport",
+  "group": "Additional Sports",
+  "info": {
+    "quick_glance": {
+      "participants": "Individual stroke play; pairs / teams for school practice",
+      "equipment_tier": "Clubs and balls; putting-only option is low equipment",
+      "surface": "Golf course, practice green or safe marked field",
+      "school_match_format": "Few holes or timed skills stations; school lesson 20–45 minutes"
+    },
+    "context": "Golf is a precision sport in which players try to complete each hole in the fewest strokes. School versions can focus on putting and chipping stations rather than a full course, developing concentration, patience and honest self-scoring.",
+    "setup": {
+      "recommended_dimensions": "A full course varies widely; a school putting green can be 10–20 m long with several marked target holes and a separate hitting lane.",
+      "markings_and_layout": "Create separate putting, chipping and full-swing areas; define a no-entry safety arc in front of every hitting position.",
+      "low_resource_alternative": "Use plastic clubs / foam balls and bucket targets on grass; run putting only if there is no secure hitting range.",
+      "diagram": {
+        "kind": "golf_practice",
+        "labels": [
+          "Putting zone",
+          "Chipping lane",
+          "Target hole",
+          "Waiting line",
+          "Safety arc"
+        ],
+        "caption": "School golf stations; keep hitting zones separated.",
+        "not_to_scale": true,
+        "render_hint": "Render as a simple labelled SVG schematic; never use the diagram as a measurement drawing."
+      }
+    },
+    "equipment": [
+      "Age-appropriate clubs",
+      "Soft / range balls",
+      "Putting cups or target hoops",
+      "Cones",
+      "Score cards"
+    ],
+    "roles": [
+      "Player",
+      "Marker / scorekeeper",
+      "Coach / safety marshal"
+    ],
+    "skills": [
+      {
+        "name": "Precision",
+        "level": 5
+      },
+      {
+        "name": "Coordination",
+        "level": 4
+      },
+      {
+        "name": "Concentration",
+        "level": 5
+      },
+      {
+        "name": "Patience",
+        "level": 5
+      },
+      {
+        "name": "Self-management",
+        "level": 4
+      }
+    ],
+    "inclusion_note": "Offer adapted roles and equipment so every learner can participate meaningfully."
+  },
+  "rules": {
+    "objective": "Complete the agreed course or station with the fewest strokes while following the order of play and safety etiquette.",
+    "how_to_play": [
+      {
+        "step": 1,
+        "title": "Prepare",
+        "description": "Check club, ball and target area; wait behind the hitter’s safe line."
+      },
+      {
+        "step": 2,
+        "title": "Play",
+        "description": "Take a stroke toward the target when the marshal confirms the area is clear."
+      },
+      {
+        "step": 3,
+        "title": "Progress",
+        "description": "Play the next stroke from where the ball rests; do not improve the lie unless the school format allows it."
+      },
+      {
+        "step": 4,
+        "title": "Finish hole",
+        "description": "Count all strokes and penalties until the ball reaches the target cup / hole."
+      },
+      {
+        "step": 5,
+        "title": "Record",
+        "description": "Move only when the group is safe; compare totals at the end."
+      }
+    ],
+    "scoring_or_outcomes": "One stroke is counted per swing attempt that strikes the ball; penalty strokes may apply under the announced format. Lowest total wins stroke play.",
+    "school_variations": {
+      "primary": {
+        "label": "Primary / younger learners",
+        "format": "Short rounds, simple instructions and flexible team sizes",
+        "modifications": [
+          "Putting and rolling only; foam balls; broad targets; no full swings; cooperative team score."
+        ],
+        "teacher_check": "Create a clear one-way practice flow and never let learners walk in front of active hitters."
+      },
+      "secondary": {
+        "label": "Secondary / older learners",
+        "format": "Longer rounds and more complete tactical or technical rules",
+        "modifications": [
+          "Introduce chipping / full swing only with a qualified instructor and a controlled range; use stable age-appropriate clubs."
+        ],
+        "teacher_check": "Create a clear one-way practice flow and never let learners walk in front of active hitters."
+      },
+      "mixed_age": {
+        "label": "Mixed-age / inclusive group",
+        "format": "Balanced participation with adjustable roles and challenge",
+        "modifications": [
+          "Use larger cups, short distances and a spotter / retrieval role; allow seated putting."
+        ],
+        "teacher_check": "Create a clear one-way practice flow and never let learners walk in front of active hitters."
+      }
+    },
+    "fouls_and_penalties": [
+      "Playing before the area is clear: immediate stop and safety penalty.",
+      "Moving a ball or altering its lie unfairly: add penalty or reset according to school rule.",
+      "Distracting another player during a stroke or ignoring order / etiquette: warning."
+    ],
+    "safety": [
+      "Never swing a club near another person; all learners stay behind the hitting line until called.",
+      "Use foam / low-compression balls for beginners; only a controlled practice area for full swings.",
+      "No full-swing activity near buildings, roads, windows or public walkways."
+    ],
+    "rules_basis": "School-ready guidance. Agree the activity format and local rules before play.",
+    "official_rule_sources": []
+  }
+}

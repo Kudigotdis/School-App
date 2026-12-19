@@ -1,0 +1,32 @@
+{
+  "term_id": "TERM-2027-2",
+  "rotation": "fortnightly",
+  "duties": [
+    {"duty_id":"DUT-001","duty_name":"Gate Duty (Morning Arrival)","location":"Main gate","days":["Monday","Tuesday","Wednesday","Thursday","Friday"],"time":"07:15-07:45","week":"A","staff_id":"TCH-0011"},
+    {"duty_id":"DUT-002","duty_name":"Gate Duty (Morning Arrival)","location":"Main gate","days":["Monday","Tuesday","Wednesday","Thursday","Friday"],"time":"07:15-07:45","week":"B","staff_id":"TCH-0013"},
+    {"duty_id":"DUT-003","duty_name":"Assembly Supervision","location":"ROOM-HALL","days":["Monday"],"time":"07:30-07:45","week":"all","staff_id":"ADM-0002"},
+    {"duty_id":"DUT-004","duty_name":"Morning Break Playground (Lower)","location":"ROOM-PLAY","days":["Monday","Wednesday","Friday"],"time":"09:45-10:05","week":"A","staff_id":"TCH-0015"},
+    {"duty_id":"DUT-005","duty_name":"Morning Break Playground (Lower)","location":"ROOM-PLAY","days":["Monday","Wednesday","Friday"],"time":"09:45-10:05","week":"B","staff_id":"TCH-0016"},
+    {"duty_id":"DUT-006","duty_name":"Morning Break Playground (Upper)","location":"Sports court","days":["Tuesday","Thursday"],"time":"09:45-10:05","week":"all","staff_id":"TCH-0026"},
+    {"duty_id":"DUT-007","duty_name":"Lunch Supervision (Lower)","location":"Dining area / ROOM-PLAY","days":["Monday","Tuesday","Wednesday","Thursday","Friday"],"time":"12:05-12:45","week":"A","staff_id":"TCH-0012"},
+    {"duty_id":"DUT-008","duty_name":"Lunch Supervision (Lower)","location":"Dining area / ROOM-PLAY","days":["Monday","Tuesday","Wednesday","Thursday","Friday"],"time":"12:05-12:45","week":"B","staff_id":"TCH-0014"},
+    {"duty_id":"DUT-009","duty_name":"Lunch Supervision (Upper)","location":"Dining area / Sports court","days":["Monday","Tuesday","Wednesday","Thursday","Friday"],"time":"12:05-12:45","week":"A","staff_id":"TCH-0018"},
+    {"duty_id":"DUT-010","duty_name":"Lunch Supervision (Upper)","location":"Dining area / Sports court","days":["Monday","Tuesday","Wednesday","Thursday","Friday"],"time":"12:05-12:45","week":"B","staff_id":"TCH-0020"},
+    {"duty_id":"DUT-011","duty_name":"Afternoon Bus Duty","location":"Bus pickup zone","days":["Monday","Tuesday","Wednesday","Thursday","Friday"],"time":"15:45-16:10","week":"A","staff_id":"TCH-0017"},
+    {"duty_id":"DUT-012","duty_name":"Afternoon Bus Duty","location":"Bus pickup zone","days":["Monday","Tuesday","Wednesday","Thursday","Friday"],"time":"15:45-16:10","week":"B","staff_id":"TCH-0019"},
+    {"duty_id":"DUT-013","duty_name":"Corridor / Washroom Monitor (First Floor)","location":"First-floor corridors","days":["Monday","Wednesday","Friday"],"time":"11:25-12:05","week":"all","staff_id":"TCH-0021"},
+    {"duty_id":"DUT-014","duty_name":"Corridor / Washroom Monitor (Second Floor)","location":"Second-floor corridors","days":["Tuesday","Thursday"],"time":"11:25-12:05","week":"all","staff_id":"TCH-0022"},
+    {"duty_id":"DUT-015","duty_name":"Campus Close Inspection","location":"Whole campus","days":["Monday","Tuesday","Wednesday","Thursday","Friday"],"time":"16:15-16:30","week":"A","staff_id":"TCH-0023"},
+    {"duty_id":"DUT-016","duty_name":"Campus Close Inspection","location":"Whole campus","days":["Monday","Tuesday","Wednesday","Thursday","Friday"],"time":"16:15-16:30","week":"B","staff_id":"TCH-0024"},
+    {"duty_id":"DUT-017","duty_name":"Library Duty (Reading Hour)","location":"ROOM-LIB","days":["Thursday"],"time":"12:45-13:25","week":"all","staff_id":"SUP-0001"},
+    {"duty_id":"DUT-018","duty_name":"Science Lab Stock Check","location":"ROOM-SCI","days":["Friday"],"time":"14:10-15:00","week":"all","staff_id":"SUP-0002"},
+    {"duty_id":"DUT-019","duty_name":"ICT Lab Maintenance Window","location":"ROOM-ICT","days":["Wednesday"],"time":"14:10-15:00","week":"all","staff_id":"SUP-0003"},
+    {"duty_id":"DUT-020","duty_name":"Sick Bay Cover","location":"First aid room","days":["Monday","Tuesday","Wednesday","Thursday","Friday"],"time":"07:30-15:00","week":"all","staff_id":"SUP-0004"}
+  ],
+  "rotation_calendar": {
+    "week_A_dates": ["2027-05-04","2027-05-11","2027-05-25","2027-06-01","2027-06-08","2027-06-22","2027-06-29","2027-07-13","2027-07-20","2027-07-27"],
+    "week_B_dates": ["2027-05-18","2027-06-15","2027-06-25","2027-07-06","2027-08-03"],
+    "notes": "Week A and Week B dates exclude mid-term break (14-18 June) and public holidays. Actual dates loaded from school_calendar.json at term start."
+  },
+  "academic_year_id": "AY-2027"
+}

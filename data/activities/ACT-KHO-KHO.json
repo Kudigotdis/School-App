@@ -1,0 +1,137 @@
+{
+  "id": "ACT-KHO-KHO",
+  "name": "Kho Kho",
+  "kind": "sport",
+  "group": "Additional Sports",
+  "info": {
+    "quick_glance": {
+      "participants": "12 players per team on court in common format; chasers and runners alternate",
+      "equipment_tier": "Marked ground and team uniforms; no ball required",
+      "surface": "Flat grass or compact safe ground",
+      "school_match_format": "Two innings / turns; school rounds commonly 5–7 minutes per chase turn"
+    },
+    "context": "Kho Kho is a fast Indian tag-and-chase sport in which chasers sit in a central lane and one active chaser pursues runners. Its low equipment needs make it useful for school grounds, while its direction changes and teamwork develop speed, agility and tactical awareness.",
+    "setup": {
+      "recommended_dimensions": "Common adult field about 29 m × 16 m; scale down for school use, keeping a central lane, cross-lanes and two poles / turning areas.",
+      "markings_and_layout": "Mark outer rectangle, central lane, cross-lanes and pole circles; alternate seated chasers along the centre facing opposite directions.",
+      "low_resource_alternative": "Draw a smaller rectangle with chalk / cones and use two cones as turning markers; remove poles if the school format uses safe turning zones.",
+      "diagram": {
+        "kind": "kho_kho_field",
+        "labels": [
+          "Central lane",
+          "Cross lanes",
+          "Seated chasers",
+          "Pole / turning end",
+          "Runner zone"
+        ],
+        "caption": "Kho Kho court layout, simplified.",
+        "not_to_scale": true,
+        "render_hint": "Render as a simple labelled SVG schematic; never use the diagram as a measurement drawing."
+      }
+    },
+    "equipment": [
+      "Flat markers / chalk",
+      "Two padded poles or safe turning markers",
+      "Whistle",
+      "Team bibs"
+    ],
+    "roles": [
+      "Active chaser",
+      "Seated chasers",
+      "Runners",
+      "Referee / timekeeper"
+    ],
+    "skills": [
+      {
+        "name": "Speed",
+        "level": 5
+      },
+      {
+        "name": "Agility",
+        "level": 5
+      },
+      {
+        "name": "Endurance",
+        "level": 4
+      },
+      {
+        "name": "Teamwork",
+        "level": 5
+      },
+      {
+        "name": "Decision making",
+        "level": 4
+      }
+    ],
+    "inclusion_note": "Offer adapted roles and equipment so every learner can participate meaningfully."
+  },
+  "rules": {
+    "objective": "The chasing team scores by tagging opposing runners within the turn; the team with the greater total of outs / points wins.",
+    "how_to_play": [
+      {
+        "step": 1,
+        "title": "Set positions",
+        "description": "One team fields as chasers; designated players sit along the centre lane facing alternate directions."
+      },
+      {
+        "step": 2,
+        "title": "Start chase",
+        "description": "An active chaser enters and pursues runners without crossing prohibited areas."
+      },
+      {
+        "step": 3,
+        "title": "Give Kho",
+        "description": "The active chaser may pass the chase to a seated teammate using the agreed verbal cue and touch from behind."
+      },
+      {
+        "step": 4,
+        "title": "Tag out",
+        "description": "A runner is out when legally touched by the active chaser; the referee confirms and the next runner enters."
+      },
+      {
+        "step": 5,
+        "title": "Change turns",
+        "description": "After the time or outs limit, teams swap roles and totals are compared."
+      }
+    ],
+    "scoring_or_outcomes": "Common format awards one point per runner put out. Announce number of runners, turn duration and whether boundary exits count as outs.",
+    "school_variations": {
+      "primary": {
+        "label": "Primary / younger learners",
+        "format": "Short rounds, simple instructions and flexible team sizes",
+        "modifications": [
+          "Smaller 6v6 or 8v8; reduce court; use walking / jogging pace first; avoid pole dives and body contact."
+        ],
+        "teacher_check": "Ensure the central lane is unobstructed and no pole / marker can cause a collision."
+      },
+      "secondary": {
+        "label": "Secondary / older learners",
+        "format": "Longer rounds and more complete tactical or technical rules",
+        "modifications": [
+          "Use the full chase sequence, defined legal Kho and official positions after briefing."
+        ],
+        "teacher_check": "Ensure the central lane is unobstructed and no pole / marker can cause a collision."
+      },
+      "mixed_age": {
+        "label": "Mixed-age / inclusive group",
+        "format": "Balanced participation with adjustable roles and challenge",
+        "modifications": [
+          "Adjust the number of chasers and runners; allow a larger safe boundary and timed chase substitutions."
+        ],
+        "teacher_check": "Ensure the central lane is unobstructed and no pole / marker can cause a collision."
+      }
+    },
+    "fouls_and_penalties": [
+      "Wrong-direction running, crossing the centre lane illegally or a false / obstructive Kho may cause a penalty or loss of chase.",
+      "Pushing, holding, tripping or grabbing clothing is prohibited.",
+      "A runner leaving the field may be out only if the local rule announced it."
+    ],
+    "safety": [
+      "Use a flat, dry surface and padded poles / flat cones; avoid sharp or hard upright posts.",
+      "Teach deceleration and turning technique; no diving tackles or body contact.",
+      "Use shorter turns and rest periods in hot weather."
+    ],
+    "rules_basis": "School-ready guidance. Agree the activity format and local rules before play.",
+    "official_rule_sources": []
+  }
+}

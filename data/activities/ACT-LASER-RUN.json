@@ -1,0 +1,144 @@
+{
+  "id": "ACT-LASER-RUN",
+  "name": "Laser Run",
+  "kind": "sport",
+  "group": "Athletics Disciplines",
+  "info": {
+    "quick_glance": {
+      "participants": "Individual or relay competitors",
+      "equipment_tier": "Running course and approved laser sport target equipment",
+      "surface": "Closed running loop and controlled laser range",
+      "school_match_format": "Repeated run–shoot rounds; number of series set by age category"
+    },
+    "context": "Laser Run alternates running with target shooting using approved laser sport equipment, rewarding aerobic fitness, focus and emotional regulation. It is not a general shooting activity: the device, range layout and supervision must follow the recognised modern pentathlon laser-sport safety system.",
+    "setup": {
+      "recommended_dimensions": "Use a short closed run loop and a dedicated controlled target line; target distance and hit requirements must be set by the approved equipment / event rules.",
+      "markings_and_layout": "Separate running loop from a roped-off shooting line; mark firing positions, waiting zone, target backstop area and marshal station.",
+      "low_resource_alternative": "Do not improvise a shooting device or laser target. Without approved laser-sport equipment and trained supervision, run a run–focus–target beanbag station instead.",
+      "diagram": {
+        "kind": "laser_run",
+        "labels": [
+          "Run loop",
+          "Waiting zone",
+          "Controlled firing line",
+          "Target bank",
+          "Marshal / exit"
+        ],
+        "caption": "Laser Run zones; use only approved equipment.",
+        "not_to_scale": true,
+        "render_hint": "Render as a simple labelled SVG schematic; never use the diagram as a measurement drawing."
+      }
+    },
+    "equipment": [
+      "Approved laser sport device and target",
+      "Manufacturer-approved safety system",
+      "Roping / barriers",
+      "Run markers",
+      "Qualified range supervisor"
+    ],
+    "roles": [
+      "Runner",
+      "Laser target competitor",
+      "Range supervisor",
+      "Timekeeper",
+      "Safety marshal"
+    ],
+    "skills": [
+      {
+        "name": "Endurance",
+        "level": 5
+      },
+      {
+        "name": "Focus",
+        "level": 5
+      },
+      {
+        "name": "Breath control",
+        "level": 4
+      },
+      {
+        "name": "Self-regulation",
+        "level": 5
+      },
+      {
+        "name": "Pacing",
+        "level": 4
+      }
+    ],
+    "inclusion_note": "Offer adapted roles and equipment so every learner can participate meaningfully."
+  },
+  "rules": {
+    "objective": "Complete each run series and achieve the required target hits in the shortest valid total time under the approved event format.",
+    "how_to_play": [
+      {
+        "step": 1,
+        "title": "Safety brief",
+        "description": "Range supervisor explains device handling, muzzle / beam direction, firing line and stop command."
+      },
+      {
+        "step": 2,
+        "title": "Run",
+        "description": "Athlete completes the prescribed loop and enters the range only when called."
+      },
+      {
+        "step": 3,
+        "title": "Shoot",
+        "description": "From the fixed line, use the approved device to register the required hits; never point outside the target area."
+      },
+      {
+        "step": 4,
+        "title": "Repeat",
+        "description": "Complete the required run and target series in the announced sequence."
+      },
+      {
+        "step": 5,
+        "title": "Finish",
+        "description": "Cross the finish line; official records time and penalties."
+      }
+    ],
+    "scoring_or_outcomes": "Total time determines placing, with penalties / time additions if required by the selected modern pentathlon rules. School beanbag variant uses target points, not laser-run scores.",
+    "school_variations": {
+      "primary": {
+        "label": "Primary / younger learners",
+        "format": "Short rounds, simple instructions and flexible team sizes",
+        "modifications": [
+          "Use a run loop plus beanbag target throw from a marked line; no laser device and no projectile aimed at people."
+        ],
+        "teacher_check": "The activity is prohibited unless approved laser sport equipment, controlled range and trained supervision are all present."
+      },
+      "secondary": {
+        "label": "Secondary / older learners",
+        "format": "Longer rounds and more complete tactical or technical rules",
+        "modifications": [
+          "Use approved modern pentathlon equipment, age-category hit rules and controlled range protocols."
+        ],
+        "teacher_check": "The activity is prohibited unless approved laser sport equipment, controlled range and trained supervision are all present."
+      },
+      "mixed_age": {
+        "label": "Mixed-age / inclusive group",
+        "format": "Balanced participation with adjustable roles and challenge",
+        "modifications": [
+          "Offer walking loop and large electronic target / beanbag station; allow non-shooting timekeeping role."
+        ],
+        "teacher_check": "The activity is prohibited unless approved laser sport equipment, controlled range and trained supervision are all present."
+      }
+    },
+    "fouls_and_penalties": [
+      "Pointing the device outside the target direction or handling before command: immediate stop and removal.",
+      "Leaving the firing position before released or interfering with another lane: penalty.",
+      "Failure to achieve target requirement may add time or require a defined maximum wait; publish exact rule."
+    ],
+    "safety": [
+      "Only approved laser sport equipment is permitted; no firearms, replicas, homemade lasers or unapproved pointers.",
+      "A trained range supervisor controls the line; devices remain pointed at targets and are stored securely.",
+      "If equipment / trained staff are unavailable, do not run Laser Run; use the non-projectile alternative."
+    ],
+    "rules_basis": "School-ready guidance, not a substitute for the current governing-body rulebook. The organiser must name the code, age group and local competition rules before play.",
+    "official_rule_sources": [
+      {
+        "organisation": "World Athletics – 2026 Competition & Technical Rules",
+        "url": "https://worldathletics.org/download/download?filename=e7faf2e8-0385-4686-bbd0-acdb5d958e8f.pdf&urlslug=Competition%2520and%2520Technical%2520Rules%2520%E2%80%93%202026%20Edition"
+      }
+    ]
+  }
+}

@@ -1,0 +1,1198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<title>Ethan English Medium · Parent Portal (Demo)</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--brown:#4b2e21;--brown-d:#2d1a12;--brown-l:#7a5340;--tan:#dcbc8f;--cream:#fbf6ee;--ink:#2a1b13;--muted:#6f5a4e;--line:#eadfd2;--danger:#b23b2e;--ok:#2f6b3a;--warn:#9c5a14;--late:#b8860b}
+[hidden]{display:none!important}
+html{font-size:16px}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--brown);color:#fff;font-size:16px;line-height:1.5;min-height:100vh;padding-bottom:88px;-webkit-font-smoothing:antialiased}
+button{font:inherit;font-size:16px;color:inherit;background:none;border:none;cursor:pointer;min-height:44px;text-align:left}
+button:disabled{opacity:.35;cursor:default}
+input,textarea,select{font:inherit;font-size:16px;color:var(--ink)}
+
+/* header */
+.hdr{position:sticky;top:0;z-index:30;height:62px;background:#fff;color:var(--brown-d);display:flex;align-items:center;gap:8px;padding:0 14px;box-shadow:0 1px 6px rgba(0,0,0,.2)}
+.hdr-l{display:flex;align-items:center;gap:4px;flex-shrink:0}
+.back{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--brown-d)}
+.back:active{background:#f1ece7}
+.back svg{width:24px;height:24px}
+.badge{width:44px;height:44px;border-radius:50%;background:var(--brown);color:var(--tan);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:20px;flex-shrink:0}
+.hdr-name{margin-left:auto;font-weight:700;font-size:16px;text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+
+/* layout */
+.main{max-width:560px;margin:0 auto;padding:12px 12px 24px}
+.eyebrow{font-size:16px;letter-spacing:.06em;text-transform:uppercase;color:var(--tan);margin:6px 2px 0}
+.pagetitle{font-family:Georgia,"Times New Roman",serif;font-size:26px;line-height:1.2;font-weight:700;margin:4px 2px 12px}
+.sec{background:var(--cream);color:var(--ink);border-radius:16px;padding:16px;margin-bottom:14px}
+.sec h2{font-size:18px;color:var(--brown-d);margin-bottom:8px}
+.sec h3{font-size:16px;color:var(--brown-d);margin:14px 0 6px;font-weight:700}
+.sec.alert{border-left:6px solid var(--danger)}
+.hint{color:var(--muted);margin-bottom:12px}
+.sub{font-size:16px;color:var(--muted);line-height:1.45}
+.task{margin-top:8px}
+.btn{display:flex;align-items:center;justify-content:center;padding:12px 16px;border-radius:12px;background:var(--brown);color:#fff;font-weight:600;min-height:48px;text-align:center;width:100%}
+.btn.ghost{background:#fff;color:var(--brown);box-shadow:inset 0 0 0 1.5px var(--brown)}
+.btn.tan{background:var(--tan);color:var(--brown-d)}
+.field{margin-bottom:14px}
+.field>label{display:block;font-weight:600;color:var(--brown-d);margin-bottom:6px}
+.field input{width:100%;padding:12px;border:1.5px solid var(--line);border-radius:10px;background:#fff;outline:none}
+
+/* pills & chips */
+.pill{display:inline-block;font-size:16px;font-weight:600;padding:4px 12px;border-radius:20px;background:#efe4d6;color:var(--brown);white-space:nowrap}
+.pill.ok{background:#e3f1e6;color:var(--ok)}
+.pill.warn{background:#faebd9;color:var(--warn)}
+.pill.bad{background:#fbe3df;color:var(--danger)}
+.pill.late{background:#f7f0d2;color:var(--late)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 0 12px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex-shrink:0;padding:10px 16px;border-radius:22px;background:rgba(255,255,255,.14);color:#fff;font-weight:600;min-height:44px;display:inline-flex;align-items:center}
+.chip.on{background:var(--tan);color:var(--brown-d)}
+
+/* home cards */
+.kid{display:flex;align-items:center;gap:14px;width:100%;background:var(--cream);color:var(--ink);border-radius:16px;padding:14px;margin-bottom:12px;min-height:76px}
+.av{width:58px;height:58px;border-radius:50%;background:var(--brown);color:var(--tan);display:flex;align-items:center;justify-content:center;font-family:Georgia,serif;font-weight:700;font-size:20px;flex-shrink:0}
+.grow{flex:1;min-width:0}
+.kid b{font-size:17px;color:var(--brown-d)}
+.kid-stats{display:flex;flex-wrap:wrap;gap:6px 12px;margin-top:6px;color:var(--muted)}
+.chev{font-size:26px;color:var(--brown-l)}
+
+/* rows & items */
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.row:last-child{border-bottom:none}
+.row>span{color:var(--muted)}
+.row>b{text-align:right;color:var(--brown-d)}
+.item{display:block;width:100%;padding:14px 0;border-bottom:1px solid var(--line);color:var(--ink)}
+.item:last-child{border-bottom:none}
+.item b{color:var(--brown-d)}
+.score-line{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.score-line b{color:var(--brown-d)}
+.score{font-size:18px;font-weight:700;color:var(--brown-d)}
+.bar-bg{height:10px;border-radius:99px;background:#eadfd2;overflow:hidden;margin:8px 0 4px}
+.bar-fill{height:100%;border-radius:99px;background:var(--brown)}
+.bar-fill.avg{background:var(--tan)}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:14px}
+.stat{background:var(--cream);color:var(--ink);border-radius:14px;padding:14px;text-align:center}
+.stat b{display:block;font-size:24px;color:var(--brown-d);font-family:Georgia,serif}
+.stat span{color:var(--muted)}
+.quote{border-left:4px solid var(--brown);background:#fff;border-radius:10px;padding:12px 14px;margin-top:10px}
+.quote .who{font-weight:700;color:var(--brown-d)}
+.quote .when{color:var(--muted)}
+.notice{background:rgba(255,255,255,.14);border-radius:12px;padding:12px 14px;margin-top:12px;color:#fff}
+.tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.tile{background:rgba(255,255,255,.14);color:#fff;border-radius:14px;padding:14px;min-height:76px;display:flex;flex-direction:column;justify-content:space-between;gap:4px;font-weight:600}
+.tile span{font-weight:400;opacity:.9;font-size:16px}
+
+/* home-screen calendar */
+.cal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.cal-head b{font-family:Georgia,serif;font-size:20px;color:var(--brown-d)}
+.iconbtn{width:44px;height:44px;border-radius:50%;background:var(--brown);color:#fff;display:flex;align-items:center;justify-content:center;font-size:24px;line-height:1}
+.iconbtn:disabled{opacity:.3}
+.cal-dow,.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;text-align:center}
+.cal-dow{color:var(--muted);margin-bottom:4px;font-weight:600}
+.day-btn{background:#fff;color:var(--ink);border-radius:10px;min-height:54px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:600;padding:4px 0;text-align:center;box-shadow:inset 0 0 0 1px var(--line)}
+.day-btn.wknd{background:#f5efe6;color:#8a7a6e}
+.day-btn.today{box-shadow:inset 0 0 0 2.5px var(--brown)}
+.day-btn.sel{background:var(--brown);color:#fff;box-shadow:none}
+.dots{display:flex;gap:3px;height:7px;margin-top:4px;justify-content:center}
+.dots i{width:7px;height:7px;border-radius:50%;display:block}
+.d-hw{background:#c77d2b}.d-test{background:#b23b2e}.d-up{background:#6d3f8f}.d-act{background:#2f5f8a}.d-note{background:#2f6b3a}.d-bad{background:#7a1d1d}.d-late{background:#b8860b}
+.legend{display:flex;flex-wrap:wrap;gap:8px 14px;margin:12px 0 4px;color:var(--muted)}
+.legend span{display:flex;align-items:center;gap:6px}
+.legend i{width:10px;height:10px;border-radius:50%;display:inline-block}
+.daypanel .eyebrow{color:var(--brown-l)}
+.dayhead{font-family:Georgia,serif;font-size:22px;color:var(--brown-d);margin:2px 0 8px}
+.hwcard{background:#fff;border-radius:14px;padding:14px;margin-top:10px;box-shadow:inset 0 0 0 1px var(--line)}
+.tick{display:flex;gap:12px;align-items:center;padding:12px;border-radius:12px;background:var(--cream);margin-top:12px;min-height:52px;cursor:pointer;font-weight:600;color:var(--brown-d)}
+.tick input{width:26px;height:26px;accent-color:var(--brown);flex-shrink:0}
+.tick.done{background:#e3f1e6;color:var(--ok)}
+
+/* accordion (header bar only, no icons) */
+.acc{background:#fff;border-radius:14px;box-shadow:inset 0 0 0 1px var(--line);margin-top:10px;overflow:hidden}
+.acc-h{display:flex;width:100%;align-items:center;justify-content:space-between;gap:12px;padding:14px;min-height:54px;text-align:left;font-weight:700;color:var(--brown-d);background:#fff;border-radius:14px}
+.acc-h .acc-meta{font-weight:400;color:var(--muted);font-size:16px;text-align:right;flex-shrink:0}
+.acc-b{display:none;padding:0 14px 14px}
+.acc.open .acc-b{display:block}
+.acc.open .acc-h{border-radius:14px 14px 0 0;background:#f7f1e8}
+
+/* stacked info fields */
+.fld{margin-bottom:12px}
+.fld:last-child{margin-bottom:0}
+.fld .fl{font-weight:700;color:var(--brown-d);margin-bottom:2px}
+.fld .fv{color:var(--ink);line-height:1.45}
+
+/* activity stacked row */
+.actrow{display:block;width:100%;padding:14px 0;border-bottom:1px solid var(--line);text-align:left;color:var(--ink)}
+.actrow:last-child{border-bottom:none}
+.actrow>b{display:block;color:var(--brown-d);font-size:17px}
+.actrow .aline{color:var(--muted);margin-top:2px}
+.actrow .pill{margin-top:6px}
+
+/* search */
+.search{width:100%;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:#fff;outline:none;margin-bottom:10px}
+
+/* coach */
+.coachbox{display:flex;gap:14px;align-items:flex-start}
+.thumb{width:90px;height:90px;border-radius:14px;background:var(--brown);color:var(--tan);display:flex;align-items:center;justify-content:center;font-family:Georgia,serif;font-size:30px;font-weight:700;flex-shrink:0;padding:0;border:none}
+.coachname{font-weight:700;color:var(--brown-d);font-size:17px}
+.wabtn{display:inline-flex;align-items:center;gap:6px;margin-top:8px;padding:8px 12px;border-radius:10px;background:#e3f1e6;color:var(--ok);font-weight:600;min-height:44px}
+.wabtn svg{width:22px;height:22px}
+
+/* image viewer */
+.viewer{position:fixed;inset:0;background:rgba(20,10,5,.88);z-index:300;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:24px;color:#fff}
+.viewer .big{width:min(70vw,300px);height:min(70vw,300px);border-radius:28px;background:var(--brown);color:var(--tan);display:flex;align-items:center;justify-content:center;font-family:Georgia,serif;font-size:90px;font-weight:700}
+.viewer .vname{font-weight:700;font-size:18px;text-align:center}
+
+/* wide back button at page bottom */
+.wide-back{margin-top:6px}
+
+/* bottom nav (white icons only) */
+.bottom{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--brown-d);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom,0px);box-shadow:0 -2px 12px rgba(0,0,0,.25)}
+.bottom-in{display:flex;width:100%;max-width:560px}
+.nb{flex:1;height:64px;display:flex;align-items:center;justify-content:center;color:#fff;opacity:.55;position:relative;min-height:64px}
+.nb.on{opacity:1}
+.nb.on::after{content:'';position:absolute;bottom:0;left:30%;right:30%;height:3px;background:#fff;border-radius:3px 3px 0 0}
+.nb svg{width:28px;height:28px}
+
+/* toast */
+.toast{position:fixed;top:72px;left:50%;transform:translate(-50%,-6px);background:var(--brown-d);color:#fff;padding:12px 18px;border-radius:12px;font-size:16px;z-index:200;opacity:0;transition:opacity .25s,transform .25s;pointer-events:none;max-width:92%;text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+.launcher-back-btn{display:block;width:min(520px,calc(100% - 28px));margin:14px auto calc(14px + env(safe-area-inset-bottom));padding:12px 14px;border:1px solid #d8cabb;border-radius:12px;background:#fff;color:#4b2e21;font-size:14px;font-weight:800;text-align:center;cursor:pointer;position:relative;z-index:5}
+.launcher-back-btn:active{opacity:.85}
+</style>
+</head>
+<body>
+
+<header class="hdr">
+  <div class="hdr-l">
+    <button class="back" id="backBtn" data-act="back" aria-label="Back" hidden></button>
+    <div class="badge">E</div>
+  </div>
+  <div class="hdr-name">Ethan English Medium</div>
+</header>
+
+<main class="main" id="main"></main>
+
+
+<button type="button" class="launcher-back-btn" data-launcher-back onclick="if(history.length>1){history.back();}else{location.href='../index.html';}">Back</button>
+<nav class="bottom" id="bottom" hidden><div class="bottom-in" id="navin"></div></nav>
+<div class="toast" id="toast"></div>
+
+<div class="viewer" id="viewer" hidden>
+  <div class="big" id="viewerBig"></div>
+  <div class="vname" id="viewerName"></div>
+  <button class="btn ghost" data-act="closeview" style="max-width:220px">Close</button>
+</div>
+
+<script>
+'use strict';
+
+/* ============================================================
+   CONSTANTS & HELPERS
+   ============================================================ */
+const TODAY = '2026-12-02';
+const ATT_START = '2026-11-02';
+const TERM = '2026 · Term 3';
+const DAYS_LONG = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+const ICON = {
+  back:   '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>',
+  cal:    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>',
+  book:   '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M9 7h5"/></svg>',
+  run:    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="14" cy="5" r="2"/><path d="M4 21l4-7 3 2 2-4 4 3M9 14l-2 4"/></svg>',
+  chart:  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>',
+  pen:    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16v4z"/></svg>',
+  info:   '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7h.01"/></svg>',
+  wa:     '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2zm0 18.15h-.01a8.2 8.2 0 0 1-4.18-1.15l-.3-.18-3.11.82.83-3.04-.2-.31a8.18 8.18 0 0 1-1.26-4.38c0-4.54 3.7-8.23 8.24-8.23 2.2 0 4.27.86 5.82 2.41a8.18 8.18 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.24 8.23zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.17.25-.64.81-.79.97-.15.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.07.14-1.18-.06-.11-.22-.17-.47-.29z"/></svg>'
+};
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const initials = n => String(n || '?').split(/\s+/).map(w => w[0] || '').join('').slice(0, 2).toUpperCase();
+const money = n => 'BWP ' + Number(n).toLocaleString('en-GB');
+const iso = (y, m, d) => `${y}-${String(m + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+const parseISO = s => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); };
+const addDays = (s, n) => { const d = parseISO(s); d.setDate(d.getDate() + n); return iso(d.getFullYear(), d.getMonth(), d.getDate()); };
+const weekStart = s => addDays(s, -((parseISO(s).getDay() + 6) % 7));
+const fmtD = s => { const d = parseISO(s); return `${d.getDate()} ${MONTHS[d.getMonth()].slice(0, 3)} ${d.getFullYear()}`; };
+const fmtLong = s => { const d = parseISO(s); return `${DAYS_LONG[d.getDay()]}, ${d.getDate()} ${MONTHS[d.getMonth()]} ${d.getFullYear()}`; };
+const durTxt = (s, e) => { const [h1, m1] = s.split(':').map(Number), [h2, m2] = e.split(':').map(Number); return ((h2 * 60 + m2) - (h1 * 60 + m1)) + ' minutes'; };
+const isWeekday = s => { const w = parseISO(s).getDay(); return w > 0 && w < 6; };
+const schoolDays = (from, to) => { const out = []; let d = from; while (d <= to) { if (isWeekday(d)) out.push(d); d = addDays(d, 1); } return out; };
+const addMinutes = (t, n) => { const [h, m] = t.split(':').map(Number); const d = new Date(2026, 0, 1, h, m); d.setMinutes(d.getMinutes() + n); return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'); };
+
+function toast(msg) {
+  const t = $('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toast._t);
+  toast._t = setTimeout(() => t.classList.remove('show'), 2400);
+}
+
+/* ============================================================
+   DEMO ACCOUNTS
+   ============================================================ */
+const PARENTS = {
+  lesego:    { name: 'Lesego Kelebeng', rel: 'Mother of Neo', kids: ['neo'] },
+  keabetswe: { name: 'Keabetswe Ramasu', rel: 'Mother of Amantle', kids: ['amantle'] },
+  kgabo:     { name: 'Kgabo Kgare', rel: 'Father of Aobakwe', kids: ['aobakwe'] },
+  family:    { name: 'Demo family account', rel: 'All three learners (for demonstration)', kids: ['neo', 'amantle', 'aobakwe'] }
+};
+
+/* ============================================================
+   SAMPLE DATA (fictional)
+   ============================================================ */
+const KIDS = {
+  neo: {
+    id: 'neo', name: 'Neo Kelebeng', cls: 'Standard 4A',
+    subjects: [
+      { id: 'eng', name: 'English Language', teacher: 'Ms. Boitumelo Modise', mark: 77, status: 'Good', trend: 'Improving', expect: 'Read 20 minutes nightly, write a short paragraph each week and retell stories in order.' },
+      { id: 'mat', name: 'Mathematics', teacher: 'Mr. Thabo Molefe', mark: 71, status: 'Developing', trend: 'Needs support', expect: 'Ten minutes of times tables daily, fractions practice, and checking signs in timed sums.' },
+      { id: 'set', name: 'Setswana', teacher: 'Ms. Mpho Sebego', mark: 84, status: 'Strong', trend: 'Steady', expect: 'Oral reading, proverbs and writing full sentences.' },
+      { id: 'sci', name: 'Science & Technology', teacher: 'Mr. Kabelo Ditshwanelo', mark: 80, status: 'Good', trend: 'Steady', expect: 'Keep the experiment notebook up to date with dates and measurements.' },
+      { id: 'soc', name: 'Social Studies', teacher: 'Ms. Boitumelo Modise', mark: 76, status: 'Good', trend: 'Steady', expect: 'Complete the Heritage Week and family tradition tasks on time.' },
+      { id: 'cpa', name: 'Creative & Performing Arts', teacher: 'Ms. Lorato Tlhage', mark: 83, status: 'Standout', trend: 'Improving', expect: 'Keep the sketchbook and bring art materials every Tuesday.' }
+    ],
+    homework: [
+      { id: 'h1', sid: 'mat', title: 'Equivalent Fractions Worksheet', task: 'Pages 34–35, questions 1 to 12.', expect: 'Show each step. Use a diagram or a multiplication to prove each pair is equivalent.', assigned: '2026-11-26', due: '2026-12-03', status: 'due' },
+      { id: 'h2', sid: 'eng', title: 'Reading log: Kgosi and the River', task: 'Read chapter 3 and record three new words.', expect: 'Full sentences in the log. Read 20 minutes each evening.', assigned: '2026-11-23', due: '2026-11-30', status: 'submitted' },
+      { id: 'h3', sid: 'sci', title: 'Plant growth observation', task: 'Measure your bean plant every two days.', expect: 'Record the height in the table with the date.', assigned: '2026-11-16', due: '2026-11-27', status: 'submitted' },
+      { id: 'h4', sid: 'set', title: 'Setswana comprehension passage', task: 'Read the passage and answer questions 1 to 6.', expect: 'Answer in full sentences.', assigned: '2026-11-30', due: '2026-12-07', status: 'due' },
+      { id: 'h5', sid: 'cpa', title: 'Landscape poster sketch', task: 'Sketch your landscape and label three colours.', expect: 'Pencil first, then colour.', assigned: '2026-11-25', due: '2026-12-02', status: 'due' },
+      { id: 'h6', sid: 'soc', title: 'Heritage Week family interview', task: 'Interview a family member about a tradition.', expect: 'At least five sentences written about the tradition.', assigned: '2026-11-09', due: '2026-11-13', status: 'submitted' }
+    ],
+    tests: [
+      { sid: 'eng', date: '2026-11-12', title: 'Reading comprehension: Kgosi and the River', score: 77 },
+      { sid: 'mat', date: '2026-10-22', title: 'Multiplication facts check', score: 66 },
+      { sid: 'mat', date: '2026-11-19', title: 'Fractions check', score: 58 },
+      { sid: 'set', date: '2026-11-13', title: 'Setswana oral assessment', score: 84 },
+      { sid: 'sci', date: '2026-11-16', title: 'Plant growth lab report', score: 80 },
+      { sid: 'soc', date: '2026-11-10', title: 'Heritage Week project', score: 76 },
+      { sid: 'cpa', date: '2026-11-06', title: 'Poster design', score: 83 }
+    ],
+    upcoming: [
+      { sid: 'mat', date: '2026-12-07', title: 'End-of-Term Maths Assessment' },
+      { sid: 'cpa', date: '2026-12-10', title: 'Drawing & Painting Showcase' }
+    ],
+    notes: [
+      { date: '2026-10-29', by: 'Mr. Tebogo Kgosi', sid: null, label: 'Football U10', type: 'Sport', text: 'Good wing positioning in U10 training. Used inhaler before warm-up as planned.' },
+      { date: '2026-11-05', by: 'Ms. Lorato Tlhage', sid: 'cpa', label: 'Creative & Performing Arts', type: 'Praise', text: 'Excellent use of colour in the landscape painting. Keep experimenting with shading.' },
+      { date: '2026-11-18', by: 'Ms. Boitumelo Modise', sid: null, label: 'Class teacher', type: 'Conduct', text: 'Cheerful, helpful at tidy-up, strong oral reader. Slow down pacing on timed sums.' },
+      { date: '2026-11-24', by: 'Mr. Thabo Molefe', sid: 'mat', label: 'Mathematics', type: 'Follow-up', text: 'Fractions are not yet secure. Please practise equivalent fractions for 10 minutes each evening.' },
+      { date: '2026-11-27', by: 'Mr. Kabelo Ditshwanelo', sid: 'sci', label: 'Science & Technology', type: 'Praise', text: 'Careful measuring and neat recording of the plant growth results.' },
+      { date: '2026-12-01', by: 'Ms. Mpho Sebego', sid: 'set', label: 'Setswana', type: 'Praise', text: 'Lovely oral reading this week. Speaks with confidence and expression.' }
+    ],
+    notices: [
+      { date: '2026-11-20', scope: 'School', title: 'Heritage Week exhibition', text: 'Exhibition in the Main Hall on Friday 4 December from 14:00. Parents welcome.' },
+      { date: '2026-11-27', scope: 'Standard 4A', title: 'Science model materials', text: 'Bring a shoebox and recyclable materials for Friday’s science model.' },
+      { date: '2026-12-01', scope: 'Standard 4A', title: 'Outdoor learning', text: 'Thursday’s outdoor lesson: wear sunscreen and a hat.' }
+    ],
+    att: { '2026-11-09': 'A', '2026-11-17': 'L', '2026-11-24': 'A' },
+    activities: [
+      { id: 'chess', name: 'Chess Club', cat: 'STEM & Strategy', days: [4], start: '14:30', end: '15:30', coach: 'Mr. Thabo Molefe', coachType: 'Teacher-Coach', wa: true, venue: 'Library (Room L1)', offCampus: false, address: '', kit: 'Notebook and pencil', notes: 'Member. Bring a notebook for opening practice.',
+        fixtures: [{ date: '2026-11-14', start: '09:00', end: '12:30', title: 'Inter-Schools Chess Challenge (junior)', venue: 'Hall B', offCampus: true, address: 'Mosu Junior Academy, Plot 2210, Mosu Road, Gaborone', coach: 'Mr. Thabo Molefe with 6 Standard 4 learners', coachType: 'Teacher-Coach', wa: true, depart: '08:15', ret: '13:00', collect: 'School gate at 13:00', consent: 'Granted', notes: 'Pack water and a snack. Parent collection at 12:45.' }] },
+      { id: 'art', name: 'Drawing & Painting Club', cat: 'Arts & Culture', days: [2], start: '14:30', end: '15:30', coach: 'Ms. Lorato Tlhage', coachType: 'Teacher-Coach', wa: true, venue: 'Art Room 2 (Arts Block)', offCampus: false, address: '', kit: 'Sketchbook, pencils and an art shirt', notes: 'Member. Keep a sketchbook in your bag on Tuesdays.',
+        fixtures: [{ date: '2026-12-10', start: '14:30', end: '16:00', title: 'Drawing & Painting Showcase', venue: 'School Hall', offCampus: false, address: '', coach: 'Ms. Lorato Tlhage', coachType: 'Teacher-Coach', wa: true, notes: 'Parents welcome. Each child displays one piece.' }] },
+      { id: 'foot', name: 'Football U10 Squad', cat: 'Sports', days: [1, 3], start: '15:00', end: '16:00', coach: 'Mr. Tebogo Kgosi', coachType: 'Teacher-Coach', wa: true, venue: 'Main Field', offCampus: false, address: '', kit: 'Boots, shin pads and a water bottle', notes: 'Standard 4 Boys Football Squad. Wing positioning focus this term.',
+        exceptions: { '2026-12-07': { status: 'Cancelled', reason: 'Rain' } }, fixtures: [] },
+      { id: 'swim', name: 'Learn-to-Swim (Stage 2)', cat: 'Sports', days: [5], start: '14:00', end: '14:45', coach: 'Coach Lerato Mosime, Gaborone Aquatic Club', coachType: 'Visiting Coach', wa: false, venue: 'Gaborone Aquatic Club pool', offCampus: true, address: 'Plot 6512, Extension 12, Gaborone', kit: 'Swimming costume, cap and towel', notes: 'Minibus leaves the school gate at 13:50 and returns at 15:15. Bring a cap and towel.', depart: '13:50', ret: '15:15', collect: 'School gate (Main Entrance)', consent: 'Granted', fixtures: [] },
+      { id: 'ath', name: 'Athletics & House Sport', cat: 'Sports', days: [], start: '', end: '', coach: 'Ms. Lorato Tlhage', coachType: 'Teacher-Coach', wa: true, venue: 'Main Field', offCampus: false, address: '', kit: 'Running shoes and house shirt', notes: '80m sprint and 4x100m relay.',
+        fixtures: [
+          { date: '2026-11-20', start: '08:30', end: '13:00', title: 'Kalahari House Sports Day', venue: 'Main Field', offCampus: false, address: '', coach: 'Ms. Lorato Tlhage', coachType: 'Teacher-Coach', wa: true, notes: 'Wear the house shirt.' },
+          { date: '2026-11-27', start: '08:00', end: '12:00', title: 'Inter-House Athletics', venue: 'Main Field', offCampus: false, address: '', coach: 'Ms. Lorato Tlhage', coachType: 'Teacher-Coach', wa: true, notes: 'Kalahari House team. Sprint and relay events.' }
+        ] }
+    ],
+    transport: { route: 'Route B8-North · Block 8 Spar Circle', am: '06:50', pm: '14:20' },
+    info: {
+      identity: [['Full name', 'Neo Kelebeng (preferred: Neo)'], ['Student ID', 'STU-2026-041'], ['Admission no.', 'EEM-2022-0118'], ['Date of birth', '19 April 2017 (age 9)'], ['Gender', 'Male'], ['Class', 'Standard 4A'], ['House & stream', 'Kalahari House · Stream A'], ['Enrolled', '17 January 2022'], ['Current term', TERM], ['Class teacher', 'Ms. Boitumelo Modise'], ['Class assistant', 'Ms. Lorato Tlhage']],
+      health: { allergies: ['Peanuts & tree nuts: food, moderate-to-high (lip tingling, hives, mild wheezing within 15 minutes)', 'Wasp / bee stings: insect, moderate (localised swelling; watch for dizziness or breathing changes)'], conditions: 'Mild exercise-induced asthma', meds: ['Salbutamol (Ventolin) inhaler: 2 puffs via spacer, 10–15 minutes before sport or when wheezing. Spacer in school bag; backup inhaler in the Main Office cabinet.'], blood: 'O+', diet: 'Strict peanut and tree-nut free. No shared lunchbox items.', contacts: ['Lesego Kelebeng (Mother) · +267 71 482 910 · WhatsApp · Primary', 'Kagiso Kelebeng (Father) · +267 72 609 334 · WhatsApp · Secondary'], pickup: ['Lesego Kelebeng', 'Kagiso Kelebeng', 'Mma-Neo Kelebeng (paternal grandmother)'], doctor: 'Dr. T. Phiri, Gaborone Medical & Family Clinic (+267 390 4412)' },
+      household: { guardians: ['Lesego Kelebeng (Mother) · WhatsApp', 'Kagiso Kelebeng (Father) · Phone call'], address: 'Block 8, Gaborone (Plot 1428, Block 8)', route: 'Route B8-North · Morning 06:50 / Afternoon 14:20' },
+      academic: { avg: 78.5, grade: 'B+', pos: '5 of 32', attPct: 96.4, strengths: 'Reading comprehension and storytelling; Setswana oral vocabulary; hands-on science experiments.', gaps: 'Long division and multi-step word problems; fractions (equivalent fractions and ordering); rushing arithmetic signs under timed conditions.', actions: 'Practise multiplication and division fact families for 10 minutes each evening with counters or flash cards. Underline key numbers and operation words in word problems first. Complete one fraction worksheet each week and review mistakes together.', style: 'Visual and kinesthetic learner. Responds best to diagrams, physical models and early check-ins on independent maths tasks.', summary: '1 due soon (Maths: Equivalent Fractions Worksheet, due Thursday), 14 submitted, 0 overdue · 96.4% attendance (53 present, 1 late, 2 absent).' },
+      extras: { coaches: ['Mr. Tebogo Kgosi (Football U10)', 'Ms. Lorato Tlhage (Athletics: sprints & relay)'], clubLeaders: ['Ms. Lorato Tlhage (Drawing & Painting Club)', 'Mr. Thabo Molefe (Chess Club)'], milestones: ['End-of-Term Maths Assessment: 7 Dec 2026', 'Drawing & Painting Showcase: 10 Dec 2026', 'Inhaler & allergy plan renewal: Jan 2027'], achievements: ['Best Classroom Poster (Term 2 Heritage Week)', 'Merit Badge: Consistent Effort & Politeness (Term 3)'] }
+    }
+  },
+
+  amantle: {
+    id: 'amantle', name: 'Amantle Ramasu', cls: 'Standard 2B',
+    subjects: [
+      { id: 'eng', name: 'English Phonics & Reading', teacher: 'Ms. Neoentle Mokgosi', mark: 84, status: 'Strong', trend: 'Improving', expect: 'Read one illustrated story each evening and trace b and d slowly before writing.' },
+      { id: 'mat', name: 'Numeracy (Maths)', teacher: 'Ms. Dineo Seretse', mark: 81, status: 'Good', trend: 'Steady', expect: 'Number bonds to 20 and place value (tens and units). Play bean games for 5 minutes a day.' },
+      { id: 'set', name: 'Setswana', teacher: 'Ms. Mpho Sebego', mark: 86, status: 'Standout', trend: 'Steady', expect: 'Rhymes, songs and speaking with expression.' },
+      { id: 'env', name: 'Environmental Studies', teacher: 'Ms. Neoentle Mokgosi', mark: 79, status: 'Good', trend: 'Steady', expect: 'Bring one nature object for the classroom table each week.' },
+      { id: 'mus', name: 'Music, Dance & Movement', teacher: 'Mr. Kagiso Tau', mark: 85, status: 'Strong', trend: 'Improving', expect: 'Join rehearsals and practise the rhythm patterns at home.' }
+    ],
+    homework: [
+      { id: 'h1', sid: 'eng', title: 'Phonics & Setswana picture match sheet', task: 'Match pictures to sh, ch and the new Setswana words.', expect: 'Say each word aloud before writing it.', assigned: '2026-11-30', due: '2026-12-09', status: 'due' },
+      { id: 'h2', sid: 'mat', title: 'Number bonds to 20 cards', task: 'Complete cards 1 to 10.', expect: 'Make 10 and 20 with counters first.', assigned: '2026-11-25', due: '2026-12-01', status: 'submitted' },
+      { id: 'h3', sid: 'env', title: 'Community helper picture', task: 'Draw and name one community helper.', expect: 'Label the helper with their name and job.', assigned: '2026-11-18', due: '2026-11-25', status: 'submitted' },
+      { id: 'h4', sid: 'mus', title: 'Dance rhythm log', task: 'Clap and step the new rhythm for 5 minutes at home.', expect: 'Write the rhythm pattern you practised.', assigned: '2026-11-26', due: '2026-12-04', status: 'due' }
+    ],
+    tests: [
+      { sid: 'eng', date: '2026-11-12', title: 'Phonics blending check', score: 84 },
+      { sid: 'mat', date: '2026-11-10', title: 'Number bonds to 20', score: 79 },
+      { sid: 'set', date: '2026-11-13', title: 'Setswana rhymes and songs', score: 86 },
+      { sid: 'env', date: '2026-11-18', title: 'My environment picture test', score: 79 },
+      { sid: 'mus', date: '2026-11-05', title: 'Dance and rhythm assessment', score: 85 }
+    ],
+    upcoming: [
+      { sid: 'eng', date: '2026-12-08', title: 'Junior Reading & Numeracy Check' },
+      { sid: 'mus', date: '2026-12-11', title: 'Cultural & Dance Performance' }
+    ],
+    notes: [
+      { date: '2026-11-05', by: 'Mr. Kagiso Tau', sid: 'mus', label: 'Music, Dance & Movement', type: 'Praise', text: 'Great rhythm and energy in Traditional Dance rehearsals.' },
+      { date: '2026-11-11', by: 'Ms. Dineo Seretse', sid: 'mat', label: 'Numeracy', type: 'Follow-up', text: 'Good progress with number bonds. Practise making 10 and 20 with beans at home.' },
+      { date: '2026-11-24', by: 'Ms. Neoentle Mokgosi', sid: null, label: 'Class teacher', type: 'Praise', text: 'Bright, polite and kind to peers. A big jump in reading fluency this term.' },
+      { date: '2026-12-01', by: 'Ms. Mpho Sebego', sid: 'set', label: 'Setswana', type: 'Praise', text: 'Amantle sang the new rhyme for the class with great expression.' }
+    ],
+    notices: [
+      { date: '2026-11-26', scope: 'Standard 2B', title: 'Cultural showcase rehearsal', text: 'Wear the green Okavango House T-shirt on Thursday.' },
+      { date: '2026-12-01', scope: 'Standard 2B', title: 'Junior Reading & Numeracy Check', text: 'The check takes place on 8 December. Please read together each evening.' }
+    ],
+    att: { '2026-11-24': 'A' },
+    activities: [
+      { id: 'dance', name: 'Traditional Dance Club', cat: 'Arts & Culture', days: [1], start: '14:15', end: '15:15', coach: 'Mr. Kagiso Tau', coachType: 'Teacher-Coach', wa: true, venue: 'Music & Movement Hall', offCampus: false, address: '', kit: 'Green Okavango House T-shirt and black pants', notes: 'Member. Learning the Okavango House routine.',
+        fixtures: [{ date: '2026-12-11', start: '14:00', end: '15:00', title: 'Cultural & Dance Performance', venue: 'School Hall', offCampus: false, address: '', coach: 'Mr. Kagiso Tau', coachType: 'Teacher-Coach', wa: true, status: 'Postponed', reason: 'Hall unavailable', notes: 'Wear the green shirt and black pants.' }] },
+      { id: 'story', name: 'Storytelling & Reading Circle', cat: 'Arts & Culture', days: [3], start: '14:15', end: '15:00', coach: 'Ms. Neoentle Mokgosi', coachType: 'Teacher-Coach', wa: true, venue: 'Library', offCampus: false, address: '', kit: 'Reading journal', notes: 'Member. Read one story aloud each week.', fixtures: [] },
+      { id: 'swim2', name: 'Beginners Swimming', cat: 'Sports', days: [2], start: '15:00', end: '15:45', coach: 'Ms. Mpho Ntwaagae, Broadhurst Aquatic Centre', coachType: 'Visiting Coach', wa: false, venue: 'Broadhurst Aquatic Centre pool', offCampus: true, address: 'Plot 88, Broadhurst Industrial, Gaborone', kit: 'Swimming costume, cap and towel', notes: 'Parent collection at 15:50 from the aquatic centre entrance.', depart: '14:30', ret: '15:45', collect: 'Broadhurst Aquatic Centre entrance', consent: 'Pending',
+        fixtures: [{ date: '2026-11-28', start: '09:00', end: '10:00', title: 'Inter-Schools Swimming Gala (junior)', venue: 'Broadhurst Aquatic Centre', offCampus: true, address: 'Plot 88, Broadhurst Industrial, Gaborone', coach: 'Ms. Mpho Ntwaagae with 5 learners', coachType: 'Visiting Coach', wa: false, depart: '08:15', ret: '10:15', collect: 'School gate', consent: 'Pending', notes: 'Swimming cap and towel required.' }] },
+      { id: 'lpfa', name: 'Lower Primary Fun Athletics', cat: 'Sports', days: [], start: '', end: '', coach: 'Ms. Dineo Seretse', coachType: 'Teacher-Coach', wa: true, venue: 'Main Field', offCampus: false, address: '', kit: 'Takkies and water bottle', notes: 'Running, skipping and relay games.',
+        fixtures: [{ date: '2026-11-13', start: '08:30', end: '11:30', title: 'Lower Primary Fun Athletics', venue: 'Main Field', offCampus: false, address: '', coach: 'Ms. Dineo Seretse', coachType: 'Teacher-Coach', wa: true, notes: 'Running, skipping and relay games.' }] }
+    ],
+    transport: { route: 'Route BR-South · Broadhurst Primary Bus Bay', am: '07:00', pm: '14:15' },
+    info: {
+      identity: [['Full name', 'Amantle Ramasu (preferred: Amantle)'], ['Student ID', 'STU-2026-019'], ['Admission no.', 'EEM-2024-0204'], ['Date of birth', '11 August 2019 (age 7)'], ['Gender', 'Female'], ['Class', 'Standard 2B'], ['House & stream', 'Okavango House · Stream B'], ['Enrolled', '15 January 2024'], ['Current term', TERM], ['Class teacher', 'Ms. Neoentle Mokgosi'], ['Class assistant', 'Ms. Dineo Seretse']],
+      health: { allergies: ['Cow’s milk / dairy: food, moderate (stomach cramps, bloating, mild eczema flare-ups)', 'Dust mites & grass pollen: environmental, mild-to-moderate (sneezing and watery eyes on windy or dusty days)'], conditions: 'Mild atopic eczema', meds: ['Cetirizine syrup 2.5mg/5ml: 2.5ml as needed for flare-ups, with parent approval. Kept at Sickbay / Front Office.', 'Fragrance-free emollient cream: apply to dry patches after handwashing. Kept in the classroom cubby / bag.'], blood: 'A+', diet: 'Dairy-free: no milk, cheese or cream snacks. Soy or oat milk from home if desired.', contacts: ['Keabetswe Ramasu (Mother) · +267 72 915 408 · WhatsApp · Primary', 'Onalenna Ramasu (Aunt) · +267 74 330 719 · WhatsApp · Secondary'], pickup: ['Keabetswe Ramasu', 'Onalenna Ramasu', 'Mr. & Mrs. Ramasu (maternal grandparents)'], doctor: 'Dr. K. Motsumi, Broadhurst Family Practice (+267 391 7820)' },
+      household: { guardians: ['Keabetswe Ramasu (Mother) · WhatsApp', 'Onalenna Ramasu (Aunt) · WhatsApp'], address: 'Broadhurst, Gaborone (Plot 8842, Broadhurst Extension)', route: 'Route BR-South · Morning 07:00 / Afternoon 14:15' },
+      academic: { avg: 83.0, grade: 'A-', pos: '3 of 30', attPct: 98.1, strengths: 'Phonics blending and early sight words; Setswana rhymes, songs and speaking; rhythm, traditional dance and group work.', gaps: 'Number bonds past 20 and place value (tens vs units); reversing b and d when writing fast; sustaining attention in long quiet seatwork.', actions: 'Read one short illustrated story aloud each evening and trace b and d slowly before writing. Play quick 5-minute number-bond games (making 10 and 20) with beans or buttons. Use 10-minute work bursts with short movement breaks.', style: 'Social, expressive and rhythmic. Thrives in short interactive tasks, songs and small-group games with positive reinforcement.', summary: '1 due soon (Phonics & Setswana picture match sheet, due Wednesday), 16 submitted, 0 overdue · 98.1% attendance (54 present, 0 late, 1 absent).' },
+      extras: { coaches: ['Ms. Dineo Seretse (Mini-netball & coordination)', 'Mr. Kagiso Tau (Kids’ yoga & movement)'], clubLeaders: ['Mr. Kagiso Tau (Traditional Dance Club)', 'Ms. Neoentle Mokgosi (Storytelling & Reading Circle)'], milestones: ['Junior Reading & Numeracy Check: 8 Dec 2026', 'Cultural & Dance Performance: 11 Dec 2026', 'Dairy-free snack check: Term 1 2027'], achievements: ['Star Reader Award (Aug & Oct 2026)', 'Most Expressive Performer (Cultural Day 2026)'] }
+    }
+  },
+
+  aobakwe: {
+    id: 'aobakwe', name: 'Aobakwe Kgare', cls: 'Standard 7A',
+    subjects: [
+      { id: 'eng', name: 'English Language', teacher: 'Ms. Kelebogile Ndlovu', mark: 83, status: 'Strong', trend: 'Steady', expect: 'Plan essays with an outline before writing. Proofread at the end.' },
+      { id: 'mat', name: 'Mathematics', teacher: 'Mr. Tumelo Dintwe', mark: 86, status: 'Strong', trend: 'Improving', expect: 'Show working in every question. Complete the ratio and percentage sets.' },
+      { id: 'set', name: 'Setswana', teacher: 'Ms. Mpho Sebego', mark: 82, status: 'Good', trend: 'Steady', expect: 'Learn idioms and proverbs twice a week and use them in sentences.' },
+      { id: 'sci', name: 'Integrated Science', teacher: 'Mr. Kabelo Ditshwanelo', mark: 89, status: 'Standout', trend: 'Improving', expect: 'Revision pack and project notes completed on time.' },
+      { id: 'soc', name: 'Social Studies', teacher: 'Mr. Tumelo Dintwe', mark: 84, status: 'Strong', trend: 'Steady', expect: 'Contribute to class discussion and finish the local government project.' },
+      { id: 'ict', name: 'ICT & Study Skills', teacher: 'Mr. Thabo Molefe', mark: 84, status: 'Strong', trend: 'Steady', expect: 'Keep a weekly study plan and portfolio.' }
+    ],
+    homework: [
+      { id: 'h1', sid: 'sci', title: 'Forces & Energy revision pack', task: 'Complete pages 1 to 6.', expect: 'Explain each force with a real-life example.', assigned: '2026-11-27', due: '2026-12-04', status: 'due' },
+      { id: 'h2', sid: 'mat', title: 'Ratio & percentage practice set', task: 'Exercises 4A and 4B.', expect: 'Show working for every percentage change.', assigned: '2026-11-23', due: '2026-11-30', status: 'submitted' },
+      { id: 'h3', sid: 'eng', title: 'Persuasive essay outline', task: 'Outline a 300-word essay.', expect: 'Thesis, three reasons and one counter-argument.', assigned: '2026-11-16', due: '2026-11-24', status: 'submitted' },
+      { id: 'h4', sid: 'ict', title: 'Term 4 study plan', task: 'Write a weekly plan for exam revision.', expect: 'Include timed practice and planned breaks.', assigned: '2026-11-30', due: '2026-12-08', status: 'due' },
+      { id: 'h5', sid: 'set', title: 'Idioms & proverbs quiz prep', task: 'Learn 12 idioms and their meanings.', expect: 'Use each idiom in a sentence.', assigned: '2026-11-20', due: '2026-12-01', status: 'late' }
+    ],
+    tests: [
+      { sid: 'eng', date: '2026-11-11', title: 'Persuasive writing', score: 81 },
+      { sid: 'mat', date: '2026-11-18', title: 'Ratios and percentages', score: 88 },
+      { sid: 'set', date: '2026-11-13', title: 'Proverbs & idioms', score: 82 },
+      { sid: 'sci', date: '2026-11-20', title: 'Forces & energy test', score: 89 },
+      { sid: 'soc', date: '2026-11-24', title: 'Local government', score: 84 },
+      { sid: 'ict', date: '2026-11-26', title: 'Study skills portfolio', score: 84 }
+    ],
+    upcoming: [
+      { sid: 'sci', date: '2026-12-09', title: 'Standard 7 final term assessments' },
+      { sid: 'all', date: '2026-12-12', title: 'Karate belt grading & captain’s handover' }
+    ],
+    notes: [
+      { date: '2026-11-12', by: 'Mr. Tumelo Dintwe', sid: null, label: 'Class teacher', type: 'Praise', text: 'Dependable role model in Standard 7A who helps peers constructively.' },
+      { date: '2026-11-20', by: 'Mr. Kabelo Ditshwanelo', sid: 'sci', label: 'Integrated Science', type: 'Praise', text: 'Top science project this term. Practise planning longer written answers for exams.' },
+      { date: '2026-11-26', by: 'Sensei Kagiso Tau', sid: null, label: 'Karate Club', type: 'Praise', text: 'Leads warm-ups and drills with strong discipline, respect and encouragement for junior belts.' },
+      { date: '2026-12-01', by: 'Mr. Thabo Molefe', sid: 'ict', label: 'ICT & Study Skills', type: 'Follow-up', text: 'Please complete the Term 4 study plan before Friday.' }
+    ],
+    notices: [
+      { date: '2026-11-28', scope: 'Standard 7A', title: 'Final assessment timetable', text: 'The Standard 7 final term timetable is issued. Check the notice board and your planner.' },
+      { date: '2026-12-03', scope: 'Standard 7A', title: 'Karate belt grading', text: 'Grading is on 12 December. Bring your gi and belt.' }
+    ],
+    att: { '2026-11-06': 'A' },
+    activities: [
+      { id: 'karate', name: 'Karate Club (Blue/Brown Belt track)', cat: 'Sports', days: [1, 3], start: '15:00', end: '16:15', coach: 'Sensei Kagiso Tau', coachType: 'Teacher-Coach', wa: true, venue: 'School Dojo (Sports Hall)', offCampus: false, address: '', kit: 'Gi, belt and water', notes: 'Captain. Leads warm-ups and kumite drills.',
+        fixtures: [
+          { date: '2026-11-21', start: '08:00', end: '15:00', title: 'Inter-Schools Junior Karate & Kumite Tournament', venue: 'Gaborone Sports Hall', offCampus: true, address: 'Old Naledi, Gaborone', coach: 'Sensei Kagiso Tau with 8 learners', coachType: 'Teacher-Coach', wa: true, depart: '07:15', ret: '15:30', collect: 'School gate', consent: 'Granted', notes: 'Result: gold medal in kata and kumite (U13).' },
+          { date: '2026-12-12', start: '09:00', end: '11:00', title: 'Karate Belt Grading & Captain’s Handover', venue: 'Sports Hall', offCampus: false, address: '', coach: 'Sensei Kagiso Tau', coachType: 'Teacher-Coach', wa: true, status: 'Venue changed', reason: 'Dojo maintenance', notes: 'Bring gi and belt.' }
+        ] },
+      { id: 'ath2', name: 'Athletics: 100m, 200m & Hurdles', cat: 'Sports', days: [2], start: '15:00', end: '16:00', coach: 'Mr. Tebogo Kgosi', coachType: 'Teacher-Coach', wa: true, venue: 'Main Field', offCampus: false, address: '', kit: 'Spikes and house shirt', notes: 'Chobe House Senior Athletics Squad.', fixtures: [] },
+      { id: 'ment', name: 'Peer Mentors & Prefects Council', cat: 'Life & Leadership', days: [5], start: '14:15', end: '15:00', coach: 'Mr. Tumelo Dintwe', coachType: 'Teacher-Coach', wa: true, venue: 'Council Room', offCampus: false, address: '', kit: 'Planner and pen', notes: 'Captain / senior leader.', fixtures: [] }
+    ],
+    transport: { route: 'Route PH-Express · Phakalane Acacia Mall Bay', am: '06:40', pm: '15:15' },
+    info: {
+      identity: [['Full name', 'Aobakwe Kgare (preferred: Aobakwe)'], ['Student ID', 'STU-2026-008'], ['Admission no.', 'EEM-2019-0042'], ['Date of birth', '27 February 2014 (age 12)'], ['Gender', 'Male'], ['Class', 'Standard 7A'], ['House & stream', 'Chobe House · Stream A'], ['Enrolled', '16 January 2019'], ['Current term', TERM], ['Class teacher', 'Mr. Tumelo Dintwe'], ['Class assistant', 'Ms. Kelebogile Ndlovu']],
+      health: { allergies: ['Shellfish (shrimp / prawns): food, high (hives, facial swelling, throat tightness). Prompt medical care required.'], conditions: 'None recorded (occasional sports muscle strain or minor dojo bruising)', meds: ['None daily. Cold compress, ice pack and basic wound care in the Sports & Sickbay kit.'], blood: 'B+', diet: 'No shellfish. Balanced high-protein meals for training and growth.', contacts: ['Kgabo Kgare (Father) · +267 71 890 214 · WhatsApp · Primary', 'Mpho Kgare (Mother) · +267 72 541 903 · WhatsApp · Secondary'], pickup: ['Kgabo Kgare', 'Mpho Kgare', 'Tshepo Kgare (older brother)'], doctor: 'Dr. L. Molebatsi, Gaborone Private Sports & Family Clinic (+267 395 6108)' },
+      household: { guardians: ['Kgabo Kgare (Father) · Phone call', 'Mpho Kgare (Mother) · WhatsApp'], address: 'Phakalane, Gaborone (Plot 9104, Phakalane Phase 2)', route: 'Route PH-Express · Morning 06:40 / Afternoon 15:15' },
+      academic: { avg: 84.7, grade: 'A', pos: '2 of 28', attPct: 98.2, strengths: 'Integrated science and structured problem solving; ratios, percentages and mental maths; leadership, discipline and composure under pressure.', gaps: 'Extended persuasive and narrative essay planning, and exam time management; spelling accuracy in complex Setswana idioms; delegating tasks rather than doing everything alone.', actions: 'Spend 5 minutes outlining essays and 5 minutes proofreading at the end. Review Setswana proverbs and idioms twice a week. Delegate clear roles to teammates during group work and drills.', style: 'Structured, analytical and goal-oriented. Thrives with clear rubrics, measurable targets and leadership duties.', summary: '1 due soon (Integrated Science: Forces & Energy Revision Pack, due Friday), 18 submitted, 0 overdue · 98.2% attendance (54 present, 0 late, 1 absent).' },
+      extras: { coaches: ['Sensei Kagiso Tau (Karate: school dojo & kumite)', 'Mr. Tebogo Kgosi (Athletics: 100m, 200m & hurdles)'], clubLeaders: ['Sensei Kagiso Tau (Karate Club)', 'Mr. Tumelo Dintwe (Peer Mentors & Prefects Council)'], milestones: ['Standard 7 final term assessments: 9 Dec 2026', 'Karate belt grading & captain’s handover: 12 Dec 2026', 'Secondary transition readiness pack: Jan 2027'], achievements: ['Gold medal: Inter-Schools Karate Kata & Kumite (U13)', 'School / club captain badge (2026)', 'Top science project award (Term 2)'] }
+    }
+  }
+};
+
+/* ============================================================
+   DERIVED DATA
+   ============================================================ */
+const subjById = (k, sid) => k.subjects.find(s => s.id === sid);
+const subjName = (k, sid) => sid === 'all' ? 'All subjects' : (subjById(k, sid) ? subjById(k, sid).name : 'Assessment');
+const teacherOf = (k, sid) => (subjById(k, sid) ? subjById(k, sid).teacher : 'Class teacher');
+const statusPill = s => s === 'submitted' ? '<span class="pill ok">Submitted</span>' : s === 'late' ? '<span class="pill late">Late</span>' : '<span class="pill warn">Due</span>';
+const subjPillCls = s => ({ Standout: 'ok', Strong: 'ok', Good: '', Developing: 'warn' }[s] || '');
+const trendPillCls = t => t === 'Needs support' ? 'bad' : t === 'Improving' ? 'ok' : '';
+const homeworkDue = k => k.homework.filter(h => h.status === 'due').length;
+const attendanceCodes = k => schoolDays(ATT_START, TODAY).map(d => ({ date: d, code: k.att[d] || 'P' }));
+
+const ACT_FILTERS = [
+  ['all', 'All Activities', null],
+  ['sports', 'Sports', ['Sports']],
+  ['arts', 'Arts and Culture', ['Arts & Culture']],
+  ['stem', 'STEM and Clubs', ['STEM & Strategy', 'Life & Leadership']]
+];
+
+// Every activity session and fixture for the term, sorted by date
+function ACTS(k) {
+  if (k._acts) return k._acts;
+  const out = [];
+  let d = '2026-10-01';
+  while (d <= '2026-12-31') {
+    const wd = parseISO(d).getDay();
+    k.activities.forEach(a => {
+      if (a.days.includes(wd)) {
+        const ex = a.exceptions && a.exceptions[d];
+        out.push({
+          date: d, kind: 'session', act: a, start: a.start, end: a.end, title: a.name,
+          venue: a.venue, offCampus: a.offCampus, address: a.address, coach: a.coach,
+          notes: a.notes, depart: a.depart, ret: a.ret, collect: a.collect, consent: a.consent,
+          status: ex ? ex.status : null, reason: ex ? ex.reason : null
+        });
+      }
+    });
+    d = addDays(d, 1);
+  }
+  k.activities.forEach(a => a.fixtures.forEach(f => out.push({
+    date: f.date, kind: 'fixture', act: a, start: f.start, end: f.end, title: f.title,
+    venue: f.venue, offCampus: f.offCampus, address: f.address, coach: f.coach, notes: f.notes,
+    depart: f.depart, ret: f.ret, collect: f.collect, consent: f.consent,
+    status: f.status || null, reason: f.reason || null
+  })));
+  out.sort((x, y) => x.date.localeCompare(y.date) || x.start.localeCompare(y.start));
+  k._acts = out;
+  return out;
+}
+
+// Everything recorded on each date, for the calendar and the day panel
+function buildIndex(k) {
+  const idx = {};
+  const add = (d, t, x) => { if (!d) return; const o = (idx[d] = idx[d] || {}); (o[t] = o[t] || []).push(x); };
+  k.homework.forEach(h => { add(h.due, 'hw', h); add(h.assigned, 'hwset', h); });
+  k.tests.forEach(t => add(t.date, 'test', t));
+  k.upcoming.forEach(t => add(t.date, 'up', t));
+  k.notes.forEach(n => add(n.date, 'note', n));
+  k.notices.forEach(n => add(n.date, 'notice', n));
+  ACTS(k).forEach(s => add(s.date, 'act', s));
+  Object.entries(k.att).forEach(([d, code]) => add(d, 'att', code));
+  return idx;
+}
+
+/* ============================================================
+   STATE & NAVIGATION (in memory, works in sandboxed previews)
+   ============================================================ */
+const S = {
+  parent: null,
+  stack: [{ path: 'login' }],
+  cal: { y: 2026, m: 11 },
+  sel: TODAY,
+  ticks: {},
+  hwf: 'all',
+  actFilter: 'all',
+  q: '',
+  weekOff: 0,
+  open: {}
+};
+
+function go(path) { S.stack.push({ path }); render(); }
+function back() { if (S.stack.length > 1) { S.stack.pop(); render(); } }
+function navTo(path) { S.stack = [{ path: 'home' }, { path }]; render(); }
+
+function resolve(path) {
+  const [a, b, c, d] = String(path || 'home').split('/').filter(Boolean);
+  if (!S.parent) return { page: 'login' };
+  if (!a || a === 'home') return { page: 'home' };
+  const k = KIDS[b];
+  if (a !== 'c' || !k) return { page: 'home' };
+  switch (c) {
+    case undefined: case 'cal': return { page: 'cal', k };
+    case 'subjects': return { page: 'subjects', k };
+    case 'subject': { const s = subjById(k, d); if (s) return { page: 'subj', k, s }; break; }
+    case 'homework': { if (d) { const h = k.homework.find(x => x.id === d); if (h) return { page: 'hwd', k, h }; } return { page: 'hw', k }; }
+    case 'results': return { page: 'results', k };
+    case 'activities': return { page: 'acts', k };
+    case 'activity': { const act = k.activities.find(x => x.id === d); if (act) return { page: 'actd', k, act }; break; }
+    case 'notes': return { page: 'notes', k };
+    case 'attendance': return { page: 'att', k };
+    case 'transport': return { page: 'transport', k };
+    case 'info': return { page: 'info', k };
+  }
+  return { page: 'cal', k };
+}
+
+const NAV = [
+  ['cal', 'Calendar', 'cal', ['cal', 'hw', 'hwd', 'att', 'transport']],
+  ['subjects', 'Subjects', 'book', ['subjects', 'subj']],
+  ['activities', 'Activities', 'run', ['acts', 'actd']],
+  ['results', 'Results', 'chart', ['results']],
+  ['notes', 'Teacher notes & notices', 'pen', ['notes']],
+  ['info', 'Student information', 'info', ['info']]
+];
+
+function renderNav(r) {
+  const k = r.k;
+  $('bottom').hidden = !k || r.page === 'login';
+  if (!k) return;
+  $('navin').innerHTML = NAV.map(([key, label, ic, pages]) =>
+    `<button class="nb ${pages.includes(r.page) ? 'on' : ''}" data-nav="c/${k.id}${key === 'cal' ? '' : '/' + key}" aria-label="${esc(label)}">${ICON[ic]}</button>`
+  ).join('');
+}
+
+function currentKid() {
+  const p = S.stack[S.stack.length - 1].path;
+  const parts = p.split('/');
+  if (parts[0] === 'c' && KIDS[parts[1]]) return KIDS[parts[1]];
+  return null;
+}
+
+function render(keepScroll) {
+  const y = keepScroll ? window.scrollY : 0;
+  const top = S.stack[S.stack.length - 1];
+  const r = resolve(top.path);
+  $('backBtn').innerHTML = ICON.back;
+  $('backBtn').hidden = S.stack.length < 2 || r.page === 'login';
+  const views = { login: vLogin, home: vHome, cal: vCal, subjects: vSubjects, subj: vSubj, hw: vHw, hwd: vHwd, results: vResults, acts: vActs, actd: vActd, notes: vNotes, att: vAtt, transport: vTransport, info: vInfo };
+  const switcher = r.k ? `<div class="chips">${S.parent.kids.map(id => `<button class="chip ${id === r.k.id ? 'on' : ''}" data-act="switch" data-v="${id}">${esc(KIDS[id].name)}</button>`).join('')}</div>` : '';
+  let body = views[r.page](r);
+  if (r.page !== 'login' && r.page !== 'home') {
+    body += `<button class="btn ghost wide-back" data-act="back">Back</button>`;
+  }
+  $('main').innerHTML = switcher + body;
+  renderNav(r);
+  window.scrollTo(0, y);
+}
+
+/* ============================================================
+   COMMON PIECES
+   ============================================================ */
+const R = (l, v) => `<div class="row"><span>${esc(l)}</span><b>${esc(v)}</b></div>`;
+const RL = (l, arr) => `<div class="row"><span>${esc(l)}</span><b>${(arr || []).map(x => esc(x)).join('<br>') || '—'}</b></div>`;
+const card = (title, body, cls) => `<div class="sec ${cls || ''}"><h2>${esc(title)}</h2>${body}</div>`;
+
+function infoField(label, value) {
+  return `<div class="fld"><div class="fl">${esc(label)}</div><div class="fv">${esc(value)}</div></div>`;
+}
+function infoList(label, arr) {
+  return `<div class="fld"><div class="fl">${esc(label)}</div><div class="fv">${(arr && arr.length) ? arr.map(esc).join('<br>') : '—'}</div></div>`;
+}
+
+function acc(id, title, meta, body, defaultOpen) {
+  const on = (id in S.open) ? S.open[id] : !!defaultOpen;
+  return `<div class="acc ${on ? 'open' : ''}">
+    <button class="acc-h" data-act="acc" data-v="${esc(id)}" aria-expanded="${on}">
+      <span>${esc(title)}</span>${meta !== undefined && meta !== null && meta !== '' ? `<span class="acc-meta">${esc(meta)}</span>` : ''}
+    </button>
+    <div class="acc-b">${body}</div>
+  </div>`;
+}
+
+const WEEK_TODAY = weekStart(TODAY);
+function weekLabel(ws) {
+  if (ws === WEEK_TODAY) return 'This Week';
+  if (ws === addDays(WEEK_TODAY, 7)) return 'Next Week';
+  return 'Week of ' + fmtD(ws);
+}
+
+// Homework card with parent tick box, expectations and the subject’s term expectation
+function hwCard(k, h) {
+  const s = subjById(k, h.sid);
+  const on = !!S.ticks[k.id + ':' + h.id];
+  return `<div class="hwcard">
+    <div class="score-line"><b>${esc(s.name)}</b>${statusPill(h.status)}</div>
+    <div class="sub">${esc(s.teacher)} · Set ${fmtD(h.assigned)} · Due ${fmtD(h.due)}</div>
+    <p class="task"><b>Task:</b> ${esc(h.title)}. ${esc(h.task)}</p>
+    <p class="task"><b>Expected:</b> ${esc(h.expect)}</p>
+    <p class="task"><b>${esc(s.name)} this term:</b> ${esc(s.expect)}</p>
+    <label class="tick ${on ? 'done' : ''}"><input type="checkbox" data-tick="${k.id}|${h.id}" ${on ? 'checked' : ''}> Child has attended to this homework</label>
+  </div>`;
+}
+
+// Decluttered, full-width stacked activity row (no right column)
+function actStackRow(k, x) {
+  const place = x.offCampus
+    ? `Off Campus, ${x.venue}${x.depart ? ', Depart ' + x.depart : ''}${x.ret ? ', Return ' + x.ret : ''}`
+    : x.venue;
+  let status = '';
+  if (x.status) {
+    const cls = x.status === 'Cancelled' ? 'bad' : x.status === 'Postponed' ? 'warn' : 'late';
+    status = `<span class="pill ${cls}">${esc(x.status)}${x.reason ? ' — ' + esc(x.reason) : ''}</span>`;
+  }
+  return `<button class="actrow" data-go="c/${k.id}/activity/${x.act.id}">
+    <b>${esc(x.title)}</b>
+    <div class="aline">${fmtLong(x.date)}, ${esc(x.start)} to ${esc(x.end)}</div>
+    ${status}
+    <div class="aline">${esc(place)}</div>
+    ${x.offCampus ? '<span class="pill warn">Off Campus</span>' : ''}
+  </button>`;
+}
+
+// Activity list row for the clubs / sport section
+function actListRow(k, a) {
+  const next = ACTS(k).find(x => x.act.id === a.id && x.date >= TODAY);
+  const line2 = next
+    ? `${fmtLong(next.date)}, ${next.start} to ${next.end}`
+    : (a.days.length ? a.days.map(d => DAYS_LONG[d]).join(' & ') + ', ' + a.start + ' to ' + a.end : 'Fixtures only');
+  const place = a.offCampus
+    ? `Off Campus, ${a.venue}${a.depart ? ', Depart ' + a.depart : ''}${a.ret ? ', Return ' + a.ret : ''}`
+    : a.venue;
+  return `<button class="actrow" data-go="c/${k.id}/activity/${a.id}">
+    <b>${esc(a.name)}</b>
+    <div class="aline">${esc(line2)}</div>
+    <div class="aline">${esc(place)}</div>
+    ${a.offCampus ? '<span class="pill warn">Off Campus</span>' : ''}
+  </button>`;
+}
+
+function noteCard(n) {
+  return `<div class="quote"><div class="who">${esc(n.by)} · <span style="font-weight:400">${esc(n.label)}</span></div>
+    <div class="when">${fmtD(n.date)} · ${esc(n.type)}</div><div style="margin-top:6px">${esc(n.text)}</div></div>`;
+}
+
+function noticeCard(n) {
+  return `<div class="quote"><div class="who">${esc(n.title)}</div><div class="when">${fmtD(n.date)} · ${esc(n.scope)}</div><div style="margin-top:6px">${esc(n.text)}</div></div>`;
+}
+
+function openWhatsApp(msg) {
+  try { window.open('https://wa.me/?text=' + encodeURIComponent(msg), '_blank'); } catch (e) {}
+  toast('Opened in WhatsApp');
+}
+
+/* ============================================================
+   VIEWS
+   ============================================================ */
+function vLogin() {
+  return `
+    <h1 class="pagetitle">Parent sign-in</h1>
+    <div class="sec">
+      <p class="hint">Choose a demo account to see the school information for the learners linked to it.</p>
+      ${Object.entries(PARENTS).map(([key, p]) => `
+        <button class="item" data-act="login" data-v="${key}" style="width:100%">
+          <b>${esc(p.name)}</b>
+          <div class="sub">${esc(p.rel)}</div>
+        </button>`).join('')}
+    </div>
+    <p class="sub" style="color:rgba(255,255,255,.85)">All names, marks, contacts and amounts are fictional.</p>`;
+}
+
+function vHome() {
+  const kids = S.parent.kids.map(id => KIDS[id]);
+  const due = kids.reduce((a, k) => a + homeworkDue(k), 0);
+  return `
+    <h1 class="pagetitle">Hello, ${esc(S.parent.name.split(' ')[0])}</h1>
+    <p class="hint" style="color:rgba(255,255,255,.92)">Tap a learner to open their calendar.</p>
+    ${kids.map(k => {
+      const next = k.upcoming[0];
+      const acad = k.info.academic;
+      return `<button class="kid" data-go="c/${k.id}">
+        <div class="av">${esc(initials(k.name))}</div>
+        <div class="grow">
+          <b>${esc(k.name)}</b>
+          <div class="sub">${esc(k.cls)} · ${esc(k.info.identity[9][1])}</div>
+          <div class="kid-stats"><span>Average ${acad.avg}%</span><span>Attendance ${acad.attPct}%</span><span>${homeworkDue(k)} homework due</span></div>
+          ${next ? `<div class="sub" style="margin-top:4px">Next: ${esc(next.title)} · ${fmtD(next.date)}</div>` : ''}
+        </div>
+        <span class="chev">›</span>
+      </button>`;
+    }).join('')}
+    <div class="sec">
+      <div class="row"><span>Homework still due (all learners)</span><b>${due}</b></div>
+      <button class="btn ghost" style="margin-top:12px" data-act="logout">Log out</button>
+    </div>`;
+}
+
+function vCal(r) {
+  const k = r.k;
+  const idx = buildIndex(k);
+  const { y, m } = S.cal;
+  const off = (new Date(y, m, 1).getDay() + 6) % 7;
+  const n = new Date(y, m + 1, 0).getDate();
+  let cells = '';
+  for (let i = 0; i < off; i++) cells += '<span></span>';
+  for (let d = 1; d <= n; d++) {
+    const ds = iso(y, m, d);
+    const wknd = [0, 6].includes(new Date(y, m, d).getDay());
+    const o = idx[ds] || {};
+    const dots = [];
+    if (o.hw) dots.push('d-hw');
+    if (o.test) dots.push('d-test');
+    if (o.up) dots.push('d-up');
+    if (o.act) dots.push('d-act');
+    if (o.note || o.notice) dots.push('d-note');
+    if (o.att && o.att.includes('A')) dots.push('d-bad');
+    else if (o.att && o.att.includes('L')) dots.push('d-late');
+    cells += `<button class="day-btn ${wknd ? 'wknd' : ''} ${ds === TODAY ? 'today' : ''} ${ds === S.sel ? 'sel' : ''}" data-act="selday" data-v="${ds}" aria-label="${esc(fmtLong(ds))}">
+      <span>${d}</span><span class="dots">${dots.slice(0, 4).map(c => `<i class="${c}"></i>`).join('')}</span></button>`;
+  }
+  const monthLabel = `${MONTHS[m]} ${y}`;
+  const quick = [['hw', 'Homework', 'Tasks and tick boxes'], ['subjects', 'Subjects', 'Term status'], ['results', 'Results', 'Tests and marks'], ['att', 'Attendance', 'Daily log'], ['activities', 'Activities', 'Clubs & sport'], ['notes', 'Notes & notices', 'This week'], ['transport', 'Transport', 'Bus route'], ['info', 'Student information', 'Full record']];
+  const quickPath = p => p === 'hw' ? `c/${k.id}/homework` : p === 'att' ? `c/${k.id}/attendance` : `c/${k.id}/${p}`;
+  return `
+    <div class="eyebrow">${esc(k.name)} · ${esc(k.cls)}</div>
+    <h1 class="pagetitle">Calendar</h1>
+    <div class="sec">
+      <div class="cal-head">
+        <button class="iconbtn" data-act="month" data-v="-1" ${m <= 9 ? 'disabled' : ''} aria-label="Previous month">‹</button>
+        <b>${esc(monthLabel)}</b>
+        <button class="iconbtn" data-act="month" data-v="1" ${m >= 11 ? 'disabled' : ''} aria-label="Next month">›</button>
+      </div>
+      <div class="cal-dow"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div>
+      <div class="cal-grid">${cells}</div>
+      <div class="legend">
+        <span><i class="d-hw"></i>Homework due</span><span><i class="d-test"></i>Result</span><span><i class="d-up"></i>Assessment</span>
+        <span><i class="d-act"></i>Activity</span><span><i class="d-note"></i>Note / notice</span><span><i class="d-bad"></i>Absent</span><span><i class="d-late"></i>Late</span>
+      </div>
+      <div class="row" style="border:none;padding-bottom:0"><span>Selected day</span>
+        <button class="btn ghost" style="width:auto;min-height:44px;padding:8px 14px" data-act="today">Go to today</button></div>
+    </div>
+    <div class="sec daypanel">${dayPanel(k, S.sel, idx)}</div>
+    <h3 style="color:#fff;margin:4px 2px 10px">Quick links</h3>
+    <div class="tiles">${quick.map(([p, t, s]) => `<button class="tile" data-go="${quickPath(p)}">${esc(t)}<span>${esc(s)}</span></button>`).join('')}</div>`;
+}
+
+function dayPanel(k, ds, idx) {
+  const o = idx[ds] || {};
+  const label = ds === TODAY ? 'Today' : ds < TODAY ? 'Past day' : 'Upcoming day';
+  const hwMap = new Map();
+  (o.hw || []).forEach(h => hwMap.set(h.id, h));
+  (o.hwset || []).forEach(h => { if (!hwMap.has(h.id)) hwMap.set(h.id, h); });
+  let body = '';
+  if (hwMap.size) body += `<h3>Homework</h3>${[...hwMap.values()].map(h => hwCard(k, h)).join('')}`;
+  if (o.up) body += `<h3>Assessments</h3>${o.up.map(t => `<div class="row"><span>${esc(t.title)}<br>${esc(subjName(k, t.sid))}</span><b>${fmtD(t.date)}</b></div>`).join('')}`;
+  if (o.test) body += `<h3>Results recorded</h3>${o.test.map(t => `<div class="row"><span>${esc(t.title)}<br>${esc(subjName(k, t.sid))} · ${esc(teacherOf(k, t.sid))}</span><b>${t.score}%</b></div>`).join('')}`;
+  if (o.act) body += `<h3>Activities</h3>${o.act.map(x => actStackRow(k, x)).join('')}`;
+  if (o.note) body += `<h3>Teacher notes</h3>${o.note.map(noteCard).join('')}`;
+  if (o.notice) body += `<h3>Class notices</h3>${o.notice.map(noticeCard).join('')}`;
+  if (ds >= ATT_START && ds <= TODAY && isWeekday(ds)) {
+    const code = k.att[ds] || 'P';
+    const cls = code === 'A' ? 'bad' : code === 'L' ? 'late' : 'ok';
+    const txt = code === 'A' ? 'Absent' : code === 'L' ? 'Late' : 'Present';
+    body += `<h3>Attendance</h3><div class="row"><span>Register</span><span class="pill ${cls}">${txt}</span></div>`;
+  }
+  return `<div class="eyebrow">${label}</div><h2 class="dayhead">${esc(fmtLong(ds))}</h2>
+    ${body || '<p class="sub">Nothing recorded for this day.</p>'}`;
+}
+
+function vSubjects(r) {
+  const k = r.k;
+  const rows = k.subjects.map(s => {
+    const hw = k.homework.filter(h => h.sid === s.id);
+    const done = hw.filter(h => h.status === 'submitted').length;
+    return `<button class="item" data-go="c/${k.id}/subject/${s.id}" style="width:100%">
+      <div class="score-line"><b>${esc(s.name)}</b><span class="score">${s.mark}%</span></div>
+      <div class="sub">${esc(s.teacher)}</div>
+      <div class="score-line" style="margin-top:6px"><span class="pill ${subjPillCls(s.status)}">${esc(s.status)}</span><span class="pill ${trendPillCls(s.trend)}">${esc(s.trend)}</span></div>
+      <div class="sub" style="margin-top:4px">Homework: ${done} of ${hw.length} submitted</div>
+      <div class="bar-bg"><div class="bar-fill" style="width:${s.mark}%"></div></div>
+    </button>`;
+  }).join('');
+  return `<div class="eyebrow">${esc(k.name)} · ${TERM}</div><h1 class="pagetitle">Subjects &amp; status</h1>
+    <div class="sec"><p class="hint">Term status for each subject. Tap a subject for its homework, tests, notes and expectations.</p>${rows}</div>`;
+}
+
+function vSubj(r) {
+  const { k, s } = r;
+  const hw = k.homework.filter(h => h.sid === s.id);
+  const tests = k.tests.filter(t => t.sid === s.id).sort((a, b) => b.date.localeCompare(a.date));
+  const up = k.upcoming.filter(t => t.sid === s.id);
+  const notes = k.notes.filter(n => n.sid === s.id).sort((a, b) => b.date.localeCompare(a.date));
+  return `<div class="eyebrow">${esc(k.name)}</div><h1 class="pagetitle">${esc(s.name)}</h1>
+    <div class="stats">
+      <div class="stat"><b>${s.mark}%</b><span>Term mark</span></div>
+      <div class="stat"><b>${esc(s.status)}</b><span>Status</span></div>
+    </div>
+    <div class="sec">
+      <div class="row"><span>Teacher</span><b>${esc(s.teacher)}</b></div>
+      <div class="row"><span>Trend</span><span class="pill ${trendPillCls(s.trend)}">${esc(s.trend)}</span></div>
+      <h3>What is expected this term</h3><p>${esc(s.expect)}</p>
+    </div>
+    <div class="sec"><h2>Homework</h2>${hw.length ? hw.map(h => hwCard(k, h)).join('') : '<p class="sub">No homework in this subject yet.</p>'}</div>
+    <div class="sec"><h2>Tests &amp; assessments</h2>
+      ${tests.map(t => `<div class="row"><span>${esc(t.title)}<br>${fmtD(t.date)}</span><b>${t.score}%</b></div>`).join('') || '<p class="sub">No tests recorded yet.</p>'}
+      ${up.map(t => `<div class="row"><span>${esc(t.title)}<br>Upcoming</span><b>${fmtD(t.date)}</b></div>`).join('')}
+    </div>
+    <div class="sec"><h2>Teacher notes</h2>${notes.map(noteCard).join('') || '<p class="sub">No notes for this subject yet.</p>'}</div>`;
+}
+
+function vHw(r) {
+  const k = r.k;
+  const f = S.hwf;
+  const list = k.homework.filter(h => f === 'all' || (f === 'due' && h.status === 'due') || (f === 'done' && h.status === 'submitted') || (f === 'late' && h.status === 'late'))
+    .sort((a, b) => a.due.localeCompare(b.due));
+  const filters = [['all', 'All'], ['due', 'Due'], ['done', 'Submitted'], ['late', 'Late']];
+  return `<div class="eyebrow">${esc(k.name)}</div><h1 class="pagetitle">Homework</h1>
+    <div class="chips">${filters.map(([v, t]) => `<button class="chip ${f === v ? 'on' : ''}" data-act="hwf" data-v="${v}">${t}</button>`).join('')}</div>
+    <div class="sec">
+      ${list.map(h => {
+        const s = subjById(k, h.sid);
+        const ticked = !!S.ticks[k.id + ':' + h.id];
+        return `<button class="item" data-go="c/${k.id}/homework/${h.id}" style="width:100%">
+          <div class="score-line"><b>${esc(h.title)}</b>${statusPill(h.status)}</div>
+          <div class="sub">${esc(s.name)} · ${esc(s.teacher)}</div>
+          <div class="sub">Due ${fmtD(h.due)} · ${ticked ? '✓ Parent confirmed attended' : 'Not yet confirmed by parent'}</div>
+        </button>`;
+      }).join('') || '<p class="sub">No homework in this filter.</p>'}
+    </div>`;
+}
+
+function vHwd(r) {
+  const { k, h } = r;
+  const s = subjById(k, h.sid);
+  return `<div class="eyebrow">${esc(k.name)} · ${esc(s.name)}</div><h1 class="pagetitle">${esc(h.title)}</h1>
+    <div class="sec">
+      <div class="row"><span>School status</span>${statusPill(h.status)}</div>
+      <div class="row"><span>Set</span><b>${fmtD(h.assigned)}</b></div>
+      <div class="row"><span>Due</span><b>${fmtD(h.due)}</b></div>
+      <div class="row"><span>Teacher</span><b>${esc(s.teacher)}</b></div>
+    </div>
+    ${hwCard(k, h)}
+    <p class="notice">Parents confirm attendance to homework here. Teachers record submissions.</p>`;
+}
+
+function vResults(r) {
+  const k = r.k;
+  const acad = k.info.academic;
+  const tests = k.tests.slice().sort((a, b) => b.date.localeCompare(a.date));
+  return `<div class="eyebrow">${esc(k.name)} · ${TERM}</div><h1 class="pagetitle">Results</h1>
+    <div class="stats">
+      <div class="stat"><b>${acad.avg}%</b><span>Term average</span></div>
+      <div class="stat"><b>${esc(acad.grade)}</b><span>Overall grade · ${esc(acad.pos)}</span></div>
+    </div>
+    <div class="sec"><h2>Subject marks</h2>
+      ${k.subjects.map(s => `<button class="item" data-go="c/${k.id}/subject/${s.id}" style="width:100%">
+        <div class="score-line"><b>${esc(s.name)}</b><span class="score">${s.mark}%</span></div>
+        <div class="bar-bg"><div class="bar-fill" style="width:${s.mark}%"></div></div>
+        <div class="sub">${esc(s.status)} · ${esc(s.trend)}</div>
+      </button>`).join('')}
+    </div>
+    <div class="sec"><h2>Tests &amp; assessments</h2>
+      ${tests.map(t => `<div class="row"><span>${esc(t.title)}<br>${esc(subjName(k, t.sid))} · ${fmtD(t.date)}</span><b>${t.score}%</b></div>`).join('')}
+    </div>
+    <div class="sec"><h2>Coming up</h2>
+      ${k.upcoming.map(t => `<div class="row"><span>${esc(t.title)}<br>${esc(subjName(k, t.sid))}</span><b>${fmtD(t.date)}</b></div>`).join('')}
+    </div>`;
+}
+
+function vActs(r) {
+  const k = r.k;
+  const fdef = ACT_FILTERS.find(x => x[0] === S.actFilter) || ACT_FILTERS[0];
+  const q = S.q.trim().toLowerCase();
+  const match = a => (S.actFilter === 'all' || fdef[2].includes(a.cat)) &&
+    (!q || [a.name, a.coach, a.venue, a.cat, a.address].join(' ').toLowerCase().includes(q));
+  const acts = k.activities.filter(match);
+  const up = ACTS(k).filter(x => x.date >= TODAY && match(x.act));
+  const groups = {};
+  up.forEach(x => { const ws = weekStart(x.date); (groups[ws] = groups[ws] || []).push(x); });
+  const weeks = Object.keys(groups).sort();
+  const groupsHtml = weeks.map(ws => {
+    const list = groups[ws].sort((a, b) => a.date.localeCompare(b.date) || a.start.localeCompare(b.start));
+    return acc('wk-' + ws, weekLabel(ws), `${list.length} ${list.length === 1 ? 'activity' : 'activities'}`, list.map(x => actStackRow(k, x)).join(''));
+  }).join('') || '<div class="sec"><p class="sub">No activities match your search.</p></div>';
+
+  return `<div class="eyebrow">${esc(k.name)}</div><h1 class="pagetitle">Activities</h1>
+    <div class="sec">
+      <input class="search" id="actSearch" data-act="search" type="search" placeholder="Search activity, coach or venue" value="${esc(S.q)}" aria-label="Search activities">
+      ${acc('actfilter', 'Filter', fdef[1], ACT_FILTERS.map(([v, label]) => `<button class="item" data-act="actfilter" data-v="${v}"><div class="score-line"><b>${esc(label)}</b>${v === S.actFilter ? '<span class="pill ok">Selected</span>' : ''}</div></button>`).join(''), false)}
+    </div>
+    <h3 style="color:#fff;margin:4px 2px 10px">Coming Up</h3>
+    ${groupsHtml}
+    <h3 style="color:#fff;margin:16px 2px 10px">Clubs, sport &amp; activities</h3>
+    <div class="sec">
+      ${acts.map(a => actListRow(k, a)).join('') || '<p class="sub">No activities match your search.</p>'}
+    </div>`;
+}
+
+function vActd(r) {
+  const { k, act: a } = r;
+  const next = ACTS(k).find(x => x.act.id === a.id && x.date >= TODAY);
+  const coachName = a.coach.split(',')[0];
+  const ini = initials(coachName.replace(/^(Mr\.|Ms\.|Mrs\.|Sensei|Coach)\s+/, ''));
+  const cons = a.consent || 'Pending';
+  const consCls = cons === 'Granted' ? 'ok' : cons === 'Declined' ? 'bad' : 'warn';
+
+  const detBody = [
+    infoField('Date', next ? fmtLong(next.date) : 'No upcoming session this term'),
+    infoField('Time', next ? `${next.start} to ${next.end}` : (a.start ? a.start + ' to ' + a.end : 'Varies')),
+    infoField('Venue', a.venue + (a.offCampus && a.address ? ', ' + a.address : '')),
+    infoField('Campus', a.offCampus ? 'Off campus' : 'On campus'),
+    infoField('Kit or equipment', a.kit || '—'),
+    infoField('Notes', a.notes || '—')
+  ].join('');
+
+  const coachBody = `<div class="coachbox">
+    <button class="thumb" data-act="viewimg" data-v="${esc(ini)}" data-n="${esc(coachName)}" aria-label="Enlarge coach photo">${esc(ini)}</button>
+    <div>
+      <div class="coachname">${esc(a.coach)}</div>
+      <div class="sub">${esc(a.coachType || 'Teacher-Coach')}</div>
+      ${(a.coachType || 'Teacher-Coach') === 'Teacher-Coach' && a.wa
+        ? `<button class="wabtn" data-act="coachwa" data-v="${a.id}">${ICON.wa} WhatsApp</button>`
+        : `<div class="sub" style="margin-top:8px">Contact via Head of Sport</div>`}
+    </div>
+  </div>`;
+
+  const transBody = a.offCampus ? [
+    infoField('Departure time', a.depart || '—'),
+    infoField('Return time', a.ret || '—'),
+    infoField('Collection point', a.collect || '—'),
+    `<div class="fld"><div class="fl">Consent status</div><div class="fv"><span class="pill ${consCls}">${esc(cons)}</span></div></div>`
+  ].join('') : '';
+
+  return `<div class="eyebrow">${esc(k.name)} · ${esc(a.cat)}</div><h1 class="pagetitle">${esc(a.name)}</h1>
+    ${acc('adet-' + a.id, 'Activity Details', null, detBody, true)}
+    ${acc('acoach-' + a.id, 'Coach or Club Leader', null, coachBody, true)}
+    ${a.offCampus ? acc('atrans-' + a.id, 'Transport and Collection', null, transBody, true) : ''}
+    <div class="sec">
+      <h2>Actions</h2>
+      <button class="btn" data-act="absence" data-v="${a.id}">Report Absence from Activity</button>
+      <button class="btn ghost" style="margin-top:10px" data-act="latepick" data-v="${a.id}">Notify School of Late Collection</button>
+      <p class="sub" style="margin-top:10px">These buttons open WhatsApp with a pre-filled message. Nothing is sent until you tap send in WhatsApp.</p>
+    </div>`;
+}
+
+function vNotes(r) {
+  const k = r.k;
+  const start = addDays(weekStart(TODAY), S.weekOff * 7);
+  const end = addDays(start, 6);
+  const wkNotes = k.notes.filter(n => n.date >= start && n.date <= end).sort((a, b) => b.date.localeCompare(a.date));
+  const wkNotices = k.notices.filter(n => n.date >= start && n.date <= end).sort((a, b) => b.date.localeCompare(a.date));
+  const allNotes = k.notes.slice().sort((a, b) => b.date.localeCompare(a.date));
+  return `<div class="eyebrow">${esc(k.name)}</div><h1 class="pagetitle">Notes &amp; notices</h1>
+    <div class="cal-head">
+      <button class="iconbtn" data-act="wk" data-v="-1" aria-label="Previous week">‹</button>
+      <b style="font-size:16px">${fmtD(start)} – ${fmtD(end)}</b>
+      <button class="iconbtn" data-act="wk" data-v="1" ${S.weekOff >= 0 ? 'disabled' : ''} aria-label="Next week">›</button>
+    </div>
+    <div class="sec"><h2>Teacher notes this week</h2>${wkNotes.map(noteCard).join('') || '<p class="sub">No teacher notes this week.</p>'}</div>
+    <div class="sec"><h2>Class notices this week</h2>${wkNotices.map(noticeCard).join('') || '<p class="sub">No class notices this week.</p>'}</div>
+    <div class="sec"><h2>All teacher notes this term</h2>${allNotes.map(noteCard).join('')}</div>`;
+}
+
+function vAtt(r) {
+  const k = r.k;
+  const log = attendanceCodes(k).reverse();
+  const P = log.filter(x => x.code === 'P').length;
+  const L = log.filter(x => x.code === 'L').length;
+  const A = log.filter(x => x.code === 'A').length;
+  const rate = Math.round(((P + L) / log.length) * 100);
+  const acad = k.info.academic;
+  return `<div class="eyebrow">${esc(k.name)}</div><h1 class="pagetitle">Attendance</h1>
+    <div class="stats">
+      <div class="stat"><b>${acad.attPct}%</b><span>Term rate (school record)</span></div>
+      <div class="stat"><b>${rate}%</b><span>Since 2 November</span></div>
+      <div class="stat"><b>${P}</b><span>Present</span></div>
+      <div class="stat"><b>${L}</b><span>Late</span></div>
+    </div>
+    <div class="sec"><h2>Daily log</h2>
+      ${log.map(x => {
+        const cls = x.code === 'A' ? 'bad' : x.code === 'L' ? 'late' : 'ok';
+        const txt = x.code === 'A' ? 'Absent' : x.code === 'L' ? 'Late' : 'Present';
+        return `<div class="row"><span>${fmtLong(x.date)}</span><span class="pill ${cls}">${txt}</span></div>`;
+      }).join('')}
+      <p class="sub" style="margin-top:10px">Absence notes are recorded by the class teacher. Contact the school office to submit a note.</p>
+    </div>`;
+}
+
+function vTransport(r) {
+  const k = r.k;
+  return `<div class="eyebrow">${esc(k.name)}</div><h1 class="pagetitle">Transport</h1>
+    <div class="sec">
+      <h2>${esc(k.transport.route)}</h2>
+      <div class="row"><span>Morning pick-up</span><b>${esc(k.transport.am)}</b></div>
+      <div class="row"><span>Afternoon drop-off</span><b>${esc(k.transport.pm)}</b></div>
+    </div>
+    <div class="sec"><h2>Who may collect ${esc(k.name.split(' ')[0])}</h2>
+      ${k.info.health.pickup.map(p => `<div class="row"><span>Authorised</span><b>${esc(p)}</b></div>`).join('')}
+    </div>`;
+}
+
+function vInfo(r) {
+  const k = r.k, I = k.info, H = I.health, A = I.academic;
+  const recent = k.notes.slice().sort((a, b) => b.date.localeCompare(a.date)).slice(0, 3);
+
+  const idBody = I.identity.map(([l, v]) => infoField(l, v)).join('');
+
+  const healthBody = [
+    infoList('Allergies', H.allergies),
+    infoField('Medical conditions', H.conditions),
+    infoList('Medications & plans', H.meds),
+    infoField('Blood type', H.blood),
+    infoField('Dietary restrictions', H.diet),
+    infoList('Emergency contacts', H.contacts),
+    infoList('Authorised pick-up', H.pickup),
+    infoField('Doctor / clinic', H.doctor)
+  ].join('');
+
+  const houseBody = [
+    infoList('Linked guardians', I.household.guardians),
+    infoField('Home area / address', I.household.address),
+    infoField('Transport route', I.household.route)
+  ].join('');
+
+  const acadBody = [
+    infoField('Term average', A.avg + '%'),
+    infoField('Grade', A.grade),
+    infoField('Position', A.pos),
+    infoField('Attendance (school record)', A.attPct + '%'),
+    infoField('Strengths', A.strengths),
+    infoField('Areas to improve', A.gaps),
+    infoField('Actions at home', A.actions),
+    infoField('Learning style', A.style),
+    infoField('Homework & attendance', A.summary)
+  ].join('');
+
+  const teachBody = [
+    infoField('Class teacher', I.identity[9][1]),
+    `<div class="fld"><div class="fl">Subject teachers</div><div class="fv">${k.subjects.map(s => esc(s.name) + ' — ' + esc(s.teacher)).join('<br>')}</div></div>`,
+    infoList('Sports coaches', I.extras.coaches),
+    infoList('Club leaders & mentors', I.extras.clubLeaders)
+  ].join('');
+
+  const extraBody = [
+    `<div class="fld"><div class="fl">Clubs &amp; sport</div><div class="fv">${k.activities.map(a => esc(a.name) + ' — ' + esc(a.days.length ? a.days.map(d => DAYS_LONG[d]).join(' & ') + ' ' + a.start + '–' + a.end : 'Fixtures only')).join('<br>')}</div></div>`,
+    infoList('Achievements', I.extras.achievements),
+    infoList('Upcoming milestones', I.extras.milestones),
+    `<div class="fld"><div class="fl">Recent remarks</div><div class="fv">${recent.map(n => `<div class="quote" style="margin-top:8px"><div class="who">${esc(n.by)} · <span style="font-weight:400">${esc(n.label)}</span></div><div class="when">${fmtD(n.date)} · ${esc(n.type)}</div><div style="margin-top:6px">${esc(n.text)}</div></div>`).join('')}</div></div>`
+  ].join('');
+
+  return `<div class="eyebrow">Student information</div><h1 class="pagetitle">${esc(k.name)}</h1>
+    ${acc('info1', '1. Core identity & school placement', null, idBody)}
+    ${acc('info2', '2. Health, safety & medical (confidential)', null, healthBody)}
+    ${acc('info3', '3. Guardians & household links', null, houseBody)}
+    ${acc('info4', '4. Academic snapshot, strengths & areas to improve', null, acadBody)}
+    ${acc('info5', '5. Teachers, coaches & mentors', null, teachBody)}
+    ${acc('info6', '6. Co-curriculars, conduct & milestones', null, extraBody)}`;
+}
+
+/* ============================================================
+   ACTIONS & EVENTS
+   ============================================================ */
+function act(a, v, b) {
+  switch (a) {
+    case 'back': return back();
+    case 'login': {
+      S.parent = Object.assign({}, PARENTS[v]);
+      S.stack = [{ path: 'home' }];
+      S.sel = TODAY; S.cal = { y: 2026, m: 11 };
+      S.open = {};
+      return render();
+    }
+    case 'logout': S.parent = null; S.stack = [{ path: 'login' }]; return render();
+    case 'switch': S.stack = [{ path: 'home' }, { path: 'c/' + v }]; return render();
+    case 'month': {
+      const nm = S.cal.m + Number(v);
+      if (nm < 9 || nm > 11) return;
+      S.cal = { y: 2026, m: nm };
+      return render(true);
+    }
+    case 'today': S.sel = TODAY; S.cal = { y: 2026, m: 11 }; return render(true);
+    case 'selday': S.sel = v; return render(true);
+    case 'hwf': S.hwf = v; return render(true);
+    case 'actf': S.actf = v; return render(true);
+    case 'wk': S.weekOff = Math.min(0, S.weekOff + Number(v)); return render(true);
+    case 'acc': {
+      S.open[v] = !(b && b.getAttribute('aria-expanded') === 'true');
+      return render(true);
+    }
+    case 'actfilter': {
+      S.actFilter = v;
+      S.open['actfilter'] = false;
+      return render(true);
+    }
+    case 'viewimg': {
+      $('viewerBig').textContent = v || '';
+      $('viewerName').textContent = (b && b.dataset.n) || '';
+      $('viewer').hidden = false;
+      return;
+    }
+    case 'closeview': {
+      $('viewer').hidden = true;
+      return;
+    }
+    case 'coachwa': {
+      const k = currentKid(); if (!k) return;
+      const actv = k.activities.find(x => x.id === v); if (!actv) return;
+      openWhatsApp(`Good day ${actv.coach.split(',')[0]}, this is ${S.parent.name}, parent of ${k.name} (${k.cls}). I would like to ask about ${actv.name}. Thank you.`);
+      return;
+    }
+    case 'absence': {
+      const k = currentKid(); if (!k) return;
+      const actv = k.activities.find(x => x.id === v); if (!actv) return;
+      const next = ACTS(k).find(x => x.act.id === actv.id && x.date >= TODAY);
+      const msg = `Good day, this is ${S.parent.name}. I would like to report that ${k.name} (${k.cls}) will be absent from ${actv.name}${next ? ' on ' + fmtLong(next.date) : ''}. Please let us know of any catch-up work. Thank you.`;
+      openWhatsApp(msg);
+      return;
+    }
+    case 'latepick': {
+      const k = currentKid(); if (!k) return;
+      const actv = k.activities.find(x => x.id === v); if (!actv) return;
+      const next = ACTS(k).find(x => x.act.id === actv.id && x.date >= TODAY);
+      const late = next ? addMinutes(next.end, 30) : '';
+      const msg = `Good day, this is ${S.parent.name}. I will be late collecting ${k.name} (${k.cls}) from ${actv.name}${next ? ' today (' + fmtLong(next.date) + ')' : ''}. I expect to arrive around ${late || 'a little later than usual'}. Please keep ${k.name.split(' ')[0]} supervised until I arrive. Thank you.`;
+      openWhatsApp(msg);
+      return;
+    }
+  }
+}
+
+document.addEventListener('click', e => {
+  const nav = e.target.closest('[data-nav]');
+  if (nav) return navTo(nav.dataset.nav);
+  const goEl = e.target.closest('[data-go]');
+  if (goEl) return go_(goEl.dataset.go);
+  const b = e.target.closest('[data-act]');
+  if (b && !b.disabled) act(b.dataset.act, b.dataset.v, b);
+});
+
+function go_(path) { if (S.stack[S.stack.length - 1].path === path) return; go(path); }
+
+document.addEventListener('change', e => {
+  if (e.target.dataset && e.target.dataset.tick) {
+    const [kid, hid] = e.target.dataset.tick.split('|');
+    S.ticks[kid + ':' + hid] = e.target.checked;
+    toast(e.target.checked ? 'Marked as attended' : 'Confirmation removed');
+    render(true);
+  }
+});
+
+document.addEventListener('input', e => {
+  if (e.target && e.target.id === 'actSearch') {
+    S.q = e.target.value;
+    const pos = e.target.selectionStart;
+    render(true);
+    const el = $('actSearch');
+    if (el) {
+      el.focus();
+      try { el.setSelectionRange(pos, pos); } catch (_) {}
+    }
+  }
+});
+
+$('viewer').addEventListener('click', e => {
+  if (e.target.id === 'viewer' || e.target.classList.contains('big')) $('viewer').hidden = true;
+});
+
+/* ============================================================
+   START
+   ============================================================ */
+render();
+</script>
+</body>
+</html>

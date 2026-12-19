@@ -1,0 +1,133 @@
+{
+  "id": "CLB-GARDEN",
+  "name": "Garden Club",
+  "kind": "club",
+  "group": "Clubs",
+  "info": {
+    "quick_glance": {
+      "participants": "Individual members and small working groups",
+      "equipment_tier": "Seeds / seedlings, hand tools, watering cans, gloves, compost and labels.",
+      "surface": "Secure outdoor plot with water access, tool storage and a shaded meeting point.",
+      "school_match_format": "Weekly meeting, workshop or project cycle; showcase or review each term"
+    },
+    "context": "Garden Club plans, plants and maintains a school garden while teaching food growing, local ecology and practical responsibility. It connects science with nutrition, teamwork and care for shared spaces.",
+    "setup": {
+      "recommended_dimensions": "Secure outdoor plot with water access, tool storage and a shaded meeting point.",
+      "markings_and_layout": "Arrange a safe, accessible meeting area with a visible agenda, shared materials station and space for individual or team work. The layout changes with the session.",
+      "low_resource_alternative": "Use buckets / containers, reused safe pots, locally saved seeds and a small demonstration bed.",
+      "diagram": {
+        "kind": "club_room",
+        "labels": [
+          "Welcome / agenda",
+          "Shared resources",
+          "Team workspace",
+          "Showcase / reflection"
+        ],
+        "caption": "Example meeting-room zones; adapt to room size and learner needs.",
+        "not_to_scale": true,
+        "render_hint": "Render as a simple labelled SVG schematic; never use the diagram as a measurement drawing."
+      }
+    },
+    "equipment": "Seeds / seedlings, hand tools, watering cans, gloves, compost and labels.",
+    "roles": [
+      "Teacher / garden mentor",
+      "Plot teams",
+      "Watering steward",
+      "Tool steward",
+      "Compost / records lead"
+    ],
+    "skills": [
+      {
+        "name": "Plant knowledge",
+        "level": 5
+      },
+      {
+        "name": "Observation",
+        "level": 5
+      },
+      {
+        "name": "Teamwork",
+        "level": 4
+      },
+      {
+        "name": "Responsibility",
+        "level": 5
+      },
+      {
+        "name": "Environmental care",
+        "level": 5
+      }
+    ],
+    "inclusion_note": "Use rotating roles, accessible materials, varied ways to contribute and clear opt-in choices. Never make public speaking, performance or physical ability the only route to recognition."
+  },
+  "rules": {
+    "objective": "Maintain a living garden, document growth and share produce or learning according to school policy.",
+    "how_to_play": [
+      {
+        "step": 1,
+        "title": "Plan",
+        "description": "Choose a seasonal crop or habitat goal and assign a small plot or container."
+      },
+      {
+        "step": 2,
+        "title": "Prepare",
+        "description": "Clear the area safely, improve soil and label the planting plan."
+      },
+      {
+        "step": 3,
+        "title": "Plant",
+        "description": "Sow or transplant at suitable spacing and depth."
+      },
+      {
+        "step": 4,
+        "title": "Care",
+        "description": "Water, weed, mulch and monitor pests using school-approved methods."
+      },
+      {
+        "step": 5,
+        "title": "Harvest / review",
+        "description": "Harvest safely, record yield and reflect on what worked for the next cycle."
+      }
+    ],
+    "scoring_or_outcomes": "There is no universal score. Record attendance, completed tasks, skills practised, project milestones and a short learner reflection. Any friendly challenge must use transparent criteria agreed before it starts.",
+    "school_variations": {
+      "primary": {
+        "label": "Primary / younger learners",
+        "format": "Short rounds, simple instructions and flexible team sizes",
+        "modifications": [
+          "Use 20–30 minute sessions, short guided tasks, visual instructions and buddy groups. Every learner gets a small role; sharing work is optional."
+        ],
+        "teacher_check": "Teacher mentor checks safeguarding, inclusion, equipment, permissions and age-appropriate workload."
+      },
+      "secondary": {
+        "label": "Secondary / older learners",
+        "format": "Longer rounds and more complete tactical or technical rules",
+        "modifications": [
+          "Use a term plan, rotating leadership, independent tasks and a public showcase only with consent. Members document sources and process."
+        ],
+        "teacher_check": "Teacher mentor checks safeguarding, inclusion, equipment, permissions and age-appropriate workload."
+      },
+      "mixed_age": {
+        "label": "Mixed-age / inclusive group",
+        "format": "Balanced participation with adjustable roles and challenge",
+        "modifications": [
+          "Offer multiple contribution modes (speaking, drawing, organising, making, observing); rotate roles and adapt task complexity."
+        ],
+        "teacher_check": "Teacher mentor checks safeguarding, inclusion, equipment, permissions and age-appropriate workload."
+      }
+    },
+    "fouls_and_penalties": [
+      "No eating unknown plants or applying chemicals without authorised adult supervision.",
+      "Use tools only after instruction; carry them point-down and return them clean.",
+      "Wash hands after soil work; cover cuts and use gloves where appropriate.",
+      "Respect water conservation and do not remove plants from neighbouring plots."
+    ],
+    "safety": [
+      "Follow school safeguarding and supervision requirements.",
+      "Use tools, equipment, online accounts and public spaces only with permission.",
+      "Respect privacy, copyright, personal boundaries and each learner’s right to pass on an activity."
+    ],
+    "rules_basis": "These are recommended school-club participation rules. School safeguarding, child-protection, privacy and relevant subject policies take precedence.",
+    "official_rule_sources": []
+  }
+}

@@ -1,0 +1,137 @@
+{
+  "id": "ACT-TABLE-TENNIS",
+  "name": "Table Tennis (Ping Pong)",
+  "kind": "sport",
+  "group": "Additional Sports",
+  "info": {
+    "quick_glance": {
+      "participants": "Singles 1v1 or doubles 2v2",
+      "equipment_tier": "Table, paddles and lightweight ball",
+      "surface": "Indoor hall / level room",
+      "school_match_format": "Best of 5 or 7 games to 11 points"
+    },
+    "context": "Table tennis is a fast indoor racquet sport in which players strike a small ball over a net on a table. It is space-efficient, affordable for school clubs and excellent for reaction, concentration and fine hand-eye coordination.",
+    "setup": {
+      "recommended_dimensions": "Table: 2.74 m × 1.525 m and 76 cm high; net height 15.25 cm. Leave safe space around the playing area.",
+      "markings_and_layout": "Use a level table with a central net; for doubles mark a centre line on each half for service.",
+      "low_resource_alternative": "Use a smaller practice table or marked tabletop; begin with cooperative bounce-and-catch drills if official equipment is unavailable.",
+      "diagram": {
+        "kind": "table_tennis",
+        "labels": [
+          "End line",
+          "Net",
+          "Left / right service halves",
+          "Side line"
+        ],
+        "caption": "Table tennis table viewed from above.",
+        "not_to_scale": true,
+        "render_hint": "Render as a simple labelled SVG schematic; never use the diagram as a measurement drawing."
+      }
+    },
+    "equipment": [
+      "Table tennis table",
+      "Net set",
+      "Paddles",
+      "40 mm table tennis balls",
+      "Scoreboard"
+    ],
+    "roles": [
+      "Server",
+      "Receiver",
+      "Singles opponent / doubles pair",
+      "Umpire / scorer"
+    ],
+    "skills": [
+      {
+        "name": "Reaction speed",
+        "level": 5
+      },
+      {
+        "name": "Fine coordination",
+        "level": 5
+      },
+      {
+        "name": "Concentration",
+        "level": 5
+      },
+      {
+        "name": "Precision",
+        "level": 5
+      },
+      {
+        "name": "Footwork",
+        "level": 3
+      }
+    ],
+    "inclusion_note": "Offer adapted roles and equipment so every learner can participate meaningfully."
+  },
+  "rules": {
+    "objective": "Win a game by reaching 11 points and leading by 2; win the match by taking the required number of games.",
+    "how_to_play": [
+      {
+        "step": 1,
+        "title": "Serve",
+        "description": "Hold the ball on an open palm and toss it; strike so it bounces on the server’s side then receiver’s side."
+      },
+      {
+        "step": 2,
+        "title": "Rally",
+        "description": "After the serve, each player returns the ball after one bounce on their side."
+      },
+      {
+        "step": 3,
+        "title": "Score",
+        "description": "A point is won when the opponent misses, hits out or commits a service / return fault."
+      },
+      {
+        "step": 4,
+        "title": "Change serve",
+        "description": "Service changes every two points; at 10–10 it changes every point."
+      },
+      {
+        "step": 5,
+        "title": "Win",
+        "description": "Reach 11 with a 2-point lead; play the announced best-of format."
+      }
+    ],
+    "scoring_or_outcomes": "Games to 11, win by 2; common school match best of 3 or 5 games. Announce whether doubles service rotation is used.",
+    "school_variations": {
+      "primary": {
+        "label": "Primary / younger learners",
+        "format": "Short rounds, simple instructions and flexible team sizes",
+        "modifications": [
+          "Play to 7 or 11; cooperative rally challenge; allow one catch after bounce for new learners."
+        ],
+        "teacher_check": "Check table locks, net clamps, floor grip and spacing between tables."
+      },
+      "secondary": {
+        "label": "Secondary / older learners",
+        "format": "Longer rounds and more complete tactical or technical rules",
+        "modifications": [
+          "Use full service and doubles sequence; use best-of-5 or best-of-3 games."
+        ],
+        "teacher_check": "Check table locks, net clamps, floor grip and spacing between tables."
+      },
+      "mixed_age": {
+        "label": "Mixed-age / inclusive group",
+        "format": "Balanced participation with adjustable roles and challenge",
+        "modifications": [
+          "Use larger / slower practice ball, adaptive paddle and a lower table where available."
+        ],
+        "teacher_check": "Check table locks, net clamps, floor grip and spacing between tables."
+      }
+    },
+    "fouls_and_penalties": [
+      "Illegal serve, double bounce or failure to return: point to opponent.",
+      "Touching the playing surface with the free hand while the ball is in play: point to opponent.",
+      "Moving the table or touching net assembly: point to opponent under formal play."
+    ],
+    "safety": [
+      "Use a stable table and non-slip floor; keep bags and spare balls out of walking routes.",
+      "Do not lean or sit on the table; store paddles safely.",
+      "Ensure enough space so players do not collide with walls or other tables."
+    ],
+    "rules_basis": "School-ready guidance. Agree the activity format and local rules before play.",
+    "official_rule_sources": []
+  }
+}

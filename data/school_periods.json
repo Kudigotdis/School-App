@@ -1,0 +1,29 @@
+{
+  "schedule": [
+    {"time":"07:00","event":"Staff arrival","audience":"staff","sound":"none"},
+    {"time":"07:15","event":"Learner arrival (bus and gate)","audience":"students","sound":"none"},
+    {"time":"07:30","event":"Morning assembly","audience":"students,staff","sound":"bell_assembly","duration_minutes":15,"venue":"ROOM-HALL","assembly_day":"Monday","other_days":"class_register"},
+    {"time":"07:45","event":"Period 1 begins","audience":"students,staff","sound":"bell_single"},
+    {"time":"08:25","event":"Period 2 begins","audience":"students,staff","sound":"bell_single"},
+    {"time":"09:05","event":"Period 3 begins","audience":"students,staff","sound":"bell_single"},
+    {"time":"09:45","event":"Morning break","audience":"students,staff","sound":"bell_double"},
+    {"time":"10:05","event":"Period 4 begins","audience":"students,staff","sound":"bell_single"},
+    {"time":"10:45","event":"Period 5 begins","audience":"students,staff","sound":"bell_single"},
+    {"time":"11:25","event":"Period 6 begins","audience":"students,staff","sound":"bell_single"},
+    {"time":"12:05","event":"Lunch","audience":"students,staff","sound":"bell_double"},
+    {"time":"12:45","event":"Period 7 begins","audience":"students,staff","sound":"bell_single"},
+    {"time":"13:25","event":"Period 8 begins","audience":"students,staff","sound":"bell_single"},
+    {"time":"14:05","event":"Lessons end","audience":"students,staff","sound":"bell_long"},
+    {"time":"14:15","event":"Reception learners released to guardians","audience":"students,guardians","sound":"none"},
+    {"time":"14:15","event":"Homework / Enrichment begins (Standards 1-3)","audience":"students","sound":"none"},
+    {"time":"15:00","event":"Homework / Enrichment begins (Standards 4-7)","audience":"students","sound":"none"},
+    {"time":"15:45","event":"Enrichment ends","audience":"students","sound":"none"},
+    {"time":"16:00","event":"Bus departure","audience":"students","sound":"none"},
+    {"time":"16:30","event":"Campus closes / staff departure","audience":"staff","sound":"none"}
+  ],
+  "emergency_signals": [
+    {"signal":"bell_continuous","meaning":"Fire evacuation — all to assembly point","action":"silent_assembly"},
+    {"signal":"bell_three_long","meaning":"Lockdown — remain in classrooms","action":"lockdown"}
+  ],
+  "academic_year_id": "AY-2027"
+}

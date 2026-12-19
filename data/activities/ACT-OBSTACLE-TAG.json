@@ -1,0 +1,137 @@
+{
+  "id": "ACT-OBSTACLE-TAG",
+  "name": "Obstacle Tag",
+  "kind": "sport",
+  "group": "Additional Sports",
+  "info": {
+    "quick_glance": {
+      "participants": "Individual runners; 1–2 taggers per round",
+      "equipment_tier": "Cones / soft obstacles; no specialist kit",
+      "surface": "Grass, playground or indoor hall",
+      "school_match_format": "Timed rounds of 1–3 minutes or last runner / team format"
+    },
+    "context": "Obstacle Tag combines a simple tag game with a course of low, safe obstacles that players move around or over. It makes agility circuits engaging, but the course must prioritise clear lanes, stable equipment and non-contact tagging.",
+    "setup": {
+      "recommended_dimensions": "A suggested school course is 20–30 m × 10–15 m with wide lanes and obstacles no higher than a low step for beginners.",
+      "markings_and_layout": "Mark start / finish, tagger zone, one-way route and bypass lanes; space obstacles far enough apart to avoid pile-ups.",
+      "low_resource_alternative": "Use cones, floor dots, ropes laid flat and hoops; never use desks, stacked chairs or unstable climbing frames as obstacles.",
+      "diagram": {
+        "kind": "obstacle_course",
+        "labels": [
+          "Start",
+          "Weave cones",
+          "Step-over line",
+          "Hoop zone",
+          "Safe finish"
+        ],
+        "caption": "Low-height obstacle-tag course.",
+        "not_to_scale": true,
+        "render_hint": "Render as a simple labelled SVG schematic; never use the diagram as a measurement drawing."
+      }
+    },
+    "equipment": [
+      "Cones",
+      "Floor hoops / flat markers",
+      "Soft foam obstacles",
+      "Whistle",
+      "First-aid access"
+    ],
+    "roles": [
+      "Runner",
+      "Tagger",
+      "Marshal / timekeeper"
+    ],
+    "skills": [
+      {
+        "name": "Agility",
+        "level": 5
+      },
+      {
+        "name": "Balance",
+        "level": 4
+      },
+      {
+        "name": "Speed",
+        "level": 4
+      },
+      {
+        "name": "Spatial awareness",
+        "level": 5
+      },
+      {
+        "name": "Self-control",
+        "level": 4
+      }
+    ],
+    "inclusion_note": "Offer adapted roles and equipment so every learner can participate meaningfully."
+  },
+  "rules": {
+    "objective": "Complete the course without being tagged, or tag the greatest number of runners within the round while following the route safely.",
+    "how_to_play": [
+      {
+        "step": 1,
+        "title": "Brief",
+        "description": "Demonstrate the course and show which obstacles may be stepped over, around or bypassed."
+      },
+      {
+        "step": 2,
+        "title": "Start",
+        "description": "Runners begin on the signal and follow the one-way route."
+      },
+      {
+        "step": 3,
+        "title": "Tag",
+        "description": "Taggers use a light two-finger touch on shoulder / upper back only; no grabbing or blocking."
+      },
+      {
+        "step": 4,
+        "title": "Reset",
+        "description": "Tagged runners move to the designated restart zone or become a tagger, as announced."
+      },
+      {
+        "step": 5,
+        "title": "Finish",
+        "description": "Stop on the whistle; count safe completions or valid tags."
+      }
+    ],
+    "scoring_or_outcomes": "Choose one scoring format: each safe finish = one point, or each legal tag = one point. Do not mix both in one round.",
+    "school_variations": {
+      "primary": {
+        "label": "Primary / younger learners",
+        "format": "Short rounds, simple instructions and flexible team sizes",
+        "modifications": [
+          "Walking / jogging; remove jumps; wide route; one tagger; no elimination—tagged players complete a short reset task."
+        ],
+        "teacher_check": "Walk the whole course before play and have an adult marshal at every crossing / obstacle cluster."
+      },
+      "secondary": {
+        "label": "Secondary / older learners",
+        "format": "Longer rounds and more complete tactical or technical rules",
+        "modifications": [
+          "Add timing and route choices; obstacles stay low and safe; use trained marshals at crossing points."
+        ],
+        "teacher_check": "Walk the whole course before play and have an adult marshal at every crossing / obstacle cluster."
+      },
+      "mixed_age": {
+        "label": "Mixed-age / inclusive group",
+        "format": "Balanced participation with adjustable roles and challenge",
+        "modifications": [
+          "Offer bypass lanes, seated / wheeled routes or a marshal role; reward safe completion, not only speed."
+        ],
+        "teacher_check": "Walk the whole course before play and have an adult marshal at every crossing / obstacle cluster."
+      }
+    },
+    "fouls_and_penalties": [
+      "Pushing, grabbing, blocking, diving or tagging the head: remove player for the round.",
+      "Skipping a required course element may mean a restart or no completion point.",
+      "Crossing into another lane or reversing direction unsafely: stop and reset."
+    ],
+    "safety": [
+      "Use only low, stable and soft obstacles; no climbing, jumping from height or blind corners.",
+      "Keep lanes wide, surfaces dry and waiting players outside the course.",
+      "Stop immediately if equipment moves, a learner falls or visibility is poor."
+    ],
+    "rules_basis": "School-ready guidance. Agree the activity format and local rules before play.",
+    "official_rule_sources": []
+  }
+}

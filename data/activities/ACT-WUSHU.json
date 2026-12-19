@@ -1,0 +1,150 @@
+{
+  "id": "ACT-WUSHU",
+  "name": "Wushu / Kung Fu (Taolu & Sanda)",
+  "kind": "sport",
+  "group": "Martial Arts",
+  "info": {
+    "quick_glance": {
+      "participants": "Taolu individual / group; Sanda 1v1",
+      "equipment_tier": "Training clothes, mats, pads; protective gear for approved Sanda",
+      "surface": "Matted hall / clear performance floor",
+      "school_match_format": "Taolu routine judged; Sanda short controlled rounds by category"
+    },
+    "context": "Wushu includes taolu performance routines and sanda combat competition; styles may also include non-contact forms and traditional movement practice. School programmes can focus on forms, balance and coordination, while sanda requires a specialist coach and a separately approved contact-sport safety framework.",
+    "setup": {
+      "recommended_dimensions": "Use a clear matted or sprung-floor practice area; formal taolu / sanda layouts depend on event style and governing body.",
+      "markings_and_layout": "Create a marked performance square, safe weapon-free practice area and separate pad station; any specialist apparatus must be secured.",
+      "low_resource_alternative": "Use open floor space and soft pads for basic movements; no weapons, jumps from height or sanda sparring without specialist controls.",
+      "diagram": {
+        "kind": "wushu_training",
+        "labels": [
+          "Taolu performance area",
+          "Footwork lane",
+          "Pad station",
+          "Coach / safety zone"
+        ],
+        "caption": "Wushu school training stations.",
+        "not_to_scale": true,
+        "render_hint": "Render as a simple labelled SVG schematic; never use the diagram as a measurement drawing."
+      }
+    },
+    "equipment": [
+      "Training uniform",
+      "Mats / sprung floor",
+      "Focus pads",
+      "Approved protective equipment for sanctioned Sanda",
+      "First aid"
+    ],
+    "roles": [
+      "Practitioner",
+      "Qualified instructor",
+      "Taolu judge",
+      "Sanda referee / coach"
+    ],
+    "skills": [
+      {
+        "name": "Flexibility",
+        "level": 5
+      },
+      {
+        "name": "Balance",
+        "level": 5
+      },
+      {
+        "name": "Coordination",
+        "level": 5
+      },
+      {
+        "name": "Memory",
+        "level": 4
+      },
+      {
+        "name": "Self-control",
+        "level": 5
+      }
+    ],
+    "inclusion_note": "Offer adapted roles and equipment so every learner can participate meaningfully."
+  },
+  "rules": {
+    "objective": "Taolu performers demonstrate a technically strong routine; Sanda competitors score legal techniques under the applicable event rules. School sessions prioritise controlled skill learning.",
+    "how_to_play": [
+      {
+        "step": 1,
+        "title": "Choose track",
+        "description": "Name taolu / forms or Sanda; explain that they have different activity rules."
+      },
+      {
+        "step": 2,
+        "title": "Warm up",
+        "description": "Complete mobility, stance, footwork and controlled movement drills."
+      },
+      {
+        "step": 3,
+        "title": "Practise",
+        "description": "Learn a short form or pad technique with precision and balance."
+      },
+      {
+        "step": 4,
+        "title": "Partner work",
+        "description": "Use cooperative non-contact drills; Sanda contact is permitted only in an approved specialist programme."
+      },
+      {
+        "step": 5,
+        "title": "Review",
+        "description": "Cool down and review control, technique and respect."
+      }
+    ],
+    "scoring_or_outcomes": "Taolu is judged on technical quality and presentation; Sanda uses legal attack / defence scoring and match conditions set by the current governing body. No school fitness score should be confused with a competition score.",
+    "school_variations": {
+      "primary": {
+        "label": "Primary / younger learners",
+        "format": "Short rounds, simple instructions and flexible team sizes",
+        "modifications": [
+          "Basic stances, short taolu pattern and soft pad touches only; no weapons / Sanda."
+        ],
+        "teacher_check": "Keep Taolu and Sanda as separate selectable options and block contact / weapon activity without specialist approval."
+      },
+      "secondary": {
+        "label": "Secondary / older learners",
+        "format": "Longer rounds and more complete tactical or technical rules",
+        "modifications": [
+          "Taolu assessment or controlled Sanda only with specialist coach, age / size matching and full protective system."
+        ],
+        "teacher_check": "Keep Taolu and Sanda as separate selectable options and block contact / weapon activity without specialist approval."
+      },
+      "mixed_age": {
+        "label": "Mixed-age / inclusive group",
+        "format": "Balanced participation with adjustable roles and challenge",
+        "modifications": [
+          "Use simplified patterns, low-impact movement and seated coordination options; no contact requirement."
+        ],
+        "teacher_check": "Keep Taolu and Sanda as separate selectable options and block contact / weapon activity without specialist approval."
+      }
+    },
+    "fouls_and_penalties": [
+      "Unsafe or uncontrolled movement, prohibited contact, illegal target or ignoring referee: warning / stop.",
+      "For forms, loss of control, incorrect sequence or unsafe apparatus use affects assessment.",
+      "Any weapon-like equipment is prohibited unless specifically approved and supervised as a separate discipline."
+    ],
+    "safety": [
+      "No unsupervised sparring or weapon practice.",
+      "Primary learners focus on forms, balance and pads; no head contact or throws.",
+      "Use sprung / matted flooring for acrobatic movements; avoid hazardous jumps and stunts."
+    ],
+    "rules_basis": "School-ready guidance. Agree the activity format and local rules before play.",
+    "official_rule_sources": []
+  },
+  "requires_subdiscipline_selection": true,
+  "sub_disciplines": [
+    {
+      "id": "taolu",
+      "name": "Taolu",
+      "rules_note": "Form / routine performance; event equipment and scoring depend on style."
+    },
+    {
+      "id": "sanda",
+      "name": "Sanda",
+      "rules_note": "Combat discipline; specialist contact-sport safeguards are mandatory."
+    }
+  ]
+}

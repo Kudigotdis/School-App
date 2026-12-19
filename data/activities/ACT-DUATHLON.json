@@ -1,0 +1,157 @@
+{
+  "id": "ACT-DUATHLON",
+  "name": "Duathlon & Cross Duathlon",
+  "kind": "sport",
+  "group": "Athletics Disciplines",
+  "info": {
+    "quick_glance": {
+      "participants": "Individual competitors; relay teams optional",
+      "equipment_tier": "Running and bicycle; cross format adds off-road bike / run",
+      "surface": "Closed course / safe trail",
+      "school_match_format": "Run–bike–run; distances adapted to age"
+    },
+    "context": "Duathlon combines running and cycling in a run–bike–run sequence; cross duathlon uses off-road terrain. It promotes endurance and transition skills, but school events require controlled routes, safe bicycles, helmets and age-appropriate distances.",
+    "setup": {
+      "recommended_dimensions": "Course distances vary widely; use short measured segments such as 200–800 m run, 1–3 km cycle and short final run for a school festival.",
+      "markings_and_layout": "Separate run route, cycle route and transition area; mark bike dismount line, mount line, direction and staff-only equipment area.",
+      "low_resource_alternative": "Use a closed school-ground loop with walking / balance-bike option; if safe cycling space is unavailable, replace bike leg with a stationary cycling or scooter-free skills station.",
+      "diagram": {
+        "kind": "duathlon_route",
+        "labels": [
+          "Run leg 1",
+          "Transition 1",
+          "Bike loop",
+          "Transition 2",
+          "Run leg 2"
+        ],
+        "caption": "Duathlon sequence and transition zone.",
+        "not_to_scale": true,
+        "render_hint": "Render as a simple labelled SVG schematic; never use the diagram as a measurement drawing."
+      }
+    },
+    "equipment": [
+      "Roadworthy bicycle",
+      "Helmet",
+      "Course cones",
+      "Number / timing sheet",
+      "Water and first aid"
+    ],
+    "roles": [
+      "Athlete",
+      "Transition marshal",
+      "Course marshal",
+      "Timekeeper",
+      "First-aider"
+    ],
+    "skills": [
+      {
+        "name": "Endurance",
+        "level": 5
+      },
+      {
+        "name": "Cycling control",
+        "level": 4
+      },
+      {
+        "name": "Pacing",
+        "level": 5
+      },
+      {
+        "name": "Coordination",
+        "level": 4
+      },
+      {
+        "name": "Self-management",
+        "level": 5
+      }
+    ],
+    "inclusion_note": "Offer adapted roles and equipment so every learner can participate meaningfully."
+  },
+  "rules": {
+    "objective": "Complete the run–bike–run course in the shortest valid time while obeying transition and course safety rules.",
+    "how_to_play": [
+      {
+        "step": 1,
+        "title": "Check equipment",
+        "description": "Inspect bicycle, brakes, tyres and correctly fitted helmet; brief route and emergency stop."
+      },
+      {
+        "step": 2,
+        "title": "Run leg",
+        "description": "Complete the first measured run and enter the transition area on foot."
+      },
+      {
+        "step": 3,
+        "title": "Bike leg",
+        "description": "Mount only after the line, ride the marked route and dismount before re-entering transition."
+      },
+      {
+        "step": 4,
+        "title": "Final run",
+        "description": "Rack bicycle and helmet safely, then complete the second run."
+      },
+      {
+        "step": 5,
+        "title": "Finish",
+        "description": "Cross finish line and report to recovery; record total time."
+      }
+    ],
+    "scoring_or_outcomes": "Total time includes both runs, cycling and transitions. Fastest valid completion wins; relays may divide legs by announced rules.",
+    "school_variations": {
+      "primary": {
+        "label": "Primary / younger learners",
+        "format": "Short rounds, simple instructions and flexible team sizes",
+        "modifications": [
+          "Very short run and balance-bike / walking cycling skills; traffic-free grounds; no competitive pressure."
+        ],
+        "teacher_check": "No duathlon on open roads without formal traffic management; inspect every bicycle and helmet."
+      },
+      "secondary": {
+        "label": "Secondary / older learners",
+        "format": "Longer rounds and more complete tactical or technical rules",
+        "modifications": [
+          "Use age-group distances and closed-loop course with transition officials and pre-race bike checks."
+        ],
+        "teacher_check": "No duathlon on open roads without formal traffic management; inspect every bicycle and helmet."
+      },
+      "mixed_age": {
+        "label": "Mixed-age / inclusive group",
+        "format": "Balanced participation with adjustable roles and challenge",
+        "modifications": [
+          "Offer shorter run / cycle segments, adaptive cycle or relay role; no one rides beyond ability."
+        ],
+        "teacher_check": "No duathlon on open roads without formal traffic management; inspect every bicycle and helmet."
+      }
+    },
+    "fouls_and_penalties": [
+      "Mounting before mount line / riding beyond dismount line: time penalty.",
+      "Drafting, unsafe riding, wrong route or helmet violation: penalty / removal.",
+      "Running with bicycle in prohibited zone or blocking transition: penalty."
+    ],
+    "safety": [
+      "Use a closed traffic-free course; helmet is mandatory on bike leg.",
+      "Check each bicycle and match course difficulty to learner skill; no road traffic exposure.",
+      "Use marshals, first aid, water and a plan for falls / mechanical failure."
+    ],
+    "rules_basis": "School-ready guidance, not a substitute for the current governing-body rulebook. The organiser must name the code, age group and local competition rules before play.",
+    "official_rule_sources": [
+      {
+        "organisation": "World Athletics – 2026 Competition & Technical Rules",
+        "url": "https://worldathletics.org/download/download?filename=e7faf2e8-0385-4686-bbd0-acdb5d958e8f.pdf&urlslug=Competition%2520and%2520Technical%2520Rules%2520%E2%80%93%202026%20Edition"
+      }
+    ]
+  },
+  "requires_subdiscipline_selection": true,
+  "sub_disciplines": [
+    {
+      "id": "duathlon",
+      "name": "Duathlon",
+      "rules_note": "Run–bike–run sequence on a closed and controlled course."
+    },
+    {
+      "id": "cross-duathlon",
+      "name": "Cross Duathlon",
+      "rules_note": "Off-road run–bike–run sequence with inspected trail and safe cycling route."
+    }
+  ]
+}

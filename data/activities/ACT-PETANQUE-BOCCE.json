@@ -1,0 +1,136 @@
+{
+  "id": "ACT-PETANQUE-BOCCE",
+  "name": "Pétanque / Bocce",
+  "kind": "sport",
+  "group": "Additional Sports",
+  "info": {
+    "quick_glance": {
+      "participants": "Singles 1v1, doubles 2v2 or triples 3v3",
+      "equipment_tier": "Metal / resin balls and small target ball; soft school balls",
+      "surface": "Flat gravel, compact earth, sand or lawn",
+      "school_match_format": "Ends to 11 or 13 points; school games 15–25 minutes"
+    },
+    "context": "Pétanque and bocce are precision target games in which players roll or throw larger balls close to a smaller target ball. They are low-impact, social and accessible, but each code uses different throwing styles, court surfaces and scoring rules.",
+    "setup": {
+      "recommended_dimensions": "A school lane about 12–15 m × 3–4 m is useful; official courts vary by federation and code. Mark a throwing circle and end boundary.",
+      "markings_and_layout": "Mark lane boundaries, throwing circle, target-ball area and dead-ball boundary; keep all players behind the throw line until a turn is complete.",
+      "low_resource_alternative": "Use soft bocce balls or beanbags on a level grass / sand lane; use a tennis ball as a temporary target.",
+      "diagram": {
+        "kind": "boules_lane",
+        "labels": [
+          "Throwing circle",
+          "Target ball",
+          "Lane boundary",
+          "Scoring end"
+        ],
+        "caption": "Target-boules school lane.",
+        "not_to_scale": true,
+        "render_hint": "Render as a simple labelled SVG schematic; never use the diagram as a measurement drawing."
+      }
+    },
+    "equipment": [
+      "Pétanque / bocce balls or soft substitutes",
+      "Small target ball",
+      "Lane markers",
+      "Measuring tape"
+    ],
+    "roles": [
+      "Thrower",
+      "Team partners",
+      "Opponent",
+      "Measure / scorekeeper"
+    ],
+    "skills": [
+      {
+        "name": "Precision",
+        "level": 5
+      },
+      {
+        "name": "Judgement",
+        "level": 5
+      },
+      {
+        "name": "Coordination",
+        "level": 4
+      },
+      {
+        "name": "Patience",
+        "level": 5
+      },
+      {
+        "name": "Social play",
+        "level": 5
+      }
+    ],
+    "inclusion_note": "Offer adapted roles and equipment so every learner can participate meaningfully."
+  },
+  "rules": {
+    "objective": "Place more of your team’s balls closer to the target ball than the opponent’s closest ball, and accumulate the agreed points.",
+    "how_to_play": [
+      {
+        "step": 1,
+        "title": "Set lane",
+        "description": "Agree the code, target distance, boundary and throwing style."
+      },
+      {
+        "step": 2,
+        "title": "Start end",
+        "description": "One player throws the target ball into the valid zone and throws the first ball."
+      },
+      {
+        "step": 3,
+        "title": "Alternate",
+        "description": "The team whose ball is not closest plays next until it gains the point advantage or runs out of balls."
+      },
+      {
+        "step": 4,
+        "title": "Measure",
+        "description": "At the end, measure which balls are closest; only one team scores in an end."
+      },
+      {
+        "step": 5,
+        "title": "Continue",
+        "description": "Play another end from the opposite end until a team reaches the target score."
+      }
+    ],
+    "scoring_or_outcomes": "Common pétanque / bocce target is 13 points, but school games may use 7 or 11. Usually only the winning team scores, receiving one point for each ball closer than the opponent’s nearest ball.",
+    "school_variations": {
+      "primary": {
+        "label": "Primary / younger learners",
+        "format": "Short rounds, simple instructions and flexible team sizes",
+        "modifications": [
+          "Use beanbags / soft balls, shorter lane and large target; roll only rather than high throws."
+        ],
+        "teacher_check": "Name which code is being played and prohibit throws while any person is in the lane."
+      },
+      "secondary": {
+        "label": "Secondary / older learners",
+        "format": "Longer rounds and more complete tactical or technical rules",
+        "modifications": [
+          "Choose pétanque or bocce and use its throwing-circle, target and dead-ball rules; games to 11 or 13."
+        ],
+        "teacher_check": "Name which code is being played and prohibit throws while any person is in the lane."
+      },
+      "mixed_age": {
+        "label": "Mixed-age / inclusive group",
+        "format": "Balanced participation with adjustable roles and challenge",
+        "modifications": [
+          "Allow ramp / assisted roll, seated play and larger lightweight balls; extend the lane for fair challenge."
+        ],
+        "teacher_check": "Name which code is being played and prohibit throws while any person is in the lane."
+      }
+    },
+    "fouls_and_penalties": [
+      "Throwing from outside circle / line or stepping beyond it before the ball lands: invalid throw.",
+      "Playing out of turn or moving a ball before measurement: reset / penalty under agreed rule.",
+      "Throwing while others are in the lane: immediate stop."
+    ],
+    "safety": [
+      "Use lightweight soft balls for younger learners; never throw toward people.",
+      "Only measure after all balls are stationary; keep feet and fingers clear during movement.",
+      "Provide a level lane, no glass / sharp stones and an accessible alternative."
+    ],
+    "rules_basis": "School-ready guidance. Agree the activity format and local rules before play.",
+    "official_rule_sources": []
+  }
+}

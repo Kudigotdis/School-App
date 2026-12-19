@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ethan English Medium · Transport</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --br:#4b2e21;--brd:#2d1a12;--brl:#7a5340;--tan:#dcbc8f;--cr:#fbf6ee;
+  --ink:#2a1b13;--mu:#6f5a4e;--ln:#eadfd2;--bad:#b23b2e;--ok:#2f6b3a;
+  --wn:#9c5a14;--bg:#f4eee5;--sky:#2f5f8a;--gold:#b8860b;--red:#b2231e;--wa:#1f7a4c
+}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5;min-height:100vh;font-size:15px;padding-bottom:84px}
+button{font:inherit;color:inherit;background:none;border:none;cursor:pointer;text-align:left}
+input,select,textarea{font:inherit;color:var(--ink)}
+
+/* Top Header - No 'Transport Coordinator', no thumbnail, no 'Transport Portal' */
+.hdr{position:sticky;top:0;z-index:30;height:54px;background:#fff;color:var(--brd);display:flex;align-items:center;justify-content:space-between;padding:0 16px;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.hdr .brand{font-family:Georgia,serif;font-weight:700;font-size:17px;color:var(--brd);letter-spacing:-.01em}
+.hdr .role-switch{display:flex;align-items:center;gap:6px;font-size:12px}
+.hdr .role-switch select{padding:4px 8px;border:1px solid var(--ln);border-radius:8px;background:var(--cr);font-size:12px;font-weight:600;color:var(--brd)}
+
+.main{max-width:780px;margin:0 auto;padding:16px 14px 28px}
+.eyebrow{font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--mu);margin:0 2px 3px;font-weight:700}
+.ptitle{font-family:Georgia,serif;font-size:23px;font-weight:700;color:var(--brd);margin:2px 2px 14px;line-height:1.2}
+.card{background:#fff;border-radius:14px;padding:16px;box-shadow:0 1px 2px rgba(0,0,0,.05);margin-bottom:14px}
+.card h2{font-size:16px;color:var(--brd);margin-bottom:10px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.card h3{font-size:14px;color:var(--brd);margin:12px 0 6px}
+.sub{font-size:13px;color:var(--mu);line-height:1.45}
+.hint{color:var(--mu);font-size:13px;margin-bottom:10px}
+
+/* Full width live search */
+.search-wrap{margin-bottom:14px}
+.search-input{width:100%;padding:12px 14px;border:1.5px solid var(--ln);border-radius:12px;background:#fff;font-size:15px;outline:none;box-shadow:0 1px 2px rgba(0,0,0,.03)}
+.search-input:focus{border-color:var(--br)}
+
+/* 90px Thumbnails aligned left, tap to enlarge */
+.thumb90{width:90px;height:90px;border-radius:14px;flex-shrink:0;overflow:hidden;background:var(--br);color:var(--tan);display:flex;align-items:center;justify-content:center;font-family:Georgia,serif;font-weight:700;font-size:28px;border:1px solid rgba(0,0,0,.08);cursor:zoom-in;position:relative}
+.thumb90 img{width:100%;height:100%;object-fit:cover;display:block}
+.thumb-sm{width:54px;height:54px;border-radius:12px;flex-shrink:0;overflow:hidden;background:var(--br);color:var(--tan);display:flex;align-items:center;justify-content:center;font-family:Georgia,serif;font-weight:700;font-size:18px;cursor:zoom-in}
+.thumb-sm img{width:100%;height:100%;object-fit:cover;display:block}
+.person-row{display:flex;align-items:flex-start;gap:14px}
+.person-info{flex:1;min-width:0}
+.person-name{font-size:16px;font-weight:700;color:var(--brd);line-height:1.25;margin-bottom:2px}
+.person-meta{font-size:13px;color:var(--mu);line-height:1.4}
+
+/* Lightbox modal for enlarging thumbnails */
+.lightbox{position:fixed;inset:0;background:rgba(20,12,8,.88);z-index:900;display:none;flex-direction:column;align-items:center;justify-content:center;padding:24px}
+.lightbox.open{display:flex}
+.lightbox-box{background:#fff;border-radius:18px;padding:18px;max-width:340px;width:100%;text-align:center}
+.lightbox-art{width:240px;height:240px;margin:0 auto 14px;border-radius:18px;background:var(--br);color:var(--tan);display:flex;align-items:center;justify-content:center;font-family:Georgia,serif;font-size:76px;font-weight:700;overflow:hidden}
+.lightbox-art img{width:100%;height:100%;object-fit:cover}
+.lightbox-name{font-family:Georgia,serif;font-size:20px;font-weight:700;color:var(--brd)}
+.lightbox-sub{font-size:13px;color:var(--mu);margin-top:4px}
+
+/* Pills */
+.pill{display:inline-block;font-size:11px;font-weight:700;padding:3px 9px;border-radius:12px;background:#efe4d6;color:var(--br);white-space:nowrap}
+.pill.ok{background:#e3f1e6;color:var(--ok)}
+.pill.wn{background:#faebd9;color:var(--wn)}
+.pill.bad{background:#fbe3df;color:var(--bad)}
+.pill.mu{background:#ece6df;color:var(--mu)}
+.pill.sky{background:#e0edf8;color:var(--sky)}
+.pill.red{background:#f9dcdc;color:var(--red)}
+.pill.gold{background:#f7f0d2;color:var(--gold)}
+
+/* Dashboard stacked cards */
+.dash-grid{display:flex;flex-direction:column;gap:10px;margin-bottom:16px}
+.dash-card{width:100%;background:#fff;border-radius:14px;padding:15px 16px;box-shadow:0 1px 2px rgba(0,0,0,.05);border-left:5px solid var(--tan);display:flex;align-items:center;justify-content:space-between;gap:12px}
+.dash-card:active{background:#faf5ee}
+.dash-card.ok{border-left-color:var(--ok)}
+.dash-card.warn{border-left-color:var(--wn)}
+.dash-card.bad{border-left-color:var(--bad)}
+.dash-card.sky{border-left-color:var(--sky)}
+.dash-card.gold{border-left-color:var(--gold)}
+.dash-card .lbl{font-size:13px;font-weight:700;color:var(--brd)}
+.dash-card .delta{font-size:12px;color:var(--mu);margin-top:2px}
+.dash-card .val{font-family:Georgia,serif;font-size:28px;font-weight:700;color:var(--brd);line-height:1}
+
+/* Closed Accordions - NO icons, tap anywhere on header bar */
+.acc{background:#fff;border-radius:14px;margin-bottom:12px;box-shadow:0 1px 2px rgba(0,0,0,.05);overflow:hidden;border:1px solid var(--ln)}
+.acc-head{width:100%;padding:15px 16px;background:#fff;display:flex;flex-direction:column;gap:4px;text-align:left}
+.acc-head:active{background:#faf5ee}
+.acc-title-row{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%}
+.acc-title{font-weight:700;font-size:15px;color:var(--brd)}
+.acc-sub{font-size:12px;color:var(--mu);line-height:1.4}
+.acc-body{display:none;padding:14px 16px;border-top:1px solid var(--ln);background:#fcfaf7}
+.acc.open .acc-body{display:block}
+.acc.open .acc-head{background:#faf5ee}
+
+/* Rows & Lists */
+.row{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;padding:8px 0;border-bottom:1px solid var(--ln);font-size:13px}
+.row:last-child{border-bottom:none}
+.row span:first-child{color:var(--mu)}
+.row b{color:var(--brd);text-align:right}
+.list-item{display:block;width:100%;padding:12px 0;border-bottom:1px solid var(--ln);color:var(--ink)}
+.list-item:last-child{border-bottom:none}
+.sline{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+
+/* Stacked Buttons (no horizontal swiping) */
+.btn-stack{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:12px 14px;border-radius:10px;background:var(--br);color:#fff;font-weight:600;font-size:14px;min-height:44px;text-align:center}
+.btn:active{background:var(--brl)}
+.btn.ghost{background:#fff;color:var(--br);border:1.5px solid var(--ln)}
+.btn.bad{background:var(--bad);color:#fff}
+.btn.ok{background:var(--ok);color:#fff}
+.btn.wn{background:var(--wn);color:#fff}
+.btn.sky{background:var(--sky);color:#fff}
+.btn.wa{background:var(--wa);color:#fff}
+.btn.sm{padding:8px 12px;font-size:13px;min-height:38px}
+
+/* WhatsApp inline icon button */
+.wa-link{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:10px;background:#e3f4eb;color:var(--wa);flex-shrink:0;text-decoration:none;border:1px solid #bfe3cf}
+.wa-link svg{width:19px;height:19px}
+
+/* Stacked Filter Pills (no horizontal swiping) */
+.filter-stack{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.fchip{padding:8px 13px;border-radius:10px;background:#fff;border:1.5px solid var(--ln);font-size:12px;font-weight:700;color:var(--mu)}
+.fchip.on{background:var(--br);color:#fff;border-color:var(--br)}
+
+/* Forms */
+.field{margin-bottom:12px}
+.field label{display:block;font-size:12px;font-weight:700;color:var(--brd);margin-bottom:4px}
+.field input,.field select,.field textarea{width:100%;padding:10px 12px;border:1.5px solid var(--ln);border-radius:10px;font-size:14px;background:#fff;outline:none}
+.field textarea{min-height:72px;resize:vertical}
+
+/* Alerts */
+.alert{background:#fff4f0;border-left:4px solid var(--bad);padding:11px 13px;border-radius:10px;margin-bottom:10px;font-size:13px}
+.alert b{color:var(--bad)}
+.alert.wn{background:#fdf4e7;border-left-color:var(--wn)}
+.alert.wn b{color:var(--wn)}
+.alert.ok{background:#e3f1e6;border-left-color:var(--ok)}
+.alert.ok b{color:var(--ok)}
+.alert.sky{background:#e8f1fa;border-left-color:var(--sky)}
+.alert.sky b{color:var(--sky)}
+
+/* Wide Back Button at Bottom of Page with equal side spacing */
+.bottom-back-wrap{margin:24px 16px 8px}
+.bottom-back-btn{display:flex;align-items:center;justify-content:center;width:100%;padding:14px 18px;border-radius:12px;background:var(--brd);color:#fff;font-weight:700;font-size:15px;letter-spacing:.01em;box-shadow:0 2px 6px rgba(0,0,0,.12)}
+.bottom-back-btn:active{background:var(--br)}
+
+/* Bottom Nav - Icons ONLY, zero text labels */
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--brd);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom,0px);box-shadow:0 -2px 10px rgba(0,0,0,.22)}
+.navin{display:grid;grid-template-columns:repeat(6,1fr);width:100%;max-width:780px}
+.nb{height:58px;display:flex;align-items:center;justify-content:center;color:#fff;opacity:.55;position:relative}
+.nb.on{opacity:1}
+.nb.on::after{content:'';position:absolute;bottom:0;left:28%;right:28%;height:3px;background:var(--tan);border-radius:3px 3px 0 0}
+.nb svg{width:24px;height:24px}
+
+.empty{padding:24px 14px;text-align:center;color:var(--mu);font-size:13px}
+.toast{position:fixed;bottom:76px;left:50%;transform:translate(-50%,20px);background:var(--brd);color:#fff;padding:12px 18px;border-radius:10px;font-size:14px;z-index:600;opacity:0;transition:opacity .2s,transform .2s;pointer-events:none;max-width:90%;text-align:center;box-shadow:0 4px 20px rgba(0,0,0,.25)}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+.form-card{background:#fff;border-radius:14px;padding:16px;box-shadow:0 1px 3px rgba(0,0,0,.06);margin-bottom:14px;border:1px solid var(--ln)}
+.form-card h2{font-size:16px;color:var(--brd);margin-bottom:12px}
+.kv-grid{display:flex;flex-direction:column;gap:6px;margin:10px 0}
+.kv-box{background:var(--cr);border-radius:10px;padding:10px 12px;border:1px solid var(--ln);display:flex;justify-content:space-between;align-items:center}
+.kv-box span{font-size:12px;color:var(--mu);font-weight:600}
+.kv-box b{font-size:14px;color:var(--brd)}
+.tread-meter{width:100%;height:8px;background:#ece6df;border-radius:6px;overflow:hidden;margin:6px 0}
+.tread-fill{height:100%;border-radius:6px}
+.axle-badge{display:inline-block;padding:4px 10px;border-radius:8px;background:var(--cr);border:1px solid var(--ln);font-size:12px;font-weight:700;color:var(--brd)}
+
+.launcher-back-btn{display:block;width:min(520px,calc(100% - 28px));margin:14px auto calc(14px + env(safe-area-inset-bottom));padding:12px 14px;border:1px solid #d8cabb;border-radius:12px;background:#fff;color:#4b2e21;font-size:14px;font-weight:800;text-align:center;cursor:pointer;position:relative;z-index:5}
+.launcher-back-btn:active{opacity:.85}
+</style>
+</head>
+<body>
+<header class="hdr">
+  <div class="brand">Ethan English Medium</div>
+  <div class="role-switch">
+    <select id="roleSelect" aria-label="Access Role">
+      <option value="admin">Transport Admin</option>
+      <option value="driver">Assigned Driver</option>
+      <option value="viewer">Viewer</option>
+      <option value="parent">Parent View</option>
+    </select>
+  </div>
+</header>
+<main class="main" id="main"></main>
+<nav class="nav" id="nav"><div class="navin" id="navin"></div></nav>
+<div class="lightbox" id="lightbox" onclick="closeLightbox()"><div class="lightbox-box" onclick="event.stopPropagation()"><div class="lightbox-art" id="lbArt"></div><div class="lightbox-name" id="lbName"></div><div class="lightbox-sub" id="lbSub"></div><div class="btn-stack" style="margin-top:14px"><button class="btn" onclick="closeLightbox()">Close</button></div></div></div>
+<div class="toast" id="toast"></div>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ini=n=>String(n||'?').split(/\s+/).map(w=>w[0]||'').join('').slice(0,2).toUpperCase();
+const CURRENT_YEAR=2026;
+const TODAY='2026-12-04';
+function toast(m){const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(toast._t);toast._t=setTimeout(()=>t.classList.remove('show'),2600)}
+function waUrl(phone,msg){const digits=String(phone||'').replace(/\D/g,'');return `https://wa.me/${digits}?text=${encodeURIComponent(msg||'')}`}
+function waIconBtn(phone,msg,label='WhatsApp'){return `<a class="wa-link" href="${waUrl(phone,msg)}" target="_blank" rel="noopener" title="${esc(label)}" onclick="event.stopPropagation()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></a>`}
+function openLightbox(name,sub,src){$('lbName').textContent=name||'';$('lbSub').textContent=sub||'';$('lbArt').innerHTML=src?`<img src="${esc(src)}" alt="${esc(name)}">`:esc(ini(name));$('lightbox').classList.add('open')}
+function closeLightbox(){$('lightbox').classList.remove('open')}
+function thumb90(name,sub,src){const safeName=esc(name);const safeSub=esc(sub);const inner=src?`<img src="${esc(src)}" alt="${safeName}">`:esc(ini(name));return `<div class="thumb90" onclick="event.stopPropagation();openLightbox('${safeName.replace(/'/g,"\'")}','${safeSub.replace(/'/g,"\'")}',${src?`'${esc(src)}'`:'null'})">${inner}</div>`}
+function canViewAddress(student){if(S.role==='admin')return true;if(S.role==='driver')return Boolean(student.route);return false}
+function pillClassForStatus(st){const s=String(st||'').toLowerCase();if(['active','on time','completed','boarded','collected','approved','ok','good'].includes(s))return 'ok';if(['delayed','suspended','out of service','written off','not collected','declined','overdue','worn','unauthorised'].includes(s))return 'bad';if(['on leave','in service','waiting','pending approval','paused','change requested','in progress','not boarded','due soon'].includes(s))return 'wn';if(['collected by transport','dropped off','both'].includes(s))return 'sky';return 'mu'}
+
+const DB={
+  coordinator:{name:'Ms. Thabo Mokoena',phone:'+267 71 400 900'},
+  drivers:[
+    {id:'D-01',name:'Mr. Kabelo Tshepo',status:'Active',phone:'+267 71 555 001',licenceClass:'C1 / PrDP',licenceExpiry:'2027-06-15',medicalExpiry:'2027-02-10',clearanceExpiry:'2027-08-01',vehicleId:'V-201',routeIds:['B8-N'],tripsCompleted:318,incidents:['2026-09-14: Minor mirror scrape in depot — no injuries'],routeHistory:['B8-N (2025–Present)','BR-S (2024)'],avatar:null},
+    {id:'D-02',name:'Mr. Mpho Sesinyi',status:'Active',phone:'+267 71 555 002',licenceClass:'C1 / PrDP',licenceExpiry:'2026-12-28',medicalExpiry:'2027-04-18',clearanceExpiry:'2027-05-12',vehicleId:'V-202',routeIds:['BR-S'],tripsCompleted:294,incidents:[],routeHistory:['BR-S (2024–Present)'],avatar:null},
+    {id:'D-03',name:'Mr. Tumelo Rantao',status:'Active',phone:'+267 71 555 003',licenceClass:'B / PrDP',licenceExpiry:'2027-09-30',medicalExpiry:'2026-12-18',clearanceExpiry:'2027-03-22',vehicleId:'V-203',routeIds:['PH-E'],tripsCompleted:241,incidents:['2026-11-02: Delayed 12 mins due to Airport Rd roadworks'],routeHistory:['PH-E (2025–Present)'],avatar:null}
+  ],
+  vehicles:[
+    {id:'V-201',type:'Bus',reg:'B 201 EEM',make:'Toyota',model:'Coaster',colour:'White & Brown',year:2021,seats:22,fuelType:'Diesel',status:'Active',driverId:'D-01',routeId:'B8-N',odometer:84210,licenceExpiry:'2027-03-15',insuranceExpiry:'2027-01-31',roadworthyExpiry:'2027-02-20',photo:null},
+    {id:'V-202',type:'Bus',reg:'B 202 EEM',make:'Toyota',model:'Coaster',colour:'White & Gold',year:2020,seats:24,fuelType:'Diesel',status:'Active',driverId:'D-02',routeId:'BR-S',odometer:102450,licenceExpiry:'2026-12-20',insuranceExpiry:'2027-01-31',roadworthyExpiry:'2026-12-15',photo:null},
+    {id:'V-203',type:'Combi',reg:'B 203 EEM',make:'Toyota',model:'Hiace Quantum',colour:'Silver',year:2022,seats:15,fuelType:'Petrol 95',status:'Active',driverId:'D-03',routeId:'PH-E',odometer:61340,licenceExpiry:'2027-05-10',insuranceExpiry:'2027-04-30',roadworthyExpiry:'2027-05-01',photo:null}
+  ],
+  routes:[
+    {id:'B8-N',name:'Route B8-North',areas:'Block 8, Block 9',amStart:'06:50',pmStart:'14:20',driverId:'D-01',vehicleId:'V-201',status:'On time',stops:[{name:'Block 8 Spar Circle',am:'06:50',pm:'14:35'}]},
+    {id:'BR-S',name:'Route BR-South',areas:'Broadhurst, Tsholofelo',amStart:'07:00',pmStart:'14:15',driverId:'D-02',vehicleId:'V-202',status:'On time',stops:[{name:'Broadhurst Bus Bay',am:'07:00',pm:'14:30'}]},
+    {id:'PH-E',name:'Route PH-Express',areas:'Phakalane Phase 1 & 2',amStart:'06:40',pmStart:'15:15',driverId:'D-03',vehicleId:'V-203',status:'Delayed',delayReason:'Heavy roadworks congestion on Airport Road',delayEst:'15:28',stops:[{name:'Phakalane Acacia Mall Bay',am:'06:40',pm:'15:35'}]}
+  ],
+  students:[
+    {id:'STU-1',name:'Neo Kelebeng',cls:'4A',house:'Acacia',transportType:'School Bus',status:'Active',route:'B8-N',stop:'Block 8 Spar Circle',pickupOrder:1,am:'06:50',pm:'14:35',arrangement:'Both',homeAddress:'Plot 1428, Block 8',pickupAddress:'Same as home',dropoffAddress:'Plot 1428, Block 8',guardian:'Lesego Kelebeng',phone:'+267 71 482 910',authorized:[{name:'Lesego Kelebeng',rel:'Mother'}],medicalNotes:'None',distanceBand:'Band A (0-8 km)',discountType:'None',billed:1800,paid:1800,classPresent:true,avatar:null}
+  ],
+  trips:[],manifest:{},collectionChecklist:{},changes:[],
+  fuelLogs:[
+    {id:'FL-01',vehicleId:'V-201',routeId:'B8-N',date:'2026-12-01',driverId:'D-01',odometer:84210,prevOdo:83650,litres:68.5,fuelGrade:'Diesel',pricePerLitre:14.20,station:'Engen',stationBranch:'Engen Block 8',term:'Term 3',recordedBy:'Driver'}
+  ],
+  tyres:[
+    {id:'TY-01',vehicleId:'V-201',position:'Front Left',brand:'Bridgestone Duravis',size:'215/75 R17.5',dateFitted:'2026-03-10',odoFitted:68000,tread:'Good (7mm)',rotationHistory:'Rotated at 76,000 km',punctureHistory:'None',nextInspection:'2027-01-15',cost:3400}
+  ],
+  serviceLogs:[
+    {id:'SV-01',vehicleId:'V-201',date:'2026-10-15',odometer:80000,type:'Major Service',workDone:'Engine oil, oil/fuel/air filters',partsReplaced:'Oil filter',garage:'Motor Centre Gaborone',cost:4850,nextDate:'2027-02-15',nextOdo:90000,status:'Completed'}
+  ],
+  driverLogs:[
+    {id:'DL-01',driverId:'D-01',vehicleId:'V-201',routeId:'B8-N',date:'2026-12-04',shift:'AM & PM',startOdo:84150,endOdo:84210,preTripCheck:'Passed — brakes, lights, tyres & first aid OK',incidentNote:'None',status:'Submitted'}
+  ]
+};
+
+const S={page:'dashboard',history:[],q:'',role:'admin',openAcc:{},filters:{learners:'All',boarded:'Morning',changes:'All Changes',checklistClass:'All'},sel:{driverId:null,vehicleId:null,studentId:null,tripId:null,changeId:null}};
+function navigate(page,opts={}){S.history.push({page:S.page,sel:{...S.sel},filters:{...S.filters}});S.page=page;S.q='';S.sel={driverId:null,vehicleId:null,studentId:null,tripId:null,changeId:null,...(opts.sel||{})};if(opts.filters)S.filters={...S.filters,...opts.filters};render()}
+function goBack(){if(S.history.length){const p=S.history.pop();S.page=p.page;S.sel=p.sel;S.filters=p.filters;S.q=''}else{S.page='dashboard';S.sel={};S.q=''}render()}
+function backButtonHtml(){return S.page==='dashboard'?'':`<div class="bottom-back-wrap"><button class="bottom-back-btn" onclick="goBack()">Back</button></div>`}
+function searchBarHtml(ph='Search...'){return `<div class="search-wrap"><input class="search-input" id="liveSearch" type="search" placeholder="${esc(ph)}" value="${esc(S.q)}"></div>`}
+function toggleAcc(k){S.openAcc[k]=!S.openAcc[k];render()}
+function getDriver(id){return DB.drivers.find(d=>d.id===id)}
+function getVehicle(id){return DB.vehicles.find(v=>v.id===id)}
+function getRoute(id){return DB.routes.find(r=>r.id===id)}
+function getStudent(id){return DB.students.find(s=>s.id===id)}
+function routeStudents(routeId){return DB.students.filter(s=>s.route===routeId)}
+function isReadOnlyViewer(){return S.role==='viewer'||S.role==='parent'}
+
+function renderNav(){
+  const items=[
+    ['dashboard','<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5z"/></svg>'],
+    ['driverRecording','<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>'],
+    ['fuel','<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 22V6a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16"/><path d="M15 10h2a2 2 0 0 1 2 2v5a2 2 0 0 0 4 0V8l-3-3"/></svg>'],
+    ['vehicles','<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="12" rx="2.5"/><circle cx="7.5" cy="17.5" r="1.5"/><circle cx="16.5" cy="17.5" r="1.5"/></svg>'],
+    ['tyres','<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/></svg>'],
+    ['more','<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>']
+  ];
+  $('navin').innerHTML=items.map(([k,svg])=>`<button class="nb ${S.page===k?'on':''}" onclick="S.history=[];S.page='${k}';S.q='';render()">${svg}</button>`).join('');
+}
+
+function roleBannerHtml(){
+  if(S.role==='viewer'){
+    return `<div class="alert sky"><b>Viewer Mode (Read-Only):</b> You can inspect all fleet, fuel, tyre, route, and driver logs. Recording &amp; editing controls are locked in Viewer mode — switch to <b>Assigned Driver</b> or <b>Transport Admin</b> to submit entries.</div>`;
+  }
+  if(S.role==='driver'){
+    return `<div class="alert ok"><b>Assigned Driver Mode Active:</b> You can record daily trip logs, fuel fill-ups (amount, fuel grade, fuel station), tyre checks, and route/incident updates.</div>`;
+  }
+  return '';
+}
+
+function pageDashboard(){
+  return `
+    <div class="eyebrow">Operations Overview</div>
+    <h1 class="ptitle">Transport Dashboard</h1>
+    ${roleBannerHtml()}
+    ${searchBarHtml('Search modules or records...')}
+    <div class="dash-grid">
+      <button class="dash-card ok" onclick="navigate('driverRecording')"><div><div class="lbl">Driver Input Recording</div><div class="delta">Daily trip logs, odometer, pre-trip &amp; incidents</div></div><div class="val">${DB.driverLogs.length}</div></button>
+      <button class="dash-card sky" onclick="navigate('fuel')"><div><div class="lbl">Fuel Management &amp; Fill-Ups</div><div class="delta">Amount (L), Petrol 93 / Petrol 95 / Diesel &amp; Station</div></div><div class="val">${DB.fuelLogs.length}</div></button>
+      <button class="dash-card warn" onclick="navigate('tyres')"><div><div class="lbl">Tyres Management &amp; Checks</div><div class="delta">Axle positions, tread depth, rotations &amp; punctures</div></div><div class="val">${DB.tyres.length}</div></button>
+      <button class="dash-card" onclick="navigate('vehicles')"><div><div class="lbl">Fleet &amp; Vehicle Assigning</div><div class="delta">Buses, combis, driver &amp; route assignments</div></div><div class="val">${DB.vehicles.length}</div></button>
+      <button class="dash-card gold" onclick="navigate('serviceHistory')"><div><div class="lbl">Service &amp; Maintenance Input</div><div class="delta">Log servicing, parts, costs &amp; compliance dates</div></div><div class="val">${DB.serviceLogs.length}</div></button>
+    </div>
+  `;
+}
+
+function pageDriverRecording(){
+  const canRecord=!isReadOnlyViewer();
+  return `
+    <div class="eyebrow">Driver &amp; Field Input</div>
+    <h1 class="ptitle">Driver Input Recording</h1>
+    ${roleBannerHtml()}
+    ${canRecord?`
+      <div class="form-card">
+        <h2>Record Daily Driver Trip &amp; Vehicle Log</h2>
+        <form onsubmit="saveDriverLogForm(event)">
+          <div class="field"><label>Driver</label>
+            <select name="driverId">
+              ${DB.drivers.map(d=>`<option value="${d.id}" ${S.role==='driver'&&d.id==='D-01'?'selected':''}>${esc(d.name)} (${esc(d.status)})</option>`).join('')}
+            </select>
+          </div>
+          <div class="field"><label>Vehicle</label>
+            <select name="vehicleId">
+              ${DB.vehicles.map(v=>`<option value="${v.id}">${esc(v.reg)} · ${esc(v.make)} ${esc(v.model)}</option>`).join('')}
+            </select>
+          </div>
+          <div class="field"><label>Route</label>
+            <select name="routeId">
+              ${DB.routes.map(r=>`<option value="${r.id}">${esc(r.name)}</option>`).join('')}
+            </select>
+          </div>
+          <div class="field"><label>Date</label><input type="date" name="date" required value="${TODAY}"></div>
+          <div class="field"><label>Shift / Session</label>
+            <select name="shift">
+              <option>AM &amp; PM</option>
+              <option>Morning (AM)</option>
+              <option>Afternoon (PM)</option>
+            </select>
+          </div>
+          <div class="field"><label>Start Odometer (km)</label><input type="number" name="startOdo" required value="84210"></div>
+          <div class="field"><label>End Odometer (km)</label><input type="number" name="endOdo" required value="84268"></div>
+          <div class="field"><label>Pre-Trip Inspection Status</label>
+            <select name="preTripCheck">
+              <option>Passed — brakes, lights, tyres &amp; first aid OK</option>
+              <option>Passed with Minor Note — monitor tyre/fluid</option>
+              <option>Issue Found — requires workshop attention</option>
+            </select>
+          </div>
+          <div class="field"><label>Route / Delay / Incident Note</label><textarea name="incidentNote" placeholder="Enter any traffic delay, student note, or incident..."></textarea></div>
+          <div class="btn-stack"><button class="btn ok" type="submit">Submit Driver Log</button></div>
+        </form>
+      </div>
+    `:`<div class="card"><h2>Read-Only Viewer</h2><p class="sub">Switch to <b>Assigned Driver</b> or <b>Transport Admin</b> in the top-right selector to record a new driver log.</p></div>`}
+
+    <div class="card">
+      <h2>Recorded Driver Logs (${DB.driverLogs.length})</h2>
+      ${DB.driverLogs.map(l=>{
+        const d=getDriver(l.driverId);
+        const v=getVehicle(l.vehicleId);
+        const r=getRoute(l.routeId);
+        return `
+          <div class="list-item">
+            <div class="sline"><b>${esc(l.date)} · ${esc(d?.name||'Driver')}</b><span class="pill ok">${esc(l.shift)}</span></div>
+            <div class="sub">Vehicle: ${esc(v?.reg||'—')} · Route: ${esc(r?.name||'—')}</div>
+            <div class="sub">Odometer: ${l.startOdo.toLocaleString()} → ${l.endOdo.toLocaleString()} km (${Math.max(0,l.endOdo-l.startOdo)} km)</div>
+            <div class="sub">Pre-Trip: ${esc(l.preTripCheck)}</div>
+            <div class="sub">Notes: ${esc(l.incidentNote||'None')}</div>
+          </div>
+        `;
+      }).join('')}
+    </div>
+    ${backButtonHtml()}
+  `;
+}
+
+function pageFuel(){
+  const canRecord=!isReadOnlyViewer();
+  const q=S.q.toLowerCase();
+  const logs=DB.fuelLogs.filter(f=>!q||(getVehicle(f.vehicleId)?.reg||'').toLowerCase().includes(q)||(f.fuelGrade||'').toLowerCase().includes(q)||(f.station||'').toLowerCase().includes(q)||(f.stationBranch||'').toLowerCase().includes(q));
+  const totalLitres=logs.reduce((a,f)=>a+f.litres,0);
+  const totalCost=logs.reduce((a,f)=>a+(f.litres*f.pricePerLitre),0);
+
+  return `
+    <div class="eyebrow">Fuel Recording &amp; Tracking</div>
+    <h1 class="ptitle">Fuel Management</h1>
+    ${roleBannerHtml()}
+    ${searchBarHtml('Search vehicle, fuel grade (Petrol 93/95/Diesel) or station (Puma/Engen/Shell)...')}
+
+    ${canRecord?`
+      <div class="form-card">
+        <h2>Record Fuel Fill-Up</h2>
+        <form onsubmit="saveFuelForm(event)">
+          <div class="field"><label>Vehicle</label>
+            <select name="vehicleId">
+              ${DB.vehicles.map(v=>`<option value="${v.id}">${esc(v.reg)} · ${esc(v.make)} ${esc(v.model)} (Current: ${esc(v.fuelType)})</option>`).join('')}
+            </select>
+          </div>
+          <div class="field"><label>Driver</label>
+            <select name="driverId">
+              ${DB.drivers.map(d=>`<option value="${d.id}">${esc(d.name)}</option>`).join('')}
+            </select>
+          </div>
+          <div class="field"><label>Fuel Amount (Litres)</label>
+            <input type="number" step="0.1" name="litres" required placeholder="e.g. 55.0" min="0.1">
+          </div>
+          <div class="field"><label>Fuel Type &amp; Grade</label>
+            <select name="fuelGrade" required>
+              <option value="Petrol 93">Petrol 93</option>
+              <option value="Petrol 95">Petrol 95</option>
+              <option value="Diesel" selected>Diesel</option>
+            </select>
+          </div>
+          <div class="field"><label>Fuel Station (Brand)</label>
+            <select name="station" required>
+              <option value="Puma">Puma</option>
+              <option value="Engen">Engen</option>
+              <option value="Shell">Shell</option>
+            </select>
+          </div>
+          <div class="field"><label>Station Site / Branch (Optional)</label>
+            <input name="stationBranch" placeholder="e.g. Block 8, Broadhurst, Phakalane">
+          </div>
+          <div class="field"><label>Price per Litre (P)</label>
+            <input type="number" step="0.01" name="pricePerLitre" required value="14.20">
+          </div>
+          <div class="field"><label>Odometer Reading (km)</label>
+            <input type="number" name="odometer" required value="84500">
+          </div>
+          <div class="field"><label>Date</label>
+            <input type="date" name="date" required value="${TODAY}">
+          </div>
+          <div class="btn-stack"><button class="btn ok" type="submit">Save Fuel Entry</button></div>
+        </form>
+      </div>
+    `:`<div class="card"><h2>Read-Only Viewer</h2><p class="sub">Switch to <b>Assigned Driver</b> or <b>Transport Admin</b> to add a fuel entry.</p></div>`}
+
+    <div class="card">
+      <h2>Fuel Totals</h2>
+      <div class="row"><span>Total Litres Recorded</span><b>${totalLitres.toFixed(1)} L</b></div>
+      <div class="row"><span>Total Fuel Spend</span><b>P ${totalCost.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2})}</b></div>
+    </div>
+
+    <div class="card">
+      <h2>Recent Fuel Entries (${logs.length})</h2>
+      ${logs.map(f=>{
+        const v=getVehicle(f.vehicleId);
+        const d=getDriver(f.driverId);
+        const dist=Math.max(0,f.odometer-f.prevOdo);
+        const kml=dist>0?(dist/f.litres).toFixed(2):'—';
+        const cost=(f.litres*f.pricePerLitre).toFixed(2);
+        return `
+          <div class="list-item">
+            <div class="sline"><b>${esc(v?.reg||'Vehicle')} · ${esc(f.fuelGrade||'Diesel')}</b><span class="pill sky">${esc(f.station||'Station')}</span></div>
+            <div class="sub">Amount: <b>${f.litres.toFixed(1)} L</b> @ P ${f.pricePerLitre.toFixed(2)}/L = <b>P ${cost}</b></div>
+            <div class="sub">Station: ${esc(f.station)}${f.stationBranch?' ('+esc(f.stationBranch)+')':''} · Date: ${esc(f.date)} · Driver: ${esc(d?.name||'—')}</div>
+            <div class="sub">Odometer: ${f.odometer.toLocaleString()} km · Consumption: ${kml} km/L</div>
+          </div>
+        `;
+      }).join('')||'<div class="empty">No fuel entries match.</div>'}
+    </div>
+    ${backButtonHtml()}
+  `;
+}
+
+function pageVehicles(){
+  const canEdit=!isReadOnlyViewer();
+  return `
+    <div class="eyebrow">Fleet Management</div>
+    <h1 class="ptitle">Vehicles &amp; Assigning</h1>
+    ${roleBannerHtml()}
+    ${DB.vehicles.map(v=>{
+      const drv=getDriver(v.driverId);
+      const rt=getRoute(v.routeId);
+      return `
+        <div class="card">
+          <div class="person-row">
+            ${thumb90(v.reg,`${v.make} ${v.model}`,v.photo)}
+            <div class="person-info">
+              <div class="sline"><span class="person-name">${esc(v.reg)}</span><span class="pill ${pillClassForStatus(v.status)}">${esc(v.status)}</span></div>
+              <div class="person-meta">${esc(v.make)} ${esc(v.model)} · ${v.seats} seats · Fuel: ${esc(v.fuelType)}</div>
+              <div class="person-meta">Odometer: ${v.odometer.toLocaleString()} km</div>
+            </div>
+          </div>
+          <div class="kv-grid">
+            <div class="kv-box"><span>Assigned Driver</span><b>${esc(drv?.name||'Unassigned')}</b></div>
+            <div class="kv-box"><span>Assigned Route</span><b>${esc(rt?.name||'Unassigned')}</b></div>
+          </div>
+          ${canEdit?`
+            <div class="form-card" style="margin-top:10px;margin-bottom:0">
+              <form onsubmit="quickAssignVehicle(event,'${v.id}')">
+                <div class="field"><label>Driver</label>
+                  <select name="driverId">
+                    <option value="">-- Unassigned --</option>
+                    ${DB.drivers.map(d=>`<option value="${d.id}" ${v.driverId===d.id?'selected':''}>${esc(d.name)}</option>`).join('')}
+                  </select>
+                </div>
+                <div class="field"><label>Route</label>
+                  <select name="routeId">
+                    <option value="">-- Unassigned --</option>
+                    ${DB.routes.map(r=>`<option value="${r.id}" ${v.routeId===r.id?'selected':''}>${esc(r.name)}</option>`).join('')}
+                  </select>
+                </div>
+                <div class="btn-stack"><button class="btn sm" type="submit">Update Assignment</button></div>
+              </form>
+            </div>
+          `:''}
+        </div>
+      `;
+    }).join('')}
+    ${backButtonHtml()}
+  `;
+}
+
+function pageTyres(){
+  const canEdit=!isReadOnlyViewer();
+  return `
+    <div class="eyebrow">Tyres Management</div>
+    <h1 class="ptitle">Tyres</h1>
+    ${roleBannerHtml()}
+    ${canEdit?`
+      <div class="form-card">
+        <h2>Record Tyre Fitment / Check</h2>
+        <form onsubmit="saveTyreForm(event)">
+          <div class="field"><label>Vehicle</label>
+            <select name="vehicleId">${DB.vehicles.map(v=>`<option value="${v.id}">${esc(v.reg)} · ${esc(v.make)} ${esc(v.model)}</option>`).join('')}</select>
+          </div>
+          <div class="field"><label>Position</label>
+            <select name="position"><option>Front Left</option><option>Front Right</option><option>Rear Left Outer</option><option>Rear Left Inner</option><option>Rear Right Outer</option><option>Rear Right Inner</option></select>
+          </div>
+          <div class="field"><label>Brand &amp; Size</label><input name="brand" required value="Bridgestone Duravis"><input style="margin-top:6px" name="size" required value="215/75 R17.5"></div>
+          <div class="field"><label>Tread &amp; Depth</label><input name="tread" required value="Good (8.0mm)"></div>
+          <div class="field"><label>Rotation / Puncture Note</label><input name="punctureHistory" required value="None"></div>
+          <div class="field"><label>Cost (P)</label><input type="number" name="cost" required value="3400"></div>
+          <div class="btn-stack"><button class="btn ok" type="submit">Save Tyre Record</button></div>
+        </form>
+      </div>
+    `:''}
+    ${DB.tyres.map(t=>{
+      const v=getVehicle(t.vehicleId);
+      return `
+        <div class="card">
+          <div class="sline"><span class="axle-badge">${esc(v?.reg||'')} · ${esc(t.position)}</span><span class="pill ok">${esc(t.tread)}</span></div>
+          <div class="sub" style="margin-top:6px">${esc(t.brand)} · ${esc(t.size)} · Punctures: ${esc(t.punctureHistory)} · Cost: P ${t.cost.toLocaleString()}</div>
+        </div>
+      `;
+    }).join('')}
+    ${backButtonHtml()}
+  `;
+}
+
+function pageServiceHistory(){
+  const canEdit=!isReadOnlyViewer();
+  return `
+    <div class="eyebrow">Service &amp; Maintenance</div>
+    <h1 class="ptitle">Service History</h1>
+    ${roleBannerHtml()}
+    ${canEdit?`
+      <div class="form-card">
+        <h2>Log Service / Repair Entry</h2>
+        <form onsubmit="saveServiceForm(event)">
+          <div class="field"><label>Vehicle</label>
+            <select name="vehicleId">${DB.vehicles.map(v=>`<option value="${v.id}">${esc(v.reg)} · ${esc(v.make)} ${esc(v.model)}</option>`).join('')}</select>
+          </div>
+          <div class="field"><label>Service Type</label>
+            <select name="type"><option>Minor Service</option><option>Major Service</option><option>Repair</option><option>Roadworthy / Compliance</option></select>
+          </div>
+          <div class="field"><label>Garage / Workshop</label><input name="garage" required value="Motor Centre Gaborone"></div>
+          <div class="field"><label>Work Done &amp; Parts</label><input name="workDone" required value="Oil, filters & brake inspection"></div>
+          <div class="field"><label>Cost (P)</label><input type="number" name="cost" required value="2950"></div>
+          <div class="btn-stack"><button class="btn ok" type="submit">Save Service Entry</button></div>
+        </form>
+      </div>
+    `:''}
+    ${DB.serviceLogs.map(s=>{
+      const v=getVehicle(s.vehicleId);
+      return `<div class="card"><div class="sline"><b>${esc(v?.reg||'')} · ${esc(s.type)}</b><b>P ${s.cost.toLocaleString()}</b></div><div class="sub">${esc(s.date)} · ${esc(s.garage)} · ${esc(s.workDone)}</div></div>`;
+    }).join('')}
+    ${backButtonHtml()}
+  `;
+}
+
+function pageMore(){return pageDashboard()}
+
+function saveFuelForm(e){
+  e.preventDefault();
+  if(isReadOnlyViewer()){toast('Viewer mode is read-only');return}
+  const f=e.target;
+  const v=getVehicle(f.vehicleId.value);
+  const litres=parseFloat(f.litres.value);
+  const ppl=parseFloat(f.pricePerLitre.value);
+  const odo=parseInt(f.odometer.value,10);
+  DB.fuelLogs.unshift({
+    id:'FL-'+Date.now(),
+    vehicleId:v.id,
+    routeId:v.routeId||'',
+    date:f.date.value,
+    driverId:f.driverId.value,
+    odometer:odo,
+    prevOdo:v.odometer,
+    litres,
+    fuelGrade:f.fuelGrade.value,
+    pricePerLitre:ppl,
+    station:f.station.value,
+    stationBranch:f.stationBranch.value.trim(),
+    term:'Term 3',
+    recordedBy:S.role
+  });
+  if(odo>v.odometer)v.odometer=odo;
+  toast(`Logged ${litres.toFixed(1)}L ${f.fuelGrade.value} at ${f.station.value}`);
+  render();
+}
+
+function saveDriverLogForm(e){
+  e.preventDefault();
+  if(isReadOnlyViewer()){toast('Viewer mode is read-only');return}
+  const f=e.target;
+  DB.driverLogs.unshift({
+    id:'DL-'+Date.now(),
+    driverId:f.driverId.value,
+    vehicleId:f.vehicleId.value,
+    routeId:f.routeId.value,
+    date:f.date.value,
+    shift:f.shift.value,
+    startOdo:parseInt(f.startOdo.value,10),
+    endOdo:parseInt(f.endOdo.value,10),
+    preTripCheck:f.preTripCheck.value,
+    incidentNote:f.incidentNote.value.trim(),
+    status:'Submitted'
+  });
+  const v=getVehicle(f.vehicleId.value);
+  const endO=parseInt(f.endOdo.value,10);
+  if(v&&endO>v.odometer)v.odometer=endO;
+  toast('Driver trip log submitted');
+  render();
+}
+
+function quickAssignVehicle(e,vehId){
+  e.preventDefault();
+  if(isReadOnlyViewer()){toast('Viewer mode is read-only');return}
+  const f=e.target;
+  const v=getVehicle(vehId);
+  v.driverId=f.driverId.value||null;
+  v.routeId=f.routeId.value||null;
+  toast(`Updated assignment for ${v.reg}`);
+  render();
+}
+
+function saveTyreForm(e){
+  e.preventDefault();
+  if(isReadOnlyViewer()){toast('Viewer mode is read-only');return}
+  const f=e.target;
+  DB.tyres.unshift({
+    id:'TY-'+Date.now(),
+    vehicleId:f.vehicleId.value,
+    position:f.position.value,
+    brand:f.brand.value.trim(),
+    size:f.size.value.trim(),
+    dateFitted:TODAY,
+    odoFitted:getVehicle(f.vehicleId.value)?.odometer||0,
+    tread:f.tread.value.trim(),
+    rotationHistory:'Newly logged',
+    punctureHistory:f.punctureHistory.value.trim(),
+    nextInspection:'2027-06-01',
+    cost:parseFloat(f.cost.value)
+  });
+  toast('Tyre record saved');
+  render();
+}
+
+function saveServiceForm(e){
+  e.preventDefault();
+  if(isReadOnlyViewer()){toast('Viewer mode is read-only');return}
+  const f=e.target;
+  DB.serviceLogs.unshift({
+    id:'SV-'+Date.now(),
+    vehicleId:f.vehicleId.value,
+    date:TODAY,
+    odometer:getVehicle(f.vehicleId.value)?.odometer||0,
+    type:f.type.value,
+    workDone:f.workDone.value.trim(),
+    partsReplaced:'Logged parts',
+    garage:f.garage.value.trim(),
+    cost:parseFloat(f.cost.value),
+    nextDate:'2027-04-01',
+    nextOdo:(getVehicle(f.vehicleId.value)?.odometer||0)+10000,
+    status:'Completed'
+  });
+  toast('Service log saved');
+  render();
+}
+
+function render(){
+  renderNav();
+  const map={dashboard:pageDashboard,driverRecording:pageDriverRecording,fuel:pageFuel,vehicles:pageVehicles,tyres:pageTyres,serviceHistory:pageServiceHistory,more:pageMore};
+  $('main').innerHTML=(map[S.page]||pageDashboard)();
+  const inp=$('liveSearch');
+  if(inp){inp.addEventListener('input',e=>{S.q=e.target.value;const pos=e.target.selectionStart;render();const n=$('liveSearch');if(n){n.focus();n.setSelectionRange(pos,pos)}})}
+}
+$('roleSelect').addEventListener('change',e=>{S.role=e.target.value;toast(`Switched view: ${e.target.options[e.target.selectedIndex].text}`);render()});
+render();
+</script>
+
+<button type="button" class="launcher-back-btn" data-launcher-back onclick="if(history.length>1){history.back();}else{location.href='../index.html';}">Back</button>
+</body>
+</html>

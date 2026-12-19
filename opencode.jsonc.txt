@@ -1,0 +1,10 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+
+  // Replace with the exact DeepSeek provider/model ID shown in opencode's model list.
+  // If you are not sure, delete this line and choose the model in the UI.
+  "model": "deepseek/deepseek-chat",
+
+  // Automatic context pruning: removes superseded file reads and duplicate tool output.
+  "plugin": ["@tuanhung303/opencode-acp@latest"]
+}

@@ -1,0 +1,133 @@
+{
+  "id": "CLB-SPELL",
+  "name": "Spelling Bee Club",
+  "kind": "club",
+  "group": "Clubs",
+  "info": {
+    "quick_glance": {
+      "participants": "Individual members and small working groups",
+      "equipment_tier": "Word lists, dictionaries, cards, board, timer and optional microphone.",
+      "surface": "Classroom with a visible word display and clear standing / speaking area.",
+      "school_match_format": "Weekly meeting, workshop or project cycle; showcase or review each term"
+    },
+    "context": "Spelling Bee Club builds vocabulary, spelling patterns, pronunciation awareness and confidence through friendly word challenges. A graduated format lets beginners learn without being embarrassed by mistakes.",
+    "setup": {
+      "recommended_dimensions": "Classroom with a visible word display and clear standing / speaking area.",
+      "markings_and_layout": "Arrange a safe, accessible meeting area with a visible agenda, shared materials station and space for individual or team work. The layout changes with the session.",
+      "low_resource_alternative": "Write word cards on reused paper and use dictionaries shared in small groups.",
+      "diagram": {
+        "kind": "club_room",
+        "labels": [
+          "Welcome / agenda",
+          "Shared resources",
+          "Team workspace",
+          "Showcase / reflection"
+        ],
+        "caption": "Example meeting-room zones; adapt to room size and learner needs.",
+        "not_to_scale": true,
+        "render_hint": "Render as a simple labelled SVG schematic; never use the diagram as a measurement drawing."
+      }
+    },
+    "equipment": "Word lists, dictionaries, cards, board, timer and optional microphone.",
+    "roles": [
+      "Club mentor / pronouncer",
+      "Word-list curator",
+      "Round coordinator",
+      "Scorekeeper",
+      "Members"
+    ],
+    "skills": [
+      {
+        "name": "Vocabulary",
+        "level": 5
+      },
+      {
+        "name": "Memory",
+        "level": 4
+      },
+      {
+        "name": "Listening",
+        "level": 5
+      },
+      {
+        "name": "Pronunciation",
+        "level": 4
+      },
+      {
+        "name": "Confidence",
+        "level": 4
+      }
+    ],
+    "inclusion_note": "Use rotating roles, accessible materials, varied ways to contribute and clear opt-in choices. Never make public speaking, performance or physical ability the only route to recognition."
+  },
+  "rules": {
+    "objective": "Grow vocabulary and spelling accuracy; club rounds may lead to a school bee using a published age-band word list and procedure.",
+    "how_to_play": [
+      {
+        "step": 1,
+        "title": "Introduce pattern",
+        "description": "Mentor teaches a spelling rule, word family or vocabulary theme."
+      },
+      {
+        "step": 2,
+        "title": "Practise",
+        "description": "Members spell words in pairs, use them in sentences and check meanings."
+      },
+      {
+        "step": 3,
+        "title": "Round",
+        "description": "Pronouncer says the word, gives a definition / sentence if the format allows, and repeats it."
+      },
+      {
+        "step": 4,
+        "title": "Respond",
+        "description": "Learner repeats the word, spells it clearly and may repeat it before answering if rules permit."
+      },
+      {
+        "step": 5,
+        "title": "Review",
+        "description": "Correct spelling is recorded; missed words become practice material, not ridicule."
+      }
+    ],
+    "scoring_or_outcomes": "There is no universal score. Record attendance, completed tasks, skills practised, project milestones and a short learner reflection. Any friendly challenge must use transparent criteria agreed before it starts.",
+    "school_variations": {
+      "primary": {
+        "label": "Primary / younger learners",
+        "format": "Short rounds, simple instructions and flexible team sizes",
+        "modifications": [
+          "Use 20–30 minute sessions, short guided tasks, visual instructions and buddy groups. Every learner gets a small role; sharing work is optional."
+        ],
+        "teacher_check": "Teacher mentor checks safeguarding, inclusion, equipment, permissions and age-appropriate workload."
+      },
+      "secondary": {
+        "label": "Secondary / older learners",
+        "format": "Longer rounds and more complete tactical or technical rules",
+        "modifications": [
+          "Use a term plan, rotating leadership, independent tasks and a public showcase only with consent. Members document sources and process."
+        ],
+        "teacher_check": "Teacher mentor checks safeguarding, inclusion, equipment, permissions and age-appropriate workload."
+      },
+      "mixed_age": {
+        "label": "Mixed-age / inclusive group",
+        "format": "Balanced participation with adjustable roles and challenge",
+        "modifications": [
+          "Offer multiple contribution modes (speaking, drawing, organising, making, observing); rotate roles and adapt task complexity."
+        ],
+        "teacher_check": "Teacher mentor checks safeguarding, inclusion, equipment, permissions and age-appropriate workload."
+      }
+    },
+    "fouls_and_penalties": [
+      "Pronouncer must use the agreed pronunciation and repeat policy consistently.",
+      "No prompting, whispering or signalling during a live turn.",
+      "Do not mock accents, speech differences or mistakes.",
+      "Use age-appropriate words and explain unfamiliar meanings."
+    ],
+    "safety": [
+      "Follow school safeguarding and supervision requirements.",
+      "Use tools, equipment, online accounts and public spaces only with permission.",
+      "Respect privacy, copyright, personal boundaries and each learner’s right to pass on an activity."
+    ],
+    "rules_basis": "These are recommended school-club participation rules. School safeguarding, child-protection, privacy and relevant subject policies take precedence.",
+    "official_rule_sources": []
+  }
+}

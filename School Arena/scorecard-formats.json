@@ -1,0 +1,418 @@
+{
+  "schemaVersion": 1,
+  "application": "School Arena",
+  "purpose": "Reference export of activity-specific scorecard templates. The offline runtime definitions are in scorecard-engine.js.",
+  "activityFormats": {
+    "TEAM-FOOTBALL": {
+      "template": "periods",
+      "label": "Football match scorecard",
+      "unit": "Goals",
+      "periods": [
+        "First half",
+        "Second half",
+        "Extra time"
+      ],
+      "eventOptions": [
+        "Goal",
+        "Penalty goal",
+        "Own goal",
+        "Yellow card",
+        "Red card",
+        "Substitution"
+      ],
+      "detailLabel": "Additional match notes",
+      "detailHint": "Use the event log for goals, cards and substitutions."
+    },
+    "TEAM-NETBALL": {
+      "template": "periods",
+      "label": "Netball match scorecard",
+      "unit": "Goals",
+      "periods": [
+        "1st quarter",
+        "2nd quarter",
+        "3rd quarter",
+        "4th quarter",
+        "Extra time"
+      ],
+      "eventOptions": [
+        "Goal",
+        "Missed shot",
+        "Intercept",
+        "Rebound",
+        "Centre pass",
+        "Substitution"
+      ],
+      "detailLabel": "Player and match notes",
+      "detailHint": "Use the event log for shooting and key match events."
+    },
+    "TEAM-BASKETBALL": {
+      "template": "periods",
+      "label": "Basketball match scorecard",
+      "unit": "Points",
+      "periods": [
+        "1st quarter",
+        "2nd quarter",
+        "3rd quarter",
+        "4th quarter",
+        "Overtime 1",
+        "Overtime 2"
+      ],
+      "eventOptions": [
+        "2-point field goal",
+        "3-point field goal",
+        "Free throw",
+        "Rebound",
+        "Assist",
+        "Steal",
+        "Block",
+        "Foul"
+      ],
+      "detailLabel": "Player box-score notes",
+      "detailHint": "Use the event log for player contributions; include rebounds, assists, steals, blocks and fouls in notes."
+    },
+    "TEAM-VOLLEYBALL": {
+      "template": "sets",
+      "label": "Volleyball match scorecard",
+      "unit": "Sets won",
+      "sets": 5,
+      "detailLabel": "Rotation / match notes",
+      "detailHint": "Optional: set notes, service runs, blocks and substitutions."
+    },
+    "TEAM-HOCKEY": {
+      "template": "periods",
+      "label": "Field hockey match scorecard",
+      "unit": "Goals",
+      "periods": [
+        "1st quarter",
+        "2nd quarter",
+        "3rd quarter",
+        "4th quarter",
+        "Extra time"
+      ],
+      "eventOptions": [
+        "Field goal",
+        "Penalty corner goal",
+        "Penalty stroke goal",
+        "Green card",
+        "Yellow card",
+        "Red card",
+        "Substitution"
+      ],
+      "detailLabel": "Additional match notes",
+      "detailHint": "Use the event log for goals, penalty corners, cards and substitutions."
+    },
+    "TEAM-CRICKET": {
+      "template": "cricket",
+      "label": "Cricket innings scorecard",
+      "unit": "Runs",
+      "detailLabel": "Batting and bowling scorebook",
+      "detailHint": "Enter batter and bowler figures, extras and fall of wickets. Use one row per player in the notes."
+    },
+    "TEAM-RUGBY": {
+      "template": "periods",
+      "label": "Rugby match scorecard",
+      "unit": "Points",
+      "periods": [
+        "First half",
+        "Second half",
+        "Extra time"
+      ],
+      "eventOptions": [
+        "Try",
+        "Conversion",
+        "Penalty goal",
+        "Drop goal",
+        "Yellow card",
+        "Red card",
+        "Substitution"
+      ],
+      "detailLabel": "Additional match notes",
+      "detailHint": "Use the event log for tries, conversions, penalty goals, drop goals and cards."
+    },
+    "TEAM-CHESS": {
+      "template": "chess",
+      "label": "Chess team match scorecard",
+      "unit": "Board points",
+      "boards": 8,
+      "detailLabel": "Match notes",
+      "detailHint": "Record board order, player names, colour and result for each board."
+    },
+    "TEAM-ATHLETICS": {
+      "template": "athletics",
+      "label": "Athletics meet scorecard",
+      "unit": "Team points",
+      "rows": 10,
+      "detailLabel": "Meet notes",
+      "detailHint": "Enter each event result and the points awarded under the meet rules."
+    },
+    "TEAM-RACQUET-TARGET": {
+      "template": "racquet",
+      "label": "Racquet & target scorecard",
+      "unit": "Games / points",
+      "sets": 5,
+      "ends": 6,
+      "detailLabel": "Match notes",
+      "detailHint": "Choose the actual discipline first: tennis, badminton, table tennis, squash or archery."
+    },
+    "CLB-CHESS": {
+      "template": "chess",
+      "label": "Chess club scorecard",
+      "unit": "Board points",
+      "boards": 8,
+      "detailLabel": "Match notes",
+      "detailHint": "Record each board result."
+    },
+    "CLB-DEBATE": {
+      "template": "rubric",
+      "label": "Debate adjudication scorecard",
+      "max": 10,
+      "criteria": [
+        "Argument and evidence",
+        "Organisation",
+        "Rebuttal",
+        "Delivery and clarity",
+        "Teamwork",
+        "Time management"
+      ],
+      "detailLabel": "Adjudicator comments",
+      "detailHint": "Score each criterion for both teams using the same scale."
+    },
+    "CLB-SPELL": {
+      "template": "rounds",
+      "label": "Spelling bee scorecard",
+      "unit": "Correct words",
+      "rounds": [
+        "Round 1",
+        "Round 2",
+        "Semi-final",
+        "Final"
+      ],
+      "detailLabel": "Words / tie-break notes",
+      "detailHint": "Record correct answers or points in each round."
+    },
+    "CLB-GARDEN": {
+      "template": "rubric",
+      "label": "Garden project scorecard",
+      "max": 10,
+      "criteria": [
+        "Plant health and yield",
+        "Soil and compost care",
+        "Water efficiency",
+        "Biodiversity",
+        "Teamwork",
+        "Record keeping"
+      ],
+      "detailLabel": "Judge comments",
+      "detailHint": "Score each criterion for both projects."
+    },
+    "CLB-MUSIC": {
+      "template": "rubric",
+      "label": "Music performance scorecard",
+      "max": 10,
+      "criteria": [
+        "Pitch and rhythm",
+        "Tone and technique",
+        "Ensemble / harmony",
+        "Interpretation",
+        "Stage presence",
+        "Preparation"
+      ],
+      "detailLabel": "Adjudicator comments",
+      "detailHint": "Score each criterion for both performances."
+    },
+    "CLB-ART": {
+      "template": "rubric",
+      "label": "Creative art scorecard",
+      "max": 10,
+      "criteria": [
+        "Concept and originality",
+        "Composition",
+        "Technique and craft",
+        "Use of materials",
+        "Communication",
+        "Presentation"
+      ],
+      "detailLabel": "Judge comments",
+      "detailHint": "Score each criterion for both entries."
+    },
+    "CLB-DRAMA": {
+      "template": "rubric",
+      "label": "Drama performance scorecard",
+      "max": 10,
+      "criteria": [
+        "Acting and character",
+        "Voice and diction",
+        "Direction and staging",
+        "Story and structure",
+        "Ensemble work",
+        "Audience impact"
+      ],
+      "detailLabel": "Adjudicator comments",
+      "detailHint": "Score each criterion for both performances."
+    },
+    "CLB-READING": {
+      "template": "rubric",
+      "label": "Reading and writing challenge scorecard",
+      "max": 10,
+      "criteria": [
+        "Comprehension",
+        "Interpretation",
+        "Evidence and detail",
+        "Vocabulary",
+        "Originality",
+        "Presentation"
+      ],
+      "detailLabel": "Judge comments",
+      "detailHint": "Score each criterion for both entries."
+    },
+    "CLB-MEDIA": {
+      "template": "rubric",
+      "label": "Media project scorecard",
+      "max": 10,
+      "criteria": [
+        "Story and purpose",
+        "Image / sound quality",
+        "Editing and craft",
+        "Ethics and consent",
+        "Creativity",
+        "Presentation"
+      ],
+      "detailLabel": "Judge comments",
+      "detailHint": "Score each criterion for both entries."
+    },
+    "CLB-GAMES": {
+      "template": "rounds",
+      "label": "Board games match scorecard",
+      "unit": "Game points",
+      "rounds": [
+        "Game 1",
+        "Game 2",
+        "Game 3",
+        "Game 4",
+        "Game 5"
+      ],
+      "detailLabel": "Match notes",
+      "detailHint": "Enter points for each game or round."
+    },
+    "SOC-STEM": {
+      "template": "rubric",
+      "label": "STEM and robotics challenge scorecard",
+      "max": 10,
+      "criteria": [
+        "Problem solving",
+        "Design and build",
+        "Functionality",
+        "Testing and iteration",
+        "Teamwork",
+        "Presentation"
+      ],
+      "detailLabel": "Judge comments",
+      "detailHint": "Score each criterion for both teams."
+    },
+    "SOC-ECO": {
+      "template": "rubric",
+      "label": "Eco challenge scorecard",
+      "max": 10,
+      "criteria": [
+        "Environmental impact",
+        "Evidence and research",
+        "Practical action",
+        "Innovation",
+        "Community participation",
+        "Presentation"
+      ],
+      "detailLabel": "Judge comments",
+      "detailHint": "Score each criterion for both entries."
+    },
+    "SOC-SCIENCE": {
+      "template": "rubric",
+      "label": "Science inquiry scorecard",
+      "max": 10,
+      "criteria": [
+        "Question and hypothesis",
+        "Method and safety",
+        "Evidence and data",
+        "Scientific reasoning",
+        "Conclusion",
+        "Communication"
+      ],
+      "detailLabel": "Judge comments",
+      "detailHint": "Score each criterion for both projects."
+    },
+    "SOC-SERVICE": {
+      "template": "rubric",
+      "label": "Community service scorecard",
+      "max": 10,
+      "criteria": [
+        "Community need",
+        "Planning",
+        "Participation",
+        "Impact and evidence",
+        "Sustainability",
+        "Reflection"
+      ],
+      "detailLabel": "Judge comments",
+      "detailHint": "Score each criterion for both projects."
+    },
+    "SOC-ENTERPRISE": {
+      "template": "rubric",
+      "label": "Enterprise challenge scorecard",
+      "max": 10,
+      "criteria": [
+        "Product / service idea",
+        "Customer value",
+        "Budget and finance",
+        "Marketing",
+        "Operations",
+        "Pitch and presentation"
+      ],
+      "detailLabel": "Judge comments",
+      "detailHint": "Score each criterion for both teams."
+    },
+    "SOC-HISTORY": {
+      "template": "rubric",
+      "label": "History and heritage scorecard",
+      "max": 10,
+      "criteria": [
+        "Historical accuracy",
+        "Research and sources",
+        "Interpretation",
+        "Cultural respect",
+        "Creativity",
+        "Presentation"
+      ],
+      "detailLabel": "Judge comments",
+      "detailHint": "Score each criterion for both entries."
+    },
+    "SOC-MUN": {
+      "template": "rubric",
+      "label": "Model UN delegate / resolution scorecard",
+      "max": 10,
+      "criteria": [
+        "Policy knowledge",
+        "Diplomacy",
+        "Speaking and persuasion",
+        "Negotiation",
+        "Resolution quality",
+        "Procedure and teamwork"
+      ],
+      "detailLabel": "Chair / adjudicator comments",
+      "detailHint": "Score each delegation or resolution using the same scale."
+    },
+    "SOC-WELLNESS": {
+      "template": "rubric",
+      "label": "Wellness challenge scorecard",
+      "max": 10,
+      "criteria": [
+        "Wellbeing knowledge",
+        "Inclusivity",
+        "Safe practice",
+        "Participation",
+        "Practical impact",
+        "Communication"
+      ],
+      "detailLabel": "Judge comments",
+      "detailHint": "Score each team or activity entry."
+    }
+  }
+}

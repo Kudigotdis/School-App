@@ -1,0 +1,145 @@
+{
+  "id": "TEAM-CRICKET",
+  "name": "Cricket",
+  "kind": "sport",
+  "group": "Sports",
+  "info": {
+    "quick_glance": {
+      "participants": "11 per side; school formats 6v6–8v8",
+      "equipment_tier": "Bat, ball, wickets and protective equipment",
+      "surface": "Grass oval, matting strip or safe hard-wicket area",
+      "school_match_format": "Overs-based; school innings commonly 6–20 overs"
+    },
+    "context": "Cricket is a bat-and-ball game in which one team bats to score runs while the other bowls and fields to dismiss batters and limit runs. Short school formats create many opportunities for batting, bowling, fielding and team strategy in a manageable lesson or fixture.",
+    "setup": {
+      "recommended_dimensions": "Pitch is 20.12 m between wicket centres and 3.05 m wide; boundary size depends on age, format and available field. A short school boundary can be 30–45 m where safe.",
+      "markings_and_layout": "Mark the pitch, two batting creases, wickets at each end and a safe boundary; define no-entry zones for waiting learners.",
+      "low_resource_alternative": "Use a soft incrediball / tennis ball, plastic bat and cone wickets; shorten the pitch and boundary for younger learners.",
+      "diagram": {
+        "kind": "cricket_field",
+        "labels": [
+          "Boundary",
+          "Bowler end",
+          "20.12 m pitch",
+          "Batters / wickets",
+          "Fielding arc"
+        ],
+        "caption": "Cricket pitch and field boundary; field placements vary.",
+        "not_to_scale": true,
+        "render_hint": "Render as a simple labelled SVG schematic; never use the diagram as a measurement drawing."
+      }
+    },
+    "equipment": [
+      "Age-appropriate bat and ball",
+      "Wickets / stumps",
+      "Batting pads, gloves and helmet where hard ball is used",
+      "Boundary cones",
+      "Scorebook"
+    ],
+    "roles": [
+      "Batters",
+      "Bowler",
+      "Wicketkeeper",
+      "Close / boundary fielders",
+      "Umpire / scorer"
+    ],
+    "skills": [
+      {
+        "name": "Hand-eye coordination",
+        "level": 5
+      },
+      {
+        "name": "Throwing accuracy",
+        "level": 4
+      },
+      {
+        "name": "Agility",
+        "level": 4
+      },
+      {
+        "name": "Strategy",
+        "level": 5
+      },
+      {
+        "name": "Teamwork",
+        "level": 5
+      }
+    ],
+    "inclusion_note": "Offer adapted roles and equipment so every learner can participate meaningfully."
+  },
+  "rules": {
+    "objective": "The batting team scores more runs than the opposing team before its innings ends; the fielding team seeks to dismiss batters and restrict runs.",
+    "how_to_play": [
+      {
+        "step": 1,
+        "title": "Toss / innings",
+        "description": "Agree innings length and teams; the toss winner chooses to bat or field."
+      },
+      {
+        "step": 2,
+        "title": "Deliver",
+        "description": "Bowler delivers from one end toward the striker’s wicket using the agreed bowling style."
+      },
+      {
+        "step": 3,
+        "title": "Bat / run",
+        "description": "Batter hits or defends; batters may run between wickets to score when safe."
+      },
+      {
+        "step": 4,
+        "title": "Dismiss / end",
+        "description": "Fielders may dismiss batters by lawful methods; innings ends when overs or wickets are exhausted or declared under the format."
+      },
+      {
+        "step": 5,
+        "title": "Chase / result",
+        "description": "Teams swap roles; compare totals, applying any published tie or target rule."
+      }
+    ],
+    "scoring_or_outcomes": "Runs are scored by running between wickets, hitting a boundary (commonly 4 along the ground or 6 over the boundary) and by applicable extras. The school format must state over count, retirements and dismissal rules.",
+    "school_variations": {
+      "primary": {
+        "label": "Primary / younger learners",
+        "format": "Short rounds, simple instructions and flexible team sizes",
+        "modifications": [
+          "6v6–8v8, 6–10 overs, soft ball, underarm / controlled bowling, pair batting and retire after a set number of runs.",
+          "Do not use hard-ball fast bowling."
+        ],
+        "teacher_check": "Confirm ball type, bowling limits, batter protection, pitch condition and fielders’ positions before play."
+      },
+      "secondary": {
+        "label": "Secondary / older learners",
+        "format": "Longer rounds and more complete tactical or technical rules",
+        "modifications": [
+          "Use a stated overs format, legal bowling actions and age-appropriate protective gear; define powerplay / field limits before play."
+        ],
+        "teacher_check": "Confirm ball type, bowling limits, batter protection, pitch condition and fielders’ positions before play."
+      },
+      "mixed_age": {
+        "label": "Mixed-age / inclusive group",
+        "format": "Balanced participation with adjustable roles and challenge",
+        "modifications": [
+          "Rotate batting and fielding roles; use a larger safe ball, closer boundary and buddy fielding; offer scorer / umpire roles."
+        ],
+        "teacher_check": "Confirm ball type, bowling limits, batter protection, pitch condition and fielders’ positions before play."
+      }
+    },
+    "fouls_and_penalties": [
+      "No-ball / wide: award the format’s penalty and usually an extra delivery.",
+      "Run out, bowled, caught and stumped are common dismissals; explain which are used in a soft-ball version.",
+      "Dangerous short-pitched bowling, throwing / chucking or deliberate obstruction: stop play and apply the agreed sanction."
+    ],
+    "safety": [
+      "For primary school use a soft ball; hard-ball cricket requires trained supervision and full protective equipment.",
+      "Never bowl toward an unprotected batter; keep fielders outside the striking danger zone.",
+      "Use helmets, pads and gloves where required; check bats, pitch, boundary and hydration."
+    ],
+    "rules_basis": "School-ready guidance, not a substitute for the current governing-body rulebook. The organiser must name the code, age group and local competition rules before play.",
+    "official_rule_sources": [
+      {
+        "organisation": "cricket",
+        "url": "https://www.icc-cricket.com/about/cricket/rules-and-regulations/playing-conditions"
+      }
+    ]
+  }
+}

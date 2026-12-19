@@ -1,0 +1,144 @@
+{
+  "id": "ACT-PICKLEBALL",
+  "name": "Pickleball",
+  "kind": "sport",
+  "group": "Additional Sports",
+  "info": {
+    "quick_glance": {
+      "participants": "Singles 1v1 or doubles 2v2",
+      "equipment_tier": "Paddles, perforated plastic ball and net",
+      "surface": "Hard court or multi-use court",
+      "school_match_format": "Games commonly to 11, win by 2; school games shorter"
+    },
+    "context": "Pickleball combines elements of tennis, badminton and table tennis using solid paddles and a perforated ball. Its compact court and relatively accessible pace make it useful for school recreational leagues and mixed-age participation.",
+    "setup": {
+      "recommended_dimensions": "Court 13.41 m × 6.10 m; non-volley zone extends 2.13 m from the net on each side. Net centre height about 86.4 cm.",
+      "markings_and_layout": "Mark baselines, sidelines, centre service line and non-volley zone; install a secure net.",
+      "low_resource_alternative": "Use a taped badminton-size area or a smaller 10 m × 5 m practice court, plastic paddles and foam / indoor ball.",
+      "diagram": {
+        "kind": "pickleball_court",
+        "labels": [
+          "Left service box",
+          "Kitchen / non-volley zone",
+          "Net",
+          "Kitchen / non-volley zone",
+          "Right service box"
+        ],
+        "caption": "Pickleball court and non-volley zones.",
+        "not_to_scale": true,
+        "render_hint": "Render as a simple labelled SVG schematic; never use the diagram as a measurement drawing."
+      }
+    },
+    "equipment": [
+      "Pickleball paddles",
+      "Indoor / outdoor pickleball",
+      "Net",
+      "Court markers",
+      "Eye protection if school policy recommends"
+    ],
+    "roles": [
+      "Server",
+      "Receiver",
+      "Doubles partner",
+      "Referee / scorekeeper"
+    ],
+    "skills": [
+      {
+        "name": "Hand-eye coordination",
+        "level": 5
+      },
+      {
+        "name": "Reaction speed",
+        "level": 4
+      },
+      {
+        "name": "Placement",
+        "level": 5
+      },
+      {
+        "name": "Agility",
+        "level": 4
+      },
+      {
+        "name": "Communication",
+        "level": 4
+      }
+    ],
+    "inclusion_note": "Offer adapted roles and equipment so every learner can participate meaningfully."
+  },
+  "rules": {
+    "objective": "Win rallies and reach the announced score by legally serving, returning and placing the ball so the opponent cannot make a valid return.",
+    "how_to_play": [
+      {
+        "step": 1,
+        "title": "Serve",
+        "description": "Serve diagonally underhand from behind the baseline into the opposite service box."
+      },
+      {
+        "step": 2,
+        "title": "Return",
+        "description": "Receiver lets the serve bounce before returning; serving team lets the return bounce before volleying (two-bounce rule)."
+      },
+      {
+        "step": 3,
+        "title": "Rally",
+        "description": "After the two bounces, volley or play after a bounce; respect the non-volley zone when volleying."
+      },
+      {
+        "step": 4,
+        "title": "Score",
+        "description": "In traditional side-out scoring, only the serving team scores; school formats may use rally scoring if clearly stated."
+      },
+      {
+        "step": 5,
+        "title": "Win",
+        "description": "Reach the target score and lead by two, subject to any announced cap."
+      }
+    ],
+    "scoring_or_outcomes": "Traditional scoring is to 11, win by 2, with only the serving side scoring. A school league may use rally scoring to 15 but must label the change.",
+    "school_variations": {
+      "primary": {
+        "label": "Primary / younger learners",
+        "format": "Short rounds, simple instructions and flexible team sizes",
+        "modifications": [
+          "Use lighter balls, shortened court and cooperative rally before serving rules; allow one bounce extra for beginners."
+        ],
+        "teacher_check": "Use the current official rulebook for sanctioned play; the yearly rulebook may change."
+      },
+      "secondary": {
+        "label": "Secondary / older learners",
+        "format": "Longer rounds and more complete tactical or technical rules",
+        "modifications": [
+          "Use standard 2-bounce and non-volley-zone rules; select rally or side-out scoring before match."
+        ],
+        "teacher_check": "Use the current official rulebook for sanctioned play; the yearly rulebook may change."
+      },
+      "mixed_age": {
+        "label": "Mixed-age / inclusive group",
+        "format": "Balanced participation with adjustable roles and challenge",
+        "modifications": [
+          "Allow underhand feed / serve closer to net; use larger ball, lighter paddle and doubles partnerships."
+        ],
+        "teacher_check": "Use the current official rulebook for sanctioned play; the yearly rulebook may change."
+      }
+    },
+    "fouls_and_penalties": [
+      "Serve foot fault or serve landing outside diagonal service court: fault.",
+      "Volleying while standing in / touching the non-volley zone: fault.",
+      "Violating the two-bounce rule: fault.",
+      "Ball out, net or second bounce before return: rally lost."
+    ],
+    "safety": [
+      "Use suitable paddles and a clear court; do not swing near other courts.",
+      "Teach the non-volley zone and avoid rushing into partners.",
+      "Use eye protection where risk assessment or school policy requires it."
+    ],
+    "rules_basis": "School-ready guidance, not a substitute for the current governing-body rulebook. The organiser must name the code, age group and local competition rules before play.",
+    "official_rule_sources": [
+      {
+        "organisation": "pickleball",
+        "url": "https://usapickleball.org/rules/"
+      }
+    ]
+  }
+}

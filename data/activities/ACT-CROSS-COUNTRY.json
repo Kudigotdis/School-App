@@ -1,0 +1,144 @@
+{
+  "id": "ACT-CROSS-COUNTRY",
+  "name": "Cross-Country Running",
+  "kind": "sport",
+  "group": "Additional Sports",
+  "info": {
+    "quick_glance": {
+      "participants": "Individual runners; team scoring by placing",
+      "equipment_tier": "Course markers, timing and water",
+      "surface": "Grass, park or safe school grounds",
+      "school_match_format": "Mass start; age-graded distances and timed finish"
+    },
+    "context": "Cross-country running takes place over a marked natural-surface course with grass, gentle slopes and changing terrain. It builds aerobic endurance and resilience while teaching learners to pace themselves and respect outdoor environments.",
+    "setup": {
+      "recommended_dimensions": "School course loop 500 m–2 km; distance should be age-appropriate and may be completed in multiple laps. Avoid hazardous terrain.",
+      "markings_and_layout": "Mark start / finish, direction arrows, lap point, marshal stations, water point and a clearly separated emergency access route.",
+      "low_resource_alternative": "Use a measured loop around safe school grounds with cones / chalk; avoid roads, open water and steep slopes.",
+      "diagram": {
+        "kind": "cross_country_loop",
+        "labels": [
+          "Start / finish",
+          "Loop direction",
+          "Marshal point",
+          "Water station",
+          "Lap marker"
+        ],
+        "caption": "Example school cross-country loop.",
+        "not_to_scale": true,
+        "render_hint": "Render as a simple labelled SVG schematic; never use the diagram as a measurement drawing."
+      }
+    },
+    "equipment": [
+      "Cones / flags",
+      "Stopwatch",
+      "Water",
+      "First-aid and emergency contact",
+      "Reflective markers if low light"
+    ],
+    "roles": [
+      "Runner",
+      "Starter",
+      "Course marshal",
+      "Timekeeper",
+      "First-aider"
+    ],
+    "skills": [
+      {
+        "name": "Aerobic endurance",
+        "level": 5
+      },
+      {
+        "name": "Pacing",
+        "level": 5
+      },
+      {
+        "name": "Mental resilience",
+        "level": 4
+      },
+      {
+        "name": "Coordination",
+        "level": 3
+      },
+      {
+        "name": "Self-management",
+        "level": 5
+      }
+    ],
+    "inclusion_note": "Offer adapted roles and equipment so every learner can participate meaningfully."
+  },
+  "rules": {
+    "objective": "Complete the marked course in the shortest valid time while staying on the route and following safety instructions.",
+    "how_to_play": [
+      {
+        "step": 1,
+        "title": "Brief",
+        "description": "Explain distance, route, lap count, hazards, water and stop signal."
+      },
+      {
+        "step": 2,
+        "title": "Start",
+        "description": "Runners line up with adequate spacing and begin on the signal."
+      },
+      {
+        "step": 3,
+        "title": "Pace",
+        "description": "Follow the marked route, pass safely and keep to the course direction."
+      },
+      {
+        "step": 4,
+        "title": "Finish",
+        "description": "Cross the finish line and report to the recovery / hydration area."
+      },
+      {
+        "step": 5,
+        "title": "Record",
+        "description": "Record time and placing; check all runners have finished or been accounted for."
+      }
+    ],
+    "scoring_or_outcomes": "Individual ranking is by finish time. Team results may total the placing of a set number of scorers; publish that scoring rule before the race.",
+    "school_variations": {
+      "primary": {
+        "label": "Primary / younger learners",
+        "format": "Short rounds, simple instructions and flexible team sizes",
+        "modifications": [
+          "Short 500 m–1 km loop, jog/walk option, staggered starts and team participation points."
+        ],
+        "teacher_check": "Do not run an unclosed road or uninspected bush route; account for every learner before leaving the venue."
+      },
+      "secondary": {
+        "label": "Secondary / older learners",
+        "format": "Longer rounds and more complete tactical or technical rules",
+        "modifications": [
+          "Age-graded course distance; chip / manual timing and published team scoring."
+        ],
+        "teacher_check": "Do not run an unclosed road or uninspected bush route; account for every learner before leaving the venue."
+      },
+      "mixed_age": {
+        "label": "Mixed-age / inclusive group",
+        "format": "Balanced participation with adjustable roles and challenge",
+        "modifications": [
+          "Offer walking category, shorter loop, buddy runner or marshal / timing role."
+        ],
+        "teacher_check": "Do not run an unclosed road or uninspected bush route; account for every learner before leaving the venue."
+      }
+    },
+    "fouls_and_penalties": [
+      "Shortcutting, wrong lap or leaving course: disqualification / time penalty.",
+      "Pushing, deliberate obstruction or unsafe passing: warning / disqualification.",
+      "Ignoring marshal instruction or entering a restricted route: removal from race."
+    ],
+    "safety": [
+      "Set distance by age, fitness and conditions; do not use adult championship distances for young children.",
+      "Course must be inspected, marshalled and free of traffic / water hazards; have a missing-runner procedure.",
+      "Hydration, heat management, footwear and emergency response are essential."
+    ],
+    "rules_basis": "School-ready guidance, not a substitute for the current governing-body rulebook. The organiser must name the code, age group and local competition rules before play.",
+    "official_rule_sources": [
+      {
+        "organisation": "athletics",
+        "url": "https://worldathletics.org/competition"
+      }
+    ]
+  }
+}

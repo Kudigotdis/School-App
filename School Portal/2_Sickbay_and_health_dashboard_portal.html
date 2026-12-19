@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ethan English Medium · Sickbay &amp; Health Portal</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--br:#4b2e21;--brd:#2d1a12;--brl:#7a5340;--tan:#dcbc8f;--ink:#2a1b13;--mu:#6f5a4e;--ln:#eadfd2;--bad:#b23b2e;--ok:#2f6b3a;--wn:#9c5a14;--bg:#f4eee5;--sky:#2f5f8a;--red:#b2231e;--wa:#1f9d55}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5;min-height:100vh;font-size:15px;padding-bottom:84px}
+body.has-save{padding-bottom:150px}
+button{font:inherit;color:inherit;background:none;border:none;cursor:pointer;text-align:left}
+input,select,textarea{font:inherit;color:var(--ink)}
+.hdr{position:sticky;top:0;z-index:30;height:58px;background:#fff;display:flex;align-items:center;gap:10px;padding:0 14px;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.hdr .badge{width:38px;height:38px;border-radius:50%;background:var(--br);color:var(--tan);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:17px;font-family:Georgia,serif;flex-shrink:0}
+.hdr .brand{font-weight:700;font-size:15px;line-height:1.15;color:var(--brd)}
+.hdr .brand small{display:block;font-size:11px;color:var(--mu);font-weight:600;text-transform:uppercase;letter-spacing:.06em}
+.main{max-width:880px;margin:0 auto;padding:16px 14px 24px}
+.eyebrow{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mu);margin:0 2px 4px;font-weight:600}
+.ptitle{font-family:Georgia,serif;font-size:24px;font-weight:700;color:var(--brd);margin:2px 2px 14px;line-height:1.2}
+.card{background:#fff;border-radius:14px;padding:16px;box-shadow:0 1px 2px rgba(0,0,0,.04);margin-bottom:14px}
+.card h2{font-size:16px;color:var(--brd);margin-bottom:10px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.card h3{font-size:14px;color:var(--brd);margin:14px 0 6px}
+.sub{font-size:13px;color:var(--mu);line-height:1.45}
+.meta{font-size:12px;color:var(--mu)}
+.hint{color:var(--mu);font-size:13px;margin-bottom:10px}
+.empty{padding:20px 12px;text-align:center;color:var(--mu);font-size:13px}
+.pills{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.pill{display:inline-block;font-size:11px;font-weight:600;padding:3px 9px;border-radius:12px;background:#efe4d6;color:var(--br);white-space:nowrap}
+.pill.ok{background:#e3f1e6;color:var(--ok)}.pill.wn{background:#faebd9;color:var(--wn)}.pill.bad{background:#fbe3df;color:var(--bad)}.pill.mu{background:#eee;color:var(--mu)}.pill.sky{background:#e0edf8;color:var(--sky)}.pill.red{background:#f9dcdc;color:var(--red);font-weight:700}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.stat{background:#fff;border-radius:14px;padding:14px;box-shadow:0 1px 2px rgba(0,0,0,.04);border-left:4px solid var(--tan)}
+.stat.warn{border-left-color:var(--wn)}.stat.bad{border-left-color:var(--bad)}.stat.ok{border-left-color:var(--ok)}.stat.red{border-left-color:var(--red)}.stat.sky{border-left-color:var(--sky)}
+.stat .lbl{font-size:11px;color:var(--mu);text-transform:uppercase;letter-spacing:.05em;font-weight:600}
+.stat .val{font-family:Georgia,serif;font-size:24px;font-weight:700;color:var(--brd);margin-top:2px;line-height:1.1}
+.stat .delta{font-size:12px;color:var(--mu)}
+.row{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:8px 0;border-bottom:1px solid var(--ln);font-size:14px}
+.row:last-child{border-bottom:none}
+.row span{color:var(--mu);flex-shrink:0}
+.row b{text-align:right;color:var(--brd);font-weight:600}
+.rowbtn{display:block;width:100%;padding:12px 0;border-bottom:1px solid var(--ln);cursor:pointer}
+.rowbtn:last-child{border-bottom:none}
+.rowbtn:hover{background:#faf6f0}
+.lrow{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--ln);cursor:pointer}
+.lrow:last-child{border-bottom:none}
+.lrow .lc-id{flex:1;min-width:0}
+.lc-id b{display:block;font-size:15px;color:var(--brd)}
+.lc-id .meta{margin-top:1px}
+.crow{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--ln)}
+.crow:last-child{border-bottom:none}
+.crow-id{flex:1;min-width:0}
+.crow-id b{display:block;font-size:15px;color:var(--brd)}
+.office-btn{white-space:normal;text-align:center;line-height:1.2;max-width:110px;font-size:12px;padding:8px}
+.wa-big{width:56px;height:56px;border-radius:16px;background:#e6f7ec;color:var(--wa);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.wa-big:hover{background:#d3efdc}
+.thumbsq{width:44px;height:44px;border-radius:12px;flex-shrink:0;background:var(--br);color:var(--tan);display:flex;align-items:center;justify-content:center;font-family:Georgia,serif;font-weight:700;font-size:16px;overflow:hidden;border:none}
+.thumbsq.xl{width:96px;height:96px;font-size:30px;border-radius:18px}
+.thumbsq.p90{width:90px;height:90px;font-size:30px;border-radius:16px}
+.thumbsq.zoomable{cursor:zoom-in}
+.thumb-row{display:flex;align-items:center;gap:12px}
+.thumb-detail{flex:1;min-width:0}
+.thumb-detail b{font-size:15px;color:var(--brd);display:block}
+.lc-top{display:flex;gap:14px;align-items:flex-start}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:12px 14px;border-radius:10px;background:var(--br);color:#fff;font-weight:700;font-size:14px;min-height:44px;text-align:center}
+.btn:hover{background:var(--brl)}
+.btn.ghost{background:#fff;color:var(--br);box-shadow:inset 0 0 0 1.5px var(--ln)}
+.btn.sm{padding:7px 10px;font-size:12px;min-height:34px}
+.btn.bad{background:var(--bad)}.btn.ok{background:var(--ok)}.btn.red{background:var(--red)}.btn.wa{background:var(--wa)}
+.btn.full{display:flex;width:100%}
+.stack{display:flex;flex-direction:column;gap:8px}
+.frow{display:block;width:100%;padding:13px 16px;border-radius:12px;background:#fff;border:1.5px solid var(--ln);font-weight:600;color:var(--mu);font-size:14px;text-align:center}
+.frow.on{background:var(--br);color:#fff;border-color:var(--br)}
+.back{display:block;width:calc(100% - 32px);margin:18px auto 6px;padding:15px;border-radius:12px;background:var(--brd);color:#fff;font-weight:700;font-size:15px;text-align:center}
+.search{width:100%;padding:12px 14px;border:1.5px solid var(--ln);border-radius:12px;background:#fff;font-size:15px;margin-bottom:12px;outline:none}
+.search:focus{border-color:var(--br)}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--ln);margin-bottom:12px}
+.tabs button{flex:1;padding:10px 8px;font-size:14px;font-weight:600;color:var(--mu);border-bottom:2px solid transparent;text-align:center}
+.tabs button.on{color:var(--brd);border-bottom-color:var(--br)}
+.field{margin-bottom:12px}
+.field label{display:block;font-size:12px;font-weight:600;color:var(--brd);margin-bottom:4px}
+.field input,.field select,.field textarea{width:100%;padding:10px 12px;border:1.5px solid var(--ln);border-radius:8px;font-size:14px;background:#fff;outline:none}
+.field textarea{min-height:70px;resize:vertical}
+.field .err{color:var(--bad);font-size:12px;margin-top:4px;display:none}
+.field.invalid input{border-color:var(--bad)}
+.field.invalid .err{display:block}
+.checkrow{display:flex;gap:8px;align-items:center;font-weight:400;font-size:14px}
+.acc{background:#fff;border-radius:14px;margin-bottom:12px;box-shadow:0 1px 2px rgba(0,0,0,.04);overflow:hidden}
+.acc-h{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;padding:15px 16px;font-weight:700;color:var(--brd);font-size:15px}
+.acc-h small{font-weight:600;color:var(--mu);font-size:12px;text-align:right}
+.acc-b{padding:4px 16px 14px;border-top:1px solid var(--ln)}
+.acc-b[hidden]{display:none}
+.alert{background:#fff4f0;border-left:4px solid var(--bad);padding:10px 12px;border-radius:8px;margin-bottom:8px;font-size:13px}
+.alert b{color:var(--bad)}
+.alert.red{background:#fbe3e3;border-left-color:var(--red)}
+.bar{height:8px;border-radius:99px;background:var(--ln);overflow:hidden;margin:8px 0 2px}
+.bar>i{display:block;height:100%;background:var(--br)}
+.vcard{background:#faf6f0;border-radius:12px;padding:12px;border-left:4px solid var(--br);margin-bottom:10px}
+.vcard.live{border-left-color:var(--red);background:#fff4f0}
+.rrow{display:block;width:100%;padding:12px 0;border-bottom:1px solid var(--ln)}
+.workflow{display:flex;flex-direction:column;gap:8px}
+.wstep{display:flex;gap:10px;align-items:center;padding:8px;background:#fff;border-radius:8px;border:1px solid var(--ln)}
+.wstep.done{background:#e3f1e6;border-color:var(--ok)}
+.wstep .num{width:24px;height:24px;border-radius:50%;background:var(--br);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:12px;flex-shrink:0}
+.wstep.done .num{background:var(--ok)}
+.wstep .body{flex:1;font-size:13px;color:var(--brd);font-weight:600}
+.msgbox{width:100%;min-height:200px;padding:12px;border:1.5px solid var(--ln);border-radius:10px;font-size:14px;background:#fff;resize:vertical;line-height:1.5}
+.tpl{display:block;width:100%;padding:15px 16px;border-radius:12px;background:#fff;font-weight:600;color:var(--brd);box-shadow:0 1px 2px rgba(0,0,0,.05)}
+.sheet{position:fixed;inset:0;background:var(--bg);z-index:650;overflow-y:auto;padding:16px 14px 40px}
+.sheet[hidden]{display:none}
+.quote{border-left:4px solid var(--br);background:#faf6f0;border-radius:10px;padding:10px 12px;margin-top:8px}
+.quote .who{font-weight:700;color:var(--brd);font-size:13px}
+.quote .when{color:var(--mu);font-size:12px}
+.quote p{margin-top:4px;font-size:13px}
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--brd);box-shadow:0 -2px 10px rgba(0,0,0,.2)}
+.navin{display:flex;width:100%;max-width:880px;margin:0 auto}
+.nb{flex:1;min-width:0;height:56px;display:flex;align-items:center;justify-content:center;color:#fff;opacity:.55;position:relative}
+.nb.on{opacity:1}
+.nb.on::after{content:'';position:absolute;bottom:0;left:30%;right:30%;height:3px;background:#fff;border-radius:3px 3px 0 0}
+.nb svg{width:24px;height:24px}
+.lb{position:fixed;inset:0;background:rgba(20,12,8,.9);z-index:700;display:flex;align-items:center;justify-content:center;padding:20px}
+.lb[hidden]{display:none}
+.lb-inner{text-align:center;color:#fff}
+.lb-av{width:min(80vw,320px);height:min(80vw,320px);border-radius:24px;background:var(--br);color:var(--tan);display:flex;align-items:center;justify-content:center;font-family:Georgia,serif;font-weight:700;font-size:96px;margin:0 auto;overflow:hidden}
+.lb-av img{width:100%;height:100%;object-fit:cover}
+.lb-name{margin-top:14px;font-size:18px;font-weight:700}
+.lb-hint{margin-top:6px;font-size:12px;opacity:.7}
+.toast{position:fixed;bottom:80px;left:50%;transform:translate(-50%,20px);background:var(--brd);color:#fff;padding:12px 18px;border-radius:10px;font-size:14px;z-index:800;opacity:0;transition:opacity .2s,transform .2s;pointer-events:none;max-width:90%;text-align:center;box-shadow:0 4px 20px rgba(0,0,0,.25)}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.savebar{position:fixed;left:0;right:0;bottom:56px;z-index:29;background:var(--bg);padding:10px 14px;box-shadow:0 -2px 8px rgba(0,0,0,.08)}
+
+.launcher-back-btn{display:block;width:min(520px,calc(100% - 28px));margin:14px auto calc(14px + env(safe-area-inset-bottom));padding:12px 14px;border:1px solid #d8cabb;border-radius:12px;background:#fff;color:#4b2e21;font-size:14px;font-weight:800;text-align:center;cursor:pointer;position:relative;z-index:5}
+.launcher-back-btn:active{opacity:.85}
+</style></head>
+<body>
+
+<header class="hdr">
+  <div class="badge">E</div>
+  <div class="brand">Ethan English Medium<small>Sickbay &amp; Health Portal</small></div>
+</header>
+
+<main class="main" id="main"></main>
+<nav class="nav" aria-label="Main"><div class="navin" id="navin"></div></nav>
+<div class="sheet" id="sheet" hidden></div>
+<div class="lb" id="lb" hidden></div>
+<div class="toast" id="toast"></div>
+
+<script>
+'use strict';
+/* ================= constants & helpers ================= */
+const TODAY='2026-12-04', OFFICE='26713900000', NURSE='Nurse T. Moyo';
+const SIGN='Nurse T. Moyo, Sickbay, Ethan English Medium';
+const PERIODS={today:{from:'2026-12-04',to:'2026-12-04',label:'Today'},week:{from:'2026-11-30',to:'2026-12-04',label:'This Week'},month:{from:'2026-12-01',to:'2026-12-04',label:'This Month'},term:{from:'2026-09-14',to:'2026-12-04',label:'This Term'}};
+const REASONS_ALL=['Asthma','Wheeze','Headache','Stomach Ache','Eczema','Fever','Allergic Reaction','Sports Injury','Minor Injury','Other'];
+const OUTCOMES=['Returned to Class','Sent Home','Referred'];
+const GUARDIAN_STATUS=['Not contacted','Phone call','Opened in WhatsApp'];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ini=n=>String(n||'?').split(/\s+/).filter(Boolean).map(w=>w[0]).join('').slice(0,2).toUpperCase();
+const clone=o=>JSON.parse(JSON.stringify(o));
+const MON=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const DAYS=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+const pd=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const longDate=s=>{const d=pd(s);return `${DAYS[d.getDay()]}, ${d.getDate()} ${MON[d.getMonth()]} ${d.getFullYear()}`};
+const shortDate=s=>{const d=pd(s);return `${d.getDate()} ${MON[d.getMonth()].slice(0,3)}`};
+const hhmm=()=>{const d=new Date();return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')};
+const normPhone=s=>String(s||'').replace(/[\s+\-()]/g,'');
+const validPhone=d=>/^[1-9]\d{8,14}$/.test(d);
+const SV=d=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+const WA_L='<svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-2.9.8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg>';
+function toast(m){const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(toast._t);toast._t=setTimeout(()=>t.classList.remove('show'),2200)}
+const zoomThumb=(name,size='p90')=>`<button class="thumbsq ${size} zoomable" data-zoom="${esc(name)}" aria-label="Enlarge photo of ${esc(name)}">${esc(ini(name))}</button>`;
+const thumbSm=name=>`<div class="thumbsq">${esc(ini(name))}</div>`;
+const acc=(id,title,meta,body,def,force)=>{const o=force||(id in S.open?S.open[id]:!!def);return `<div class="acc"><button class="acc-h" data-acc="${esc(id)}" aria-expanded="${o}"><span>${esc(title)}</span><small>${esc(meta??'')}</small></button><div class="acc-b"${o?'':' hidden'}>${body}</div></div>`};
+const backBtn=label=>`<button class="back" data-back>‹ ${esc(label||'Back')}</button>`;
+const frow=(val,label,attr)=>`<button class="frow ${S[attr.key]===val?'on':''}" data-${attr.data}="${val}">${label}</button>`;
+
+/* ================= demo data ================= */
+const STUDENTS={
+ 'STU-2026-041':{id:'STU-2026-041',name:'Neo Kelebeng',cls:'4A',house:'Kalahari',gender:'M',dob:'2017-04-19',
+   allergies:['Peanuts & tree nuts — food, moderate-to-high (lip tingling, hives, mild wheezing within 15 minutes)','Wasp / bee stings — insect, moderate (localised swelling; watch for dizziness)'],
+   conditions:'Mild exercise-induced asthma',meds:['Salbutamol (Ventolin) inhaler — 2 puffs via spacer before sport or when wheezing'],
+   blood:'O+',diet:'Strict peanut and tree-nut free. No shared lunchbox items.',doctor:'Dr. T. Phiri, Gaborone Medical & Family Clinic (+267 390 4412)',
+   contacts:[
+     {id:'c-041-1',name:'Lesego Kelebeng',rel:'Mother · primary',phone:'26771482910',optIn:true},
+     {id:'c-041-2',name:'Kagiso Kelebeng',rel:'Father · secondary',phone:'26772609334',optIn:true},
+     {id:'c-041-3',name:'Mma-Neo Kelebeng',rel:'Grandmother · authorised pick-up',phone:'',optIn:false}],
+   notes:'Inhaler in school bag; backup inhaler in Main Office cabinet.'},
+ 'STU-2026-019':{id:'STU-2026-019',name:'Amantle Ramasu',cls:'2B',house:'Okavango',gender:'F',dob:'2019-08-11',
+   allergies:['Cow\'s milk / dairy — food, moderate (stomach cramps, bloating, mild eczema flare-ups)','Dust mites & grass pollen — environmental, mild-to-moderate (sneezing, watery eyes)'],
+   conditions:'Mild atopic eczema',meds:['Cetirizine syrup 2.5mg/5ml — 2.5ml as needed for flare-ups, with parent approval','Fragrance-free emollient cream — apply to dry patches after handwashing'],
+   blood:'A+',diet:'Dairy-free: no milk, cheese or cream snacks.',doctor:'Dr. K. Motsumi, Broadhurst Family Practice (+267 391 7820)',
+   contacts:[
+     {id:'c-019-1',name:'Keabetswe Ramasu',rel:'Mother · primary',phone:'26772915408',optIn:true},
+     {id:'c-019-2',name:'Onalenna Ramasu',rel:'Aunt · secondary',phone:'26774330719',optIn:false}],
+   notes:'Emollient kept in classroom cubby; cetirizine at Sickbay.'},
+ 'STU-2026-008':{id:'STU-2026-008',name:'Aobakwe Kgare',cls:'7A',house:'Chobe',gender:'M',dob:'2014-02-27',
+   allergies:['Shellfish (shrimp / prawns) — food, high (hives, facial swelling, throat tightness). Prompt medical care required.'],
+   conditions:'None recorded (occasional sports muscle strain)',meds:['None daily. Cold compress and ice pack available in Sports kit.'],
+   blood:'B+',diet:'No shellfish. Balanced high-protein meals for training.',doctor:'Dr. L. Molebatsi, Gaborone Private Sports & Family Clinic (+267 395 6108)',
+   contacts:[
+     {id:'c-008-1',name:'Kgabo Kgare',rel:'Father · primary',phone:'26771890214',optIn:true},
+     {id:'c-008-2',name:'Mpho Kgare',rel:'Mother · secondary',phone:'26772541903',optIn:true},
+     {id:'c-008-3',name:'Tshepo Kgare',rel:'Brother · authorised pick-up',phone:'',optIn:false}],
+   notes:'No daily medication. Shellfish-free at all school meals.'},
+ 'STU-2026-052':{id:'STU-2026-052',name:'Tumelo Motsumi',cls:'4A',house:'Kalahari',gender:'M',dob:'2017-06-03',
+   allergies:[],conditions:'—',meds:[],blood:'—',diet:'—',doctor:'—',
+   contacts:[{id:'c-052-1',name:'Naledi Motsumi',rel:'Mother · primary',phone:'26773220118',optIn:true}],notes:''},
+ 'STU-2026-058':{id:'STU-2026-058',name:'Warona Sekgoma',cls:'4A',house:'Kalahari',gender:'F',dob:'2017-09-22',
+   allergies:['Grass pollen — environmental, mild (sneezing)'],conditions:'Mild asthma',meds:['Salbutamol inhaler as needed'],
+   blood:'A-',diet:'—',doctor:'Dr. K. Motsumi (+267 391 7820)',
+   contacts:[{id:'c-058-1',name:'Boitumelo Sekgoma',rel:'Mother · primary',phone:'26774511002',optIn:true}],notes:'Inhaler in bag.'},
+ 'STU-2026-024':{id:'STU-2026-024',name:'Kagiso Pitso',cls:'2B',house:'Okavango',gender:'M',dob:'2019-03-14',
+   allergies:[],conditions:'—',meds:[],blood:'O+',diet:'—',doctor:'—',
+   contacts:[{id:'c-024-1',name:'Mpho Pitso',rel:'Mother · primary',phone:'26772118440',optIn:true}],notes:''},
+ 'STU-2026-012':{id:'STU-2026-012',name:'Lesedi Ndlovu',cls:'7A',house:'Chobe',gender:'F',dob:'2014-05-08',
+   allergies:[],conditions:'—',meds:[],blood:'—',diet:'—',doctor:'—',
+   contacts:[{id:'c-012-1',name:'Kelebogile Ndlovu',rel:'Mother · primary',phone:'26771604335',optIn:true}],notes:''},
+ 'STU-2026-013':{id:'STU-2026-013',name:'Kago Basupi',cls:'7A',house:'Chobe',gender:'M',dob:'2014-11-30',
+   allergies:[],conditions:'—',meds:[],blood:'—',diet:'—',doctor:'—',
+   contacts:[{id:'c-013-1',name:'Masego Basupi',rel:'Mother · primary',phone:'26775802991',optIn:true}],notes:''}
+};
+
+/* visits: sickbay visits and first-aid treatments in one record set */
+const VISITS=[
+ {id:'V-201',student:'STU-2026-041',date:'2026-09-22',time:'09:40',type:'Sickbay',reason:'Asthma',symptoms:'Tight chest after warm-up',treatment:'Salbutamol 2 puffs via spacer; rested 15 min',med:'Salbutamol 2 puffs',outcome:'Returned to Class',status:'Closed',guardian:'Phone call'},
+ {id:'V-205',student:'STU-2026-041',date:'2026-10-06',time:'10:50',type:'Sickbay',reason:'Asthma',symptoms:'Cough and tight chest',treatment:'Salbutamol 2 puffs via spacer',med:'Salbutamol 2 puffs',outcome:'Returned to Class',status:'Closed',guardian:'Phone call'},
+ {id:'V-219',student:'STU-2026-041',date:'2026-10-29',time:'11:05',type:'Sickbay',reason:'Wheeze',symptoms:'Wheeze after PE',treatment:'Salbutamol 2 puffs, rested',med:'Salbutamol 2 puffs',outcome:'Returned to Class',status:'Closed',guardian:'Not contacted'},
+ {id:'V-238',student:'STU-2026-041',date:'2026-11-28',time:'11:20',type:'Sickbay',reason:'Wheeze',symptoms:'Mild wheezing, used inhaler',treatment:'Salbutamol 2 puffs via spacer, rested 15 min',med:'Salbutamol 2 puffs',outcome:'Returned to Class',status:'Closed',guardian:'Phone call'},
+ {id:'V-250',student:'STU-2026-041',date:'2026-12-04',time:'10:15',type:'Sickbay',reason:'Asthma',symptoms:'Chest tightness after warm-up',treatment:'Salbutamol 2 puffs via spacer, rested',med:'Salbutamol 2 puffs',outcome:'Returned to Class',status:'Closed',guardian:'Not contacted'},
+ {id:'V-202',student:'STU-2026-019',date:'2026-10-14',time:'13:20',type:'Sickbay',reason:'Eczema',symptoms:'Dry, cracked patches on hands',treatment:'Fragrance-free emollient applied',med:'Emollient cream',outcome:'Returned to Class',status:'Closed',guardian:'Not contacted'},
+ {id:'V-214',student:'STU-2026-019',date:'2026-11-02',time:'12:45',type:'Sickbay',reason:'Eczema',symptoms:'Flare-up on both hands',treatment:'Emollient applied',med:'Emollient cream',outcome:'Returned to Class',status:'Closed',guardian:'Not contacted'},
+ {id:'V-239',student:'STU-2026-019',date:'2026-11-27',time:'13:10',type:'Sickbay',reason:'Eczema',symptoms:'Dry patches on both hands',treatment:'Emollient applied',med:'Emollient cream',outcome:'Returned to Class',status:'Closed',guardian:'Not contacted'},
+ {id:'V-211',student:'STU-2026-024',date:'2026-10-22',time:'10:05',type:'Sickbay',reason:'Headache',symptoms:'Headache, no fever',treatment:'Water and rest 20 min',med:'Paracetamol 250mg',outcome:'Returned to Class',status:'Closed',guardian:'Not contacted'},
+ {id:'V-231',student:'STU-2026-024',date:'2026-11-10',time:'11:40',type:'Sickbay',reason:'Fever',symptoms:'Temperature 38.6 C, shivering',treatment:'Rested, cool cloth, parent called',med:null,outcome:'Referred',status:'Closed',guardian:'Phone call'},
+ {id:'V-240',student:'STU-2026-024',date:'2026-11-26',time:'10:05',type:'Sickbay',reason:'Stomach Ache',symptoms:'Mild discomfort, no vomiting',treatment:'Rested 20 min, water',med:null,outcome:'Returned to Class',status:'Closed',guardian:'Phone call'},
+ {id:'V-230',student:'STU-2026-008',date:'2026-11-03',time:'09:30',type:'Sickbay',reason:'Headache',symptoms:'Headache after training',treatment:'Water, rest',med:'Paracetamol 250mg',outcome:'Returned to Class',status:'Closed',guardian:'Not contacted'},
+ {id:'V-247',student:'STU-2026-008',date:'2026-11-21',time:'14:30',type:'Sickbay',reason:'Allergic Reaction',symptoms:'Hives after lunch, suspected shellfish cross-contact',treatment:'Antihistamine given; parent collected',med:'Antihistamine (cetirizine)',outcome:'Sent Home',status:'Closed',guardian:'Phone call'},
+ {id:'V-236',student:'STU-2026-058',date:'2026-11-19',time:'11:15',type:'Sickbay',reason:'Asthma',symptoms:'Chest tightness',treatment:'Salbutamol via spacer',med:'Salbutamol 2 puffs',outcome:'Returned to Class',status:'Closed',guardian:'Not contacted'},
+ {id:'V-242',student:'STU-2026-058',date:'2026-12-02',time:'10:40',type:'First aid',reason:'Sports Injury',symptoms:'Small abrasion on left knee',treatment:'Cleaned, dressed, ice 5 min',med:null,outcome:'Returned to Class',status:'Closed',guardian:'Not required'},
+ {id:'V-243',student:'STU-2026-013',date:'2026-11-30',time:'14:20',type:'First aid',reason:'Minor Injury',symptoms:'Bruise after football',treatment:'Ice pack 10 min',med:null,outcome:'Returned to Class',status:'Closed',guardian:'Not required'},
+ {id:'V-241',student:'STU-2026-052',date:'2026-12-04',time:'09:15',type:'Sickbay',reason:'Headache',symptoms:'Mild headache, no fever',treatment:'',med:null,outcome:null,status:'In sickbay',guardian:'Not contacted'}
+];
+VISITS.forEach(v=>{v.nurse=v.nurse||NURSE});
+
+const EMERGENCIES=[
+ {id:'EM-01',student:'STU-2026-041',date:'2026-10-12',time:'10:30',reason:'Suspected peanut exposure — lip tingling',response:'Assessed, antihistamine given, parents called, GP advised',status:'Resolved · parent collected',staff:NURSE}
+];
+const PENDING=[
+ {id:'MU-01',student:'STU-2026-041',date:'2026-12-01',update:'Asthma plan — new spacer prescribed',from:'Lesego Kelebeng',status:'Awaiting verification'},
+ {id:'MU-02',student:'STU-2026-019',date:'2026-11-30',update:'Eczema cream location change',from:'Keabetswe Ramasu',status:'Awaiting verification'}
+];
+
+/* ================= state ================= */
+const S={
+ page:'dashboard',sub:null,stack:[],open:{},
+ period:'term',q:{rep:'',rec:'',par:''},
+ medTab:'Due',medAdmin:[],waLog:[],sheet:null,
+ emergencies:clone(EMERGENCIES)
+};
+
+/* ================= domain helpers ================= */
+const stu=id=>STUDENTS[id];
+const inPeriod=v=>{const p=PERIODS[S.period];return v.date>=p.from&&v.date<=p.to};
+const periodVisits=()=>VISITS.filter(inPeriod);
+const byLearner=list=>{const m={};list.forEach(v=>{(m[v.student]=m[v.student]||[]).push(v)});return m};
+const outLabel=v=>v.outcome||'In sickbay';
+const outPill=o=>{const c=o==='Sent Home'?'bad':o==='Referred'?'wn':o==='In sickbay'?'red':'ok';return `<span class="pill ${c}">${esc(o)}</span>`};
+const isCrit=s=>s.allergies.some(a=>/high|moderate-to-high/i.test(a));
+const lctx=id=>({id,name:stu(id).name,cls:stu(id).cls});
+function findContact(cid){
+  if(cid==='office')return {id:'office',name:'School Office',rel:'Front office · staff',phone:OFFICE,optIn:true};
+  for(const id in STUDENTS){const c=STUDENTS[id].contacts.find(x=>x.id===cid);if(c)return c}
+  return null;
+}
+function reportStats(pv){
+  const by=byLearner(pv);
+  const reasons={};pv.forEach(v=>reasons[v.reason]=(reasons[v.reason]||0)+1);
+  return{
+    total:pv.length,
+    seen:Object.keys(by).length,
+    repeat:Object.values(by).reduce((n,a)=>n+Math.max(0,a.length-1),0),
+    repeatVisitors:Object.values(by).filter(a=>a.length>=3).length,
+    sentHome:pv.filter(v=>v.outcome==='Sent Home').length,
+    referred:pv.filter(v=>v.outcome==='Referred').length,
+    reasons:Object.entries(reasons).sort((a,b)=>b[1]-a[1])
+  };
+}
+
+/* ================= contact rows & WhatsApp ================= */
+function contactRow(c,lid,set,visitId){
+  const ok=c.optIn&&validPhone(c.phone);
+  const vAttr=visitId?` data-visit="${esc(visitId)}"`:'';
+  const right=ok
+    ?`<button class="wa-big" data-wa-contact="${esc(c.id)}" data-learner="${esc(lid||'')}" data-set="${set}"${vAttr} aria-label="Message ${esc(c.name)} on WhatsApp">${WA_L}</button>`
+    :`<button class="btn ghost sm office-btn" data-wa-office="${esc(c.name)}" data-learner="${esc(lid||'')}" data-set="${set}"${vAttr}>Contact via School Office</button>`;
+  return `<div class="crow">${zoomThumb(c.name)}<div class="crow-id"><b>${esc(c.name)}</b><div class="meta">${esc(c.rel)}</div></div>${right}</div>`;
+}
+
+function buildText(tpl,w){
+  const L=w.learner,V=w.visit;
+  const who=L?`${L.name} (${L.cls})`:'the learner';
+  const pre=w.office&&w.guardian?`Please pass this to ${w.guardian}. `:'';
+  const greet=`Good morning, this is ${SIGN}. `;
+  let body='';
+  switch(tpl){
+    case 'Visit Update':body=`${who} was seen in the Sickbay on ${V?longDate(V.date):'today'} at ${V?V.time:hhmm()} for ${V?V.reason:'a health concern'}. Outcome: ${V&&V.outcome?V.outcome:'under care'}. Please reply here or call the Sickbay if you have any questions.`;break;
+    case 'Collection Request':body=`Please come to collect ${who} from the Sickbay as soon as you can. Kindly confirm your arrival time.`;break;
+    case 'Medication Given':body=`${who} was given ${V&&V.med?V.med:'medication as prescribed'} at ${V?V.time:hhmm()} for ${V?V.reason:'a health concern'}. Please contact us if you have any concerns.`;break;
+    case 'Health Update':body=`I am writing with a health update about ${who}.`;break;
+    case 'Medication Update':body=`I am writing with an update on the medication plan for ${who}.`;break;
+    case 'General Enquiry':body=`I am writing regarding ${who}.`;break;
+    case 'Term Health Summary':{
+      const st=reportStats(periodVisits());
+      const top=st.reasons.slice(0,3).map(([r,n])=>`${r} (${n})`).join(', ')||'none recorded';
+      body=`Health summary, ${PERIODS[S.period].label}: ${st.total} visits, ${st.seen} learners seen, ${st.repeatVisitors} repeat visitors needing follow up, ${st.sentHome} sent home, and ${st.referred} referred to clinic or hospital. Most common reasons: ${top}. No individual learner details are included in this message. Authorised staff can view them in the app.`;
+      return greet+body;
+    }
+    default:return tpl==='Write My Own Message'?pre+greet:greet;
+  }
+  return pre+greet+body;
+}
+
+function openSheet(o){
+  S.sheet=Object.assign({step:'pick',tpl:null,text:''},o);
+  renderSheet();
+}
+function sheetTo(w){
+  if(w.group)return 'Group or broadcast list (you choose in WhatsApp)';
+  if(w.office)return w.guardian?`School Office (for ${w.guardian})`:'School Office';
+  return w.contact.name;
+}
+function renderSheet(){
+  const sh=$('sheet');
+  if(!S.sheet){sh.hidden=true;sh.innerHTML='';return}
+  const w=S.sheet;
+  sh.hidden=false;
+  if(w.step==='pick'){
+    sh.innerHTML=`<div class="eyebrow">Message via WhatsApp</div><h1 class="ptitle">Choose a message</h1>
+      <div class="card"><div class="meta">To</div><b>${esc(sheetTo(w))}</b>${w.learner?`<div class="meta" style="margin-top:4px">About ${esc(w.learner.name)} (${esc(w.learner.cls)})</div>`:''}</div>
+      <div class="stack">${TPL_SETS[w.set].map(t=>`<button class="tpl" data-tpl="${esc(t)}">${esc(t)}</button>`).join('')}</div>
+      <button class="back" data-sheet-close>‹ Back</button>`;
+  }else{
+    sh.innerHTML=`<div class="eyebrow">Preview</div><h1 class="ptitle">${esc(w.tpl)}</h1>
+      <div class="card"><div class="meta">To</div><b>${esc(sheetTo(w))}</b></div>
+      <div class="card"><div class="field" style="margin:0"><label>Edit Message</label><textarea id="sheetText" class="msgbox">${esc(w.text)}</textarea></div>
+      <p class="sub" style="margin-top:8px">Opens in WhatsApp on this device from your own number. Press send in WhatsApp.</p></div>
+      <button class="btn wa full" data-sheet-open>Open in WhatsApp</button>
+      <button class="btn ghost full" style="margin-top:8px" data-sheet-copy>Copy Message</button>
+      <button class="back" data-sheet-pick>‹ Back to templates</button>`;
+  }
+}
+function sheetOpen(){
+  const w=S.sheet;
+  const text=$('sheetText')?$('sheetText').value:w.text;
+  const num=w.group?'':(w.office?OFFICE:w.contact.phone);
+  window.open('https://wa.me/'+num+'?text='+encodeURIComponent(text),'_blank','noopener');
+  S.waLog.unshift({date:TODAY,time:hhmm(),sender:NURSE,recipient:w.group?'Group or broadcast':(w.office?'School Office':w.contact.name),template:w.tpl,learner:w.learner?`${w.learner.name} (${w.learner.cls})`:'—',status:'Opened in WhatsApp'});
+  if(w.visit&&w.visit.guardian==='Not contacted')w.visit.guardian='Opened in WhatsApp';
+  S.sheet=null;toast('Opened in WhatsApp');render(true);
+}
+function sheetCopy(){
+  const text=$('sheetText')?$('sheetText').value:S.sheet.text;
+  const done=()=>toast('Message copied');
+  try{navigator.clipboard.writeText(text).then(done).catch(()=>toast('Copy is not available here'))}catch(e){toast('Copy is not available here')}
+}
+const TPL_SETS={
+ visit:['Visit Update','Collection Request','Medication Given','Health Update','General Enquiry','Write My Own Message'],
+ records:['Health Update','Medication Update','General Enquiry','Write My Own Message'],
+ parents:['General Enquiry','Health Update','Collection Request','Write My Own Message'],
+ emergency:['Collection Request','Health Update','Write My Own Message'],
+ group:['Term Health Summary','Write My Own Message']
+};
+
+/* ================= navigation ================= */
+const NAV=[
+ ['dashboard','Home',SV('<path d="M3 11l9-8 9 8v10H3z"/>')],
+ ['records','Records',SV('<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/>')],
+ ['sickbay','Sickbay',SV('<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M12 9v6M9 12h6"/>')],
+ ['firstaid','First aid',SV('<path d="M12 2l3 7h7l-5.5 4 2 7L12 16l-6.5 4 2-7L2 9h7z"/>')],
+ ['medication','Medication',SV('<rect x="3" y="8" width="18" height="10" rx="2"/><path d="M8 8V6a4 4 0 0 1 8 0v2"/>')],
+ ['allergies','Allergies',SV('<path d="M12 3l9 16H3z"/><path d="M12 9v4M12 17h.01"/>')],
+ ['emergencies','Emergency',SV('<path d="M12 2v20M2 12h20"/>')],
+ ['parents','Parents',SV('<circle cx="9" cy="8" r="3"/><path d="M3 20a6 6 0 0 1 12 0"/><circle cx="17" cy="9" r="2.5"/>')],
+ ['reports','Reports',SV('<path d="M4 4h16v16H4z"/><path d="M8 8h8M8 12h8M8 16h5"/>')],
+ ['settings','Settings',SV('<circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/>')]
+];
+function renderNav(){
+  $('navin').innerHTML=NAV.map(([k,l,ic])=>`<button class="nb ${S.page===k?'on':''}" data-nav="${k}" aria-label="${l}" title="${l}">${ic}</button>`).join('');
+}
+function go(page){S.page=page;S.sub=null;S.stack=[];render()}
+function openSub(sub){S.stack.push(S.sub);S.sub=sub;render()}
+function goBack(){S.sub=S.stack.pop()||null;render()}
+
+/* ================= HOME ================= */
+function studentRow(s,right,sub){
+  return `<div class="rowbtn" role="button" tabindex="0" data-open-student="${s.id}"><div class="thumb-row">${thumbSm(s.name)}<div class="thumb-detail"><b>${esc(s.name)}</b><div class="meta">${esc(s.cls)}${sub?' · '+esc(sub):''}</div></div>${right||''}</div></div>`;
+}
+function caseRow(v){
+  const s=stu(v.student);
+  return `<div class="rowbtn" role="button" tabindex="0" data-open-visit="${v.id}"><div class="thumb-row">${thumbSm(s.name)}<div class="thumb-detail"><b>${esc(s.name)}</b><div class="meta">${esc(s.cls)} · Arrived ${esc(v.time)} · ${esc(v.reason)}</div></div><span class="pill ${v.guardian==='Not contacted'?'wn':'ok'}">${v.guardian==='Not contacted'?'Guardian not contacted':'Guardian contacted'}</span></div></div>`;
+}
+function dashboardPage(){
+  const active=VISITS.filter(v=>v.status==='In sickbay');
+  const todays=VISITS.filter(v=>v.date===TODAY);
+  const crit=Object.values(STUDENTS).filter(isCrit);
+  const meds=Object.values(STUDENTS).filter(s=>s.meds.length);
+  const fa=VISITS.filter(v=>v.type==='First aid'&&v.date>='2026-11-30');
+  return `
+  <div class="eyebrow">Sickbay &amp; Health</div>
+  <h1 class="ptitle">Good morning, Nurse Moyo</h1>
+  <div class="stats">
+    <div class="stat red"><div class="lbl">In sickbay now</div><div class="val">${active.length}</div><div class="delta">currently under care</div></div>
+    <div class="stat"><div class="lbl">Today's visits</div><div class="val">${todays.length}</div><div class="delta">sickbay and first aid</div></div>
+    <div class="stat bad"><div class="lbl">Critical allergies</div><div class="val">${crit.length}</div><div class="delta">on file</div></div>
+    <div class="stat warn"><div class="lbl">Medication plans</div><div class="val">${meds.length}</div><div class="delta">learners with plans</div></div>
+    <div class="stat warn"><div class="lbl">Pending updates</div><div class="val">${PENDING.length}</div><div class="delta">awaiting verification</div></div>
+    <div class="stat"><div class="lbl">First aid this week</div><div class="val">${fa.length}</div><div class="delta">since 30 November</div></div>
+  </div>
+  <div class="card"><h2>Live Sickbay Register <span class="pill red">${active.length} active</span></h2>
+    ${active.map(caseRow).join('')||'<div class="empty">No learners currently in sickbay.</div>'}</div>
+  <div class="card"><h2>Critical allergies</h2>
+    ${crit.map(s=>studentRow(s,'<span class="pill bad">High risk</span>',s.allergies[0].split(' — ')[0])).join('')||'<div class="empty">None on file.</div>'}</div>
+  <div class="card"><h2>Pending medical updates</h2>
+    ${PENDING.map(u=>`<div class="rowbtn"><div class="sline" style="display:flex;justify-content:space-between;gap:8px"><b style="color:var(--brd)">${esc(stu(u.student).name)}</b><span class="pill wn">${esc(u.status)}</span></div><div class="sub">${esc(u.update)} · From ${esc(u.from)} · ${esc(shortDate(u.date))}</div></div>`).join('')||'<div class="empty">Nothing pending.</div>'}</div>
+  <div class="card"><h2>Recent first-aid</h2>
+    ${fa.slice().reverse().map(v=>studentRow(stu(v.student),`<span class="pill ${v.guardian==='Not required'?'mu':'ok'}">${esc(v.reason)}</span>`,`${shortDate(v.date)} ${v.time}`)).join('')||'<div class="empty">None this week.</div>'}</div>`;
+}
+
+/* ================= RECORDS ================= */
+function recordsPage(){
+  return `<div class="eyebrow">Health records</div>
+  <h1 class="ptitle">Authorised student health records</h1>
+  <p class="hint">Full medical records are accessible only in this portal. Teachers and coaches see only safety flags.</p>
+  <input class="search" id="recQ" placeholder="Search name or student ID" value="${esc(S.q.rec)}">
+  <div class="card" id="recList">${recordsList()}</div>`;
+}
+function recordsList(){
+  const q=S.q.rec.trim().toLowerCase();
+  const list=Object.values(STUDENTS).filter(s=>!q||s.name.toLowerCase().includes(q)||s.id.toLowerCase().includes(q));
+  return list.map(s=>studentRow(s,s.allergies.length?`<span class="pill bad">${s.allergies.length} allerg${s.allergies.length>1?'ies':'y'}</span>`:'<span class="pill mu">None</span>',s.id)).join('')||'<div class="empty">No matches.</div>';
+}
+function studentPage(id){
+  const s=stu(id);
+  return `
+  <div class="eyebrow">Student health record</div>
+  <div class="card"><div class="thumb-row">${zoomThumb(s.name,'xl')}<div class="thumb-detail"><b style="font-size:19px">${esc(s.name)}</b><div class="meta">${esc(s.cls)} · ${esc(s.house)} House · ${esc(s.id)}</div><div class="meta">DOB ${esc(s.dob)} · ${esc(s.gender)}</div></div></div></div>
+  <div class="card alert red"><h2 style="color:var(--red)">⚠ Allergies</h2>
+    ${s.allergies.length?s.allergies.map(a=>`<p style="font-size:13px;margin:4px 0"><b>•</b> ${esc(a)}</p>`).join(''):'<p class="sub">No known allergies.</p>'}</div>
+  <div class="card"><h2>Medical details</h2>
+    <div class="row"><span>Conditions</span><b>${esc(s.conditions)}</b></div>
+    <div class="row"><span>Medication plans</span><b>${s.meds.length?s.meds.map(esc).join('<br>'):'None'}</b></div>
+    <div class="row"><span>Blood type</span><b>${esc(s.blood)}</b></div>
+    <div class="row"><span>Dietary</span><b>${esc(s.diet)}</b></div>
+    <div class="row"><span>Storage notes</span><b>${esc(s.notes||'—')}</b></div>
+    <div class="row"><span>Doctor or clinic</span><b>${esc(s.doctor)}</b></div>
+  </div>
+  ${acc('st-contacts','Contacts and authorised pick-up',s.contacts.length,
+     s.contacts.map(c=>contactRow(c,id,'records')).join('')+`
+     <h3>Add a contact</h3>
+     <form data-form="contact" data-student="${esc(id)}">
+       <div class="field"><label>Name</label><input name="name" required></div>
+       <div class="field"><label>Relationship</label><input name="rel" required placeholder="e.g. Aunt · pick-up"></div>
+       <div class="field"><label>WhatsApp number, with country code</label><input name="phone" inputmode="tel" placeholder="e.g. 267 71 482 910"><div class="err"></div></div>
+       <label class="checkrow" style="margin-bottom:12px"><input type="checkbox" name="optIn"> This person has consented to direct WhatsApp contact</label>
+       <button class="btn full" type="submit">Save contact</button>
+     </form>`,false)}
+  <div class="stack" style="margin-bottom:14px"><button class="btn ghost full" data-open-learner="${esc(id)}">View health visit history</button></div>
+  ${backBtn('Records')}`;
+}
+
+/* ================= LEARNER VISIT HISTORY ================= */
+function visitCard(v){
+  const s=stu(v.student);
+  const primary=s.contacts[0];
+  const live=v.status==='In sickbay';
+  return `<div class="vcard ${live?'live':''}" role="button" tabindex="0" data-open-visit="${v.id}">
+    <div class="sline" style="display:flex;justify-content:space-between;gap:8px;align-items:center"><b style="color:var(--brd)">${esc(longDate(v.date))} · ${esc(v.time)}</b>${outPill(outLabel(v))}</div>
+    <div class="row"><span>Type</span><b>${esc(v.type)}</b></div>
+    <div class="row"><span>Reason</span><b>${esc(v.reason)}</b></div>
+    <div class="row"><span>Treatment given</span><b>${esc(v.treatment||'—')}</b></div>
+    <div class="row"><span>Medication given</span><b>${esc(v.med||'None')}</b></div>
+    <div class="row"><span>Guardian contacted</span><b>${esc(v.guardian)}</b></div>
+    <div class="row"><span>Nurse</span><b>${esc(v.nurse)}</b></div>
+    ${v.guardian!=='Not required'&&primary?`<div style="margin-top:6px"><div class="meta" style="margin-bottom:2px">Guardian</div>${contactRow(primary,v.student,'visit',v.id)}</div>`:''}
+  </div>`;
+}
+function learnerPage(id){
+  const s=stu(id);
+  const vs=VISITS.filter(v=>v.student===id).slice().sort((a,b)=>(b.date+b.time).localeCompare(a.date+a.time));
+  return `
+  <div class="eyebrow">Health visit history</div>
+  <div class="card"><div class="thumb-row">${zoomThumb(s.name,'xl')}<div class="thumb-detail"><b style="font-size:19px">${esc(s.name)}</b><div class="meta">${esc(s.cls)} · ${esc(s.house)} House</div><div class="meta">Total visits: <b style="color:var(--brd)">${vs.length}</b></div></div></div></div>
+  <p class="hint">Visible only to authorised health and pastoral staff. Use the WhatsApp icon to message the guardian. Nothing is sent without you pressing send in WhatsApp.</p>
+  ${vs.map(visitCard).join('')||'<div class="empty">No visits recorded.</div>'}
+  ${backBtn('Back')}`;
+}
+
+/* ================= VISIT WORKFLOW ================= */
+function visitPage(id){
+  const v=VISITS.find(x=>x.id===id);
+  if(!v)return '<div class="empty">Visit not found.</div>';
+  const s=stu(v.student);
+  const active=v.status==='In sickbay';
+  const steps=[
+    {t:'Register arrival',d:true},
+    {t:'Record symptoms',d:!!v.symptoms},
+    {t:'Assessment and treatment',d:!!v.treatment},
+    {t:'Medication recorded',d:!!v.med||!s.meds.length},
+    {t:'Outcome set',d:!!v.outcome},
+    {t:'Guardian contacted',d:v.guardian!=='Not contacted'},
+    {t:'Close and save',d:v.status==='Closed'}
+  ];
+  return `
+  <div class="eyebrow">${esc(v.type)} visit</div>
+  <h1 class="ptitle">${esc(s.name)}</h1>
+  <div class="card"><div class="thumb-row">${zoomThumb(s.name,'xl')}<div class="thumb-detail"><b>${esc(s.name)}</b><div class="meta">${esc(s.cls)} · ${esc(s.house)} House</div><div class="meta">Arrived ${esc(v.time)} · ${esc(longDate(v.date))}</div></div></div></div>
+  <div class="card alert red"><b>⚠ Safety alerts</b>
+    ${s.allergies.map(a=>`<p style="font-size:13px;margin-top:4px">• ${esc(a)}</p>`).join('')}
+    ${s.conditions!=='—'?`<p style="font-size:13px;margin-top:4px">• ${esc(s.conditions)}</p>`:''}
+    ${!s.allergies.length&&s.conditions==='—'?'<p class="sub">No safety alerts on file.</p>':''}
+  </div>
+  <div class="card"><h2>Workflow</h2>
+    <div class="workflow">${steps.map((st,i)=>`<div class="wstep ${st.d?'done':''}"><div class="num">${st.d?'✓':i+1}</div><div class="body">${st.t}</div></div>`).join('')}</div>
+  </div>
+  ${active?`
+  <div class="card"><h2>Assessment and treatment</h2>
+    <form id="assessForm" data-form="assess" data-visit="${esc(v.id)}">
+      <div class="field"><label>Symptoms reported</label><textarea name="symptoms">${esc(v.symptoms||'')}</textarea></div>
+      <div class="field"><label>Treatment given</label><textarea name="treatment">${esc(v.treatment||'')}</textarea></div>
+      <div class="field"><label>Medication administered (if any)</label><input name="med" value="${esc(v.med||'')}" placeholder="e.g. Salbutamol 2 puffs"></div>
+      <div class="field"><label>Outcome</label><select name="outcome"><option value="">Select outcome</option>${OUTCOMES.map(o=>`<option ${v.outcome===o?'selected':''}>${o}</option>`).join('')}</select></div>
+      <div class="field"><label>Guardian contacted</label><select name="guardian">${['Not contacted','Phone call'].map(g=>`<option ${v.guardian===g?'selected':''}>${g}</option>`).join('')}</select></div>
+      <button class="btn full" type="submit">Save assessment</button>
+      <button class="btn ghost full" type="button" data-close-visit="${esc(v.id)}" style="margin-top:8px">Close visit record</button>
+    </form>
+  </div>`:`
+  <div class="card"><h2>Visit record (closed)</h2>
+    <div class="row"><span>Symptoms</span><b>${esc(v.symptoms)}</b></div>
+    <div class="row"><span>Treatment</span><b>${esc(v.treatment||'—')}</b></div>
+    <div class="row"><span>Medication</span><b>${esc(v.med||'None')}</b></div>
+    <div class="row"><span>Outcome</span><b>${esc(v.outcome)}</b></div>
+    <div class="row"><span>Guardian contacted</span><b>${esc(v.guardian)}</b></div>
+  </div>`}
+  ${v.guardian!=='Not required'&&s.contacts[0]?`<div class="card"><h2>Message the guardian</h2>${contactRow(s.contacts[0],v.student,'visit',v.id)}</div>`:''}
+  ${backBtn('Sickbay')}`;
+}
+
+/* ================= SICKBAY ================= */
+function sickbayPage(){
+  const active=VISITS.filter(v=>v.status==='In sickbay');
+  const closed=VISITS.filter(v=>v.type==='Sickbay'&&v.status==='Closed').slice().sort((a,b)=>(b.date+b.time).localeCompare(a.date+a.time)).slice(0,10);
+  return `
+  <div class="eyebrow">Sickbay register</div>
+  <h1 class="ptitle">Live sickbay register</h1>
+  <div class="card"><h2>Currently in sickbay <span class="pill red">${active.length}</span></h2>
+    ${active.map(caseRow).join('')||'<div class="empty">No active cases.</div>'}</div>
+  ${acc('sb-arrive','Register an arrival','',`
+    <form data-form="arrival">
+      <div class="field"><label>Learner</label><select name="student">${Object.values(STUDENTS).map(s=>`<option value="${s.id}">${esc(s.name)} (${esc(s.cls)})</option>`).join('')}</select></div>
+      <div class="field"><label>Reason</label><select name="reason">${REASONS_ALL.map(r=>`<option>${esc(r)}</option>`).join('')}</select></div>
+      <div class="field"><label>Symptoms</label><textarea name="symptoms" placeholder="What the learner reports"></textarea></div>
+      <button class="btn full" type="submit">Register arrival</button>
+    </form>`,false)}
+  ${acc('sb-closed','Recently closed visits',closed.length,closed.map(v=>studentRow(stu(v.student),outPill(outLabel(v)),`${shortDate(v.date)} ${v.time} · ${v.reason}`).replace('data-open-student','data-open-visit').replace(`data-open-visit="${stu(v.student).id}"`,`data-open-visit="${v.id}"`)).join('')||'<div class="empty">None.</div>',false)}`;
+}
+
+/* ================= FIRST AID ================= */
+function firstaidPage(){
+  const list=VISITS.filter(v=>v.type==='First aid').slice().reverse();
+  return `
+  <div class="eyebrow">First aid</div>
+  <h1 class="ptitle">Treatment and incident records</h1>
+  ${acc('fa-new','Record a first-aid treatment','',`
+    <form data-form="firstaid">
+      <div class="field"><label>Learner</label><select name="student">${Object.values(STUDENTS).map(s=>`<option value="${s.id}">${esc(s.name)} (${esc(s.cls)})</option>`).join('')}</select></div>
+      <div class="field"><label>Incident</label><select name="reason"><option>Sports Injury</option><option>Minor Injury</option><option>Other</option></select></div>
+      <div class="field"><label>Treatment given</label><textarea name="treatment" required placeholder="e.g. Cleaned and dressed, ice 5 min"></textarea></div>
+      <div class="field"><label>Outcome</label><select name="outcome">${OUTCOMES.map(o=>`<option>${o}</option>`).join('')}</select></div>
+      <button class="btn full" type="submit">Save first-aid record</button>
+    </form>`,true)}
+  <div class="card"><h2>Treatments</h2>
+    ${list.map(v=>studentRow(stu(v.student),outPill(v.outcome),`${shortDate(v.date)} ${v.time} · ${v.reason} · ${v.treatment}`).replace(`data-open-student="${v.student}"`,`data-open-visit="${v.id}"`)).join('')||'<div class="empty">No treatments recorded.</div>'}
+  </div>`;
+}
+
+/* ================= MEDICATION ================= */
+function medEvents(){
+  return VISITS.filter(v=>v.med).map(v=>({date:v.date,time:v.time,student:v.student,med:v.med,reason:v.reason,nurse:v.nurse}))
+    .concat(S.medAdmin)
+    .sort((a,b)=>(b.date+b.time).localeCompare(a.date+a.time));
+}
+function medicationPage(){
+  const rows=Object.values(STUDENTS).filter(s=>s.meds.length>0);
+  const tab=S.medTab;
+  let body='';
+  if(tab==='Log'){
+    body=medEvents().map(m=>`<div class="lrow">${thumbSm(stu(m.student).name)}<div class="lc-id"><b>${esc(stu(m.student).name)}</b><div class="meta">${esc(m.med)} · ${esc(m.reason)}</div><div class="meta">${esc(shortDate(m.date))} ${esc(m.time)} · ${esc(m.nurse)}</div></div></div>`).join('')||'<div class="empty">No log entries.</div>';
+  }else if(tab==='All plans'){
+    body=rows.map(s=>`<div class="rowbtn" role="button" tabindex="0" data-open-student="${s.id}"><b style="color:var(--brd)">${esc(s.name)}</b><div class="meta">${esc(s.cls)}</div>${s.meds.map(m=>`<div class="sub" style="margin-top:4px">• ${esc(m)}</div>`).join('')}</div>`).join('');
+  }else{
+    body=rows.map(s=>s.meds.map((m,i)=>`<div class="lrow"><div class="lc-id"><b>${esc(s.name)}</b><div class="meta">${esc(m)}</div></div><button class="btn ghost sm" data-administer="${s.id}">Administer</button></div>`).join('')).join('');
+  }
+  return `
+  <div class="eyebrow">Medication</div>
+  <h1 class="ptitle">Schedules and administration</h1>
+  <div class="tabs">${['Due','All plans','Log'].map(t=>`<button class="${tab===t?'on':''}" data-medtab="${t}">${t}</button>`).join('')}</div>
+  <div class="card">${body||'<div class="empty">Nothing here.</div>'}</div>`;
+}
+
+/* ================= ALLERGIES ================= */
+function allergiesPage(){
+  const all=Object.values(STUDENTS).filter(s=>s.allergies.length>0);
+  return `<div class="eyebrow">Allergies</div>
+  <h1 class="ptitle">Allergy directory and alerts</h1>
+  <p class="hint">Serious allergies are flagged to teachers and coaches as safety alerts. Full allergy detail stays in this portal.</p>
+  ${all.map(s=>`<div class="card">
+    <div class="thumb-row">${zoomThumb(s.name,'sm')}<div class="thumb-detail"><b>${esc(s.name)}</b><div class="meta">${esc(s.cls)} · ${esc(s.house)}</div></div>${isCrit(s)?'<span class="pill bad">High risk</span>':'<span class="pill wn">Moderate</span>'}</div>
+    <div style="margin-top:8px">${s.allergies.map(a=>`<p style="font-size:13px;margin-top:6px"><b>•</b> ${esc(a)}</p>`).join('')}</div>
+    <h3>Guardians</h3>
+    ${s.contacts.map(c=>contactRow(c,s.id,'records')).join('')}
+  </div>`).join('')}`;
+}
+
+/* ================= EMERGENCIES ================= */
+function emergenciesPage(){
+  return `<div class="eyebrow">Emergencies</div>
+  <h1 class="ptitle">Emergency response records</h1>
+  ${acc('em-new','Log an emergency response','',`
+    <form data-form="emergency">
+      <div class="field"><label>Learner</label><select name="student">${Object.values(STUDENTS).map(s=>`<option value="${s.id}">${esc(s.name)} (${esc(s.cls)})</option>`).join('')}</select></div>
+      <div class="field"><label>Reason or incident</label><input name="reason" required></div>
+      <div class="field"><label>Response</label><textarea name="response" required></textarea></div>
+      <button class="btn red full" type="submit">Log emergency</button>
+    </form>`,true)}
+  <div class="card"><h2>Past emergency responses</h2>
+    ${S.emergencies.slice().reverse().map(e=>{const s=stu(e.student);const c=s.contacts[0];return `<div class="rowbtn"><div class="sline" style="display:flex;justify-content:space-between;gap:8px"><b style="color:var(--brd)">${esc(s.name)}</b><span class="pill bad">${esc(e.status)}</span></div><div class="sub">${esc(shortDate(e.date))} ${esc(e.time)} · ${esc(e.reason)}</div><div class="sub">${esc(e.response)} · ${esc(e.staff)}</div>${c?`<div style="margin-top:6px">${contactRow(c,s.id,'emergency')}</div>`:''}</div>`}).join('')}
+  </div>`;
+}
+
+/* ================= PARENTS ================= */
+function parentsLists(){
+  const q=S.q.par.trim().toLowerCase();
+  const learners=Object.values(STUDENTS).filter(s=>!q||s.name.toLowerCase().includes(q)||s.cls.toLowerCase().includes(q));
+  return learners.map(s=>acc('pa-'+s.id,s.name,`${s.contacts.length} contact${s.contacts.length===1?'':'s'}`,
+    s.contacts.map(c=>contactRow(c,s.id,'parents')).join(''),false,!!q)).join('')||'<div class="empty">No matches.</div>';
+}
+function parentsPage(){
+  return `<div class="eyebrow">Parents and contacts</div>
+  <h1 class="ptitle">Parents and staff contacts</h1>
+  <p class="hint">WhatsApp opens on this device from your own number. The app never sends messages itself.</p>
+  <input class="search" id="parQ" placeholder="Search learner or class" value="${esc(S.q.par)}">
+  <div id="parLists">${parentsLists()}</div>
+  ${acc('pa-staff','Staff contacts',1,contactRow(findContact('office'),null,'parents'),false)}
+  <div class="stack" style="margin:0 0 14px"><button class="btn ghost full" data-group-msg>Prepare a group WhatsApp message</button></div>
+  ${acc('pa-log','WhatsApp opens log',S.waLog.length,
+    S.waLog.map(l=>`<div class="rowbtn"><div class="sline" style="display:flex;justify-content:space-between;gap:8px"><b style="color:var(--brd)">${esc(l.recipient)}</b><span class="pill ok">Opened in WhatsApp</span></div><div class="sub">${esc(shortDate(l.date))} ${esc(l.time)} · ${esc(l.sender)}</div><div class="sub">${esc(l.template)} · ${esc(l.learner)}</div></div>`).join('')||'<div class="empty">Nothing opened yet.</div>',false)}`;
+}
+
+/* ================= REPORTS ================= */
+function reportsPage(){
+  const pv=periodVisits();
+  const st=reportStats(pv);
+  return `
+  <div class="eyebrow">Health reports</div>
+  <h1 class="ptitle">Health Reports</h1>
+  <div class="stack" style="margin-bottom:14px">${Object.entries(PERIODS).map(([k,p])=>`<button class="frow ${S.period===k?'on':''}" data-period="${k}">${p.label}</button>`).join('')}</div>
+  <div class="stats">
+    <div class="stat"><div class="lbl">Total visits</div><div class="val">${st.total}</div><div class="delta">${PERIODS[S.period].label}</div></div>
+    <div class="stat"><div class="lbl">Learners seen</div><div class="val">${st.seen}</div></div>
+    <div class="stat warn"><div class="lbl">Repeat visits</div><div class="val">${st.repeat}</div></div>
+    <div class="stat bad"><div class="lbl">Sent home</div><div class="val">${st.sentHome}</div></div>
+    <div class="stat red"><div class="lbl">Referred to clinic or hospital</div><div class="val">${st.referred}</div></div>
+  </div>
+  <button class="btn full" data-compile-summary style="margin-bottom:14px">Compile Term Health Summary</button>
+  <input class="search" id="repQ" placeholder="Search learner name, class or reason" value="${esc(S.q.rep)}">
+  <div id="repLists">${reportLists()}</div>`;
+}
+function lrowLearner(id,count,repeat){
+  const s=stu(id);
+  return `<div class="lrow" role="button" tabindex="0" data-open-learner="${id}">
+    ${zoomThumb(s.name)}
+    <div class="lc-id"><b>${esc(s.name)}</b><div class="meta">${esc(s.cls)}</div>${repeat?'<div class="pills"><span class="pill red">Repeat Visits</span></div>':''}</div>
+    <span class="pill mu">${count} Visit${count===1?'':'s'}</span>
+  </div>`;
+}
+function reportLists(){
+  const pv=periodVisits();
+  const q=S.q.rep.trim().toLowerCase();
+  const by=byLearner(pv);
+  const matches=id=>{
+    if(!q)return true;const s=stu(id);
+    return s.name.toLowerCase().includes(q)||s.cls.toLowerCase().includes(q)||(by[id]||[]).some(v=>v.reason.toLowerCase().includes(q));
+  };
+  const learners=Object.keys(by).filter(matches).sort((a,b)=>by[b].length-by[a].length||stu(a).name.localeCompare(stu(b).name));
+  const repeat=learners.filter(id=>by[id].length>=3);
+  const none=Object.keys(STUDENTS).filter(id=>!by[id]&&matches(id));
+  const st=reportStats(pv);
+
+  const reasonsHtml=st.reasons.map(([r,n])=>`<button class="rrow" data-reason="${esc(r)}"><div class="sline" style="display:flex;justify-content:space-between;align-items:center;gap:8px"><b style="color:var(--brd)">${esc(r)}</b><span class="pill mu">${n}</span></div><div class="bar"><i style="width:${Math.round(n/st.total*100)}%"></i></div></button>`).join('')||'<div class="empty">No visits in this period.</div>';
+
+  const classes={};
+  pv.forEach(v=>{const c=stu(v.student).cls;(classes[c]=classes[c]||[]).push(v)});
+  const classHtml=Object.keys(classes).sort().map(c=>{
+    const ids=[...new Set(classes[c].map(v=>v.student))].filter(matches);
+    if(!ids.length)return '';
+    return acc('rp-cls-'+c,'Class '+c,`${classes[c].length} visit${classes[c].length===1?'':'s'}`,ids.map(id=>lrowLearner(id,by[id].length,false)).join(''),false,!!q);
+  }).join('')||'<div class="empty">No visits in this period.</div>';
+
+  const outs={};
+  pv.forEach(v=>{(outs[outLabel(v)]=outs[outLabel(v)]||[]).push(v)});
+  const outHtml=['Returned to Class','Sent Home','Referred','In sickbay'].filter(o=>outs[o]).map(o=>
+    acc('rp-out-'+o,o,`${outs[o].length}`,outs[o].map(v=>`<div class="lrow" role="button" tabindex="0" data-open-visit="${v.id}">${zoomThumb(stu(v.student).name)}<div class="lc-id"><b>${esc(stu(v.student).name)}</b><div class="meta">${esc(stu(v.student).cls)} · ${esc(shortDate(v.date))} · ${esc(v.reason)}</div></div></div>`).join(''),false)
+  ).join('')||'<div class="empty">No visits in this period.</div>';
+
+  const medCounts={};
+  pv.filter(v=>v.med).forEach(v=>medCounts[v.med]=(medCounts[v.med]||0)+1);
+  const medTotal=Object.values(medCounts).reduce((a,b)=>a+b,0);
+  const medHtml=Object.entries(medCounts).sort((a,b)=>b[1]-a[1]).map(([m,n])=>`<div class="rrow"><div class="sline" style="display:flex;justify-content:space-between;gap:8px"><b style="color:var(--brd)">${esc(m)}</b><span class="pill mu">${n}</span></div><div class="bar"><i style="width:${Math.round(n/medTotal*100)}%"></i></div></div>`).join('')||'<div class="empty">No medication given in this period.</div>';
+
+  return acc('rp-repeat','Repeat Visitors Requiring Follow Up',`${repeat.length}`,repeat.map(id=>lrowLearner(id,by[id].length,true)).join('')||'<div class="empty">No repeat visitors in this period.</div>',false,!!q)
+   + acc('rp-learners','Visits by Learner',`${learners.length} Learner${learners.length===1?'':'s'}`,learners.map(id=>lrowLearner(id,by[id].length,by[id].length>=3)).join('')||'<div class="empty">No visits in this period.</div>',false,!!q)
+   + acc('rp-reasons','Common Reasons',`${st.total} reasons recorded`,reasonsHtml,false)
+   + acc('rp-class','Visits by Class',`${Object.keys(classes).length} classes`,classHtml,false,!!q)
+   + acc('rp-outcome','Visits by Outcome',`${pv.length} visits`,outHtml,false)
+   + acc('rp-meds','Medication Summary',`${medTotal} dose${medTotal===1?'':'s'}`,medHtml,false)
+   + acc('rp-none','No Visits',`${none.length} Learner${none.length===1?'':'s'}`,none.map(id=>lrowLearner(id,0,false)).join('')||'<div class="empty">Every learner has a visit in this period.</div>',false,!!q);
+}
+function reasonPage(reason){
+  const pv=periodVisits().filter(v=>v.reason===reason);
+  const classes={};
+  pv.forEach(v=>{const c=stu(v.student).cls;(classes[c]=classes[c]||[]).push(v)});
+  return `
+  <div class="eyebrow">Visits for reason</div>
+  <h1 class="ptitle">${esc(reason)}</h1>
+  <p class="hint">${pv.length} visit${pv.length===1?'':'s'} in ${PERIODS[S.period].label.toLowerCase()}, grouped by class.</p>
+  ${Object.keys(classes).sort().map(c=>acc('rs-'+c,'Class '+c,`${classes[c].length}`,classes[c].map(v=>`<div class="lrow" role="button" tabindex="0" data-open-visit="${v.id}">${zoomThumb(stu(v.student).name)}<div class="lc-id"><b>${esc(stu(v.student).name)}</b><div class="meta">${esc(stu(v.student).cls)} · ${esc(longDate(v.date))}</div></div>${outPill(outLabel(v))}</div>`).join(''),false)).join('')||'<div class="empty">No visits.</div>'}
+  ${backBtn('Reports')}`;
+}
+
+/* ================= SETTINGS ================= */
+function settingsPage(){
+  const rows=[['Nurse and sickbay','Full medical record, visit history, WhatsApp opens'],['Teachers','Safety flags only'],['Coaches','Safety flags only'],['Admin','Can request verification'],['Transport','None']];
+  return `<div class="eyebrow">Settings</div>
+  <h1 class="ptitle">Medical permissions and rules</h1>
+  <div class="card"><h2>Access rules</h2>
+    ${rows.map(([r,a])=>`<div class="row"><span>${esc(r)}</span><b>${esc(a)}</b></div>`).join('')}
+    <p class="hint" style="margin-top:10px">In production these rules are enforced by the backend, not by interface hiding.</p>
+  </div>
+  <div class="card"><h2>WhatsApp rules</h2>
+    <p class="sub">The WhatsApp icon appears only where direct contact is permitted and the person has consented. Otherwise the app shows Contact via School Office. Learners never receive a WhatsApp icon. Sensitive health messages go to the named guardian only, never to a group. The app records only that a WhatsApp link was opened.</p>
+  </div>`;
+}
+
+/* ================= router & render ================= */
+const PAGES={dashboard:dashboardPage,records:recordsPage,sickbay:sickbayPage,firstaid:firstaidPage,medication:medicationPage,allergies:allergiesPage,emergencies:emergenciesPage,parents:parentsPage,reports:reportsPage,settings:settingsPage};
+function subPage(){
+  const s=S.sub;
+  switch(s.type){
+    case 'student':return studentPage(s.id);
+    case 'learner':return learnerPage(s.id);
+    case 'visit':return visitPage(s.id);
+    case 'reason':return reasonPage(s.reason);
+  }
+  return '';
+}
+function render(keep){
+  $('main').innerHTML=S.sub?subPage():PAGES[S.page]();
+  renderNav();
+  renderSheet();
+  document.body.classList.toggle('has-save',false);
+  if(!keep)window.scrollTo(0,0);
+}
+
+/* ================= events ================= */
+document.addEventListener('click',e=>{
+  const t=e.target;let el;
+  if(!$('lb').hidden&&t.closest('#lb')){$('lb').hidden=true;return}
+  if(S.sheet){
+    if(el=t.closest('[data-tpl]')){S.sheet.tpl=el.dataset.tpl;S.sheet.text=buildText(S.sheet.tpl,S.sheet);S.sheet.step='preview';renderSheet();return}
+    if(t.closest('[data-sheet-close]')){S.sheet=null;renderSheet();return}
+    if(t.closest('[data-sheet-pick]')){S.sheet.step='pick';renderSheet();return}
+    if(t.closest('[data-sheet-open]')){sheetOpen();return}
+    if(t.closest('[data-sheet-copy]')){sheetCopy();return}
+    return;
+  }
+  if(el=t.closest('[data-wa-contact]')){
+    const c=findContact(el.dataset.waContact);
+    const v=el.dataset.visit?VISITS.find(x=>x.id===el.dataset.visit):null;
+    openSheet({contact:c,learner:el.dataset.learner?lctx(el.dataset.learner):null,set:el.dataset.set,visit:v});return;
+  }
+  if(el=t.closest('[data-wa-office]')){
+    const v=el.dataset.visit?VISITS.find(x=>x.id===el.dataset.visit):null;
+    openSheet({office:true,guardian:el.dataset.waOffice,learner:el.dataset.learner?lctx(el.dataset.learner):null,set:el.dataset.set,visit:v});return;
+  }
+  if(t.closest('[data-group-msg]')||t.closest('[data-compile-summary]')){
+    const tpl=t.closest('[data-compile-summary]')?'Term Health Summary':null;
+    openSheet({group:true,set:'group',tplPre:tpl});
+    if(tpl){S.sheet.tpl=tpl;S.sheet.text=buildText(tpl,S.sheet);S.sheet.step='preview';renderSheet()}
+    return;
+  }
+  if(el=t.closest('[data-zoom]')){$('lb').innerHTML=`<div class="lb-inner"><div class="lb-av">${esc(ini(el.dataset.zoom))}</div><div class="lb-name">${esc(el.dataset.zoom)}</div><div class="lb-hint">Tap to close</div></div>`;$('lb').hidden=false;return}
+  if(el=t.closest('[data-nav]')){go(el.dataset.nav);return}
+  if(el=t.closest('[data-acc]')){const b=el.nextElementSibling;const nowOpen=b.hidden;b.hidden=!nowOpen;el.setAttribute('aria-expanded',String(nowOpen));S.open[el.dataset.acc]=nowOpen;return}
+  if(t.closest('[data-back]')){goBack();return}
+  if(el=t.closest('[data-period]')){S.period=el.dataset.period;render(true);return}
+  if(el=t.closest('[data-reason]')){openSub({type:'reason',reason:el.dataset.reason});return}
+  if(el=t.closest('[data-medtab]')){S.medTab=el.dataset.medtab;render(true);return}
+  if(el=t.closest('[data-open-learner]')){openSub({type:'learner',id:el.dataset.openLearner});return}
+  if(el=t.closest('[data-open-student]')){openSub({type:'student',id:el.dataset.openStudent});return}
+  if(el=t.closest('[data-open-visit]')){openSub({type:'visit',id:el.dataset.openVisit});return}
+  if(el=t.closest('[data-administer]')){
+    const s=stu(el.dataset.administer);
+    S.medAdmin.push({date:TODAY,time:hhmm(),student:el.dataset.administer,med:s.meds[0],reason:'Scheduled',nurse:NURSE});
+    toast('Medication recorded');render(true);return;
+  }
+  if(el=t.closest('[data-close-visit]')){
+    const v=VISITS.find(x=>x.id===el.dataset.closeVisit);
+    const f=$('assessForm');
+    if(f){v.symptoms=f.symptoms.value;v.treatment=f.treatment.value;v.med=f.med.value||null;v.outcome=f.outcome.value||null;v.guardian=f.guardian.value}
+    if(!v.outcome){toast('Choose an outcome before closing');return}
+    v.status='Closed';toast('Visit closed');render(true);return;
+  }
+});
+
+document.addEventListener('input',e=>{
+  const el=e.target;
+  if(el.id==='recQ'){S.q.rec=el.value;$('recList').innerHTML=recordsList();return}
+  if(el.id==='parQ'){S.q.par=el.value;$('parLists').innerHTML=parentsLists();return}
+  if(el.id==='repQ'){S.q.rep=el.value;$('repLists').innerHTML=reportLists();return}
+  if(el.id==='sheetText'){S.sheet.text=el.value;return}
+});
+
+document.addEventListener('keydown',e=>{
+  if(e.key==='Enter'&&e.target.getAttribute&&e.target.getAttribute('role')==='button')e.target.click();
+});
+
+document.addEventListener('submit',e=>{
+  const f=e.target;const kind=f.dataset.form;if(!kind)return;
+  e.preventDefault();
+  const fd=new FormData(f);
+  if(kind==='contact'){
+    const field=f.phone.closest('.field');const err=field.querySelector('.err');
+    const d=normPhone(fd.get('phone'));
+    const fail=msg=>{field.classList.add('invalid');err.textContent=msg};
+    field.classList.remove('invalid');
+    if(fd.get('phone')&&d.startsWith('0')){fail('Use international format without the leading 0, for example 267 71 482 910.');return}
+    if(fd.get('phone')&&!validPhone(d)){fail('Enter a valid number with country code, for example 267 71 482 910.');return}
+    const optIn=fd.get('optIn')==='on';
+    if(optIn&&!validPhone(d)){fail('Direct WhatsApp needs a valid number. Otherwise leave consent unticked.');return}
+    STUDENTS[f.dataset.student].contacts.push({id:'c-'+Date.now(),name:fd.get('name'),rel:fd.get('rel'),phone:d,optIn});
+    S.open['st-contacts']=true;toast('Contact saved');render(true);return;
+  }
+  if(kind==='assess'){
+    const v=VISITS.find(x=>x.id===f.dataset.visit);
+    v.symptoms=fd.get('symptoms');v.treatment=fd.get('treatment');v.med=fd.get('med')||null;v.outcome=fd.get('outcome')||null;v.guardian=fd.get('guardian');
+    toast('Assessment saved');render(true);return;
+  }
+  if(kind==='arrival'){
+    VISITS.push({id:'V-'+Date.now(),student:fd.get('student'),date:TODAY,time:hhmm(),type:'Sickbay',reason:fd.get('reason'),symptoms:fd.get('symptoms'),treatment:'',med:null,outcome:null,status:'In sickbay',guardian:'Not contacted',nurse:NURSE});
+    toast('Arrival registered');render(true);return;
+  }
+  if(kind==='firstaid'){
+    VISITS.push({id:'V-'+Date.now(),student:fd.get('student'),date:TODAY,time:hhmm(),type:'First aid',reason:fd.get('reason'),symptoms:'',treatment:fd.get('treatment'),med:null,outcome:fd.get('outcome'),status:'Closed',guardian:'Not required',nurse:NURSE});
+    toast('First-aid record saved');render(true);return;
+  }
+  if(kind==='emergency'){
+    S.emergencies.push({id:'EM-'+Date.now(),student:fd.get('student'),date:TODAY,time:hhmm(),reason:fd.get('reason'),response:fd.get('response'),status:'Active',staff:NURSE});
+    toast('Emergency logged');render(true);return;
+  }
+});
+
+render();
+</script>
+
+<button type="button" class="launcher-back-btn" data-launcher-back onclick="if(history.length>1){history.back();}else{location.href='../index.html';}">Back</button>
+</body></html>

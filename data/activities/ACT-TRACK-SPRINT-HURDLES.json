@@ -1,0 +1,176 @@
+{
+  "id": "ACT-TRACK-SPRINT-HURDLES",
+  "name": "Track Sprints & Hurdles",
+  "kind": "sport",
+  "group": "Athletics Disciplines",
+  "info": {
+    "quick_glance": {
+      "participants": "Individual heats; lanes assigned by officials",
+      "equipment_tier": "Track, timing and age-appropriate hurdles",
+      "surface": "Marked athletics track or measured straight",
+      "school_match_format": "Timed heats and finals; distances selected by age group"
+    },
+    "context": "Track sprints test acceleration and speed over short distances, while middle and long-distance races reward pacing and endurance. Hurdles add rhythm and controlled obstacle clearance, so schools should select only the distances and hurdle heights approved for the learner age group.",
+    "setup": {
+      "recommended_dimensions": "A standard outdoor oval is 400 m; sprint straights and hurdle distances depend on the event. School races commonly use 60 m, 80 m, 100 m, 200 m and age-appropriate 400 m.",
+      "markings_and_layout": "Mark start / finish, lane lines and hurdle placements; use lane stagger where required and keep the run-out area clear.",
+      "low_resource_alternative": "Use a measured 50–100 m straight with cones; replace hurdles with low foam / flat agility markers for beginners.",
+      "diagram": {
+        "kind": "track_lanes",
+        "labels": [
+          "Start line",
+          "Lane 1–6",
+          "Hurdle marks",
+          "Finish line",
+          "Run-out zone"
+        ],
+        "caption": "Straight track with lanes and hurdle stations.",
+        "not_to_scale": true,
+        "render_hint": "Render as a simple labelled SVG schematic; never use the diagram as a measurement drawing."
+      }
+    },
+    "equipment": [
+      "Stopwatch / timing system",
+      "Lane markers",
+      "Starting blocks optional",
+      "Age-appropriate low hurdles",
+      "Whistle"
+    ],
+    "roles": [
+      "Starter",
+      "Athlete",
+      "Timekeeper",
+      "Lane / finish judge"
+    ],
+    "skills": [
+      {
+        "name": "Acceleration",
+        "level": 5
+      },
+      {
+        "name": "Speed",
+        "level": 5
+      },
+      {
+        "name": "Coordination",
+        "level": 4
+      },
+      {
+        "name": "Rhythm",
+        "level": 4
+      },
+      {
+        "name": "Endurance",
+        "level": 3
+      }
+    ],
+    "inclusion_note": "Offer adapted roles and equipment so every learner can participate meaningfully."
+  },
+  "rules": {
+    "objective": "Finish the announced distance in the shortest valid time without a false start, lane infringement or unsafe obstruction.",
+    "how_to_play": [
+      {
+        "step": 1,
+        "title": "Check in",
+        "description": "Confirm event distance, lane, start command and safe run-out area."
+      },
+      {
+        "step": 2,
+        "title": "Start",
+        "description": "Take the required start position and react to the starter’s signal."
+      },
+      {
+        "step": 3,
+        "title": "Run",
+        "description": "Stay in the assigned lane where lane rules apply; clear hurdles with controlled technique."
+      },
+      {
+        "step": 4,
+        "title": "Finish",
+        "description": "Run through the finish line and decelerate only in the run-out zone."
+      },
+      {
+        "step": 5,
+        "title": "Record",
+        "description": "Time each athlete and rank by valid performance; use heats / finals if needed."
+      }
+    ],
+    "scoring_or_outcomes": "Placings are determined by finish order / time. Qualification rules for heats must be published before the meet.",
+    "school_variations": {
+      "primary": {
+        "label": "Primary / younger learners",
+        "format": "Short rounds, simple instructions and flexible team sizes",
+        "modifications": [
+          "Use 30–60 m sprints and flat agility markers / foam hurdles; stagger starts and allow full recovery."
+        ],
+        "teacher_check": "Confirm exact distance, lane configuration and hurdle settings with the governing athletics age-group rules."
+      },
+      "secondary": {
+        "label": "Secondary / older learners",
+        "format": "Longer rounds and more complete tactical or technical rules",
+        "modifications": [
+          "Use measured age-grade distances and hurdle settings; heats only when track and timing capacity permit."
+        ],
+        "teacher_check": "Confirm exact distance, lane configuration and hurdle settings with the governing athletics age-group rules."
+      },
+      "mixed_age": {
+        "label": "Mixed-age / inclusive group",
+        "format": "Balanced participation with adjustable roles and challenge",
+        "modifications": [
+          "Offer standing, seated or assisted sprint starts; adapt hurdles to step-over height or provide a parallel sprint event."
+        ],
+        "teacher_check": "Confirm exact distance, lane configuration and hurdle settings with the governing athletics age-group rules."
+      }
+    },
+    "fouls_and_penalties": [
+      "False start: warning or disqualification under the selected age-grade rule.",
+      "Lane infringement, obstruction or deliberate interference: disqualification.",
+      "Knocking down a hurdle by unsafe contact or deliberately impeding another athlete may be penalised."
+    ],
+    "safety": [
+      "Use only correct low hurdle heights and spacing for the age group; no improvised hard barriers.",
+      "Inspect track grip and run-out; never start a race if another event occupies the finish area.",
+      "Warm up, hydrate and stop for lightning, heat stress or injury."
+    ],
+    "rules_basis": "School-ready guidance, not a substitute for the current governing-body rulebook. The organiser must name the code, age group and local competition rules before play.",
+    "official_rule_sources": [
+      {
+        "organisation": "World Athletics – 2026 Competition & Technical Rules",
+        "url": "https://worldathletics.org/download/download?filename=e7faf2e8-0385-4686-bbd0-acdb5d958e8f.pdf&urlslug=Competition%2520and%2520Technical%2520Rules%2520%E2%80%93%202026%20Edition"
+      }
+    ]
+  },
+  "requires_subdiscipline_selection": true,
+  "sub_disciplines": [
+    {
+      "id": "60m",
+      "name": "60 m Sprint",
+      "rules_note": "Short sprint; measured straight and age-appropriate start."
+    },
+    {
+      "id": "100m",
+      "name": "100 m Sprint",
+      "rules_note": "Measured sprint with finish timing and lane rules."
+    },
+    {
+      "id": "200m",
+      "name": "200 m Sprint",
+      "rules_note": "Curved / straight track start and lane rules as required."
+    },
+    {
+      "id": "400m",
+      "name": "400 m Sprint",
+      "rules_note": "One-lap event on standard outdoor track; pacing and lane break rules apply."
+    },
+    {
+      "id": "middle-long-distance",
+      "name": "Middle / Long Distance",
+      "rules_note": "Select an age-appropriate distance and pacing / lap-count procedure."
+    },
+    {
+      "id": "hurdles",
+      "name": "Hurdles",
+      "rules_note": "Select event distance, hurdle height, spacing and number for the athlete age group."
+    }
+  ]
+}

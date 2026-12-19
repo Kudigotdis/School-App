@@ -1,0 +1,24 @@
+{
+  "authors": [
+    {"author_id":"AUTH-0001","author_type":"parent","reference_id":"GRD-0015","display_name":"Mpho Bogatsu","display_role":"Parent (Kefilwe Bogatsu, Reception A)","contact_phone":"+267 71 200 015","contact_email":"mpho.bogatsu@example.bw","business_name":"Bogatsu Bakes & Treats","moderation_approved":true,"moderated_by":"ADM-0004","moderated_at":"2027-05-08"},
+
+    {"author_id":"AUTH-0002","author_type":"parent","reference_id":"GRD-0043","display_name":"Kabo Modise","display_role":"Parent (Baruti Modise, Standard 1A) — Teacher by profession","contact_phone":"+267 71 200 043","contact_email":"kabo.modise@example.bw","business_name":"Modise Academic Support","moderation_approved":true,"moderated_by":"ADM-0004","moderated_at":"2027-05-10"},
+
+    {"author_id":"AUTH-0003","author_type":"teacher","reference_id":"TCH-0002","display_name":"Kagiso Molefe","display_role":"Head of Mathematics · Chess Club Coordinator","contact_phone":"+267 71 100 002","contact_email":"k.molefe@ethan.ac.bw","business_name":null,"moderation_approved":true,"moderated_by":"ADM-0002","moderated_at":"2027-05-12"},
+
+    {"author_id":"AUTH-0004","author_type":"parent","reference_id":"GRD-0056","display_name":"Bontle Setilo","display_role":"Parent (Otsile Setilo, Standard 1B)","contact_phone":"+267 71 200 056","contact_email":"bontle.setilo@example.bw","business_name":"Setilo Uniforms & Swap","moderation_approved":true,"moderated_by":"ADM-0004","moderated_at":"2027-05-14"},
+
+    {"author_id":"AUTH-0005","author_type":"parent","reference_id":"GRD-0027","display_name":"Moagi Setlhare","display_role":"Parent (Kabo Setlhare, Reception B) · Professional Driver","contact_phone":"+267 71 200 027","contact_email":"moagi.setlhare@example.bw","business_name":"Setlhare Family Transport","moderation_approved":true,"moderated_by":"ADM-0004","moderated_at":"2027-05-16"},
+
+    {"author_id":"AUTH-0006","author_type":"teacher","reference_id":"TCH-0026","display_name":"Kefilwe Mmusi","display_role":"Physical Education Teacher · Sports Coordinator","contact_phone":"+267 71 100 026","contact_email":"k.mmusi@ethan.ac.bw","business_name":null,"moderation_approved":true,"moderated_by":"ADM-0002","moderated_at":"2027-05-18"},
+
+    {"author_id":"AUTH-0007","author_type":"admin","reference_id":"ADM-0001","display_name":"Dr Mphoentle Rantao","display_role":"Head of School (Principal)","contact_phone":"+267 71 100 101","contact_email":"principal@ethan.ac.bw","business_name":null,"moderation_approved":true,"moderated_by":"ADM-0001","moderated_at":"2027-05-05"},
+
+    {"author_id":"AUTH-0008","author_type":"parent","reference_id":"GRD-0035","display_name":"Baruti Tshukudu","display_role":"Parent (Boitumelo Tshukudu, Standard 1A) · Chef","contact_phone":"+267 71 200 035","contact_email":"baruti.tshukudu@example.bw","business_name":"Tshukudu Family Kitchen","moderation_approved":true,"moderated_by":"ADM-0004","moderated_at":"2027-05-20"},
+
+    {"author_id":"AUTH-0009","author_type":"teacher","reference_id":"TCH-0027","display_name":"Warona Tabengwa","display_role":"Music & Creative Arts Teacher · Choir Director","contact_phone":"+267 71 100 027","contact_email":"w.tabengwa@ethan.ac.bw","business_name":null,"moderation_approved":true,"moderated_by":"ADM-0002","moderated_at":"2027-05-22"},
+
+    {"author_id":"AUTH-0010","author_type":"admin","reference_id":"ADM-0004","display_name":"Bontle Koboyankwe","display_role":"Admissions & Records Officer","contact_phone":"+267 71 100 104","contact_email":"admissions@ethan.ac.bw","business_name":null,"moderation_approved":true,"moderated_by":"ADM-0001","moderated_at":"2027-05-24"}
+  ],
+  "totals": {"authors": 10, "parents": 4, "teachers": 3, "admin": 3}
+}

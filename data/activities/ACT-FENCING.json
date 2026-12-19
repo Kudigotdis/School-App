@@ -1,0 +1,162 @@
+{
+  "id": "ACT-FENCING",
+  "name": "Fencing (Foil, Épée & Sabre)",
+  "kind": "sport",
+  "group": "Martial Arts",
+  "info": {
+    "quick_glance": {
+      "participants": "Individual 1v1; team relays optional",
+      "equipment_tier": "Blunt fencing weapons, masks, jackets, gloves and scoring apparatus",
+      "surface": "Fencing piste / marked safe strip",
+      "school_match_format": "Bouts by touches or time; rules differ by weapon"
+    },
+    "context": "Fencing is a target-based combat sport in which athletes score touches with a blunt, purpose-built weapon under strict right-of-way and target rules. Foil, épée and sabre have different target areas and priority rules, so a school must select the weapon and use specialist equipment and instruction.",
+    "setup": {
+      "recommended_dimensions": "A standard piste is 14 m long and about 1.5–2 m wide, with safe run-off space; equipment, electrical scoring and weapon specifications follow the chosen federation rules.",
+      "markings_and_layout": "Mark one piste with centre line, warning lines and rear limits; separate waiting area and weapon inspection / storage station.",
+      "low_resource_alternative": "Without certified masks, jackets and blunt training equipment, teach footwork and distance games with no weapons; never improvise swords.",
+      "diagram": {
+        "kind": "fencing_piste",
+        "labels": [
+          "En garde line",
+          "Centre line",
+          "Warning line",
+          "End limits",
+          "Safety buffer"
+        ],
+        "caption": "Fencing piste plan; weapon-specific target rules separate.",
+        "not_to_scale": true,
+        "render_hint": "Render as a simple labelled SVG schematic; never use the diagram as a measurement drawing."
+      }
+    },
+    "equipment": [
+      "Certified blunt foil / épée / sabre",
+      "Correct mask and protective jacket",
+      "Glove and underarm protector",
+      "Piste / floor markers",
+      "Scoring apparatus or referee"
+    ],
+    "roles": [
+      "Fencer",
+      "Opponent",
+      "Referee",
+      "Armoury / equipment checker",
+      "Coach"
+    ],
+    "skills": [
+      {
+        "name": "Reaction speed",
+        "level": 5
+      },
+      {
+        "name": "Footwork",
+        "level": 5
+      },
+      {
+        "name": "Distance judgement",
+        "level": 5
+      },
+      {
+        "name": "Focus",
+        "level": 5
+      },
+      {
+        "name": "Self-control",
+        "level": 5
+      }
+    ],
+    "inclusion_note": "Offer adapted roles and equipment so every learner can participate meaningfully."
+  },
+  "rules": {
+    "objective": "Score the required number of valid touches or lead on time, using the rules for the selected weapon.",
+    "how_to_play": [
+      {
+        "step": 1,
+        "title": "Select weapon",
+        "description": "Explain whether the session uses foil, épée or sabre and show the target area / right-of-way rule."
+      },
+      {
+        "step": 2,
+        "title": "Inspect",
+        "description": "Check weapon tip, blade, mask, jacket and glove before use."
+      },
+      {
+        "step": 3,
+        "title": "En garde",
+        "description": "Fencers take position and salute / acknowledge opponent as instructed."
+      },
+      {
+        "step": 4,
+        "title": "Fence",
+        "description": "On referee command, make controlled attacks and parries; stop immediately when command is given."
+      },
+      {
+        "step": 5,
+        "title": "Score / close",
+        "description": "Award valid touches according to weapon rules, salute and leave equipment with point / blade directed safely."
+      }
+    ],
+    "scoring_or_outcomes": "Foil and sabre use right-of-way conventions; épée allows a broader valid target and simultaneous touches. Target areas, touch limit and scoring priority must be specific to the selected weapon.",
+    "school_variations": {
+      "primary": {
+        "label": "Primary / younger learners",
+        "format": "Short rounds, simple instructions and flexible team sizes",
+        "modifications": [
+          "Footwork, distance games and foam-stick target drills only; no bouts."
+        ],
+        "teacher_check": "Do not permit weapon-to-weapon or body contact without certified equipment and trained fencing instruction."
+      },
+      "secondary": {
+        "label": "Secondary / older learners",
+        "format": "Longer rounds and more complete tactical or technical rules",
+        "modifications": [
+          "Fencing bouts only under trained club coach with full protective clothing, inspected weapons and weapon-specific rules."
+        ],
+        "teacher_check": "Do not permit weapon-to-weapon or body contact without certified equipment and trained fencing instruction."
+      },
+      "mixed_age": {
+        "label": "Mixed-age / inclusive group",
+        "format": "Balanced participation with adjustable roles and challenge",
+        "modifications": [
+          "Offer seated target accuracy, footwork demonstration or referee roles; do not force weapon handling."
+        ],
+        "teacher_check": "Do not permit weapon-to-weapon or body contact without certified equipment and trained fencing instruction."
+      }
+    },
+    "fouls_and_penalties": [
+      "Starting before command, continuing after halt, dangerous contact or covering / altering valid target: penalty.",
+      "Off-target or non-valid touch may not score under that weapon’s rules.",
+      "Unsafe blade handling, bent / broken blade or mask fault: immediate stop."
+    ],
+    "safety": [
+      "Only blunt certified fencing equipment and full protective kit; no improvised weapons.",
+      "Fencing requires a trained coach, equipment inspection and clear piste; no unsupervised bouts.",
+      "Primary school may use footwork and foam target games only; no blade contact."
+    ],
+    "rules_basis": "School-ready guidance, not a substitute for the current governing-body rulebook. The organiser must name the code, age group and local competition rules before play.",
+    "official_rule_sources": [
+      {
+        "organisation": "fencing",
+        "url": "https://static.fie.org/uploads/38/190667-book%20m%20ang.pdf"
+      }
+    ]
+  },
+  "requires_subdiscipline_selection": true,
+  "sub_disciplines": [
+    {
+      "id": "foil",
+      "name": "Foil",
+      "rules_note": "Target area and right-of-way rules specific to foil."
+    },
+    {
+      "id": "epee",
+      "name": "Épée",
+      "rules_note": "Valid target and priority rules specific to épée."
+    },
+    {
+      "id": "sabre",
+      "name": "Sabre",
+      "rules_note": "Target area and right-of-way rules specific to sabre."
+    }
+  ]
+}

@@ -1,0 +1,133 @@
+{
+  "id": "SOC-ENTERPRISE",
+  "name": "Enterprise Society",
+  "kind": "society",
+  "group": "Societies",
+  "info": {
+    "quick_glance": {
+      "participants": "Individual members and small working groups",
+      "equipment_tier": "Idea canvases, calculators, recycled prototyping materials, budget sheets and optional display table.",
+      "surface": "Classroom / project workspace with optional supervised display or market area.",
+      "school_match_format": "Weekly meeting, workshop or project cycle; showcase or review each term"
+    },
+    "context": "Enterprise Society teaches learners to identify a problem, design a useful product or service and understand costs, customers and value. It builds financial literacy and creativity without turning school participation into pressure to make money.",
+    "setup": {
+      "recommended_dimensions": "Classroom / project workspace with optional supervised display or market area.",
+      "markings_and_layout": "Arrange a safe, accessible meeting area with a visible agenda, shared materials station and space for individual or team work. The layout changes with the session.",
+      "low_resource_alternative": "Run a paper business plan, classroom barter simulation without real money or a recycled-material prototype challenge.",
+      "diagram": {
+        "kind": "club_room",
+        "labels": [
+          "Welcome / agenda",
+          "Shared resources",
+          "Team workspace",
+          "Showcase / reflection"
+        ],
+        "caption": "Example meeting-room zones; adapt to room size and learner needs.",
+        "not_to_scale": true,
+        "render_hint": "Render as a simple labelled SVG schematic; never use the diagram as a measurement drawing."
+      }
+    },
+    "equipment": "Idea canvases, calculators, recycled prototyping materials, budget sheets and optional display table.",
+    "roles": [
+      "Enterprise mentor",
+      "Product / research lead",
+      "Finance recorder",
+      "Marketing / design lead",
+      "Pitch team"
+    ],
+    "skills": [
+      {
+        "name": "Financial literacy",
+        "level": 5
+      },
+      {
+        "name": "Creativity",
+        "level": 5
+      },
+      {
+        "name": "Problem solving",
+        "level": 5
+      },
+      {
+        "name": "Communication",
+        "level": 4
+      },
+      {
+        "name": "Ethical judgement",
+        "level": 5
+      }
+    ],
+    "inclusion_note": "Use rotating roles, accessible materials, varied ways to contribute and clear opt-in choices. Never make public speaking, performance or physical ability the only route to recognition."
+  },
+  "rules": {
+    "objective": "Develop an ethical mini-enterprise proposal or prototype with a clear user need, simple budget and honest reflection.",
+    "how_to_play": [
+      {
+        "step": 1,
+        "title": "Find need",
+        "description": "Identify a real user problem and ask potential users what would help."
+      },
+      {
+        "step": 2,
+        "title": "Design",
+        "description": "Create a simple solution and explain who benefits."
+      },
+      {
+        "step": 3,
+        "title": "Cost",
+        "description": "Estimate materials, time, fair pricing and any funding needed."
+      },
+      {
+        "step": 4,
+        "title": "Test",
+        "description": "Show a prototype, gather feedback and improve it."
+      },
+      {
+        "step": 5,
+        "title": "Reflect",
+        "description": "Present what was learned; any sale or fundraising needs school approval and transparent accounting."
+      }
+    ],
+    "scoring_or_outcomes": "There is no universal score. Record attendance, completed tasks, skills practised, project milestones and a short learner reflection. Any friendly challenge must use transparent criteria agreed before it starts.",
+    "school_variations": {
+      "primary": {
+        "label": "Primary / younger learners",
+        "format": "Short rounds, simple instructions and flexible team sizes",
+        "modifications": [
+          "Use 20–30 minute sessions, short guided tasks, visual instructions and buddy groups. Every learner gets a small role; sharing work is optional."
+        ],
+        "teacher_check": "Teacher mentor checks safeguarding, inclusion, equipment, permissions and age-appropriate workload."
+      },
+      "secondary": {
+        "label": "Secondary / older learners",
+        "format": "Longer rounds and more complete tactical or technical rules",
+        "modifications": [
+          "Use a term plan, rotating leadership, independent tasks and a public showcase only with consent. Members document sources and process."
+        ],
+        "teacher_check": "Teacher mentor checks safeguarding, inclusion, equipment, permissions and age-appropriate workload."
+      },
+      "mixed_age": {
+        "label": "Mixed-age / inclusive group",
+        "format": "Balanced participation with adjustable roles and challenge",
+        "modifications": [
+          "Offer multiple contribution modes (speaking, drawing, organising, making, observing); rotate roles and adapt task complexity."
+        ],
+        "teacher_check": "Teacher mentor checks safeguarding, inclusion, equipment, permissions and age-appropriate workload."
+      }
+    },
+    "fouls_and_penalties": [
+      "No learner is required to invest personal money or buy products.",
+      "Sales, fundraising and handling cash require school permission and adult oversight.",
+      "No misleading advertising, unsafe products or copying another person’s brand / design.",
+      "Publish costs and use proceeds transparently under school policy."
+    ],
+    "safety": [
+      "Follow school safeguarding and supervision requirements.",
+      "Use tools, equipment, online accounts and public spaces only with permission.",
+      "Respect privacy, copyright, personal boundaries and each learner’s right to pass on an activity."
+    ],
+    "rules_basis": "These are recommended school-club participation rules. School safeguarding, child-protection, privacy and relevant subject policies take precedence.",
+    "official_rule_sources": []
+  }
+}

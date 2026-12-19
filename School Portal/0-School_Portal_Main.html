@@ -1,0 +1,1661 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<title>Ethan English Medium</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--brown:#4b2e21;--brown-d:#2d1a12;--brown-l:#7a5340;--tan:#dcbc8f;--cream:#fbf6ee;--ink:#2a1b13;--muted:#8b7163;--line:#eadfd2;--danger:#b23b2e}
+[hidden]{display:none!important}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--brown);color:#fff;min-height:100vh;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
+input,select,textarea{font:inherit;color:var(--ink)}
+img{display:block;max-width:100%}
+
+/* ---------- Header: white, badge logo left, name far right ---------- */
+.hdr{position:sticky;top:0;z-index:30;height:62px;background:#fff;color:var(--brown-d);display:flex;align-items:center;gap:8px;padding:0 14px;box-shadow:0 1px 6px rgba(0,0,0,.2)}
+.hdr-l{display:flex;align-items:center;gap:4px;flex-shrink:0}
+.back{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--brown-d)}
+.back:active{background:#f1ece7}
+.back svg{width:24px;height:24px}
+.badge{width:44px;height:44px;border-radius:50%;overflow:hidden;display:flex;align-items:center;justify-content:center;background:var(--brown);color:var(--tan);font-weight:700;font-size:20px;flex-shrink:0}
+.badge img{width:100%;height:100%;object-fit:contain}
+.badge.big{width:84px;height:84px;font-size:32px}
+.hdr-name{margin-left:auto;font-weight:700;font-size:15px;color:var(--brown-d);text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+
+/* ---------- Layout & bottom nav (brown, white icons only) ---------- */
+.main{max-width:520px;margin:0 auto;padding:16px 12px 96px}
+.pagetitle{font-family:Georgia,"Times New Roman",serif;font-size:24px;font-weight:700;color:#fff;margin:4px 2px 12px}
+.bottom{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--brown-d);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom,0px);box-shadow:0 -2px 12px rgba(0,0,0,.25)}
+#nav{display:flex;width:100%;max-width:520px}
+.nav-btn{flex:1;height:58px;display:flex;align-items:center;justify-content:center;color:#fff;opacity:.5;position:relative}
+.nav-btn.on{opacity:1}
+.nav-btn.on::after{content:'';position:absolute;bottom:0;left:30%;right:30%;height:3px;border-radius:3px 3px 0 0;background:#fff}
+.nav-btn svg{width:26px;height:26px}
+
+/* ---------- Cards, forms, lists (cream on brown) ---------- */
+.sec{background:var(--cream);color:var(--ink);border-radius:16px;padding:16px;margin-bottom:12px}
+.sec h2{font-size:16px;color:var(--brown-d);margin-bottom:4px}
+.hint{font-size:13px;color:var(--muted);line-height:1.5;margin-bottom:12px}
+.sub{font-size:12px;color:var(--muted)}
+.btn{display:inline-block;padding:11px 16px;border-radius:10px;background:var(--brown);color:#fff;font-weight:600;font-size:14px;text-align:center}
+.btn.small{padding:8px 12px;font-size:13px;border-radius:8px}
+.btn.ghost{background:#fff;color:var(--brown);box-shadow:inset 0 0 0 1.5px var(--brown)}
+.btn.danger{background:var(--danger)}
+.btn.tan{background:var(--tan);color:var(--brown-d)}
+.btn.full{display:block;width:100%;margin-top:8px}
+.btn-row{display:flex;gap:8px;flex-wrap:wrap}
+.field{margin-bottom:12px}
+.field>label{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:700;margin-bottom:5px}
+.field input,.field select,.field textarea{width:100%;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:#fff;outline:none;font-size:15px}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--brown)}
+.field textarea{resize:vertical}
+.list-row{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
+.list-row:last-child{border-bottom:none}
+.list-row b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row2{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}
+.row2:last-child{border-bottom:none}
+.row2 span{color:var(--muted)}
+.grow{flex:1;min-width:0}
+.thumb{width:48px;height:48px;border-radius:8px;object-fit:cover;background:#e7ddd2;flex-shrink:0}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
+.stat{background:#fff;border-radius:10px;padding:10px 6px;text-align:center}
+.stat b{display:block;font-size:20px;color:var(--brown-d)}
+.stat span{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.errs{margin:8px 0;font-size:12px;color:var(--danger);display:flex;flex-direction:column;gap:4px}
+pre{background:#1f130d;color:#f1e6da;padding:12px;border-radius:10px;font-size:11px;max-height:260px;overflow:auto;white-space:pre-wrap;word-break:break-word;margin:8px 0 12px}
+.tag{display:inline-block;font-size:11px;background:#efe4d6;color:var(--brown);padding:2px 8px;border-radius:20px;margin-top:4px}
+.tag.light{background:rgba(255,255,255,.16);color:#fff}
+
+/* ---------- Segmented control, pills, search ---------- */
+.seg{display:flex;background:rgba(255,255,255,.12);border-radius:12px;padding:4px;margin-bottom:12px}
+.seg button{flex:1;padding:9px;border-radius:9px;font-size:13px;font-weight:600;color:#fff;opacity:.7}
+.seg button.on{background:#fff;color:var(--brown-d);opacity:1}
+.pills{display:flex;gap:6px;overflow-x:auto;padding-bottom:10px;scrollbar-width:none}
+.pills::-webkit-scrollbar{display:none}
+.pill{padding:7px 14px;border-radius:20px;font-size:13px;font-weight:600;white-space:nowrap;background:rgba(255,255,255,.14);color:#fff}
+.pill.on{background:var(--tan);color:var(--brown-d)}
+.ystat{font-size:14px;opacity:.85;margin:2px 2px 10px}
+.search input{width:100%;padding:11px 14px;border-radius:12px;border:none;background:#fff;outline:none;font-size:14px;margin-bottom:12px}
+
+/* ---------- Yearbook grid ---------- */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.tile{position:relative;aspect-ratio:3/4;border-radius:12px;overflow:hidden;background:var(--brown-l);display:flex;align-items:center;justify-content:center;color:var(--tan);font-family:Georgia,serif;font-size:26px;font-weight:700}
+.tile img{width:100%;height:100%;object-fit:cover}
+.tile span{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(transparent,rgba(0,0,0,.75));color:#fff;font-family:-apple-system,sans-serif;font-size:11px;font-weight:500;line-height:1.2;padding:16px 6px 6px;text-align:left}
+.y-acc{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);border-radius:14px;margin-bottom:10px;overflow:hidden}
+.y-acc-h{width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 14px;color:#fff;font-size:15px;font-weight:700;text-align:left}
+.y-acc-h .sub{color:rgba(255,255,255,.72);font-size:12px;font-weight:500;margin-top:2px}
+.y-acc-mark{font-size:18px;line-height:1;opacity:.9;flex-shrink:0}
+.y-acc-b{padding:0 10px 10px}
+.y-acc-b[hidden]{display:none!important}
+
+/* ---------- Person & achievement cards ---------- */
+.person{display:flex;align-items:center;gap:12px;background:var(--cream);color:var(--ink);border-radius:14px;padding:12px;margin-bottom:10px}
+.person .nm{font-weight:600;font-size:15px}
+.av{width:52px;height:52px;border-radius:50%;overflow:hidden;background:var(--brown);color:var(--tan);display:flex;align-items:center;justify-content:center;font-weight:700;font-family:Georgia,serif;font-size:18px;flex-shrink:0}
+.av img{width:100%;height:100%;object-fit:cover}
+.av.big{width:96px;height:96px;font-size:34px;margin:0 auto 12px;border:3px solid var(--tan)}
+.ach{display:flex;gap:12px;background:var(--cream);color:var(--ink);border-radius:14px;padding:14px;margin-bottom:10px}
+.ach .ic{width:46px;height:46px;border-radius:12px;background:var(--brown);display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0}
+.hero{text-align:center;padding:6px 0 14px}
+.hero .hn{font-family:Georgia,serif;font-size:22px;font-weight:700;margin-bottom:6px}
+
+/* ---------- Notice feed (images only) & detail ---------- */
+.feed{display:flex;flex-direction:column;gap:14px}
+.feed-item{display:block;width:100%;border-radius:16px;overflow:hidden;background:var(--brown-l);box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.feed-item img{display:block;width:100%;height:auto;object-fit:contain;background:#000}
+.ph{width:100%;min-height:220px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,var(--brown),var(--brown-l));font-size:48px}
+.ph.tall{min-height:260px}
+.detail-img{background:#000;border-radius:16px;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.detail-img img{display:block;width:100%;max-width:100%;max-height:75vh;height:auto;object-fit:contain}
+.link-back{display:inline-block;color:#fff;font-weight:600;font-size:14px;padding:6px 2px 12px}
+.card{background:var(--cream);color:var(--ink);border-radius:16px;padding:18px;margin-top:12px}
+.chip-row{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.chip{font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:4px 10px;border-radius:20px;background:#efe4d6;color:var(--brown)}
+.chip.warn{background:#fbe3df;color:var(--danger)}
+.ptitle{font-family:Georgia,serif;font-size:21px;line-height:1.25;color:var(--brown-d);margin-bottom:6px}
+.meta{font-size:13px;color:var(--muted);margin-bottom:12px}
+.desc{font-size:15px;line-height:1.6;color:#4a3a30}
+.info{display:flex;flex-direction:column;gap:2px;margin-top:14px;padding-top:12px;border-top:1px solid var(--line);font-size:15px}
+.info span{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:700}
+.empty{text-align:center;color:rgba(255,255,255,.85);padding:50px 20px;font-size:14px;line-height:1.5}
+.empty .em{font-size:44px;margin-bottom:8px}
+
+/* ---------- Lightbox ---------- */
+.lb{position:fixed;inset:0;z-index:100;background:rgba(20,10,6,.97);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px}
+.lb img{max-width:100%;max-height:72vh;object-fit:contain;border-radius:6px}
+.lb-x{position:absolute;top:14px;right:14px;width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.15);color:#fff;display:flex;align-items:center;justify-content:center}
+.lb-x svg{width:22px;height:22px}
+.lb-nav{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.14);color:#fff;font-size:26px;line-height:1}
+.lb-nav.prev{left:10px}
+.lb-nav.next{right:10px}
+.lb-info{color:#fff;text-align:center;margin-top:14px}
+.lb-name{font-family:Georgia,serif;font-size:20px;font-weight:700}
+.lb-sub{font-size:13px;opacity:.6;margin:4px 0 12px}
+
+/* ---------- Toast ---------- */
+.toast{position:fixed;top:74px;left:50%;transform:translate(-50%,-6px);background:var(--brown-d);color:#fff;padding:10px 16px;border-radius:10px;font-size:14px;z-index:200;opacity:0;transition:opacity .25s,transform .25s;pointer-events:none;max-width:90%;text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.toast.error{background:#7b241c}
+.toast.success{background:#2f6b3a}
+
+/* ---------- School Hub & data-driven module pages ---------- */
+.hub-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+/* ─── CHANGED ─── new wide filter select spanning both columns */
+.hub-filter-sel{grid-column:1/-1;width:100%;min-height:46px;padding:10px 40px 10px 14px;border-radius:12px;border:1px solid var(--line);background:var(--cream);color:var(--brown-d);font-size:14px;font-weight:700;text-align:center;text-align-last:center;appearance:none;-webkit-appearance:none;-moz-appearance:none;cursor:pointer;font-family:inherit;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%232d1a12' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;background-size:14px}
+/* ─── CHANGED ─── styled bottom back button with centred text */
+.launcher-back{display:block;width:100%;text-align:center;padding:14px 16px;margin:14px 0 0;border-radius:12px;background:var(--tan);color:var(--brown-d);font-weight:700;font-size:15px;border:0;cursor:pointer;font-family:inherit}
+.launcher-back:active{filter:brightness(.95)}
+.hub-tile{min-height:116px;background:var(--cream);color:var(--ink);border-radius:15px;padding:14px;text-align:left;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 3px 10px rgba(0,0,0,.12)}
+.hub-tile:active{transform:scale(.985)}
+.hub-emoji{width:38px;height:38px;border-radius:11px;background:#efe4d6;display:flex;align-items:center;justify-content:center;font-size:21px;margin-bottom:10px}
+.hub-tile b{font-size:14px;color:var(--brown-d);line-height:1.25}
+.hub-tile small{font-size:11px;color:var(--muted);margin-top:4px}
+.module-card{background:var(--cream);color:var(--ink);border-radius:14px;padding:14px;margin-bottom:10px}
+.module-card h3{font-size:15px;color:var(--brown-d);margin-bottom:5px}
+.module-card p{font-size:13px;line-height:1.45;color:#5e4b3f;margin-top:5px}
+.module-meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+.module-meta span{font-size:11px;padding:5px 8px;border-radius:20px;background:#efe4d6;color:var(--brown)}
+.module-empty{background:rgba(255,255,255,.1);border:1px dashed rgba(255,255,255,.28);border-radius:14px;padding:24px 16px;text-align:center;color:#fff;font-size:14px;line-height:1.5}
+.module-search{margin-bottom:12px}
+.module-search input{width:100%;padding:11px 14px;border:0;border-radius:12px;background:#fff;font-size:14px}
+.house-row{display:flex;align-items:center;gap:12px;background:var(--cream);color:var(--ink);border-radius:13px;padding:13px;margin-bottom:9px}
+.house-swatch{width:12px;height:48px;border-radius:8px;flex-shrink:0}
+.house-points{margin-left:auto;font-size:20px;font-weight:800;color:var(--brown-d)}
+@media(max-width:360px){.hub-grid{gap:7px}.hub-tile{padding:11px;min-height:108px}}
+
+</style>
+</head>
+<body>
+
+<header class="hdr">
+  <div class="hdr-l">
+    <button class="back" id="backBtn" data-a="back" aria-label="Back" hidden></button>
+    <div class="badge" id="badge">E</div>
+  </div>
+  <div class="hdr-name">Ethan English Medium</div>
+</header>
+
+<main class="main" id="main"></main>
+
+<nav class="bottom"><div id="nav"></div></nav>
+
+<div class="toast" id="toast"></div>
+
+<div class="lb" id="lb" hidden>
+  <button class="lb-x" data-a="lbclose" aria-label="Close"></button>
+  <button class="lb-nav prev" data-a="lbnav" data-v="-1" aria-label="Previous">‹</button>
+  <button class="lb-nav next" data-a="lbnav" data-v="1" aria-label="Next">›</button>
+  <img id="lbImg" alt="">
+  <div class="lb-info">
+    <div class="lb-name" id="lbName"></div>
+    <div class="lb-sub" id="lbSub"></div>
+    <a class="btn small" id="lbDl" download>Download</a>
+  </div>
+</div>
+
+<input type="file" id="logoInput" accept="image/*" hidden>
+<input type="file" id="folderInput" webkitdirectory multiple hidden>
+<input type="file" id="noticeImgInput" accept="image/*" multiple hidden>
+
+<script>
+'use strict';
+
+/* ============================================================
+   CONSTANTS, ICONS, STATE
+   ============================================================ */
+const CATS = ['Official Notice','Parent Advert','Club','Event','Enrichment','Promotion','General'];
+const HIDDEN_STATUS = /^(draft|hidden|archived|unpublished|inactive|pending)$/i;
+const POST_FILE = /(notice[_-]?posts?|^notices?$|notice[_-]?board)/i;
+const ROLE_NAME = { guest:'Guest', student:'Student', parent:'Parent / Guardian', teacher:'Teacher', admin:'School Administrator' };
+
+/* ------------------------------------------------------------
+   APP LAUNCHER CONFIG
+   ------------------------------------------------------------
+   APP_DIR: folder where the game / tool HTML files live, relative
+   to this portal file. Leave '' (empty) if they are in the SAME
+   folder as 0-School_Portal_Main.html.
+   If your games are in a subfolder (e.g. "games/" or "apps/"), set
+   APP_DIR to that subfolder name followed by a slash — e.g. 'apps/'.
+   ------------------------------------------------------------ */
+const APP_DIR = '';
+
+const APPS = [
+  ['1_Dictionary_App.html',                 '📖', 'Dictionary',        'Words, meanings, synonyms, grammar'],
+  ['HUB/2_Game_Wordplay.html',              '🔤', 'Wordplay',          'Word match, spelling and odd-one-out'],
+  ['HUB/3_Game_Mathsplay.html',             '🔢', 'Mathsplay',         'Math sprint, target and compare'],
+  ['HUB/4_Game_Fact_Trivia.html',           '❓', 'Fact Trivia',       'General knowledge quiz'],
+  ['HUB/5_Study_Notes_And_Sheets.html',     '📝', 'Study Notes',       'Revision sheets and formulas'],
+  ['HUB/6_Homework_And_Prep.html',          '📚', 'Homework & Prep',   'Assignments and study tasks'],
+  ['HUB/7_Study_Timer.html',                '⏱️', 'Study Timer',       'Focused study sessions'],
+  ['HUB/8_Kit_Checklist.html',              '🎒', 'Kit Checklist',     'Pack your school bag'],
+  ['HUB/9_Exam_Countdown.html',             '⏳', 'Exam Countdown',    'Days left before tests and exams'],
+  ['HUB/10_Word_Scramble.html',             '🔀', 'Word Scramble',     'Unscramble letters from clues'],
+  ['HUB/11_Spelling_Bee.html',              '🐝', 'Spelling Bee',      'Spell words correctly'],
+  ['HUB/12_Synonym_Antonym_Challenge.html', '↔️', 'Synonym & Antonym', 'Word relationship challenge'],
+  ['HUB/13_Word_Builder.html',              '🧱', 'Word Builder',      'Build words from letters'],
+  ['HUB/14_Times_Tables_Arena.html',        '✖️', 'Times Tables',      'Multiplication practice'],
+  ['HUB/15_Fraction_Workshop.html',         '➗', 'Fraction Workshop', 'Fractions practice'],
+  ['HUB/16_Number_Sequences.html',          '🔢', 'Number Sequences',  'Find the next number'],
+  ['HUB/17_Equation_Quest.html',            '🧮', 'Equation Quest',    'Solve equations'],
+  ['../School Arena/activities_about.html', '🏟️', 'School Arena',      'Sports, clubs and societies']
+];
+
+const svg = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+const ICON = {
+  board:   svg('<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-8 8"/>'),
+  book:    svg('<path d="M4 5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M9 7h5"/>'),
+  cal:     svg('<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>'),
+  staff:   svg('<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.5a5.5 5.5 0 0 1 5.5 5.5"/>'),
+  grid:    svg('<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>'),
+  user:    svg('<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>'),
+  sliders: svg('<path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/>'),
+  back:    svg('<path d="M15 18l-6-6 6-6"/>'),
+  close:   svg('<path d="M6 6l12 12M18 6L6 18"/>')
+};
+
+const S = {
+  files: {},        // json file name (no .json) -> parsed data
+  blobs: {},        // image id -> {id,name,type,blob}
+  urls: {},         // image id -> object URL
+  localPosts: [],   // notice posts added in Settings
+  logoUrl: null,
+  stack: [{ v: 'board' }],
+  user: null,       // logged-in person (null = guest)
+  pending: [],      // images chosen for the next notice
+  errors: [],
+  ySeg: 'classes', yClass: '', yQ: '', yOpen: '', yLimit: 24,
+  evCat: 'All',
+  stDept: 'All', stQ: '',
+  gallery: [], lbItems: [], lbIdx: 0,
+  modQ: '', modFilter: 'All',
+  hubFilter: 'all'  // ─── CHANGED: hub filter state (all / learn / life / info)
+};
+
+/* ============================================================
+   HELPERS
+   ============================================================ */
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm = s => String(s ?? '').toLowerCase().replace(/\.[^.]+$/, '').replace(/[^a-z0-9]+/g, ' ').trim();
+const initials = n => String(n || '?').replace(/^(mr|mrs|ms|dr|prof)\.?\s+/i, '').split(/\s+/).map(w => (w[0] || '')).join('').slice(0, 2).toUpperCase();
+const toISO = d => new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+const todayISO = () => toISO(new Date());
+const basename = p => String(p).split(/[\\/]/).pop();
+const prettify = n => n.replace(/\.[^.]+$/, '').replace(/[_-]+/g, ' ').replace(/\s+/g, ' ').trim();
+const isExpired = d => !!d && String(d).slice(0, 10) < todayISO();
+
+function fmtDate(s) {
+  if (!s) return '';
+  const d = new Date(String(s).length <= 10 ? s + 'T12:00:00' : s);
+  return isNaN(d) ? String(s) : d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+}
+
+function toast(msg, type = 'info') {
+  const t = $('toast');
+  t.textContent = msg;
+  t.className = 'toast show ' + (type === 'info' ? '' : type);
+  clearTimeout(toast._t);
+  toast._t = setTimeout(() => t.classList.remove('show'), 2800);
+}
+
+// Array of records from parsed JSON (top-level array, or the first array inside an object)
+function listOf(d) {
+  if (Array.isArray(d)) return d;
+  if (d && typeof d === 'object') for (const v of Object.values(d)) if (Array.isArray(v)) return v;
+  return [];
+}
+
+// All records from every loaded file whose name matches the pattern
+function recsOf(re) {
+  const out = [];
+  for (const [k, d] of Object.entries(S.files)) {
+    if (!re.test(k)) continue;
+    for (const r of listOf(d)) if (r && typeof r === 'object') out.push(r);
+  }
+  return out;
+}
+
+/* ============================================================
+   STORAGE (IndexedDB: JSON files, photos, logo, session)
+   ============================================================ */
+let dbPromise = null;
+function openDB() {
+  if (!dbPromise) dbPromise = new Promise((res, rej) => {
+    const r = indexedDB.open('ethan_school_app_v2', 1);
+    r.onupgradeneeded = () => r.result.createObjectStore('kv');
+    r.onsuccess = () => res(r.result);
+    r.onerror = () => rej(r.error);
+  });
+  return dbPromise;
+}
+function tx(mode, fn) {
+  return openDB().then(db => new Promise((res, rej) => {
+    const t = db.transaction('kv', mode);
+    const req = fn(t.objectStore('kv'));
+    t.oncomplete = () => res(req ? req.result : undefined);
+    t.onerror = () => rej(t.error);
+  }));
+}
+function listPrefix(prefix) {
+  return openDB().then(db => new Promise((res, rej) => {
+    const out = [];
+    const t = db.transaction('kv', 'readonly');
+    const rq = t.objectStore('kv').openCursor(IDBKeyRange.bound(prefix, prefix + '\uffff'));
+    rq.onsuccess = () => {
+      const c = rq.result;
+      if (c) { out.push({ key: c.key, value: c.value }); c.continue(); } else res(out);
+    };
+    rq.onerror = () => rej(rq.error);
+  }));
+}
+
+async function loadAll() {
+  for (const { key, value } of await listPrefix('file:')) S.files[key.slice(5)] = value;
+  for (const { value } of await listPrefix('blob:')) addBlob(value);
+  for (const { value } of await listPrefix('post:')) S.localPosts.push(value);
+  const logo = await tx('readonly', s => s.get('logo'));
+  if (logo) setLogo(logo);
+  S.user = (await tx('readonly', s => s.get('session'))) || null;
+}
+
+async function saveSession() {
+  await tx('readwrite', s => (S.user ? s.put(S.user, 'session') : s.delete('session')));
+}
+
+/* ============================================================
+   IMAGES & LOGO
+   ============================================================ */
+function addBlob(rec) {
+  if (S.urls[rec.id]) URL.revokeObjectURL(S.urls[rec.id]);
+  S.blobs[rec.id] = rec;
+  S.urls[rec.id] = URL.createObjectURL(rec.blob);
+}
+function dropBlob(id) {
+  if (S.urls[id]) URL.revokeObjectURL(S.urls[id]);
+  delete S.urls[id];
+  delete S.blobs[id];
+}
+function setLogo(rec) {
+  if (S.logoUrl) URL.revokeObjectURL(S.logoUrl);
+  S.logoUrl = URL.createObjectURL(rec.blob);
+  updateHeader();
+}
+function updateHeader() {
+  $('badge').innerHTML = S.logoUrl ? `<img src="${esc(S.logoUrl)}" alt="School logo">` : 'E';
+  $('backBtn').innerHTML = ICON.back;
+}
+async function removeLogo() {
+  await tx('readwrite', s => s.delete('logo'));
+  if (S.logoUrl) URL.revokeObjectURL(S.logoUrl);
+  S.logoUrl = null;
+  updateHeader();
+  render();
+  toast('Logo removed');
+}
+
+// Stores a photo. With reuse=true, a photo with the same file name replaces the old one.
+async function storeImage(f, reuse) {
+  if (reuse) {
+    const ex = Object.values(S.blobs).find(b => b.name === f.name);
+    if (ex) {
+      ex.blob = f;
+      await tx('readwrite', s => s.put(ex, 'blob:' + ex.id));
+      addBlob(ex);
+      return ex;
+    }
+  }
+  const id = 'img_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+  const rec = { id, name: f.name, type: f.type, blob: f };
+  await tx('readwrite', s => s.put(rec, 'blob:' + id));
+  addBlob(rec);
+  return rec;
+}
+
+// Finds a photo whose file name matches a person's or event's name
+function findImage(name) {
+  const n = norm(name);
+  if (!n) return null;
+  const list = Object.values(S.blobs);
+  let hit = list.find(b => norm(b.name) === n);
+  if (!hit) hit = list.find(b => {
+    const bn = norm(b.name);
+    return n.length >= 4 && bn.length >= 4 && (bn.includes(n) || n.includes(bn));
+  });
+  return hit ? S.urls[hit.id] : null;
+}
+
+const BUNDLED_FLYERS_DIR = '../Assets/images/School Students/ethan_school_notice_board_flyers/';
+const BUNDLED_FLYERS_JSON = BUNDLED_FLYERS_DIR + 'ethan_school_notice_board_flyers.json';
+function bundledFlyerUrl(ref) {
+  const name = basename(ref || '');
+  if (!name || !/.(jpe?g|png|gif|webp|bmp)$/i.test(name)) return null;
+  return BUNDLED_FLYERS_DIR + encodeURIComponent(name).replace(/%2F/g, '/');
+}
+function imgUrl(p) {
+  if (p.imageId && S.urls[p.imageId]) return S.urls[p.imageId];
+  const ref = p.imageRef;
+  if (!ref) return null;
+  if (/^(https?:|data:|blob:)/i.test(ref)) return ref;
+  const want = basename(ref).toLowerCase();
+  const id = Object.keys(S.blobs).find(k => S.blobs[k].name.toLowerCase() === want);
+  if (id) return S.urls[id];
+  return bundledFlyerUrl(ref);
+}
+
+// A person's photo: the photo named in their record, else a file named after them
+function personPhoto(p) {
+  return (p.photo && imgUrl({ imageRef: p.photo })) || findImage(p.name) || null;
+}
+
+/* ============================================================
+   NOTICE BOARD DATA
+   ============================================================ */
+function normPost(p, uid) {
+  const img = p.image || p.image_file || p.image_name || p.image_url || '';
+  const d = (p.detail_page && typeof p.detail_page === 'object') ? p.detail_page : {};
+  const contactObj = (d.contact && typeof d.contact === 'object') ? d.contact : ((p.contact && typeof p.contact === 'object') ? p.contact : null);
+  const contactText = contactObj
+    ? [contactObj.person, contactObj.phone, contactObj.whatsapp, contactObj.email].filter(Boolean).join(' · ')
+    : (p.contact || p.contact_info || '');
+  const highlights = Array.isArray(d.highlights) ? d.highlights : (Array.isArray(p.highlights) ? p.highlights : []);
+  const campuses = Array.isArray(p.campus_relevance) ? p.campus_relevance : (p.campus ? [p.campus] : []);
+  return {
+    uid,
+    id: String(p.id ?? uid),
+    title: p.title || p.name || d.headline || p.headline || 'Notice',
+    headline: d.headline || p.headline || '',
+    category: p.category || p.category_name || 'General',
+    badge: p.badge_label || p.badge || '',
+    date: p.date || p.publication_date || p.published_at || p.publish_date || '',
+    description: d.description || p.description || p.full_description || p.body || p.details || p.timeline_teaser || p.teaser || '',
+    teaser: p.timeline_teaser || p.teaser || '',
+    highlights,
+    schedule: d.schedule_or_window || p.schedule_or_window || p.schedule || '',
+    contact: contactText,
+    contactPerson: contactObj ? (contactObj.person || '') : '',
+    contactPhone: contactObj ? (contactObj.phone || '') : '',
+    contactWhatsapp: contactObj ? (contactObj.whatsapp || '') : '',
+    contactCta: contactObj ? (contactObj.cta_label || '') : '',
+    campuses,
+    expiry: p.expiry || p.expiry_date || '',
+    author: p.posted_by || p.author || p.author_name || '',
+    audience: String(p.audience || p.visible_to || 'all'),
+    status: String(p.status || p.publication_status || 'published'),
+    imageRef: typeof img === 'object' ? (img.url || img.file || img.name || '') : String(img),
+    imageId: null
+  };
+}
+
+function jsonPosts() {
+  const out = [];
+  for (const [name, data] of Object.entries(S.files)) {
+    if (!POST_FILE.test(name)) continue;
+    listOf(data).forEach((p, i) => { if (p && typeof p === 'object') out.push(normPost(p, name + '#' + i)); });
+  }
+  return out;
+}
+
+// Posts from notice files plus notices added in Settings, newest first
+function allPosts() {
+  const json = jsonPosts();
+  const refs = new Set(json.map(p => basename(p.imageRef).toLowerCase()).filter(Boolean));
+  const local = S.localPosts
+    .filter(p => { const b = S.blobs[p.imageId]; return !(b && refs.has(b.name.toLowerCase())); })
+    .map(p => ({ audience: 'all', ...p, uid: 'local:' + p.id, imageRef: '', status: p.status || 'published' }));
+  return [...json, ...local].sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')));
+}
+
+// Respects who a notice is for: students, parents, staff, admin
+function audienceOK(a) {
+  a = String(a || 'all').toLowerCase();
+  if (a === 'all' || a === '') return true;
+  const r = S.user ? S.user.role : 'guest';
+  if (a === 'admin') return r === 'admin';
+  if (a.startsWith('student')) return r === 'student';
+  if (a.startsWith('parent')) return r === 'parent';
+  if (a.startsWith('staff') || a.startsWith('teacher')) return r === 'teacher' || r === 'admin';
+  return true;
+}
+
+function visiblePosts() {
+  return allPosts().filter(p => !HIDDEN_STATUS.test(p.status) && audienceOK(p.audience));
+}
+
+/* ============================================================
+   SCHOOL DATA (people, classes, staff, events, achievements)
+   ============================================================ */
+function classRank(n) {
+  const x = String(n).toLowerCase();
+  if (/reception/.test(x)) return 0;
+  const m = x.match(/(?:standard|std|grade|form)\s*(\d+)\s*([a-z]?)/);
+  if (m) return 10 + parseInt(m[1], 10) * 100 + (m[2] ? m[2].charCodeAt(0) - 96 : 0);
+  return 9999;
+}
+
+function getClasses() {
+  const map = new Map();
+  const ids = new Set();
+  const add = (id, name) => {
+    if (!name) return;
+    const k = norm(name);
+    if (k && !map.has(k)) map.set(k, { id: String(id ?? name), name: String(name) });
+  };
+  recsOf(/^classes?$/i).forEach(c => {
+    const name = c.name || c.class_name || c.title || c.id;
+    const id = c.id ?? c.class_id ?? name;
+    ids.add(String(id));
+    add(id, name);
+  });
+  recsOf(/^students?$/i).forEach(s => {
+    const v = s.class_name || s.class;
+    if (typeof v === 'string' && !ids.has(v)) add(v, v);
+  });
+  return [...map.values()].sort((a, b) => classRank(a.name) - classRank(b.name) || a.name.localeCompare(b.name));
+}
+
+function resolveClassName(ref, classes) {
+  if (!ref) return '';
+  const list = classes || getClasses();
+  const r = String(ref);
+  const c = list.find(x => x.id === r) || list.find(x => norm(x.name) === norm(r));
+  return c ? c.name : r;
+}
+
+function getStudents() {
+  const classes = getClasses();
+  const enrol = {};
+  recsOf(/enrol/i).forEach(e => {
+    const sid = e.student_id ?? e.learner_id ?? e.student;
+    const cid = e.class_id ?? e.class;
+    if (sid != null && cid != null) enrol[String(sid)] = String(cid);
+  });
+  return recsOf(/^students?$/i).map((s, i) => {
+    const id = String(s.id ?? s.student_id ?? s.name ?? i);
+    const ref = s.class_id ?? s.class_name ?? s.class ?? enrol[id] ?? s.grade ?? '';
+    return {
+      id,
+      name: (s.name || [s.first_name, s.last_name].filter(Boolean).join(' ') || 'Learner').trim(),
+      className: resolveClassName(typeof ref === 'string' || typeof ref === 'number' ? ref : '', classes),
+      photo: s.photo || s.image || ''
+    };
+  });
+}
+
+function getStaff() {
+  const depts = recsOf(/^departments?$/i);
+  const deptName = v => {
+    if (!v) return 'General';
+    const d = depts.find(x => String(x.id) === String(v));
+    return d ? (d.name || d.title || String(v)) : String(v);
+  };
+  const out = [];
+  const add = r => {
+    const name = (r.name || [r.first_name, r.last_name].filter(Boolean).join(' ')).trim();
+    if (!name) return;
+    const id = String(r.id ?? r.staff_id ?? r.teacher_id ?? name);
+    const roleRec = recsOf(/^staff_roles$/i).find(x => String(x.staff_id ?? x.teacher_id ?? x.person_id ?? '') === id || norm(x.staff_name || x.name) === norm(name));
+    const qualRec = recsOf(/^teacher_qualifications$/i).find(x => String(x.teacher_id ?? x.staff_id ?? '') === id || norm(x.teacher_name || x.staff_name) === norm(name));
+    out.push({
+      id, name,
+      role: r.role || r.position || r.title || (roleRec && (roleRec.role || roleRec.title || roleRec.position)) || 'Staff',
+      dept: deptName(r.department_id || r.department || r.dept),
+      qualification: qualRec ? (qualRec.qualification || qualRec.title || qualRec.award || '') : '',
+      photo: r.photo || r.image || ''
+    });
+  };
+  recsOf(/^(teachers?|staff)$/i).forEach(add);
+  recsOf(/^administration$/i).forEach(add);
+  recsOf(/^support_staff$/i).forEach(add);
+  recsOf(/^attendants?$/i).forEach(add);
+  return out;
+}
+
+function getEvents() {
+  return recsOf(/^(school_)?events?$/i).map((e, i) => ({
+    id: String(e.id ?? i),
+    name: e.name || e.title || 'Event',
+    category: e.category || e.type || 'General',
+    date: e.date || e.start_date || '',
+    description: e.description || e.details || '',
+    photo: e.photo || e.image || ''
+  }));
+}
+
+function getAchievements() {
+  return recsOf(/achiev/i).map(a => ({
+    title: a.title || a.name || 'Achievement',
+    sub: a.sub || a.description || '',
+    icon: a.icon || '🏆',
+    badge: a.badge || a.category || ''
+  }));
+}
+
+function classTeacherName(className) {
+  const c = getClasses().find(x => x.name === className);
+  if (!c) return '';
+  const link = recsOf(/class_teachers?/i).find(r =>
+    String(r.class_id ?? r.class ?? '') === c.id || (r.class_name && norm(r.class_name) === norm(c.name)));
+  if (!link) return '';
+  const tid = String(link.teacher_id ?? link.teacher ?? '');
+  const t = getStaff().find(x => x.id === tid || norm(x.name) === norm(tid));
+  return t ? t.name : (link.teacher_name || '');
+}
+
+function roleNorm(r) {
+  const x = String(r || '').toLowerCase();
+  if (/admin|principal|headmaster|head ?master|deputy|bursar/.test(x)) return 'admin';
+  if (/teach|educator/.test(x)) return 'teacher';
+  if (/parent|guardian/.test(x)) return 'parent';
+  if (/student|learner|pupil/.test(x)) return 'student';
+  return '';
+}
+
+// Everyone who can log in: users.json, teachers, students, guardians, administration
+function getUsers() {
+  const out = [];
+  const add = (r, def) => {
+    const name = (r.name || [r.first_name, r.last_name].filter(Boolean).join(' ')).trim();
+    if (!name) return;
+    out.push({
+      id: String(r.id ?? r.user_id ?? r.student_id ?? name),
+      name,
+      role: roleNorm(r.role) || def || 'student',
+      phone: String(r.phone || r.whatsapp || r.mobile || ''),
+      password: r.password ?? null,
+      username: String(r.username || r.email || ''),
+      classId: r.class_id || r.class_name || r.class || '',
+      childIds: r.children || r.child_ids || r.student_ids || r.learners || [],
+      photo: r.photo || r.image || ''
+    });
+  };
+  recsOf(/^users?$/i).forEach(r => add(r, ''));
+  recsOf(/^teachers?$/i).forEach(r => add(r, 'teacher'));
+  recsOf(/^students?$/i).forEach(r => add(r, 'student'));
+  recsOf(/^(guardians?|parents?)$/i).forEach(r => add(r, 'parent'));
+  recsOf(/^administration$/i).forEach(r => add(r, 'admin'));
+  return out;
+}
+
+function studentForUser(u) {
+  const st = getStudents();
+  return st.find(s => s.id === String(u.id)) || st.find(s => norm(s.name) === norm(u.name)) || null;
+}
+
+function childrenOf(u) {
+  const ids = [].concat(u.childIds || []).map(x => String(x));
+  return getStudents().filter(s => ids.some(x => x === s.id || norm(x) === norm(s.name)));
+}
+
+// Which classes the current person may browse in the yearbook
+function allowedClasses() {
+  const all = getClasses().map(c => c.name);
+  const u = S.user;
+  if (!u || u.role === 'guest' || u.role === 'teacher' || u.role === 'admin') return all;
+  if (u.role === 'student') {
+    const st = studentForUser(u);
+    const c = st ? st.className : resolveClassName(u.classId);
+    return c ? [c] : [];
+  }
+  if (u.role === 'parent') return [...new Set(childrenOf(u).map(c => c.className).filter(Boolean))];
+  return all;
+}
+
+// Settings open to administrators, or to everyone until accounts are loaded
+function canSettings() {
+  return getUsers().length === 0 || (!!S.user && S.user.role === 'admin');
+}
+
+function summaryCounts() {
+  return {
+    users: getUsers().length,
+    learners: getStudents().length,
+    staff: getStaff().length,
+    classes: getClasses().length,
+    images: Object.keys(S.blobs).length
+  };
+}
+
+/* ============================================================
+   NAVIGATION & RENDER
+   ============================================================ */
+const TABS = [
+  ['board', 'Notice board', 'board'],
+  ['yearbook', 'Yearbook', 'book'],
+  ['events', 'Events', 'cal'],
+  ['hub', 'School Hub', 'grid'],
+  ['me', 'My account', 'user'],
+  ['settings', 'Settings', 'sliders']
+];
+
+function renderNav() {
+  const root = S.stack[0].v;
+  $('nav').innerHTML = TABS
+    .filter(t => t[0] !== 'settings' || canSettings())
+    .map(([t, label, ic]) => `<button class="nav-btn ${root === t ? 'on' : ''}" data-a="tab" data-v="${t}" aria-label="${label}" title="${label}">${ICON[ic]}</button>`)
+    .join('');
+}
+
+function goTab(t) {
+  if (t === 'settings' && !canSettings()) {
+    toast('Settings are for school administrators. Log in as an administrator.', 'error');
+    return;
+  }
+  S.stack = [{ v: t }];
+  render();
+  window.scrollTo(0, 0);
+}
+function openPost(uid) { S.stack.push({ v: 'post', uid }); render(); window.scrollTo(0, 0); }
+function openSub(page) { S.modQ = ''; S.modFilter = 'All'; S.stack.push({ v: 'sub', page }); render(); window.scrollTo(0, 0); }
+function goBack() { if (S.stack.length > 1) { S.stack.pop(); render(); window.scrollTo(0, 0); } }
+
+/* ─── CHANGED ─── centralised back-button HTML so render() and renderModuleGrid() stay in sync */
+function backButtonHTML() {
+  const atRoot = S.stack.length < 2;
+  if (atRoot) return '<button class="launcher-back" data-a="launcher">Back to Launcher</button>';
+  const prev = S.stack[S.stack.length - 2];
+  const label = prev && prev.v === 'hub' ? 'Back to Hub' : 'Back';
+  return `<button class="launcher-back" data-a="back">${label}</button>`;
+}
+
+let _yObs;
+function setupYearbookInfinite() {
+  if (_yObs) { try { _yObs.disconnect(); } catch(_){} _yObs = null; }
+  const sentinel = document.getElementById('yMoreSentinel');
+  if (!sentinel || !S.yOpen) return;
+  _yObs = new IntersectionObserver((entries) => {
+    if (!entries.some(e => e.isIntersecting)) return;
+    const sec = yearbookSections().find(x => x.key === S.yOpen);
+    if (!sec) return;
+    const q = norm(S.yQ);
+    const total = sec.items.filter(s => !q || norm(s.name).includes(q) || norm(s.sub).includes(q)).length;
+    if ((S.yLimit || 24) >= total) return;
+    S.yLimit = (S.yLimit || 24) + 24;
+    const body = sentinel.closest('.y-acc-b');
+    if (body) { body.innerHTML = renderYGrid(sec); setupYearbookInfinite(); }
+    else { render(); }
+  }, { root: null, rootMargin: '200px 0px', threshold: 0.01 });
+  _yObs.observe(sentinel);
+}
+
+function render() {
+  const top = S.stack[S.stack.length - 1];
+  const root = S.stack[0].v;
+  $('backBtn').hidden = S.stack.length < 2;
+  renderNav();
+  const views = { board: viewBoard, yearbook: viewYearbook, events: viewEvents, hub: viewHub, me: viewMe, settings: viewSettings };
+  $('main').innerHTML = (top.v === 'post' ? viewPost(top.uid) :
+    (top.v === 'sub' ? viewModule(top.page) : (views[root] || viewBoard)()))
+    + backButtonHTML();
+  renderYGrid();
+  renderEvGrid();
+  renderStGrid();
+  renderModuleGrid();
+}
+
+
+function renderModuleGrid(){
+ const q=$('moduleQ'); if(!q)return;
+ const page=S.stack[S.stack.length-1]?.page;
+ const pos=q.selectionStart;
+ const html=viewModule(page);
+ /* ─── CHANGED ─── keep the back button when the module list is re-rendered on search */
+ $('main').innerHTML=html + backButtonHTML();
+ const next=$('moduleQ');
+ if(next){next.focus();try{next.setSelectionRange(pos,pos)}catch(_){}}
+}
+
+/* ============================================================
+   VIEWS: NOTICE BOARD
+   ============================================================ */
+function viewBoard() {
+  const posts = visiblePosts();
+  if (!posts.length) {
+    return `<div class="empty"><div class="em">🖼️</div><b>The notice board is empty</b><br>
+      Notices appear here as images. Add them in Settings.</div>`;
+  }
+  return `<div class="feed">${posts.map(p => {
+    const u = imgUrl(p);
+    return `<button class="feed-item" data-a="open" data-v="${esc(p.uid)}" aria-label="${esc(p.title)}">
+      ${u ? `<img src="${esc(u)}" alt="" loading="lazy">` : `<div class="ph"><span>📌</span></div>`}
+    </button>`;
+  }).join('')}</div>`;
+}
+
+function viewPost(uid) {
+  const p = allPosts().find(x => x.uid === uid);
+  if (!p) return `<button class="link-back" data-a="back">Back</button><div class="empty">This notice is no longer available.</div>`;
+  const u = imgUrl(p);
+  const wa = p.contactWhatsapp ? String(p.contactWhatsapp).replace(/[^\d+]/g,'') : '';
+  const waLink = wa ? ('https://wa.me/' + wa.replace(/^\+/,'')) : '';
+  const tel = p.contactPhone ? String(p.contactPhone).replace(/[^\d+]/g,'') : '';
+  const highlights = (p.highlights || []).map(h => `<li>${esc(h)}</li>`).join('');
+  const campuses = (p.campuses || []).map(c => `<span class="chip">${esc(c)}</span>`).join('');
+  const meta = [p.date ? esc(fmtDate(p.date)) : '', p.author ? esc(p.author) : ''].filter(Boolean).join(' · ');
+  return `
+    <button class="link-back" data-a="back">Back to notice board</button>
+    <div class="detail-img">${u ? `<img src="${esc(u)}" alt="${esc(p.title)}">` : `<div class="ph tall"><span>??</span></div>`}</div>
+    <div class="card">
+      <div class="chip-row">
+        <span class="chip">${esc(p.category)}</span>
+        ${p.badge && p.badge !== p.category ? `<span class="chip">${esc(p.badge)}</span>` : ''}
+        ${isExpired(p.expiry) ? '<span class="chip warn">Expired</span>' : ''}
+      </div>
+      <h1 class="ptitle">${esc(p.headline || p.title)}</h1>
+      ${p.headline && p.headline !== p.title ? `<div class="meta">${esc(p.title)}</div>` : ''}
+      ${meta ? `<div class="meta">${meta}</div>` : ''}
+      ${p.teaser && p.teaser !== p.description ? `<p class="desc" style="font-weight:600">${esc(p.teaser)}</p>` : ''}
+      ${p.description ? `<p class="desc" style="margin-top:10px">${esc(p.description).replace(/\n/g, '<br>')}</p>` : ''}
+      ${highlights ? `<div class="info"><span>Highlights</span><ul style="margin:6px 0 0 18px;display:grid;gap:6px">${highlights}</ul></div>` : ''}
+      ${p.schedule ? `<div class="info"><span>Schedule / Window</span><div>${esc(p.schedule)}</div></div>` : ''}
+      ${p.contactPerson || p.contactWhatsapp || p.contactPhone || p.contact ? `<div class="info"><span>Contact</span>
+        ${p.contactPerson ? `<div>${esc(p.contactPerson)}</div>` : ''}
+        ${p.contactPhone ? `<div><a href="tel:${esc(tel)}" style="color:var(--brown);text-decoration:underline">${esc(p.contactPhone)}</a></div>` : ''}
+        ${p.contactWhatsapp ? `<div><a href="${esc(waLink)}" target="_blank" rel="noopener" style="color:var(--brown);text-decoration:underline">WhatsApp: ${esc(p.contactWhatsapp)}</a></div>` : ''}
+        ${!p.contactPerson && !p.contactWhatsapp && !p.contactPhone && p.contact ? `<div>${esc(p.contact)}</div>` : ''}
+        ${p.contactCta ? `<div style="margin-top:6px;font-weight:700;color:var(--brown-d)">${esc(p.contactCta)}</div>` : ''}
+      </div>` : ''}
+      ${campuses ? `<div class="info"><span>Campuses</span><div class="chip-row" style="margin-top:6px">${campuses}</div></div>` : ''}
+      ${p.expiry ? `<div class="info"><span>Valid until</span>${esc(fmtDate(p.expiry))}</div>` : ''}
+    </div>`;
+}
+
+/* ============================================================
+   VIEWS: YEARBOOK (classes + achievements)
+   ============================================================ */
+const CLASS_IMG_DIR = {
+  'Standard 1A':'../Assets/images/Standard1A',
+  'Standard 1B':'../Assets/images/Standard1B',
+  'Standard 2':'../Assets/images/Standard2',
+  'Standard 2A':'../Assets/images/Standard2',
+  'Standard 2B':'../Assets/images/Standard2',
+  'Standard 3':'../Assets/images/Standard3',
+  'Standard 3A':'../Assets/images/Standard3',
+  'Standard 3B':'../Assets/images/Standard3',
+  'Standard 4':'../Assets/images/Standard4',
+  'Standard 4A':'../Assets/images/Standard4',
+  'Standard 4B':'../Assets/images/Standard4',
+  'Standard 5':'../Assets/images/Standard5',
+  'Standard 5A':'../Assets/images/Standard5',
+  'Standard 5B':'../Assets/images/Standard5',
+  'Standard 6':'../Assets/images/Standard6',
+  'Standard 6A':'../Assets/images/Standard6',
+  'Standard 6B':'../Assets/images/Standard6',
+  'Standard 7':'../Assets/images/Standard7',
+  'Standard 7A':'../Assets/images/Standard7',
+  'Standard 7B':'../Assets/images/Standard7'
+};
+const CLASS_IMG_FILES = {
+  'Standard 1A':["row-1-column-1.jpg","row-1-column-10.jpg","row-1-column-11.jpg","row-1-column-12.jpg","row-1-column-2.jpg","row-1-column-3.jpg","row-1-column-4.jpg","row-1-column-5.jpg","row-1-column-6.jpg","row-1-column-7.jpg","row-1-column-8.jpg","row-1-column-9.jpg","row-2-column-1.jpg","row-2-column-10.jpg","row-2-column-11.jpg","row-2-column-12.jpg","row-2-column-2.jpg","row-2-column-3.jpg","row-2-column-4.jpg","row-2-column-5.jpg","row-2-column-6.jpg","row-2-column-7.jpg","row-2-column-8.jpg","row-2-column-9.jpg","row-3-column-1.jpg","row-3-column-10.jpg","row-3-column-11.jpg","row-3-column-12.jpg","row-3-column-2.jpg","row-3-column-3.jpg","row-3-column-4.jpg","row-3-column-5.jpg","row-3-column-6.jpg","row-3-column-7.jpg","row-3-column-8.jpg","row-3-column-9.jpg","row-4-column-1.jpg","row-4-column-10.jpg","row-4-column-11.jpg","row-4-column-12.jpg","row-4-column-2.jpg","row-4-column-3.jpg","row-4-column-4.jpg","row-4-column-5.jpg","row-4-column-6.jpg","row-4-column-7.jpg","row-4-column-8.jpg","row-4-column-9.jpg","row-5-column-1.jpg","row-5-column-10.jpg","row-5-column-11.jpg","row-5-column-12.jpg","row-5-column-2.jpg","row-5-column-3.jpg","row-5-column-4.jpg","row-5-column-5.jpg","row-5-column-6.jpg","row-5-column-7.jpg","row-5-column-8.jpg","row-5-column-9.jpg"],
+  'Standard 1B':["row-1-column-1.png","row-1-column-2.png","row-1-column-3.png","row-1-column-4.png","row-1-column-5.png","row-1-column-6.png","row-1-column-7.png","row-1-column-8.png","row-1-column-9.png","row-2-column-1.png","row-2-column-2.png","row-2-column-3.png","row-2-column-4.png","row-2-column-5.png","row-2-column-6.png","row-2-column-7.png","row-2-column-8.png","row-2-column-9.png","row-3-column-1.png","row-3-column-2.png","row-3-column-3.png","row-3-column-4.png","row-3-column-5.png","row-3-column-6.png","row-3-column-7.png","row-3-column-8.png","row-3-column-9.png","row-4-column-1.png","row-4-column-2.png","row-4-column-3.png","row-4-column-4.png","row-4-column-5.png","row-4-column-6.png","row-4-column-7.png","row-4-column-8.png","row-4-column-9.png","row-5-column-1.png","row-5-column-2.png","row-5-column-3.png","row-5-column-4.png","row-5-column-5.png","row-5-column-6.png","row-5-column-7.png","row-5-column-8.png","row-5-column-9.png"],
+  'Standard 2':["row-1-column-1.jpg","row-1-column-10.jpg","row-1-column-11.jpg","row-1-column-12.jpg","row-1-column-2.jpg","row-1-column-3.jpg","row-1-column-4.jpg","row-1-column-5.jpg","row-1-column-6.jpg","row-1-column-7.jpg","row-1-column-8.jpg","row-1-column-9.jpg","row-2-column-1.jpg","row-2-column-10.jpg","row-2-column-11.jpg","row-2-column-12.jpg","row-2-column-2.jpg","row-2-column-3.jpg","row-2-column-4.jpg","row-2-column-5.jpg","row-2-column-6.jpg","row-2-column-7.jpg","row-2-column-8.jpg","row-2-column-9.jpg","row-3-column-1.jpg","row-3-column-10.jpg","row-3-column-11.jpg","row-3-column-12.jpg","row-3-column-2.jpg","row-3-column-3.jpg","row-3-column-4.jpg","row-3-column-5.jpg","row-3-column-6.jpg","row-3-column-7.jpg","row-3-column-8.jpg","row-3-column-9.jpg","row-4-column-1.jpg","row-4-column-10.jpg","row-4-column-11.jpg","row-4-column-12.jpg","row-4-column-2.jpg","row-4-column-3.jpg","row-4-column-4.jpg","row-4-column-5.jpg","row-4-column-6.jpg","row-4-column-7.jpg","row-4-column-8.jpg","row-4-column-9.jpg","row-5-column-1.jpg","row-5-column-10.jpg","row-5-column-11.jpg","row-5-column-12.jpg","row-5-column-2.jpg","row-5-column-3.jpg","row-5-column-4.jpg","row-5-column-5.jpg","row-5-column-6.jpg","row-5-column-7.jpg","row-5-column-8.jpg","row-5-column-9.jpg"],
+  'Standard 3':["row-1-column-1.jpg","row-1-column-10.jpg","row-1-column-11.jpg","row-1-column-12.jpg","row-1-column-2.jpg","row-1-column-3.jpg","row-1-column-4.jpg","row-1-column-5.jpg","row-1-column-6.jpg","row-1-column-7.jpg","row-1-column-8.jpg","row-1-column-9.jpg","row-2-column-1.jpg","row-2-column-10.jpg","row-2-column-11.jpg","row-2-column-12.jpg","row-2-column-2.jpg","row-2-column-3.jpg","row-2-column-4.jpg","row-2-column-5.jpg","row-2-column-6.jpg","row-2-column-7.jpg","row-2-column-8.jpg","row-2-column-9.jpg","row-3-column-1.jpg","row-3-column-10.jpg","row-3-column-11.jpg","row-3-column-12.jpg","row-3-column-2.jpg","row-3-column-3.jpg","row-3-column-4.jpg","row-3-column-5.jpg","row-3-column-6.jpg","row-3-column-7.jpg","row-3-column-8.jpg","row-3-column-9.jpg","row-4-column-1.jpg","row-4-column-10.jpg","row-4-column-11.jpg","row-4-column-12.jpg","row-4-column-2.jpg","row-4-column-3.jpg","row-4-column-4.jpg","row-4-column-5.jpg","row-4-column-6.jpg","row-4-column-7.jpg","row-4-column-8.jpg","row-4-column-9.jpg","row-5-column-1.jpg","row-5-column-10.jpg","row-5-column-11.jpg","row-5-column-12.jpg","row-5-column-2.jpg","row-5-column-3.jpg","row-5-column-4.jpg","row-5-column-5.jpg","row-5-column-6.jpg","row-5-column-7.jpg","row-5-column-8.jpg","row-5-column-9.jpg"],
+  'Standard 4':["row-1-column-1.jpg","row-1-column-10.jpg","row-1-column-11.jpg","row-1-column-12.jpg","row-1-column-2.jpg","row-1-column-3.jpg","row-1-column-4.jpg","row-1-column-5.jpg","row-1-column-6.jpg","row-1-column-7.jpg","row-1-column-8.jpg","row-1-column-9.jpg","row-2-column-1.jpg","row-2-column-10.jpg","row-2-column-11.jpg","row-2-column-12.jpg","row-2-column-2.jpg","row-2-column-3.jpg","row-2-column-4.jpg","row-2-column-5.jpg","row-2-column-6.jpg","row-2-column-7.jpg","row-2-column-8.jpg","row-2-column-9.jpg","row-3-column-1.jpg","row-3-column-10.jpg","row-3-column-11.jpg","row-3-column-12.jpg","row-3-column-2.jpg","row-3-column-3.jpg","row-3-column-4.jpg","row-3-column-5.jpg","row-3-column-6.jpg","row-3-column-7.jpg","row-3-column-8.jpg","row-3-column-9.jpg","row-4-column-1.jpg","row-4-column-10.jpg","row-4-column-11.jpg","row-4-column-12.jpg","row-4-column-2.jpg","row-4-column-3.jpg","row-4-column-4.jpg","row-4-column-5.jpg","row-4-column-6.jpg","row-4-column-7.jpg","row-4-column-8.jpg","row-4-column-9.jpg","row-5-column-1.jpg","row-5-column-10.jpg","row-5-column-11.jpg","row-5-column-12.jpg","row-5-column-2.jpg","row-5-column-3.jpg","row-5-column-4.jpg","row-5-column-5.jpg","row-5-column-6.jpg","row-5-column-7.jpg","row-5-column-8.jpg","row-5-column-9.jpg"],
+  'Standard 5':["row-1-column-1.jpg","row-1-column-10.jpg","row-1-column-11.jpg","row-1-column-2.jpg","row-1-column-3.jpg","row-1-column-4.jpg","row-1-column-5.jpg","row-1-column-6.jpg","row-1-column-7.jpg","row-1-column-8.jpg","row-1-column-9.jpg","row-2-column-1.jpg","row-2-column-10.jpg","row-2-column-11.jpg","row-2-column-2.jpg","row-2-column-3.jpg","row-2-column-4.jpg","row-2-column-5.jpg","row-2-column-6.jpg","row-2-column-7.jpg","row-2-column-8.jpg","row-2-column-9.jpg","row-3-column-1.jpg","row-3-column-10.jpg","row-3-column-11.jpg","row-3-column-2.jpg","row-3-column-3.jpg","row-3-column-4.jpg","row-3-column-5.jpg","row-3-column-6.jpg","row-3-column-7.jpg","row-3-column-8.jpg","row-3-column-9.jpg","row-4-column-1.jpg","row-4-column-10.jpg","row-4-column-11.jpg","row-4-column-2.jpg","row-4-column-3.jpg","row-4-column-4.jpg","row-4-column-5.jpg","row-4-column-6.jpg","row-4-column-7.jpg","row-4-column-8.jpg","row-4-column-9.jpg","row-5-column-1.jpg","row-5-column-10.jpg","row-5-column-11.jpg","row-5-column-2.jpg","row-5-column-3.jpg","row-5-column-4.jpg","row-5-column-5.jpg","row-5-column-6.jpg","row-5-column-7.jpg","row-5-column-8.jpg","row-5-column-9.jpg"],
+  'Standard 6':["row-1-column-1.jpg","row-1-column-10.jpg","row-1-column-11.jpg","row-1-column-12.jpg","row-1-column-13.jpg","row-1-column-14.jpg","row-1-column-2.jpg","row-1-column-3.jpg","row-1-column-4.jpg","row-1-column-5.jpg","row-1-column-6.jpg","row-1-column-7.jpg","row-1-column-8.jpg","row-1-column-9.jpg","row-2-column-1.jpg","row-2-column-10.jpg","row-2-column-11.jpg","row-2-column-12.jpg","row-2-column-13.jpg","row-2-column-14.jpg","row-2-column-2.jpg","row-2-column-3.jpg","row-2-column-4.jpg","row-2-column-5.jpg","row-2-column-6.jpg","row-2-column-7.jpg","row-2-column-8.jpg","row-2-column-9.jpg","row-3-column-1.jpg","row-3-column-10.jpg","row-3-column-11.jpg","row-3-column-12.jpg","row-3-column-13.jpg","row-3-column-14.jpg","row-3-column-2.jpg","row-3-column-3.jpg","row-3-column-4.jpg","row-3-column-5.jpg","row-3-column-6.jpg","row-3-column-7.jpg","row-3-column-8.jpg","row-3-column-9.jpg","row-4-column-1.jpg","row-4-column-10.jpg","row-4-column-11.jpg","row-4-column-12.jpg","row-4-column-13.jpg","row-4-column-14.jpg","row-4-column-2.jpg","row-4-column-3.jpg","row-4-column-4.jpg","row-4-column-5.jpg","row-4-column-6.jpg","row-4-column-7.jpg","row-4-column-8.jpg","row-4-column-9.jpg","row-5-column-1.jpg","row-5-column-10.jpg","row-5-column-11.jpg","row-5-column-12.jpg","row-5-column-13.jpg","row-5-column-14.jpg","row-5-column-2.jpg","row-5-column-3.jpg","row-5-column-4.jpg","row-5-column-5.jpg","row-5-column-6.jpg","row-5-column-7.jpg","row-5-column-8.jpg","row-5-column-9.jpg"],
+  'Standard 7':["row-1-column-1.jpg","row-1-column-10.jpg","row-1-column-11.jpg","row-1-column-2.jpg","row-1-column-3.jpg","row-1-column-4.jpg","row-1-column-5.jpg","row-1-column-6.jpg","row-1-column-7.jpg","row-1-column-8.jpg","row-1-column-9.jpg","row-2-column-1.jpg","row-2-column-10.jpg","row-2-column-11.jpg","row-2-column-2.jpg","row-2-column-3.jpg","row-2-column-4.jpg","row-2-column-5.jpg","row-2-column-6.jpg","row-2-column-7.jpg","row-2-column-8.jpg","row-2-column-9.jpg","row-3-column-1.jpg","row-3-column-10.jpg","row-3-column-11.jpg","row-3-column-2.jpg","row-3-column-3.jpg","row-3-column-4.jpg","row-3-column-5.jpg","row-3-column-6.jpg","row-3-column-7.jpg","row-3-column-8.jpg","row-3-column-9.jpg","row-4-column-1.jpg","row-4-column-10.jpg","row-4-column-11.jpg","row-4-column-2.jpg","row-4-column-3.jpg","row-4-column-4.jpg","row-4-column-5.jpg","row-4-column-6.jpg","row-4-column-7.jpg","row-4-column-8.jpg","row-4-column-9.jpg","row-5-column-1.jpg","row-5-column-10.jpg","row-5-column-11.jpg","row-5-column-2.jpg","row-5-column-3.jpg","row-5-column-4.jpg","row-5-column-5.jpg","row-5-column-6.jpg","row-5-column-7.jpg","row-5-column-8.jpg","row-5-column-9.jpg"]
+};
+const STAFF_IMG_DIR = '../Assets/images/Staff';
+const STAFF_IMG_FILES = ["row-1-column-1.jpg","row-1-column-10.jpg","row-1-column-2.jpg","row-1-column-3.jpg","row-1-column-4.jpg","row-1-column-5.jpg","row-1-column-6.jpg","row-1-column-7.jpg","row-1-column-8.jpg","row-1-column-9.jpg","row-2-column-1.jpg","row-2-column-10.jpg","row-2-column-2.jpg","row-2-column-3.jpg","row-2-column-4.jpg","row-2-column-5.jpg","row-2-column-6.jpg","row-2-column-7.jpg","row-2-column-8.jpg","row-2-column-9.jpg","row-3-column-1.jpg","row-3-column-10.jpg","row-3-column-2.jpg","row-3-column-3.jpg","row-3-column-4.jpg","row-3-column-5.jpg","row-3-column-6.jpg","row-3-column-7.jpg","row-3-column-8.jpg","row-3-column-9.jpg","row-4-column-1.jpg","row-4-column-10.jpg","row-4-column-2.jpg","row-4-column-3.jpg","row-4-column-4.jpg","row-4-column-5.jpg","row-4-column-6.jpg","row-4-column-7.jpg","row-4-column-8.jpg","row-4-column-9.jpg","row-5-column-1.jpg","row-5-column-10.jpg","row-5-column-2.jpg","row-5-column-3.jpg","row-5-column-4.jpg","row-5-column-5.jpg","row-5-column-6.jpg","row-5-column-7.jpg","row-5-column-8.jpg","row-5-column-9.jpg"];
+
+function yearbookSections() {
+  const base = [
+    { key:'Standard 1', label:'Standard 1', type:'class' },
+    { key:'Standard 2', label:'Standard 2', type:'class' },
+    { key:'Standard 3', label:'Standard 3', type:'class' },
+    { key:'Standard 4', label:'Standard 4', type:'class' },
+    { key:'Standard 5', label:'Standard 5', type:'class' },
+    { key:'Standard 6', label:'Standard 6', type:'class' },
+    { key:'Standard 7', label:'Standard 7', type:'class' },
+    { key:'Teachers', label:'Teachers', type:'staff' }
+  ];
+  const students = getStudents();
+  const staff = getStaff();
+  return base.map(sec => {
+    if (sec.type === 'staff') {
+      return { ...sec, items: staff.map((p, i) => ({ name: p.name, sub: p.role || 'Staff', photo: personPhoto(p) || (STAFF_IMG_FILES[i] ? STAFF_IMG_DIR + '/' + STAFF_IMG_FILES[i] : '') })) };
+    }
+    const inStd = students.filter(s => (s.className || '').startsWith(sec.key));
+    const a = inStd.filter(s => (s.className || '').endsWith('A'));
+    const b = inStd.filter(s => (s.className || '').endsWith('B'));
+    const ordered = (a.length || b.length) ? [...a, ...b] : inStd;
+    const dirs = [sec.key + 'A', sec.key + 'B', sec.key];
+    let files = [];
+    for (const d of dirs) { if (CLASS_IMG_FILES[d]) files = files.concat(CLASS_IMG_FILES[d].map(f => ({ dir: CLASS_IMG_DIR[d], file: f }))); }
+    const items = ordered.map((s, i) => {
+      const explicit = personPhoto(s);
+      const f = files[i];
+      return { name: s.name, sub: s.className || sec.label, photo: explicit || (f ? f.dir + '/' + f.file : '') };
+    });
+    // If no student records loaded, still show image tiles so folder images are visible
+    if (!items.length && files.length) {
+      files.forEach((f, i) => items.push({ name: sec.label + ' Learner ' + (i + 1), sub: sec.label, photo: f.dir + '/' + f.file }));
+    }
+    return { ...sec, items };
+  });
+}
+
+function viewYearbook() {
+  const seg = `<div class="seg">
+    <button data-a="yseg" data-v="classes" class="${S.ySeg === 'classes' ? 'on' : ''}">Classes</button>
+    <button data-a="yseg" data-v="ach" class="${S.ySeg === 'ach' ? 'on' : ''}">Achievements</button>
+  </div>`;
+  if (S.ySeg === 'ach') return `<h1 class="pagetitle">Yearbook</h1>${seg}${achievementsHTML()}`;
+
+  const sections = yearbookSections();
+  return `<h1 class="pagetitle">Yearbook</h1>${seg}
+    <div class="ystat">Tap a class or Teachers to view. Only one section opens at a time.</div>
+    <div id="yAcc">${sections.map(sec => {
+      const open = S.yOpen === sec.key;
+      const count = sec.items.length;
+      return `<div class="y-acc">
+        <button class="y-acc-h" data-a="yopen" data-v="${esc(sec.key)}" aria-expanded="${open ? 'true' : 'false'}">
+          <div><div>${esc(sec.label)}</div><div class="sub">${count} ${sec.type === 'staff' ? 'teachers/staff' : 'learners'}</div></div>
+          <span class="y-acc-mark">${open ? '−' : '+'}</span>
+        </button>
+        <div class="y-acc-b" ${open ? '' : 'hidden'}>${open ? renderYGrid(sec) : ''}</div>
+      </div>`;
+    }).join('')}</div>`;
+}
+
+function renderYGrid(sec) {
+  const q = norm(S.yQ);
+  const list = sec.items.filter(s => !q || norm(s.name).includes(q) || norm(s.sub).includes(q));
+  const limit = Math.max(24, S.yLimit || 24);
+  const shown = list.slice(0, limit);
+  const gallery = [];
+  const cells = shown.map(s => {
+    const url = s.photo;
+    if (url) {
+      gallery.push({ src: url, name: s.name, sub: s.sub || sec.label });
+      return `<button class="tile" data-a="lb" data-v="${gallery.length - 1}"><img src="${esc(url)}" alt="${esc(s.name)}" loading="lazy"><span>${esc(s.name)}</span></button>`;
+    }
+    return `<button class="tile" data-a="nophoto" data-v="${esc(s.name)}">${esc(initials(s.name))}<span>${esc(s.name)}</span></button>`;
+  });
+  S.gallery = gallery;
+  if (!list.length) return '<div class="empty">No people found.</div>';
+  const more = list.length > shown.length ? `<div id="yMoreSentinel" class="ystat" style="text-align:center;padding:10px 0">Showing ${shown.length} of ${list.length}...</div>` : '';
+  return `<div class="grid">${cells.join('')}</div>${more}`;
+}
+
+function achievementsHTML() {
+  const list = getAchievements();
+  if (!list.length) return `<div class="empty"><div class="em">🏆</div>No achievements loaded yet.</div>`;
+  return list.map(x => `
+    <div class="ach">
+      <div class="ic">${esc(x.icon)}</div>
+      <div><div style="font-weight:600">${esc(x.title)}</div>
+        <div class="sub">${esc(x.sub)}</div>
+        ${x.badge ? `<span class="tag">${esc(x.badge)}</span>` : ''}</div>
+    </div>`).join('');
+}
+
+/* ============================================================
+   VIEWS: EVENTS
+   ============================================================ */
+function viewEvents() {
+  const cats = ['All', ...new Set(getEvents().map(e => e.category))];
+  return `<h1 class="pagetitle">Events</h1>
+    <div class="pills">${cats.map(c => `<button class="pill ${c === S.evCat ? 'on' : ''}" data-a="evcat" data-v="${esc(c)}">${esc(c)}</button>`).join('')}</div>
+    <div id="evGrid"></div>`;
+}
+
+function renderEvGrid() {
+  const g = $('evGrid');
+  if (!g) return;
+  const list = getEvents().filter(e => S.evCat === 'All' || e.category === S.evCat);
+  if (!list.length) { g.innerHTML = '<div class="empty"><div class="em">📸</div>No events loaded yet.</div>'; return; }
+  g.innerHTML = list.map(e => {
+    const url = personPhoto({ photo: e.photo, name: e.name });
+    return `<div class="person" style="align-items:stretch">
+      ${url ? `<img class="thumb" style="width:84px;height:84px" src="${esc(url)}" alt="">` : `<div class="av" style="width:84px;height:84px">${esc(initials(e.name))}</div>`}
+      <div class="grow" style="padding:2px 0">
+        <div class="nm">${esc(e.name)}</div>
+        <div class="sub">${esc(fmtDate(e.date))}</div>
+        ${e.description ? `<div class="sub" style="margin-top:6px;font-size:13px;color:#4a3a30">${esc(e.description)}</div>` : ''}
+        <span class="tag">${esc(e.category)}</span>
+      </div></div>`;
+  }).join('');
+}
+
+/* ============================================================
+   VIEWS: STAFF DIRECTORY
+   ============================================================ */
+function viewStaff() {
+  const depts = ['All', ...new Set(getStaff().map(s => s.dept))];
+  return `<h1 class="pagetitle">Staff directory</h1>
+    <div class="pills">${depts.map(d => `<button class="pill ${d === S.stDept ? 'on' : ''}" data-a="stdept" data-v="${esc(d)}">${esc(d)}</button>`).join('')}</div>
+    <div class="search"><input id="stQ" placeholder="Search staff" value="${esc(S.stQ)}"></div>
+    <div id="stGrid"></div>`;
+}
+
+function renderStGrid() {
+  const g = $('stGrid');
+  if (!g) return;
+  const q = norm(S.stQ);
+  const list = getStaff().filter(s =>
+    (S.stDept === 'All' || s.dept === S.stDept) && (!q || norm(s.name + ' ' + s.role).includes(q)));
+  if (!list.length) { g.innerHTML = '<div class="empty">No staff found.</div>'; return; }
+  g.innerHTML = list.map(s => {
+    const url = personPhoto(s);
+    return `<div class="person">
+      <div class="av">${url ? `<img src="${esc(url)}" alt="">` : esc(initials(s.name))}</div>
+      <div class="grow"><div class="nm">${esc(s.name)}</div><div class="sub">${esc(s.role)}</div>${s.qualification ? `<div class="sub">${esc(s.qualification)}</div>` : ''}<span class="tag">${esc(s.dept)}</span></div>
+    </div>`;
+  }).join('');
+}
+
+
+/* ============================================================
+   SCHOOL HUB & DATA-DRIVEN SCHOOL MODULES
+   ============================================================ */
+const HUB_ITEMS = [
+  ['staff','👥','Staff Directory','Teachers, administration and support staff'],
+  ['clubs','🎨','Clubs & Societies','Activities, instructors and schedules'],
+  ['sports','⚽','Sports & Teams','Teams, coaches and age groups'],
+  ['fixtures','🏆','Fixtures & Results','Upcoming matches and completed results'],
+  ['houses','🏠','School Houses','Inter-house standings and house details'],
+  ['transport','🚌','School Transport','Routes, stops and travel information'],
+  ['lostfound','🔎','Lost & Found','Report and locate missing belongings'],
+  ['awards','🥇','Academic Awards','Learner achievements and recognition'],
+  ['academics','📚','Academic Records','Assessments, marks and report cards'],
+  ['attendance','🧾','Attendance Records','Attendance registers and records'],
+  ['directory','🏫','Classes & School Directory','Classes, subjects, rooms and campuses'],
+  ['timetable','🗓️','Timetables','Class and teacher schedules'],
+  ['calendar','📅','School Calendar','Term dates, events and key dates'],
+  ['contacts','☎️','School Contacts','Important school contact information'],
+  ['businesses','🏪','Parent Businesses','Services and businesses shared by parents'],
+  ['registrations','📝','Event Registrations','Event sign-ups and registration records'],
+  ['duties','📋','Duty & Substitution','Staff duties and substitution roster']
+];
+function countRecords(re){return recsOf(re).length;}
+
+/* ─── CHANGED ─── viewHub(): flat grid + wide filter select (Dictionary pinned first) */
+function viewHub(){
+  const counts = {
+    staff:getStaff().length, clubs:countRecords(/^clubs?$/i), sports:countRecords(/^sports_teams?$/i),
+    fixtures:countRecords(/^sports_fixtures?$/i), houses:countRecords(/^houses?$/i),
+    transport:countRecords(/^(transport|transport_routes?)$/i), lostfound:countRecords(/^lost_and_found$/i),
+    awards:countRecords(/academic_awards|achievements/i), academics:countRecords(/report_cards|student_marks|assessments/i), attendance:countRecords(/^attendants?$/i), directory:countRecords(/^(classes|subjects|departments|rooms|campuses)$/i), timetable:countRecords(/timetables?|teacher_timetables?/i),
+    calendar:countRecords(/school_calender|school_calendar|academic_year/i), contacts:countRecords(/contacts|school_settings/i),
+    businesses:countRecords(/^parent_businesses$/i), registrations:countRecords(/^events_registration$/i),
+    duties:countRecords(/duty_roster|substitution_roster/i)
+  };
+
+  // Buckets: which tiles go where under each filter
+  const lifeAppFiles = ['../School Arena/activities_about.html'];
+  const lifeHubIds  = ['clubs','sports','fixtures','houses','awards'];
+
+  // Ordered list of tiles — Dictionary first (APPS[0]), then remaining APPS, then HUB_ITEMS
+  const tiles = [];
+  for (const [file, icon, title, desc] of APPS) {
+    tiles.push({
+      a: 'app', v: file, icon, title, desc,
+      bucket: lifeAppFiles.includes(file) ? 'life' : 'learn'
+    });
+  }
+  for (const [id, icon, title, desc] of HUB_ITEMS) {
+    tiles.push({
+      a: 'sub', v: id, icon, title,
+      desc: counts[id] ? counts[id]+' records loaded' : desc,
+      bucket: lifeHubIds.includes(id) ? 'life' : 'info'
+    });
+  }
+
+  const filter = S.hubFilter || 'all';
+  const visible = filter === 'all' ? tiles : tiles.filter(t => t.bucket === filter);
+
+  const opts = [
+    ['all',   'Filter: All'],
+    ['learn', 'Filter: Learn & Play'],
+    ['life',  'Filter: School Life & Teams'],
+    ['info',  'Filter: School Info & Ops']
+  ];
+
+  return `<h1 class="pagetitle">School Hub</h1>
+    <p class="ystat">Explore the people, activities, teams and services that make up school life.</p>
+    <div class="hub-grid">
+      <select id="hubFilterSel" class="hub-filter-sel" aria-label="Filter School Hub">
+        ${opts.map(([k, l]) => `<option value="${k}" ${k === filter ? 'selected' : ''}>${l}</option>`).join('')}
+      </select>
+      ${visible.map(t => `
+        <button class="hub-tile" data-a="${t.a}" data-v="${esc(t.v)}">
+          <div><div class="hub-emoji">${t.icon}</div><b>${esc(t.title)}</b></div>
+          <small>${esc(t.desc)}</small>
+        </button>`).join('')}
+    </div>`;
+}
+function recordsBy(re){return recsOf(re);}
+function val(r,...keys){for(const k of keys){const x=r?.[k];if(x!==undefined&&x!==null&&String(x).trim()!=='')return x;}return '';}
+function emptyModule(title,needed){
+  return `<h1 class="pagetitle">${esc(title)}</h1><div class="module-empty"><div style="font-size:38px;margin-bottom:8px">📂</div><b>No records loaded yet</b><br>${esc(needed)}</div>`;
+}
+function moduleSearch(){return `<div class="module-search"><input id="moduleQ" placeholder="Search this section" value="${esc(S.modQ)}"></div>`;}
+function moduleCard(title,sub,meta=[],desc=''){
+ return `<article class="module-card"><h3>${esc(title||'Untitled')}</h3>${sub?`<div class="sub">${esc(sub)}</div>`:''}${desc?`<p>${esc(desc)}</p>`:''}${meta.filter(Boolean).length?`<div class="module-meta">${meta.filter(Boolean).map(x=>`<span>${esc(x)}</span>`).join('')}</div>`:''}</article>`;
+}
+function viewModule(page){
+ const titles={staff:'Staff Directory',academics:'Academic Records',attendance:'Attendance Records',directory:'Classes & School Directory',clubs:'Clubs & Societies',sports:'Sports & Teams',fixtures:'Sports Fixtures & Results',houses:'School Houses',transport:'School Transport',lostfound:'Lost & Found',awards:'Academic Awards',timetable:'Timetables',calendar:'School Calendar',contacts:'School Contacts',businesses:'Parent Businesses',registrations:'Event Registrations',duties:'Duty & Substitution'};
+ const title=titles[page]||'School Hub';
+ if(page==='staff')return viewStaff();
+ let data=[];
+ switch(page){
+ case 'academics': data=[...recordsBy(/^report_cards$/i),...recordsBy(/^student_marks$/i),...recordsBy(/^assessments$/i)]; break;
+ case 'attendance': data=recordsBy(/^attendants?$/i); break;
+ case 'directory': data=[...recordsBy(/^classes$/i),...recordsBy(/^subjects$/i),...recordsBy(/^departments$/i),...recordsBy(/^rooms$/i),...recordsBy(/^campuses$/i)]; break;
+ case 'clubs': data=recordsBy(/^clubs?$/i); break;
+ case 'sports': data=recordsBy(/^sports_teams?$/i); break;
+ case 'fixtures': data=recordsBy(/^sports_fixtures?$/i); break;
+ case 'houses': data=recordsBy(/^houses?$/i); break;
+ case 'transport': data=recordsBy(/^(transport|transport_routes?)$/i); break;
+ case 'lostfound': data=recordsBy(/^lost_and_found$/i); break;
+ case 'awards': data=recordsBy(/academic_awards|achievements/i); break;
+ case 'timetable': data=[...recordsBy(/^timetables?$/i),...recordsBy(/^teacher_timetables?$/i)]; break;
+ case 'calendar': data=[...recordsBy(/^school_calender$/i),...recordsBy(/^academic_year$/i),...recordsBy(/^events_registration$/i)]; break;
+ case 'contacts': data=[...recordsBy(/^school_settings$/i),...recordsBy(/^contacts$/i)]; break;
+ case 'businesses': data=recordsBy(/^parent_businesses$/i); break;
+ case 'registrations': data=recordsBy(/^events_registration$/i); break;
+ case 'duties': data=[...recordsBy(/^duty_roster$/i),...recordsBy(/^substitution_roster$/i)]; break;
+ }
+ if(page==='houses')return viewHouses(data);
+ if(page==='lostfound')return viewLostFound(data);
+ if(page==='fixtures')return viewFixtures(data);
+ if(page==='clubs')return viewClubs(data);
+ if(page==='sports')return viewSports(data);
+ if(page==='transport'&&!data.length)return emptyModule(title,'Add transport_routes.json or transport.json to your school data folder. Suggested fields: routeName, driver, phone, stops, morningTime, afternoonTime and status.');
+ if(!data.length){
+  const needs={staff:'Teachers.json, Administration.json and Support_staff.json',academics:'report_cards.json, student_marks.json and Assessments.json',attendance:'Attendants.json',directory:'Classes.json, Subjects.json, Departments.json, Rooms.json and Campuses.json',clubs:'Clubs.json and club_schedules.json',sports:'sports_teams.json',fixtures:'sports_fixtures.json',houses:'Houses.json (recommended addition)',lostfound:'Lost_and_found.json',awards:'academic_awards.json',timetable:'timetables.json and teacher_timetables.json',calendar:'School_calender.json and academic_year.json',contacts:'school_settings.json (or a contacts.json file)',businesses:'Parent_businesses.json',registrations:'Events_registration.json',duties:'duty_roster.json and substitution_roster.json'};
+  return emptyModule(title,'Load '+(needs[page]||'the relevant school JSON file')+' using Settings.');
+ }
+ let filtered=data.filter(r=>!S.modQ||norm(JSON.stringify(r)).includes(norm(S.modQ)));
+ const cards=filtered.map(r=>{
+  const name=val(r,'name','title','event_name','business_name','routeName','route_name','subject','class_name','role','position','staff_name','teacher_name','learner_name','student_name','item')||'School record';
+  const date=val(r,'date','start_date','event_date','effective_date','term_start','publication_date');
+  const time=val(r,'time','start_time','morningTime','afternoonTime','schedule');
+  const place=val(r,'venue','location','room','campus','address');
+  const who=val(r,'teacher','coach','instructor','driver','contact_person','owner','staff_name');
+  const desc=val(r,'description','details','notes','purpose','business_description');
+  const status=val(r,'status','registration_status','result');
+  return moduleCard(name,[date?fmtDate(date):'',time,place].filter(Boolean).join(' · '),[who,status].filter(Boolean),desc);
+ }).join('');
+ return `<h1 class="pagetitle">${esc(title)}</h1>${moduleSearch()}${cards||'<div class="module-empty">No matching records.</div>'}`;
+}
+function viewClubs(data){
+ if(!data.length)return emptyModule('Clubs & Societies','Load Clubs.json and optionally club_schedules.json and activity_instructors.json.');
+ const q=norm(S.modQ);
+ const schedules=recordsBy(/^club_schedules$/i), instructors=recordsBy(/^activity_instructors$/i);
+ const cards=data.filter(c=>!q||norm(JSON.stringify(c)).includes(q)).map(c=>{
+  const id=String(val(c,'id','club_id','name'));
+  const sch=schedules.find(x=>String(val(x,'club_id','club','id'))===id)||{};
+  const ins=instructors.find(x=>String(val(x,'club_id','club','activity_id'))===id)||{};
+  return moduleCard(val(c,'name','club_name','title'),val(c,'category','type','description'),[
+   val(sch,'dayTime','day','day_of_week','schedule'),val(sch,'time','start_time'),val(sch,'venue','location'),val(ins,'name','instructor_name','teacher_name')||val(c,'teacher','instructor')
+  ],val(c,'description','details'));
+ }).join('');
+ return `<h1 class="pagetitle">Clubs & Societies</h1>${moduleSearch()}${cards||'<div class="module-empty">No matching clubs.</div>'}`;
+}
+function viewSports(data){
+ if(!data.length)return emptyModule('Sports & Teams','Load sports_teams.json. Suggested fields: sport, team_name, age_group, coach, schedule and venue.');
+ const q=norm(S.modQ);
+ return `<h1 class="pagetitle">Sports & Teams</h1>${moduleSearch()}${data.filter(x=>!q||norm(JSON.stringify(x)).includes(q)).map(x=>moduleCard(val(x,'team_name','name','sport','team')||'Sports team',val(x,'sport','category','age_group','ageGroup'),[val(x,'age_group','ageGroup'),val(x,'coach','coach_name'),val(x,'schedule'),val(x,'venue')],val(x,'description'))).join('')||'<div class="module-empty">No matching teams.</div>'}`;
+}
+function viewFixtures(data){
+ if(!data.length)return emptyModule('Sports Fixtures & Results','Load sports_fixtures.json with date, time, sport, opponent, venue, home/away and result fields.');
+ const q=norm(S.modQ);
+ const sorted=[...data].sort((a,b)=>String(val(a,'date','fixture_date')).localeCompare(String(val(b,'date','fixture_date'))));
+ return `<h1 class="pagetitle">Sports Fixtures & Results</h1>${moduleSearch()}${sorted.filter(x=>!q||norm(JSON.stringify(x)).includes(q)).map(x=>{
+  const sport=val(x,'sport','sportOrClub','team','competition');
+  const opponent=val(x,'opponent','opposition','opponent_name');
+  const date=val(x,'date','fixture_date');
+  const result=val(x,'result','score','outcome');
+  return moduleCard(sport||'Fixture',`${date?fmtDate(date):'Date to be announced'}${val(x,'time')?' · '+val(x,'time'):''}`,[val(x,'homeAway','home_away'),val(x,'venue'),result?`Result: ${result}`:val(x,'status')],opponent?'Opponent: '+opponent:'');
+ }).join('')||'<div class="module-empty">No matching fixtures.</div>'}`;
+}
+function viewHouses(data){
+ if(!data.length)return emptyModule('School Houses','Add Houses.json with each house name, colour, motto, points, captain and optional house master. Students can include house or house_id.');
+ const q=norm(S.modQ);
+ const sorted=[...data].sort((a,b)=>(Number(val(b,'points','house_points'))||0)-(Number(val(a,'points','house_points'))||0));
+ return `<h1 class="pagetitle">School Houses</h1><p class="ystat">Inter-house standings</p>${moduleSearch()}${sorted.filter(x=>!q||norm(JSON.stringify(x)).includes(q)).map((h,i)=>`
+  <div class="house-row"><div class="house-swatch" style="background:${esc(val(h,'color','colour')||'#dcbc8f')}"></div>
+   <div class="grow"><b>${i+1}. ${esc(val(h,'name','house_name','title')||'House')}</b>
+    <div class="sub">${esc(val(h,'motto')||'House motto not supplied')}</div>
+    <div class="sub">${esc(val(h,'captain','house_master','houseMaster')||'')}</div></div>
+   <div class="house-points">${esc(val(h,'points','house_points')||0)}<div class="sub">POINTS</div></div></div>`).join('')||'<div class="module-empty">No matching houses.</div>'}`;
+}
+function viewLostFound(data){
+ if(!data.length)return emptyModule('Lost & Found','Load Lost_and_found.json. Suggested fields: item, category, dateFound, locationFound, status, photo and claimedBy.');
+ const q=norm(S.modQ);
+ return `<h1 class="pagetitle">Lost & Found</h1>${moduleSearch()}${data.filter(x=>!q||norm(JSON.stringify(x)).includes(q)).map(x=>{
+  const item=val(x,'item','item_name','name','title')||'Unidentified item';
+  const photo=personPhoto({photo:val(x,'photo','image'),name:item});
+  const status=val(x,'status')||'Unclaimed';
+  return `<article class="module-card" style="display:flex;gap:12px">${photo?`<img class="thumb" style="width:72px;height:72px" src="${esc(photo)}" alt="">`:`<div class="av">🔎</div>`}<div class="grow"><h3>${esc(item)}</h3><div class="sub">${esc(val(x,'category'))}</div><p>Found: ${esc(fmtDate(val(x,'dateFound','date_found','date'))||'Date not supplied')}<br>Location: ${esc(val(x,'locationFound','location_found','location')||'Not supplied')}</p><div class="module-meta"><span>${esc(status)}</span>${val(x,'claimedBy','claimed_by')?`<span>Claimed by ${esc(val(x,'claimedBy','claimed_by'))}</span>`:''}</div></div></article>`;
+ }).join('')||'<div class="module-empty">No matching items.</div>'}`;
+}
+
+/* ============================================================
+   VIEWS: MY ACCOUNT (login / profile)
+   ============================================================ */
+function viewMe() {
+  if (!S.user) {
+    const hasUsers = getUsers().length > 0;
+    return `<h1 class="pagetitle">My account</h1>
+      <div class="sec">
+        <h2>Log in</h2>
+        <p class="hint">Use the name or phone number the school has on record.</p>
+        <div class="field"><label>Name or phone</label><input id="lName" autocomplete="username"></div>
+        <div class="field"><label>Password (if you have one)</label><input id="lPass" type="password"></div>
+        <button class="btn full" data-a="login">Log in</button>
+        ${hasUsers ? '' : '<p class="hint" style="margin:12px 0 0">No accounts loaded yet. Load your data folder in Settings.</p>'}
+      </div>
+      <div class="sec"><h2>Browsing as a guest</h2>
+        <p class="hint">Without logging in you can browse the notice board, yearbook, events and School Hub.</p></div>`;
+  }
+  const u = S.user;
+  const url = personPhoto({ photo: u.photo, name: u.name });
+  const me = u.role === 'student' ? studentForUser(u) : null;
+  const kids = u.role === 'parent' ? childrenOf(u) : [];
+  return `<h1 class="pagetitle">My account</h1>
+    <div class="hero">
+      <div class="av big">${url ? `<img src="${esc(url)}" alt="">` : esc(initials(u.name))}</div>
+      <div class="hn">${esc(u.name)}</div>
+      <span class="tag light">${esc(ROLE_NAME[u.role] || u.role)}</span>
+    </div>
+    <div class="sec">
+      <div class="row2"><span>Phone</span><b>${esc(u.phone || '—')}</b></div>
+      ${me ? `<div class="row2"><span>Class</span><b>${esc(me.className || '—')}</b></div>` : ''}
+    </div>
+    ${kids.length ? `<div class="sec"><h2>My children</h2>
+      ${kids.map(k => `<div class="list-row"><div class="grow"><b>${esc(k.name)}</b><div class="sub">${esc(k.className)}</div></div>
+        <button class="btn small" data-a="gotoclass" data-v="${esc(k.className)}">View class</button></div>`).join('')}
+      </div>` : ''}
+    <div class="sec">
+      <button class="btn full" data-a="tab" data-v="yearbook">Open yearbook</button>
+      ${u.role === 'admin' ? `<button class="btn full ghost" data-a="tab" data-v="settings">Open settings</button>` : ''}
+    </div>
+    <button class="btn full tan" data-a="logout">Log out</button>`;
+}
+
+
+const EXPECTED_JSON = [
+ 'Events_registration.json','Parent_businesses.json','Lost_and_found.json','Notice_comments.json',
+ 'Notice_attachments.json','Notice_posts.json','Notice_authors.json','Notice_categories.json',
+ 'activity_instructors.json','sports_fixtures.json','sports_teams.json','club_schedules.json',
+ 'Clubs.json','academic_awards.json','ethan_school_notice_board_flyers.json','Attendants.json',
+ 'report_cards.json','student_marks.json','Assessments.json','substitution_roster.json',
+ 'duty_roster.json','room_allocations.json','teacher_timetables.json','timetables.json',
+ 'school_periods.json','teacher_qualifications.json','teacher_assignments.json','Class_teachers.json',
+ 'Class_enrollments.json','Students.json','Guardians.json','Staff_roles.json','Support_staff.json',
+ 'Administration.json','Teachers.json','Rooms.json','Classes.json','Subjects.json','Departments.json',
+ 'school_settings.json','School_calender.json','academic_year.json','Campuses.json',
+ 'word_match.json','math_drills.json','math_games.json','trivia_questions.json','study_notes.json','word_games.json',
+ 'student_homework.json','assessments.json','kit_checklist.json','English_dictionary.json'
+];
+function isFileLoaded(file){const wanted=norm(file);return Object.keys(S.files).some(k=>norm(k+'.json')===wanted);}
+
+/* ============================================================
+   VIEWS: SETTINGS (admin)
+   ============================================================ */
+function viewSettings() {
+  const c = summaryCounts();
+  const files = Object.keys(S.files).sort();
+  const locals = [...S.localPosts].sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')));
+  return `<h1 class="pagetitle">Settings</h1>
+
+  <div class="sec">
+    <h2>School logo</h2>
+    <p class="hint">Shown as the badge in the top header on every page.</p>
+    <div class="row2" style="border:none;align-items:center;gap:14px">
+      <div class="badge big">${S.logoUrl ? `<img src="${esc(S.logoUrl)}" alt="">` : 'E'}</div>
+      <div class="btn-row">
+        <button class="btn small" data-a="logo">${S.logoUrl ? 'Change logo' : 'Upload logo'}</button>
+        ${S.logoUrl ? `<button class="btn small ghost" data-a="logo-remove">Remove</button>` : ''}
+      </div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <h2>School data folder</h2>
+    <p class="hint">Choose the folder on this device that holds the school's files. Every .json file in it loads
+      at once (students, teachers, classes, notices, student_homework.json and the rest), along with any photos in it.
+      Choose the folder again after you change the files.</p>
+    <button class="btn full" data-a="folder">Load data folder</button>
+    <div class="stats">
+      <div class="stat"><b>${c.users}</b><span>Accounts</span></div>
+      <div class="stat"><b>${c.learners}</b><span>Learners</span></div>
+      <div class="stat"><b>${c.staff}</b><span>Staff</span></div>
+      <div class="stat"><b>${c.classes}</b><span>Classes</span></div>
+      <div class="stat"><b>${c.images}</b><span>Photos</span></div>
+      <div class="stat"><b>${files.length}</b><span>JSON files</span></div>
+    </div>
+    <div style="margin-top:14px">
+      <h2>Expected school data files</h2>
+      <p class="hint">The app accepts every JSON file in the selected folder. These are the files in your planned school dataset; missing files simply leave their related sections empty.</p>
+      <div class="stats">
+        <div class="stat"><b>${EXPECTED_JSON.filter(isFileLoaded).length}</b><span>Loaded</span></div>
+        <div class="stat"><b>${EXPECTED_JSON.length-EXPECTED_JSON.filter(isFileLoaded).length}</b><span>Not loaded</span></div>
+        <div class="stat"><b>${EXPECTED_JSON.length}</b><span>Expected</span></div>
+      </div>
+      ${EXPECTED_JSON.map(f=>`<div class="list-row"><div class="grow"><b>${esc(f)}</b></div><span class="tag" style="${isFileLoaded(f)?'background:#e1f0df;color:#285d30':''}">${isFileLoaded(f)?'Loaded':'Not loaded'}</span></div>`).join('')}
+      <div class="hint" style="margin-top:12px">Recommended additions not in your supplied list: <b>Houses.json</b> for inter-house standings and <b>transport_routes.json</b> for transport routes, stops and schedules.</div>
+    </div>
+    ${S.errors.length ? `<div class="errs">${S.errors.map(e => `<div>⚠️ ${esc(e)}</div>`).join('')}</div>` : ''}
+    ${files.length ? files.map(f => {
+      const raw = JSON.stringify(S.files[f], null, 2);
+      const n = listOf(S.files[f]).length || Object.keys(S.files[f] || {}).length;
+      return `<div class="list-row">
+          <div class="grow"><b>${esc(f)}.json</b><div class="sub">${n} item${n === 1 ? '' : 's'}</div></div>
+          <button class="btn small ghost" data-a="view">View</button>
+        </div>
+        <div hidden><pre>${esc(raw.length > 30000 ? raw.slice(0, 30000) + '\n… (truncated)' : raw)}</pre></div>`;
+    }).join('') : '<div class="sub">No files loaded yet.</div>'}
+  </div>
+
+  <div class="sec">
+    <h2>Notice board</h2>
+    <p class="hint">Add notices as images. On the board only the image shows; tapping it opens the details.
+      Notices in notice_posts.json also appear on the board automatically.</p>
+    <div class="field">
+      <button class="btn ghost small" data-a="pick-notice">Choose images</button>
+      <span class="sub" id="pickLabel" style="margin-left:8px">${S.pending.length ? S.pending.length + ' image(s) selected' : 'No images selected'}</span>
+    </div>
+    <div class="field"><label for="nTitle">Title</label><input id="nTitle" placeholder="e.g. Sports Day 2027"></div>
+    <div class="field"><label for="nCat">Category</label>
+      <select id="nCat">${CATS.map(x => `<option>${esc(x)}</option>`).join('')}</select></div>
+    <div class="field"><label for="nDate">Date</label><input type="date" id="nDate" value="${todayISO()}"></div>
+    <div class="field"><label for="nDesc">Details</label><textarea id="nDesc" rows="3" placeholder="Shown when the image is tapped"></textarea></div>
+    <div class="field"><label for="nContact">Contact</label><input id="nContact" placeholder="Phone or WhatsApp"></div>
+    <button class="btn full" data-a="save-notice">Add to notice board</button>
+    <div class="sub" style="margin:16px 0 4px;font-weight:700">Added here · ${locals.length}</div>
+    ${locals.length ? locals.map(p => `
+      <div class="list-row">
+        <img class="thumb" src="${esc(imgUrl(p) || '')}" alt="">
+        <div class="grow"><b>${esc(p.title)}</b><div class="sub">${esc(p.category)}${p.date ? ' · ' + esc(fmtDate(p.date)) : ''}</div></div>
+        <button class="btn small danger" data-a="del-post" data-v="${esc(p.id)}">Delete</button>
+      </div>`).join('') : '<div class="sub">None yet.</div>'}
+  </div>
+
+  <div class="sec">
+    <h2>Reset</h2>
+    <p class="hint">Removes all loaded files, photos, notices, the logo and the current login from this browser.</p>
+    <button class="btn danger" data-a="clear">Clear everything</button>
+  </div>`;
+}
+
+/* ============================================================
+   ACTIONS
+   ============================================================ */
+function login() {
+  const q = ($('lName').value || '').trim();
+  const pw = $('lPass').value || '';
+  if (!q) { toast('Enter your name or phone number', 'error'); return; }
+  const users = getUsers();
+  const nq = norm(q);
+  const dq = q.replace(/\D/g, '');
+  const u = users.find(x =>
+    norm(x.name) === nq ||
+    (x.username && x.username.toLowerCase() === q.toLowerCase()) ||
+    (dq.length >= 7 && x.phone.replace(/\D/g, '').endsWith(dq.slice(-9))));
+  if (!u) { toast('No account matches that name or number', 'error'); return; }
+  if (u.password != null && String(u.password) !== '' && String(u.password) !== pw) {
+    toast('Incorrect password', 'error'); return;
+  }
+  S.user = { id: u.id, name: u.name, role: u.role, phone: u.phone, classId: u.classId, childIds: u.childIds, photo: u.photo };
+  saveSession();
+  S.stack = [{ v: 'me' }];
+  render();
+  toast(`Welcome, ${u.name.split(' ')[0]}`, 'success');
+}
+
+function logout() {
+  S.user = null;
+  saveSession();
+  goTab('me');
+  toast('Logged out');
+}
+
+function openLightbox(items, idx) {
+  if (!items || !items.length) return;
+  S.lbItems = items;
+  S.lbIdx = idx;
+  $('lb').hidden = false;
+  showLb();
+}
+function showLb() {
+  const it = S.lbItems[S.lbIdx];
+  if (!it) return;
+  $('lbImg').src = it.src;
+  $('lbName').textContent = it.name;
+  $('lbSub').textContent = it.sub || '';
+  $('lbDl').href = it.src;
+  $('lbDl').download = (it.name || 'photo').replace(/\s+/g, '_') + '.jpg';
+  document.querySelectorAll('.lb-nav').forEach(b => b.hidden = S.lbItems.length < 2);
+}
+function lbStep(d) {
+  const n = S.lbItems.length;
+  if (!n) return;
+  S.lbIdx = (S.lbIdx + d + n) % n;
+  showLb();
+}
+function closeLb() { $('lb').hidden = true; $('lbImg').src = ''; }
+
+async function removePost(id) {
+  if (!confirm('Delete this notice and its photo?')) return;
+  const p = S.localPosts.find(x => x.id === id);
+  S.localPosts = S.localPosts.filter(x => x.id !== id);
+  await tx('readwrite', s => s.delete('post:' + id));
+  if (p && p.imageId) {
+    await tx('readwrite', s => s.delete('blob:' + p.imageId));
+    dropBlob(p.imageId);
+  }
+  render();
+  toast('Notice deleted');
+}
+
+async function saveNotice() {
+  if (!S.pending.length) { toast('Choose at least one image first', 'error'); return; }
+  const title = $('nTitle').value.trim();
+  const category = $('nCat').value;
+  const date = $('nDate').value || todayISO();
+  const description = $('nDesc').value.trim();
+  const contact = $('nContact').value.trim();
+  const files = S.pending;
+  S.pending = [];
+  for (let i = 0; i < files.length; i++) {
+    const rec = await storeImage(files[i], false);
+    const t = title ? (files.length > 1 ? `${title} (${i + 1})` : title) : prettify(files[i].name);
+    const post = { status: 'published', created: Date.now(), id: rec.id, title: t, category, date, description, contact, imageId: rec.id, audience: 'all' };
+    S.localPosts.push(post);
+    await tx('readwrite', s => s.put(post, 'post:' + rec.id));
+  }
+  render();
+  toast(`${files.length} notice(s) added`, 'success');
+}
+
+// Loads every .json file and every photo in the chosen folder
+async function importFolder(input) {
+  const list = [...input.files];
+  input.value = '';
+  if (!list.length) return;
+  S.errors = [];
+  let nJson = 0, nImg = 0;
+  for (const f of list) {
+    const name = f.name;
+    if (name.startsWith('.')) continue;
+    try {
+      if (/\.json$/i.test(name)) {
+        const obj = JSON.parse(await f.text());
+        const key = name.replace(/\.json$/i, '');
+        S.files[key] = obj;
+        await tx('readwrite', s => s.put(obj, 'file:' + key));
+        nJson++;
+      } else if (/^image\//.test(f.type) || /\.(jpe?g|png|gif|webp|bmp|heic)$/i.test(name)) {
+        await storeImage(f, true);
+        nImg++;
+      }
+    } catch (err) {
+      S.errors.push(`${name}: ${err.message}`);
+    }
+  }
+  render();
+  toast(`Loaded ${nJson} JSON file(s)${nImg ? ` and ${nImg} photo(s)` : ''}`, S.errors.length ? 'error' : 'success');
+}
+
+async function clearAll() {
+  if (!confirm('Remove ALL loaded files, photos, notices, the logo and the current login?')) return;
+  await tx('readwrite', s => s.clear());
+  Object.keys(S.urls).forEach(id => URL.revokeObjectURL(S.urls[id]));
+  if (S.logoUrl) URL.revokeObjectURL(S.logoUrl);
+  S.files = {}; S.blobs = {}; S.urls = {}; S.localPosts = [];
+  S.pending = []; S.errors = []; S.logoUrl = null; S.user = null;
+  updateHeader();
+  S.stack = [{ v: 'board' }];
+  render();
+  toast('All data cleared');
+}
+
+function act(a, v, el) {
+  switch (a) {
+    case 'open': return openPost(v);
+    case 'back': return goBack();
+    case 'launcher': if (history.length > 1) { history.back(); return; } location.href = '../index.html'; return;
+    case 'tab': return goTab(v);
+    case 'sub': return openSub(v);
+    case 'app': {
+      try { sessionStorage.setItem('ethanSchoolHubLaunch', '1'); } catch(_){}
+      location.href = APP_DIR + v;
+      return;
+    }
+    case 'yseg': S.ySeg = v; S.yOpen = ''; S.yQ = ''; S.yLimit = 24; S.gallery = []; return render();
+    case 'yopen': S.yOpen = (S.yOpen === v ? '' : v); S.yLimit = 24; S.gallery = []; return render();
+    case 'yclass': S.yOpen = v; S.gallery = []; return render();
+    case 'gotoclass': S.yOpen = v; S.ySeg = 'classes'; S.gallery = []; return goTab('yearbook');
+    case 'evcat': S.evCat = v; return render();
+    case 'stdept': S.stDept = v; return render();
+    case 'lb': return openLightbox(S.gallery, +v);
+    case 'nophoto': return toast(`No photo yet for ${v}`);
+    case 'lbnav': return lbStep(+v);
+    case 'lbclose': return closeLb();
+    case 'login': return login();
+    case 'logout': return logout();
+    case 'view': { const pre = el.closest('.list-row').nextElementSibling; pre.hidden = !pre.hidden; return; }
+    case 'logo': return $('logoInput').click();
+    case 'logo-remove': return removeLogo();
+    case 'folder': return $('folderInput').click();
+    case 'pick-notice': return $('noticeImgInput').click();
+    case 'save-notice': return saveNotice();
+    case 'del-post': return removePost(v);
+    case 'clear': return clearAll();
+  }
+}
+
+/* ============================================================
+   EVENT WIRING
+   ============================================================ */
+document.addEventListener('click', e => {
+  const el = e.target.closest('[data-a]');
+  if (el) act(el.dataset.a, el.dataset.v, el);
+});
+
+document.addEventListener('input', e => {
+  if (e.target.id === 'yQ') { S.yQ = e.target.value; renderYGrid(); }
+  else if (e.target.id === 'stQ') { S.stQ = e.target.value; renderStGrid(); }
+  else if (e.target.id === 'moduleQ') { S.modQ = e.target.value; renderModuleGrid(); }
+});
+
+/* ─── CHANGED ─── hub filter select handler */
+document.addEventListener('change', e => {
+  if (e.target.id === 'hubFilterSel') {
+    S.hubFilter = e.target.value;
+    render();
+  }
+});
+
+document.addEventListener('keydown', e => {
+  if ($('lb').hidden) return;
+  if (e.key === 'Escape') closeLb();
+  if (e.key === 'ArrowLeft') lbStep(-1);
+  if (e.key === 'ArrowRight') lbStep(1);
+});
+
+$('logoInput').addEventListener('change', async e => {
+  const f = e.target.files[0];
+  e.target.value = '';
+  if (!f) return;
+  const rec = { id: 'logo', name: f.name, type: f.type, blob: f };
+  await tx('readwrite', s => s.put(rec, 'logo'));
+  setLogo(rec);
+  render();
+  toast('Logo saved', 'success');
+});
+
+$('folderInput').addEventListener('change', e => importFolder(e.target));
+
+$('noticeImgInput').addEventListener('change', e => {
+  S.pending = [...e.target.files];
+  e.target.value = '';
+  const label = $('pickLabel');
+  if (label) label.textContent = S.pending.length ? `${S.pending.length} image(s) selected` : 'No images selected';
+});
+
+/* ============================================================
+   START — opens on the notice board
+   ============================================================ */
+async function loadBundledNoticeBoard() {
+  const hasFlyers = Object.keys(S.files).some(k => /ethan_school_notice_board_flyers|notice[_-]?board/i.test(k));
+  if (hasFlyers) return;
+  try {
+    const r = await fetch(encodeURI(BUNDLED_FLYERS_JSON), { cache: 'no-store' });
+    if (!r.ok) return;
+    const data = await r.json();
+    const items = listOf(data);
+    if (!items.length) return;
+    S.files['ethan_school_notice_board_flyers'] = data;
+  } catch (_) { /* bundled fallback unavailable (e.g. file:// or missing) */ }
+}
+
+async function loadBundledSchoolData() {
+  const base = '../data/';
+  const needed = [
+    'Students.json','Teachers.json','Classes.json','Class_teachers.json',
+    'Guardians.json','Administration.json','Support_staff.json','Staff_roles.json',
+    'Subjects.json','Departments.json','Rooms.json','Campuses.json',
+    'school_settings.json','School.json','academic_year.json','School_calender.json','school_events.json','school_periods.json',
+    'timetables.json','teacher_timetables.json','teacher_assignments.json','teacher_qualifications.json',
+    'Class_enrollments.json','student_marks.json','report_cards.json','Assessments.json','academic_awards.json',
+    'duty_roster.json','substitution_roster.json','room_allocations.json',
+    'activity_instructors.json','sports_fixtures.json','sports_teams.json','club_schedules.json','Clubs.json',
+    'Events_registration.json','Parent_businesses.json','Lost_and_found.json',
+    'Notice_comments.json','Notice_attachments.json','Notice_posts.json','Notice_authors.json','Notice_categories.json',
+    'Attendants.json'
+  ];
+  for (const name of needed) {
+    const key = name.replace(/\.json$/i, '');
+    const has = Object.keys(S.files).some(k => k.toLowerCase() === key.toLowerCase());
+    if (has) continue;
+    try {
+      const r = await fetch(encodeURI(base + name), { cache: 'no-store' });
+      if (!r.ok) continue;
+      const data = await r.json();
+      if (data && typeof data === 'object') S.files[key] = data;
+    } catch (_) { /* optional bundled fallback */ }
+  }
+}
+
+(async function init() {
+  try {
+    await loadAll();
+  } catch (err) {
+    toast('Local storage is unavailable. Changes will last for this session only.', 'error');
+  }
+  await loadBundledNoticeBoard();
+  await loadBundledSchoolData();
+  updateHeader();
+  render();
+})();
+</script>
+</body>
+</html>

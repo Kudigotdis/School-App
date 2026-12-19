@@ -1,0 +1,143 @@
+{
+  "id": "ACT-VERTICAL-JUMPS",
+  "name": "Vertical Jumps (High Jump)",
+  "kind": "sport",
+  "group": "Athletics Disciplines",
+  "info": {
+    "quick_glance": {
+      "participants": "Individual athletes; event group by age",
+      "equipment_tier": "Uprights, crossbar and landing mat",
+      "surface": "Prepared high-jump area",
+      "school_match_format": "Height progression; athletes have a defined number of attempts per height"
+    },
+    "context": "High jump challenges athletes to clear a raised bar without knocking it down, rewarding approach rhythm, body control and confidence. Because falls are expected, it is suitable only where a properly prepared landing system and a qualified supervisor are available.",
+    "setup": {
+      "recommended_dimensions": "Use a certified high-jump landing mat with uprights and a clear approach area; bar height begins at a safe learner level and increases in small steps.",
+      "markings_and_layout": "Mark a curved / straight approach lane, take-off area, uprights, crossbar and landing mat; keep spectators outside the approach and landing zone.",
+      "low_resource_alternative": "Do not improvise with chairs, ropes between posts or piles of loose mattresses. Without a proper high-jump mat, teach standing vertical jump or reach tests instead.",
+      "diagram": {
+        "kind": "high_jump",
+        "labels": [
+          "Approach arc",
+          "Take-off zone",
+          "Crossbar",
+          "Landing mat",
+          "Clear safety zone"
+        ],
+        "caption": "High-jump event layout; mat dimensions and standards require specialist control.",
+        "not_to_scale": true,
+        "render_hint": "Render as a simple labelled SVG schematic; never use the diagram as a measurement drawing."
+      }
+    },
+    "equipment": [
+      "Stable uprights",
+      "Correct crossbar",
+      "Certified landing mat",
+      "Measuring stick",
+      "Cones"
+    ],
+    "roles": [
+      "Athlete",
+      "Event judge",
+      "Bar attendant",
+      "Coach / safety lead"
+    ],
+    "skills": [
+      {
+        "name": "Explosive power",
+        "level": 5
+      },
+      {
+        "name": "Coordination",
+        "level": 4
+      },
+      {
+        "name": "Balance",
+        "level": 4
+      },
+      {
+        "name": "Spatial awareness",
+        "level": 4
+      },
+      {
+        "name": "Confidence",
+        "level": 4
+      }
+    ],
+    "inclusion_note": "Offer adapted roles and equipment so every learner can participate meaningfully."
+  },
+  "rules": {
+    "objective": "Clear the greatest valid height without dislodging the crossbar, using the announced attempt limits.",
+    "how_to_play": [
+      {
+        "step": 1,
+        "title": "Inspect",
+        "description": "Supervisor checks uprights, bar release, mat and clear approach."
+      },
+      {
+        "step": 2,
+        "title": "Set height",
+        "description": "Officials announce the height and attempt order."
+      },
+      {
+        "step": 3,
+        "title": "Approach",
+        "description": "Athlete follows the taught approach and takes off from one foot."
+      },
+      {
+        "step": 4,
+        "title": "Clear",
+        "description": "Athlete passes over the bar and lands safely on the mat."
+      },
+      {
+        "step": 5,
+        "title": "Progress",
+        "description": "A successful clearance moves the bar up; record misses and best height."
+      }
+    ],
+    "scoring_or_outcomes": "Athlete wins by clearing the highest height. Equal heights are resolved by the published count-back / tie rule or shared place in school events.",
+    "school_variations": {
+      "primary": {
+        "label": "Primary / younger learners",
+        "format": "Short rounds, simple instructions and flexible team sizes",
+        "modifications": [
+          "Use standing vertical reach / jump testing or very low soft foam bar over proper mats only."
+        ],
+        "teacher_check": "If the correct mat and trained supervision are absent, do not run high jump; use a standing-jump alternative."
+      },
+      "secondary": {
+        "label": "Secondary / older learners",
+        "format": "Longer rounds and more complete tactical or technical rules",
+        "modifications": [
+          "Use age-appropriate technique and height increments; competition only with specialist equipment and trained coach."
+        ],
+        "teacher_check": "If the correct mat and trained supervision are absent, do not run high jump; use a standing-jump alternative."
+      },
+      "mixed_age": {
+        "label": "Mixed-age / inclusive group",
+        "format": "Balanced participation with adjustable roles and challenge",
+        "modifications": [
+          "Offer standing reach, low bar or alternative jump-power station; do not require a fall-based technique."
+        ],
+        "teacher_check": "If the correct mat and trained supervision are absent, do not run high jump; use a standing-jump alternative."
+      }
+    },
+    "fouls_and_penalties": [
+      "Taking off from two feet may be invalid under standard rules.",
+      "Dislodging the bar or failing to clear within attempts: failed attempt.",
+      "Touching / moving uprights or entering the landing zone before called: safety stop."
+    ],
+    "safety": [
+      "A proper high-jump mat is mandatory; no high jump from improvised platforms.",
+      "Primary learners should use standing jumps / low foam obstacles, not competitive Fosbury flop technique.",
+      "Only trained staff adjust equipment and supervise attempts; keep the mat and approach dry."
+    ],
+    "rules_basis": "School-ready guidance, not a substitute for the current governing-body rulebook. The organiser must name the code, age group and local competition rules before play.",
+    "official_rule_sources": [
+      {
+        "organisation": "World Athletics – 2026 Competition & Technical Rules",
+        "url": "https://worldathletics.org/download/download?filename=e7faf2e8-0385-4686-bbd0-acdb5d958e8f.pdf&urlslug=Competition%2520and%2520Technical%2520Rules%2520%E2%80%93%202026%20Edition"
+      }
+    ]
+  }
+}

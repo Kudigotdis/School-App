@@ -1,0 +1,133 @@
+{
+  "id": "CLB-GAMES",
+  "name": "Games Club",
+  "kind": "club",
+  "group": "Clubs",
+  "info": {
+    "quick_glance": {
+      "participants": "Individual members and small working groups",
+      "equipment_tier": "Board games, cards, puzzles, timers and storage boxes.",
+      "surface": "Classroom or library tables with clear walkways and quiet / active zones.",
+      "school_match_format": "Weekly meeting, workshop or project cycle; showcase or review each term"
+    },
+    "context": "Games Club is a supervised space for board games, puzzles, cooperative games and suitable strategy or party games. It encourages social connection, turn-taking and problem-solving without making winning the only measure of success.",
+    "setup": {
+      "recommended_dimensions": "Classroom or library tables with clear walkways and quiet / active zones.",
+      "markings_and_layout": "Arrange a safe, accessible meeting area with a visible agenda, shared materials station and space for individual or team work. The layout changes with the session.",
+      "low_resource_alternative": "Play word, memory, drawing or paper strategy games using hand-made boards and counters.",
+      "diagram": {
+        "kind": "club_room",
+        "labels": [
+          "Welcome / agenda",
+          "Shared resources",
+          "Team workspace",
+          "Showcase / reflection"
+        ],
+        "caption": "Example meeting-room zones; adapt to room size and learner needs.",
+        "not_to_scale": true,
+        "render_hint": "Render as a simple labelled SVG schematic; never use the diagram as a measurement drawing."
+      }
+    },
+    "equipment": "Board games, cards, puzzles, timers and storage boxes.",
+    "roles": [
+      "Club mentor",
+      "Game demonstrator",
+      "Equipment steward",
+      "Table facilitators",
+      "Members"
+    ],
+    "skills": [
+      {
+        "name": "Problem solving",
+        "level": 5
+      },
+      {
+        "name": "Turn taking",
+        "level": 5
+      },
+      {
+        "name": "Social interaction",
+        "level": 5
+      },
+      {
+        "name": "Strategy",
+        "level": 4
+      },
+      {
+        "name": "Self-regulation",
+        "level": 4
+      }
+    ],
+    "inclusion_note": "Use rotating roles, accessible materials, varied ways to contribute and clear opt-in choices. Never make public speaking, performance or physical ability the only route to recognition."
+  },
+  "rules": {
+    "objective": "Offer safe recreational play, discover new games and practise fair competition and cooperation.",
+    "how_to_play": [
+      {
+        "step": 1,
+        "title": "Select",
+        "description": "Choose a game that suits the group, age and time available."
+      },
+      {
+        "step": 2,
+        "title": "Explain",
+        "description": "Read the rules and demonstrate a sample turn before play starts."
+      },
+      {
+        "step": 3,
+        "title": "Play",
+        "description": "Take turns, use the agreed rules and ask the facilitator about disputes."
+      },
+      {
+        "step": 4,
+        "title": "Rotate",
+        "description": "Finish the round and invite new members into the next game."
+      },
+      {
+        "step": 5,
+        "title": "Reflect / reset",
+        "description": "Discuss strategy or cooperation, count pieces and return the game complete."
+      }
+    ],
+    "scoring_or_outcomes": "There is no universal score. Record attendance, completed tasks, skills practised, project milestones and a short learner reflection. Any friendly challenge must use transparent criteria agreed before it starts.",
+    "school_variations": {
+      "primary": {
+        "label": "Primary / younger learners",
+        "format": "Short rounds, simple instructions and flexible team sizes",
+        "modifications": [
+          "Use 20–30 minute sessions, short guided tasks, visual instructions and buddy groups. Every learner gets a small role; sharing work is optional."
+        ],
+        "teacher_check": "Teacher mentor checks safeguarding, inclusion, equipment, permissions and age-appropriate workload."
+      },
+      "secondary": {
+        "label": "Secondary / older learners",
+        "format": "Longer rounds and more complete tactical or technical rules",
+        "modifications": [
+          "Use a term plan, rotating leadership, independent tasks and a public showcase only with consent. Members document sources and process."
+        ],
+        "teacher_check": "Teacher mentor checks safeguarding, inclusion, equipment, permissions and age-appropriate workload."
+      },
+      "mixed_age": {
+        "label": "Mixed-age / inclusive group",
+        "format": "Balanced participation with adjustable roles and challenge",
+        "modifications": [
+          "Offer multiple contribution modes (speaking, drawing, organising, making, observing); rotate roles and adapt task complexity."
+        ],
+        "teacher_check": "Teacher mentor checks safeguarding, inclusion, equipment, permissions and age-appropriate workload."
+      }
+    },
+    "fouls_and_penalties": [
+      "No betting, gambling or money stakes.",
+      "Do not change rules mid-game to favour a player; agree house rules before starting.",
+      "Respect turns and decisions; no bullying, cheating or damaging pieces.",
+      "Screen digital games for age suitability and school policy."
+    ],
+    "safety": [
+      "Follow school safeguarding and supervision requirements.",
+      "Use tools, equipment, online accounts and public spaces only with permission.",
+      "Respect privacy, copyright, personal boundaries and each learner’s right to pass on an activity."
+    ],
+    "rules_basis": "These are recommended school-club participation rules. School safeguarding, child-protection, privacy and relevant subject policies take precedence.",
+    "official_rule_sources": []
+  }
+}

@@ -1,0 +1,133 @@
+{
+  "id": "CLB-DRAMA",
+  "name": "Drama Club",
+  "kind": "club",
+  "group": "Clubs",
+  "info": {
+    "quick_glance": {
+      "participants": "Individual members and small working groups",
+      "equipment_tier": "Scripts, simple props, costume items, tape, chairs and optional sound / lighting kit.",
+      "surface": "Drama room, classroom cleared of hazards or a school hall with a defined performance area.",
+      "school_match_format": "Weekly meeting, workshop or project cycle; showcase or review each term"
+    },
+    "context": "Drama Club explores acting, improvisation, storytelling, movement, stagecraft and script development. It builds empathy and communication while giving learners creative and technical ways to contribute behind or on stage.",
+    "setup": {
+      "recommended_dimensions": "Drama room, classroom cleared of hazards or a school hall with a defined performance area.",
+      "markings_and_layout": "Arrange a safe, accessible meeting area with a visible agenda, shared materials station and space for individual or team work. The layout changes with the session.",
+      "low_resource_alternative": "Use readers theatre, chairs as simple set pieces and original short scenes with no costume spend.",
+      "diagram": {
+        "kind": "club_room",
+        "labels": [
+          "Welcome / agenda",
+          "Shared resources",
+          "Team workspace",
+          "Showcase / reflection"
+        ],
+        "caption": "Example meeting-room zones; adapt to room size and learner needs.",
+        "not_to_scale": true,
+        "render_hint": "Render as a simple labelled SVG schematic; never use the diagram as a measurement drawing."
+      }
+    },
+    "equipment": "Scripts, simple props, costume items, tape, chairs and optional sound / lighting kit.",
+    "roles": [
+      "Drama mentor / director",
+      "Cast",
+      "Stage manager",
+      "Props / costume team",
+      "Sound / lighting team"
+    ],
+    "skills": [
+      {
+        "name": "Expression",
+        "level": 5
+      },
+      {
+        "name": "Empathy",
+        "level": 5
+      },
+      {
+        "name": "Teamwork",
+        "level": 5
+      },
+      {
+        "name": "Voice / movement",
+        "level": 4
+      },
+      {
+        "name": "Creative writing",
+        "level": 4
+      }
+    ],
+    "inclusion_note": "Use rotating roles, accessible materials, varied ways to contribute and clear opt-in choices. Never make public speaking, performance or physical ability the only route to recognition."
+  },
+  "rules": {
+    "objective": "Create a short performance or devised piece while learning acting, writing, directing and backstage collaboration.",
+    "how_to_play": [
+      {
+        "step": 1,
+        "title": "Warm up",
+        "description": "Use safe voice, movement and ensemble games."
+      },
+      {
+        "step": 2,
+        "title": "Explore",
+        "description": "Read a scene or improvise from a prompt; agree boundaries for physical and emotional content."
+      },
+      {
+        "step": 3,
+        "title": "Develop",
+        "description": "Assign roles, rehearse scenes and practise stage movement."
+      },
+      {
+        "step": 4,
+        "title": "Technical run",
+        "description": "Check props, entrances, exits, sound and safe set changes."
+      },
+      {
+        "step": 5,
+        "title": "Perform / reflect",
+        "description": "Share the piece only with consent and supervision; hold a supportive review."
+      }
+    ],
+    "scoring_or_outcomes": "There is no universal score. Record attendance, completed tasks, skills practised, project milestones and a short learner reflection. Any friendly challenge must use transparent criteria agreed before it starts.",
+    "school_variations": {
+      "primary": {
+        "label": "Primary / younger learners",
+        "format": "Short rounds, simple instructions and flexible team sizes",
+        "modifications": [
+          "Use 20–30 minute sessions, short guided tasks, visual instructions and buddy groups. Every learner gets a small role; sharing work is optional."
+        ],
+        "teacher_check": "Teacher mentor checks safeguarding, inclusion, equipment, permissions and age-appropriate workload."
+      },
+      "secondary": {
+        "label": "Secondary / older learners",
+        "format": "Longer rounds and more complete tactical or technical rules",
+        "modifications": [
+          "Use a term plan, rotating leadership, independent tasks and a public showcase only with consent. Members document sources and process."
+        ],
+        "teacher_check": "Teacher mentor checks safeguarding, inclusion, equipment, permissions and age-appropriate workload."
+      },
+      "mixed_age": {
+        "label": "Mixed-age / inclusive group",
+        "format": "Balanced participation with adjustable roles and challenge",
+        "modifications": [
+          "Offer multiple contribution modes (speaking, drawing, organising, making, observing); rotate roles and adapt task complexity."
+        ],
+        "teacher_check": "Teacher mentor checks safeguarding, inclusion, equipment, permissions and age-appropriate workload."
+      }
+    },
+    "fouls_and_penalties": [
+      "No forced touching, kissing, stunts or disclosure of personal trauma.",
+      "Use props safely; no real weapons, flames or unsafe heights.",
+      "Respect scripts, roles and rehearsal time; do not ridicule mistakes.",
+      "Performance, photography and recording require school approval and consent."
+    ],
+    "safety": [
+      "Follow school safeguarding and supervision requirements.",
+      "Use tools, equipment, online accounts and public spaces only with permission.",
+      "Respect privacy, copyright, personal boundaries and each learner’s right to pass on an activity."
+    ],
+    "rules_basis": "These are recommended school-club participation rules. School safeguarding, child-protection, privacy and relevant subject policies take precedence.",
+    "official_rule_sources": []
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "school_id": "SCH-ETHAN-001",
+  "name": "Ethan English Medium School",
+  "short_name": "EEMS",
+  "motto": "Knowledge, Character, Service",
+  "established_year": 2009,
+  "type": "Private Combined School",
+  "medium_of_instruction": "English",
+  "curriculum": "Botswana Primary School Curriculum (BEC)",
+  "registration_number": "BEC/PS/2009/0471",
+  "logo": "assets/img/ethan-logo.png",
+  "favicon": "assets/img/favicon.ico",
+  "primary_color": "#1F3A5F",
+  "secondary_color": "#E8B23A",
+  "contact": {
+    "phone": "+267 395 7720",
+    "phone_alt": "+267 395 7721",
+    "email": "info@ethan.ac.bw",
+    "admissions_email": "admissions@ethan.ac.bw",
+    "website": "https://www.ethan.ac.bw",
+    "postal_address": "P.O. Box 40271, Gaborone, Botswana",
+    "physical_address": "Plot 5842, Broadhurst Industrial, Gaborone"
+  },
+  "social": {
+    "facebook": "https://facebook.com/ethanenglishmedium",
+    "instagram": "https://instagram.com/ethanenglishmedium",
+    "whatsapp": "+267 71 234 567"
+  },
+  "office_hours": {
+    "monday_to_thursday": "07:00 - 16:30",
+    "friday": "07:00 - 15:00",
+    "weekend": "Closed",
+    "holidays": "Closed"
+  },
+  "campuses": ["CAM-BROADHURST", "CAM-BLOCK6"],
+  "head_of_school_id": "ADM-0001",
+  "academic_year_id": "AY-2027",
+  "timezone": "Africa/Gaborone",
+  "currency": "BWP",
+  "languages_offered": ["English", "Setswana"],
+  "affiliations": [
+    "Botswana Examinations Council (BEC)",
+    "Ministry of Education and Skills Development"
+  ]
+}

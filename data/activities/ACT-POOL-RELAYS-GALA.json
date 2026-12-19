@@ -1,0 +1,176 @@
+{
+  "id": "ACT-POOL-RELAYS-GALA",
+  "name": "Pool Relays & Gala / Developmental Events",
+  "kind": "sport",
+  "group": "Swimming & Aquatics",
+  "info": {
+    "quick_glance": {
+      "participants": "Relay teams commonly 4; novelty events vary",
+      "equipment_tier": "Pool, lane ropes, relay cards and optional kickboards",
+      "surface": "Lifeguarded swimming pool",
+      "school_match_format": "4 × 25 m / 4 × 50 m, medley relays and short developmental races"
+    },
+    "context": "Pool relays and swimming galas turn individual swimming into a team event through relay exchanges, mixed strokes and beginner-friendly novelty races. They can include kickboard and short-course events, but every race must preserve lane safety and use distances each swimmer can complete confidently.",
+    "setup": {
+      "recommended_dimensions": "Use a 25 m or 50 m pool lane; a relay takes place along the marked length or lengths, with start / finish at the designated wall.",
+      "markings_and_layout": "Mark lane, relay order, exchange end and team waiting positions; keep waiting swimmers behind the start wall until called.",
+      "low_resource_alternative": "Run a shallow-end kickboard relay over a short lane with lifeguard supervision; no running around the pool deck or pushing into water.",
+      "diagram": {
+        "kind": "swim_relay",
+        "labels": [
+          "Lane / team order",
+          "Swimmer 1",
+          "Wall exchange",
+          "Swimmer 2",
+          "Finish wall"
+        ],
+        "caption": "Relay lane with safe wall-side exchange.",
+        "not_to_scale": true,
+        "render_hint": "Render as a simple labelled SVG schematic; never use the diagram as a measurement drawing."
+      }
+    },
+    "equipment": [
+      "Lifeguard",
+      "Swim caps / lane ropes",
+      "Kickboards where used",
+      "Relay order cards",
+      "Timer / score sheet"
+    ],
+    "roles": [
+      "Swimmers 1–4",
+      "Starter",
+      "Turn / exchange judge",
+      "Lifeguard",
+      "Timekeeper"
+    ],
+    "skills": [
+      {
+        "name": "Teamwork",
+        "level": 5
+      },
+      {
+        "name": "Water confidence",
+        "level": 5
+      },
+      {
+        "name": "Coordination",
+        "level": 4
+      },
+      {
+        "name": "Pacing",
+        "level": 4
+      },
+      {
+        "name": "Sportsmanship",
+        "level": 5
+      }
+    ],
+    "inclusion_note": "Offer adapted roles and equipment so every learner can participate meaningfully."
+  },
+  "rules": {
+    "objective": "Complete the team’s relay distance in the shortest valid time with each swimmer completing the assigned leg and making a legal wall exchange.",
+    "how_to_play": [
+      {
+        "step": 1,
+        "title": "Assign",
+        "description": "Publish relay order, stroke sequence, distance and eligibility before swimmers enter the pool."
+      },
+      {
+        "step": 2,
+        "title": "Line up",
+        "description": "First swimmer takes the start position; later swimmers wait safely behind the designated wall area."
+      },
+      {
+        "step": 3,
+        "title": "Swim",
+        "description": "Each swimmer completes their leg using the assigned stroke / aid."
+      },
+      {
+        "step": 4,
+        "title": "Exchange",
+        "description": "Next swimmer starts only when the incoming swimmer touches the wall; no pushing or unsafe deck running."
+      },
+      {
+        "step": 5,
+        "title": "Finish",
+        "description": "Final swimmer touches the wall; record time and confirm all swimmers exit safely."
+      }
+    ],
+    "scoring_or_outcomes": "Relay time begins at the first start and ends when the final swimmer touches the wall. Gala points are assigned using a published placing table; novelty races may be participation-only.",
+    "school_variations": {
+      "primary": {
+        "label": "Primary / younger learners",
+        "format": "Short rounds, simple instructions and flexible team sizes",
+        "modifications": [
+          "Short 4 × 10–15 m relay, kickboard or assisted swim, one swimmer at a time and no dive starts."
+        ],
+        "teacher_check": "Count and account for every swimmer; ensure pool deck is non-slip and exchanges are wall-touch controlled."
+      },
+      "secondary": {
+        "label": "Secondary / older learners",
+        "format": "Longer rounds and more complete tactical or technical rules",
+        "modifications": [
+          "Use standard relay starts and stroke sequence for selected event; age-appropriate lane and distance."
+        ],
+        "teacher_check": "Count and account for every swimmer; ensure pool deck is non-slip and exchanges are wall-touch controlled."
+      },
+      "mixed_age": {
+        "label": "Mixed-age / inclusive group",
+        "format": "Balanced participation with adjustable roles and challenge",
+        "modifications": [
+          "Allow mixed-ability teams with distance / stroke adjustments; include safe assisted or flotation-aid legs."
+        ],
+        "teacher_check": "Count and account for every swimmer; ensure pool deck is non-slip and exchanges are wall-touch controlled."
+      }
+    },
+    "fouls_and_penalties": [
+      "Early take-off before incoming swimmer touches wall: relay fault / disqualification under formal rules.",
+      "Wrong stroke sequence, interference or lane departure: penalty / disqualification.",
+      "Running on wet pool deck, pushing or entering water without permission: immediate safety stop."
+    ],
+    "safety": [
+      "Lifeguard cover and swimmer competency checks are mandatory for every leg, including kickboard relays.",
+      "Never use running starts or pushing from pool deck; waiting swimmers stay behind the line.",
+      "Novelty relays must not include breath-holding, blindfolds, deliberate splashing into faces or unsafe flotation challenges."
+    ],
+    "rules_basis": "School-ready guidance, not a substitute for the current governing-body rulebook. The organiser must name the code, age group and local competition rules before play.",
+    "official_rule_sources": [
+      {
+        "organisation": "World Aquatics – Competition Regulations",
+        "url": "https://www.worldaquatics.com/rules/competition-regulations"
+      },
+      {
+        "organisation": "World Aquatics – Swimming Rules",
+        "url": "https://www.worldaquatics.com/swimming/rules"
+      }
+    ]
+  },
+  "requires_subdiscipline_selection": true,
+  "sub_disciplines": [
+    {
+      "id": "freestyle-relay",
+      "name": "Freestyle Relay",
+      "rules_note": "Relay order, wall-touch exchange and freestyle legs."
+    },
+    {
+      "id": "medley-relay",
+      "name": "Medley Relay",
+      "rules_note": "Backstroke, breaststroke, butterfly and freestyle in the required order."
+    },
+    {
+      "id": "kickboard-relay",
+      "name": "Kickboard Relay",
+      "rules_note": "Developmental kickboard event; lifeguard and ability checks still apply."
+    },
+    {
+      "id": "width-short-course",
+      "name": "Width / Short-Course Event",
+      "rules_note": "Short-pool width or length format; announce distance and safe entry / exit."
+    },
+    {
+      "id": "novelty-relay",
+      "name": "Novelty Relay",
+      "rules_note": "Use safe, non-breath-holding, non-contact novelty activities only."
+    }
+  ]
+}

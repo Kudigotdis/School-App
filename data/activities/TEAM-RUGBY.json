@@ -1,0 +1,149 @@
+{
+  "id": "TEAM-RUGBY",
+  "name": "Rugby Union",
+  "kind": "sport",
+  "group": "Sports",
+  "info": {
+    "quick_glance": {
+      "participants": "15 per side; school versions 7v7–10v10",
+      "equipment_tier": "Oval ball, posts, mouthguards",
+      "surface": "Grass field",
+      "school_match_format": "Two halves; short school halves 10–20 minutes"
+    },
+    "context": "Rugby union is a team field sport in which players carry, pass backwards or kick the ball to score tries and conversions. It teaches courage, communication and collective responsibility, but contact and tackling must follow age-grade rules and qualified coaching.",
+    "setup": {
+      "recommended_dimensions": "Full field of play up to 100 m × 70 m, plus in-goal areas; youth pitches are shortened and narrowed according to age-grade guidance.",
+      "markings_and_layout": "Mark touchlines, halfway line, try lines, in-goal areas and safe team / technical zones; posts must be padded and stable.",
+      "low_resource_alternative": "Use touch or tag rugby on a smaller grass rectangle with cones for try lines; remove tackles and scrums for novice groups.",
+      "diagram": {
+        "kind": "rugby_field",
+        "labels": [
+          "In-goal",
+          "Try line",
+          "Halfway",
+          "Try line",
+          "In-goal"
+        ],
+        "caption": "Rugby field zones and scoring ends.",
+        "not_to_scale": true,
+        "render_hint": "Render as a simple labelled SVG schematic; never use the diagram as a measurement drawing."
+      }
+    },
+    "equipment": [
+      "Age-graded rugby ball",
+      "Cones / posts",
+      "Mouthguards",
+      "Bibs",
+      "Tackle shields only for coached drills"
+    ],
+    "roles": [
+      "Forwards",
+      "Half-backs",
+      "Centres",
+      "Back three",
+      "Referee / touch judges"
+    ],
+    "skills": [
+      {
+        "name": "Endurance",
+        "level": 5
+      },
+      {
+        "name": "Strength",
+        "level": 4
+      },
+      {
+        "name": "Agility",
+        "level": 4
+      },
+      {
+        "name": "Teamwork",
+        "level": 5
+      },
+      {
+        "name": "Spatial awareness",
+        "level": 4
+      }
+    ],
+    "inclusion_note": "Offer adapted roles and equipment so every learner can participate meaningfully."
+  },
+  "rules": {
+    "objective": "Score more points than the opposing team through tries, conversions, penalty goals or drop goals under the selected rugby code.",
+    "how_to_play": [
+      {
+        "step": 1,
+        "title": "Start",
+        "description": "Kick off after the referee checks teams, field and age-grade contact rules."
+      },
+      {
+        "step": 2,
+        "title": "Advance",
+        "description": "Carry the ball forward or pass backwards / sideways; support the ball carrier and maintain onside positions."
+      },
+      {
+        "step": 3,
+        "title": "Tackle / contest",
+        "description": "In contact formats, tackle only in the permitted manner and release the player and ball; in touch / tag formats, perform the agreed touch or tag."
+      },
+      {
+        "step": 4,
+        "title": "Score",
+        "description": "Ground the ball in the opponent’s in-goal for a try; take the conversion or other restart as applicable."
+      },
+      {
+        "step": 5,
+        "title": "Restart / finish",
+        "description": "A knock-on, forward pass, infringement or ball out leads to the correct scrum, penalty or lineout / school restart; highest score wins."
+      }
+    ],
+    "scoring_or_outcomes": "In union, try = 5, conversion = 2, penalty goal = 3 and drop goal = 3. Touch / tag school versions may use a try-only scoring system; state it clearly.",
+    "school_variations": {
+      "primary": {
+        "label": "Primary / younger learners",
+        "format": "Short rounds, simple instructions and flexible team sizes",
+        "modifications": [
+          "Touch / tag format, 5v5–7v7, no tackles, scrums or contested lineouts; short games and multiple touches before turnover."
+        ],
+        "teacher_check": "The school must identify the governing union and age-grade law before any contact is allowed."
+      },
+      "secondary": {
+        "label": "Secondary / older learners",
+        "format": "Longer rounds and more complete tactical or technical rules",
+        "modifications": [
+          "Use the approved age-grade code, tackle height and contact limits; avoid adult rules by default."
+        ],
+        "teacher_check": "The school must identify the governing union and age-grade law before any contact is allowed."
+      },
+      "mixed_age": {
+        "label": "Mixed-age / inclusive group",
+        "format": "Balanced participation with adjustable roles and challenge",
+        "modifications": [
+          "Offer touch / tag only; rotate roles; use width and spacing rules to reduce collisions."
+        ],
+        "teacher_check": "The school must identify the governing union and age-grade law before any contact is allowed."
+      }
+    },
+    "fouls_and_penalties": [
+      "Forward pass or knock-on: scrum or school turnover.",
+      "Offside / obstruction: penalty.",
+      "High, late or dangerous tackle: penalty and removal / disciplinary action.",
+      "Not releasing or not rolling away after a tackle: penalty."
+    ],
+    "safety": [
+      "Primary-school default should be non-contact touch / tag rugby; no scrums, mauls or tackles unless the governing age-grade policy permits them.",
+      "Only trained coaches may teach contact; match players by age, size, experience and legal category.",
+      "Mouthguards, warm-up, safe surface, hydration and emergency plan are essential."
+    ],
+    "rules_basis": "School-ready guidance, not a substitute for the current governing-body rulebook. The organiser must name the code, age group and local competition rules before play.",
+    "official_rule_sources": [
+      {
+        "organisation": "rugby",
+        "url": "https://passport.world.rugby/laws-of-the-game/"
+      },
+      {
+        "organisation": "tag_rugby",
+        "url": "https://passport.world.rugby/laws-of-the-game/modified-forms-t1-xrugby-beach-touch-tag/tag-rugby/"
+      }
+    ]
+  }
+}

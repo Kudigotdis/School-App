@@ -1,0 +1,143 @@
+{
+  "id": "ACT-HORIZONTAL-JUMPS",
+  "name": "Horizontal Jumps (Long Jump & Triple Jump)",
+  "kind": "sport",
+  "group": "Athletics Disciplines",
+  "info": {
+    "quick_glance": {
+      "participants": "Individual attempts; team points by event",
+      "equipment_tier": "Run-up, take-off board / line, landing pit",
+      "surface": "Long-jump sand pit / safe prepared landing area",
+      "school_match_format": "Usually 3 attempts; top athletes may receive additional attempts"
+    },
+    "context": "Long jump and triple jump measure the distance achieved by a controlled run-up and take-off, with triple jump adding hop-step-jump phases. These events build speed, coordination and explosive power, but a prepared landing surface and close supervision are essential.",
+    "setup": {
+      "recommended_dimensions": "Provide a straight run-up and a level sand landing pit; official run-up and board settings vary by event and age. School beginner run-up may be 10–20 m.",
+      "markings_and_layout": "Mark run-up lane, take-off line / board, foul line and landing pit; rake the pit after each attempt and ensure no one stands near it.",
+      "low_resource_alternative": "Use standing long jump onto a soft mat or broad sand area for beginners; do not imitate triple jump onto hard ground.",
+      "diagram": {
+        "kind": "long_jump",
+        "labels": [
+          "Run-up lane",
+          "Take-off board",
+          "Foul line",
+          "Sand pit",
+          "Landing direction"
+        ],
+        "caption": "Horizontal jump runway and landing pit.",
+        "not_to_scale": true,
+        "render_hint": "Render as a simple labelled SVG schematic; never use the diagram as a measurement drawing."
+      }
+    },
+    "equipment": [
+      "Rake",
+      "Measuring tape",
+      "Take-off board / line",
+      "Prepared sand pit or landing mat",
+      "Cones"
+    ],
+    "roles": [
+      "Athlete",
+      "Event judge",
+      "Pit raker / measurer",
+      "Coach"
+    ],
+    "skills": [
+      {
+        "name": "Explosive power",
+        "level": 5
+      },
+      {
+        "name": "Speed",
+        "level": 5
+      },
+      {
+        "name": "Balance",
+        "level": 4
+      },
+      {
+        "name": "Coordination",
+        "level": 5
+      },
+      {
+        "name": "Body control",
+        "level": 4
+      }
+    ],
+    "inclusion_note": "Offer adapted roles and equipment so every learner can participate meaningfully."
+  },
+  "rules": {
+    "objective": "Achieve the longest valid jump measured from the take-off line to the nearest landing mark in the pit.",
+    "how_to_play": [
+      {
+        "step": 1,
+        "title": "Prepare pit",
+        "description": "Rake and level sand; check depth, softness and absence of foreign objects."
+      },
+      {
+        "step": 2,
+        "title": "Run up",
+        "description": "Athlete approaches along the runway at a controlled speed."
+      },
+      {
+        "step": 3,
+        "title": "Take off",
+        "description": "Plant at or before the take-off line and jump forward; triple jump follows the taught hop-step-jump sequence."
+      },
+      {
+        "step": 4,
+        "title": "Land",
+        "description": "Land feet-first with safe forward movement; avoid falling backwards where possible."
+      },
+      {
+        "step": 5,
+        "title": "Measure",
+        "description": "Judge validity and measure the nearest mark; record the best valid attempt."
+      }
+    ],
+    "scoring_or_outcomes": "Best valid distance wins. A take-off beyond the foul line is a foul; the nearest landing mark is measured.",
+    "school_variations": {
+      "primary": {
+        "label": "Primary / younger learners",
+        "format": "Short rounds, simple instructions and flexible team sizes",
+        "modifications": [
+          "Standing long jump on a mat / soft ground; use broad take-off zone and no triple-jump sequence."
+        ],
+        "teacher_check": "Inspect the pit and runway after rain and before every event; cancel if landing is unsafe."
+      },
+      "secondary": {
+        "label": "Secondary / older learners",
+        "format": "Longer rounds and more complete tactical or technical rules",
+        "modifications": [
+          "Use measured run-up and board; limit attempts and provide a qualified event supervisor."
+        ],
+        "teacher_check": "Inspect the pit and runway after rain and before every event; cancel if landing is unsafe."
+      },
+      "mixed_age": {
+        "label": "Mixed-age / inclusive group",
+        "format": "Balanced participation with adjustable roles and challenge",
+        "modifications": [
+          "Use seated medicine-ball-free reach / jump alternatives or standing jump with support; allow extra rest."
+        ],
+        "teacher_check": "Inspect the pit and runway after rain and before every event; cancel if landing is unsafe."
+      }
+    },
+    "fouls_and_penalties": [
+      "Foot beyond take-off line: foul attempt.",
+      "Leaving the pit incorrectly so the nearest mark is behind the landing point: foul.",
+      "Starting before the event is called or unsafe entry into the pit: warning / invalid attempt."
+    ],
+    "safety": [
+      "Do not run jumps without a prepared landing area; sand must be soft, level and deep enough.",
+      "Only one athlete in runway / pit at a time; rake after every attempt.",
+      "Teach age-appropriate take-off and landing; triple jump only for learners with suitable technique and coaching."
+    ],
+    "rules_basis": "School-ready guidance, not a substitute for the current governing-body rulebook. The organiser must name the code, age group and local competition rules before play.",
+    "official_rule_sources": [
+      {
+        "organisation": "World Athletics – 2026 Competition & Technical Rules",
+        "url": "https://worldathletics.org/download/download?filename=e7faf2e8-0385-4686-bbd0-acdb5d958e8f.pdf&urlslug=Competition%2520and%2520Technical%2520Rules%2520%E2%80%93%202026%20Edition"
+      }
+    ]
+  }
+}

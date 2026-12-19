@@ -1,0 +1,142 @@
+{
+  "id": "ACT-JUDO",
+  "name": "Judo",
+  "kind": "sport",
+  "group": "Martial Arts",
+  "info": {
+    "quick_glance": {
+      "participants": "1v1; kata may be performed in pairs",
+      "equipment_tier": "Judogi, tatami mats and qualified instructor",
+      "surface": "Properly installed judo tatami / martial arts mats",
+      "school_match_format": "Controlled bouts by age and grade; school sessions often technique stations"
+    },
+    "context": "Judo is a grappling art focused on balance, throws, pins and controlled submissions under strict rules. It can teach respect and body awareness, but falls and throws carry injury risk, so safe falling and mat quality are prerequisites rather than optional extras.",
+    "setup": {
+      "recommended_dimensions": "Use a continuous, secure tatami area with safety margins; formal contest area and bout duration depend on age / event rules.",
+      "markings_and_layout": "Mark central contest area, safety perimeter and waiting / coach zone; mats must be level, locked together and free of gaps.",
+      "low_resource_alternative": "If proper mats and a qualified judo instructor are unavailable, teach non-contact balance, stance and movement games only—no throws or takedowns.",
+      "diagram": {
+        "kind": "judo_mat",
+        "labels": [
+          "Contest area",
+          "Safety area",
+          "Coach / referee side",
+          "Waiting zone"
+        ],
+        "caption": "Judo mat zones; official competition boundaries vary.",
+        "not_to_scale": true,
+        "render_hint": "Render as a simple labelled SVG schematic; never use the diagram as a measurement drawing."
+      }
+    },
+    "equipment": [
+      "Judogi or secure sports clothing",
+      "Proper tatami mats",
+      "First-aid and emergency plan",
+      "Clean mat sanitation supplies"
+    ],
+    "roles": [
+      "Judoka",
+      "Sensei / qualified instructor",
+      "Referee",
+      "Corner coach"
+    ],
+    "skills": [
+      {
+        "name": "Balance",
+        "level": 5
+      },
+      {
+        "name": "Coordination",
+        "level": 5
+      },
+      {
+        "name": "Body awareness",
+        "level": 5
+      },
+      {
+        "name": "Respect",
+        "level": 5
+      },
+      {
+        "name": "Self-control",
+        "level": 5
+      }
+    ],
+    "inclusion_note": "Offer adapted roles and equipment so every learner can participate meaningfully."
+  },
+  "rules": {
+    "objective": "Score by executing legal throws, pins or other permitted techniques, or win through the selected age-appropriate contest conditions.",
+    "how_to_play": [
+      {
+        "step": 1,
+        "title": "Bow / prepare",
+        "description": "Check mat, nails, jewellery and uniform; bow as taught."
+      },
+      {
+        "step": 2,
+        "title": "Learn falling",
+        "description": "Practise breakfalls and safe landing until the instructor confirms readiness."
+      },
+      {
+        "step": 3,
+        "title": "Practise technique",
+        "description": "Study grips, movement, balance breaking and controlled entries without throwing a partner unexpectedly."
+      },
+      {
+        "step": 4,
+        "title": "Randori / contest",
+        "description": "Only matched learners may engage in supervised, controlled practice using the approved age rules."
+      },
+      {
+        "step": 5,
+        "title": "Stop / respect",
+        "description": "Stop immediately on command or tap; bow and check partner wellbeing."
+      }
+    ],
+    "scoring_or_outcomes": "Formal judo scoring recognises throws and hold-downs / submissions under IJF and age-category rules. School beginners should use skill badges and controlled positional goals instead of full contest scoring.",
+    "school_variations": {
+      "primary": {
+        "label": "Primary / younger learners",
+        "format": "Short rounds, simple instructions and flexible team sizes",
+        "modifications": [
+          "Breakfalls on proper mats, balance games and controlled movement only; no throws, pins or submissions."
+        ],
+        "teacher_check": "No throwing, takedowns or randori without a qualified judo coach and proper tatami."
+      },
+      "secondary": {
+        "label": "Secondary / older learners",
+        "format": "Longer rounds and more complete tactical or technical rules",
+        "modifications": [
+          "Technical drills and controlled randori only if instructor and mat standards are met; use age-grade restrictions and no adult-level submissions."
+        ],
+        "teacher_check": "No throwing, takedowns or randori without a qualified judo coach and proper tatami."
+      },
+      "mixed_age": {
+        "label": "Mixed-age / inclusive group",
+        "format": "Balanced participation with adjustable roles and challenge",
+        "modifications": [
+          "Offer non-contact balance patterns and adapted seated / standing movement; never force grappling."
+        ],
+        "teacher_check": "No throwing, takedowns or randori without a qualified judo coach and proper tatami."
+      }
+    },
+    "fouls_and_penalties": [
+      "Illegal throw, dangerous joint pressure, neck / spine pressure or prohibited hold: immediate stoppage.",
+      "Ignoring tap / referee command, grabbing outside permitted areas or unsafe grip: penalty / removal.",
+      "Leaving mat or unsportsmanlike behaviour: sanction."
+    ],
+    "safety": [
+      "Never practise throws on bare floor or inadequate mats.",
+      "Qualified judo instructor, clean secure tatami and matched age / size / experience are mandatory.",
+      "Primary learners should focus on breakfalls, balance and movement; no chokes, armlocks or hard randori.",
+      "Remove jewellery; stop for any head / neck injury."
+    ],
+    "rules_basis": "School-ready guidance, not a substitute for the current governing-body rulebook. The organiser must name the code, age group and local competition rules before play.",
+    "official_rule_sources": [
+      {
+        "organisation": "judo",
+        "url": "https://www.ijf.org/inside-ijf/documents/sport-commission"
+      }
+    ]
+  }
+}

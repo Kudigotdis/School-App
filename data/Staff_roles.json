@@ -1,0 +1,73 @@
+{
+  "roles": [
+    { "role_id": "ROLE-PRINCIPAL", "name": "Head of School (Principal)", "rank": 1, "reports_to": "School Board",
+      "description": "Overall academic, operational and strategic leadership of the school.",
+      "permissions": ["view_all", "edit_all", "manage_staff", "manage_finances", "manage_admissions", "manage_timetable", "publish_notices", "moderate_notices", "publish_reports", "edit_settings", "import_data", "export_data"] },
+
+    { "role_id": "ROLE-DEPUTY", "name": "Deputy Principal / Campus Head", "rank": 2, "reports_to": "ROLE-PRINCIPAL",
+      "description": "Day-to-day management of the assigned campus: discipline, attendance, timetabling and staff supervision.",
+      "permissions": ["view_all_students", "edit_students", "view_all_marks", "view_reports", "publish_reports", "view_all_staff", "manage_timetable", "publish_notices", "view_attendance", "edit_attendance", "view_settings", "export_data"] },
+
+    { "role_id": "ROLE-DEPT-HEAD", "name": "Department Head", "rank": 3, "reports_to": "ROLE-DEPUTY",
+      "description": "Leads a subject department: curriculum planning, teacher mentoring, subject moderation and performance review.",
+      "permissions": ["view_own_department_students", "view_own_department_marks", "edit_own_department_marks", "moderate_marks", "view_own_department_staff", "publish_notices", "view_own_department_reports", "publish_reports"] },
+
+    { "role_id": "ROLE-CLASS-TEACHER", "name": "Class Teacher", "rank": 4, "reports_to": "ROLE-DEPT-HEAD",
+      "description": "Responsible for the academic progress, attendance and pastoral care of an assigned class group.",
+      "permissions": ["view_own_class_students", "edit_own_class_students", "view_own_class_marks", "edit_own_subject_marks", "view_attendance", "edit_attendance", "view_own_class_reports", "publish_reports", "write_teacher_comments"] },
+
+    { "role_id": "ROLE-SUBJECT-TEACHER", "name": "Subject Teacher", "rank": 4, "reports_to": "ROLE-DEPT-HEAD",
+      "description": "Teaches an assigned subject across multiple class groups without holding a class-teacher responsibility.",
+      "permissions": ["view_assigned_students", "view_own_subject_marks", "edit_own_subject_marks", "view_attendance", "edit_attendance", "write_teacher_comments"] },
+
+    { "role_id": "ROLE-SUPPORT-TEACHER", "name": "Learning Support Teacher", "rank": 4, "reports_to": "ROLE-DEPUTY",
+      "description": "Coordinates learning support, individualized education plans and referral processes for learners with additional needs.",
+      "permissions": ["view_all_students", "view_all_marks", "view_reports", "edit_support_plans", "view_attendance", "write_teacher_comments", "publish_notices"] },
+
+    { "role_id": "ROLE-BURSAR", "name": "Bursar / Finance Manager", "rank": 3, "reports_to": "ROLE-PRINCIPAL",
+      "description": "Manages school accounts, fee structures, payments and financial reporting.",
+      "permissions": ["view_finances", "edit_finances", "view_student_accounts", "edit_student_accounts", "view_payroll", "export_data", "publish_notices"] },
+
+    { "role_id": "ROLE-ADMISSIONS", "name": "Admissions & Records Officer", "rank": 3, "reports_to": "ROLE-DEPUTY",
+      "description": "Handles applications, enrolment records, learner files and transfer documentation.",
+      "permissions": ["view_all_students", "edit_students", "manage_admissions", "manage_guardians", "export_data", "publish_notices"] },
+
+    { "role_id": "ROLE-LIBRARIAN", "name": "Librarian", "rank": 4, "reports_to": "ROLE-DEPUTY",
+      "description": "Manages the school library, reading programmes and resource lending.",
+      "permissions": ["view_all_students", "manage_library", "publish_notices"] },
+
+    { "role_id": "ROLE-LAB-ASSISTANT", "name": "Laboratory Assistant", "rank": 5, "reports_to": "ROLE-DEPT-HEAD",
+      "description": "Prepares and maintains science laboratory equipment, materials and safety standards.",
+      "permissions": ["view_lab_schedule", "manage_lab_inventory"] },
+
+    { "role_id": "ROLE-ICT-TECH", "name": "ICT Technician", "rank": 5, "reports_to": "ROLE-DEPT-HEAD",
+      "description": "Maintains computers, network, projectors and classroom technology.",
+      "permissions": ["view_ict_schedule", "manage_ict_systems", "manage_device_inventory"] },
+
+    { "role_id": "ROLE-NURSE", "name": "School Nurse", "rank": 4, "reports_to": "ROLE-DEPUTY",
+      "description": "Provides first aid, health screening, medication administration and health education.",
+      "permissions": ["view_all_students", "view_medical_records", "edit_medical_records", "view_attendance"] },
+
+    { "role_id": "ROLE-SUPPORT", "name": "General Support Staff", "rank": 5, "reports_to": "ROLE-DEPUTY",
+      "description": "Cleaning, grounds, maintenance and general operational support.",
+      "permissions": ["view_facilities", "log_maintenance_requests"] },
+
+    { "role_id": "ROLE-SECURITY", "name": "Security Officer", "rank": 5, "reports_to": "ROLE-SUPPORT",
+      "description": "Campus access control, visitor logging and after-hours security.",
+      "permissions": ["view_visitor_log", "edit_visitor_log", "log_incidents"] },
+
+    { "role_id": "ROLE-TRANSPORT", "name": "Transport Staff", "rank": 5, "reports_to": "ROLE-DEPUTY",
+      "description": "School bus driving, learner pick-up/drop-off and route safety.",
+      "permissions": ["view_transport_routes", "view_student_pickup_lists", "log_transport_incidents"] }
+  ],
+  "permission_groups": {
+    "students": ["view_all_students", "edit_students", "delete_students", "view_own_class_students", "view_own_department_students", "view_assigned_students", "manage_admissions", "manage_guardians"],
+    "academics": ["view_all_marks", "edit_all_marks", "view_own_class_marks", "edit_own_subject_marks", "view_own_subject_marks", "view_own_department_marks", "edit_own_department_marks", "moderate_marks", "view_reports", "view_own_class_reports", "view_own_department_reports", "publish_reports", "write_teacher_comments", "edit_support_plans"],
+    "attendance": ["view_attendance", "edit_attendance"],
+    "staff": ["view_all_staff", "edit_staff", "manage_staff", "view_own_department_staff", "view_payroll"],
+    "communication": ["publish_notices", "moderate_notices"],
+    "finance": ["view_finances", "edit_finances", "view_student_accounts", "edit_student_accounts"],
+    "operations": ["manage_timetable", "view_facilities", "log_maintenance_requests", "view_visitor_log", "edit_visitor_log", "log_incidents", "view_transport_routes", "view_student_pickup_lists", "log_transport_incidents", "manage_library", "view_lab_schedule", "manage_lab_inventory", "view_ict_schedule", "manage_ict_systems", "manage_device_inventory", "view_medical_records", "edit_medical_records"],
+    "system": ["view_settings", "edit_settings", "import_data", "export_data", "view_all", "edit_all"]
+  }
+}

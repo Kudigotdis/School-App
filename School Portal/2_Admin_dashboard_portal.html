@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ethan English Medium · Administration</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--br:#4b2e21;--brd:#2d1a12;--brl:#7a5340;--tan:#dcbc8f;--cr:#fbf6ee;--ink:#2a1b13;--mu:#6f5a4e;--ln:#eadfd2;--bad:#b23b2e;--ok:#2f6b3a;--wn:#9c5a14;--bg:#f4eee5;--sky:#2f5f8a}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5;min-height:100vh;font-size:15px;padding-bottom:96px}
+button{font:inherit;color:inherit;background:none;border:none;cursor:pointer;text-align:left}
+input,select,textarea{font:inherit;color:var(--ink)}
+.hdr{position:sticky;top:0;z-index:30;height:58px;background:#fff;color:var(--brd);display:flex;align-items:center;gap:10px;padding:0 14px;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.hdr .badge{width:38px;height:38px;border-radius:50%;background:var(--br);color:var(--tan);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:17px;font-family:Georgia,serif}
+.hdr .brand b{display:block;font-size:15px;line-height:1.15}
+.hdr .brand small{font-size:11px;color:var(--mu);font-weight:600;text-transform:uppercase;letter-spacing:.06em}
+.hdr .menu{margin-left:auto;width:40px;height:40px;border-radius:8px;display:flex;align-items:center;justify-content:center}
+.hdr .menu svg{width:22px;height:22px}
+.main{max-width:860px;margin:0 auto;padding:16px 14px 24px}
+.eyebrow{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mu);margin:0 2px 4px;font-weight:600}
+.ptitle{font-family:Georgia,serif;font-size:24px;font-weight:700;color:var(--brd);margin:2px 2px 14px;line-height:1.2}
+.card{background:#fff;border-radius:14px;padding:16px;box-shadow:0 1px 2px rgba(0,0,0,.04);margin-bottom:14px}
+.card h2{font-size:16px;color:var(--brd);margin-bottom:10px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.card h3{font-size:14px;color:var(--brd);margin:12px 0 6px}
+.sub{font-size:13px;color:var(--mu);line-height:1.45}
+.hint{color:var(--mu);font-size:13px;margin-bottom:10px}
+.thumb{width:90px;height:90px;border-radius:16px;flex-shrink:0;overflow:hidden;background:var(--br);color:var(--tan);display:flex;align-items:center;justify-content:center;font-family:Georgia,serif;font-weight:700;font-size:28px;border:1px solid rgba(0,0,0,.06);cursor:pointer}
+.thumb.sm{width:56px;height:56px;font-size:20px;border-radius:12px}
+.thumb.md{width:72px;height:72px;font-size:24px;border-radius:14px}
+.thumb-row{display:flex;align-items:center;gap:12px}
+.thumb-detail{flex:1;min-width:0}
+.thumb-detail b{font-size:15px;color:var(--brd);display:block}
+.thumb-detail .meta{font-size:12px;color:var(--mu)}
+.pill{display:inline-block;font-size:11px;font-weight:600;padding:3px 9px;border-radius:12px;background:#efe4d6;color:var(--br);white-space:nowrap}
+.pill.ok{background:#e3f1e6;color:var(--ok)}.pill.wn{background:#faebd9;color:var(--wn)}.pill.bad{background:#fbe3df;color:var(--bad)}.pill.mu{background:#eee;color:var(--mu)}.pill.sky{background:#e0edf8;color:var(--sky)}
+.duo{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:14px}
+.duo-btn{background:#fff;border-radius:14px;padding:14px;box-shadow:0 1px 2px rgba(0,0,0,.05);display:flex;flex-direction:column;gap:6px;text-align:left;min-height:110px}
+.duo-btn .ic{width:44px;height:44px;border-radius:12px;background:var(--br);color:#fff;display:flex;align-items:center;justify-content:center;font-family:Georgia,serif;font-weight:700;font-size:18px}
+.duo-btn b{font-size:14px;color:var(--brd);line-height:1.2}
+.duo-btn span{font-size:12px;color:var(--mu)}
+.acc{background:#fff;border-radius:12px;margin-bottom:10px;overflow:hidden;box-shadow:0 1px 2px rgba(0,0,0,.04);border:1px solid var(--ln)}
+.acc-hd{padding:14px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px;font-weight:700;color:var(--brd);cursor:pointer;min-height:52px;font-size:15px;background:#faf6f0}
+.acc-hd .cnt{font-size:12px;font-weight:600;color:var(--mu);background:#fff;padding:3px 10px;border-radius:10px;border:1px solid var(--ln)}
+.acc.open .acc-hd{background:var(--br);color:#fff}
+.acc.open .acc-hd .cnt{background:rgba(255,255,255,.15);color:#fff;border-color:transparent}
+.acc-body{display:none;padding:8px 12px 12px}
+.acc.open .acc-body{display:block}
+.search{width:100%;padding:12px 14px;border:1.5px solid var(--ln);border-radius:10px;font-size:14px;background:#fff;outline:none;margin-bottom:12px}
+.search:focus{border-color:var(--br)}
+.chips{display:flex;gap:6px;overflow-x:auto;margin-bottom:12px;padding-bottom:4px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex-shrink:0;padding:8px 14px;border-radius:18px;background:#fff;border:1px solid var(--ln);font-size:13px;font-weight:600;color:var(--mu);min-height:38px;display:inline-flex;align-items:center}
+.chip.on{background:var(--tan);color:var(--brd);border-color:var(--tan)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:10px 16px;border-radius:10px;background:var(--br);color:#fff;font-weight:600;font-size:14px;min-height:44px;white-space:nowrap;cursor:pointer}
+.btn:hover{background:var(--brl)}
+.btn.ghost{background:#fff;color:var(--br);box-shadow:inset 0 0 0 1.5px var(--ln)}
+.btn.sm{padding:6px 12px;font-size:12px;min-height:34px;border-radius:8px}
+.btn.ok{background:var(--ok)}.btn.bad{background:var(--bad)}.btn.tan{background:var(--tan);color:var(--brd)}
+.btn.full{display:flex;width:100%;margin:10px 0}
+.back{position:fixed;left:0;right:0;bottom:0;z-index:28;padding:10px 14px;padding-bottom:calc(10px + env(safe-area-inset-bottom,0px));background:linear-gradient(to top,rgba(244,238,229,.98),rgba(244,238,229,.6) 70%,transparent)}
+.back button{width:100%;max-width:832px;margin:0 auto;display:flex;align-items:center;justify-content:center;min-height:52px;background:var(--br);color:#fff;font-weight:700;border-radius:12px;font-size:15px;box-shadow:0 4px 16px rgba(0,0,0,.15)}
+.wa{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:10px;background:#25D366;color:#fff;flex-shrink:0;margin-left:auto;cursor:pointer}
+.wa svg{width:22px;height:22px}
+.wa.sm{width:32px;height:32px;border-radius:8px}.wa.sm svg{width:18px;height:18px}
+.call{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:10px;background:var(--sky);color:#fff;flex-shrink:0;cursor:pointer;margin-left:6px}
+.call svg{width:20px;height:20px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--ln)}
+.row:last-child{border-bottom:none}
+.row>span{color:var(--mu);font-size:13px}.row>b{text-align:right;color:var(--brd);font-size:13px}
+.li{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--ln)}
+.li:last-child{border-bottom:none}
+.li-body{flex:1;min-width:0}
+.li-body b{display:block;font-size:14px;color:var(--brd);line-height:1.25}
+.li-body .m{font-size:12px;color:var(--mu);margin-top:2px}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--ok);flex-shrink:0}
+.dot.red{background:var(--bad)}.dot.wn{background:var(--wn)}
+.field{margin-bottom:12px}
+.field label{display:block;font-size:12px;font-weight:600;color:var(--brd);margin-bottom:4px}
+.field input,.field select,.field textarea{width:100%;padding:10px 12px;border:1.5px solid var(--ln);border-radius:8px;font-size:14px;background:#fff;outline:none}
+.field textarea{min-height:70px;resize:vertical}
+.cal{background:#fff;border-radius:14px;padding:14px;margin-bottom:14px;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.cal-hd{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.cal-hd b{font-family:Georgia,serif;font-size:18px;color:var(--brd)}
+.cal-hd .navbtn{padding:6px 12px;border-radius:8px;background:var(--tan);color:var(--brd);font-weight:600;font-size:13px}
+.cal-dow{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;text-align:center;font-size:11px;font-weight:600;color:var(--mu);margin-bottom:4px}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:2px}
+.cal-cell{aspect-ratio:1;padding:4px 2px;border-radius:8px;text-align:center;position:relative;background:#faf6f0;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:flex-start}
+.cal-cell.faded{opacity:.35}
+.cal-cell.today{background:var(--br);color:#fff}
+.cal-cell.sel{box-shadow:inset 0 0 0 2.5px var(--br);font-weight:700}
+.cal-cell .n{font-size:13px;font-weight:600;line-height:1.2}
+.cal-cell .dots{display:flex;gap:2px;margin-top:2px;justify-content:center}
+.cal-cell .dots i{width:5px;height:5px;border-radius:50%;background:var(--br)}
+.cal-cell.today .dots i{background:#fff}
+.viewer{position:fixed;inset:0;background:rgba(0,0,0,.94);z-index:500;display:flex;align-items:center;justify-content:center;padding:20px;cursor:pointer}
+.viewer div{width:min(320px,80vw);height:min(320px,80vw);border-radius:24px;display:flex;align-items:center;justify-content:center;font-family:Georgia,serif;font-weight:700;color:#fff;font-size:min(120px,30vw);background:var(--br);user-select:none}
+.toast{position:fixed;bottom:120px;left:50%;transform:translate(-50%,20px);background:var(--brd);color:#fff;padding:12px 18px;border-radius:10px;font-size:14px;z-index:600;opacity:0;transition:opacity .2s,transform .2s;pointer-events:none;max-width:90%;text-align:center;box-shadow:0 4px 20px rgba(0,0,0,.25)}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.scrim{display:none;position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:35}
+.scrim.on{display:block}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:260px;background:#fff;z-index:40;transform:translateX(100%);transition:transform .25s;overflow-y:auto;box-shadow:-4px 0 20px rgba(0,0,0,.15)}
+.drawer.open{transform:translateX(0)}
+.drawer .dh{padding:18px 16px;background:var(--br);color:#fff;font-weight:700;font-family:Georgia,serif;font-size:16px;display:flex;justify-content:space-between;align-items:center}
+.drawer .dh .x{width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,.15);color:#fff;display:flex;align-items:center;justify-content:center;font-size:20px}
+.drawer nav{display:flex;flex-direction:column;padding:8px}
+.drawer nav button{display:flex;align-items:center;gap:10px;padding:12px;border-radius:10px;color:var(--brd);font-weight:600;font-size:14px;min-height:46px}
+.drawer nav button:hover{background:#faf6f0}
+.drawer nav button.on{background:var(--tan);color:var(--brd)}
+.empty{padding:28px 16px;text-align:center;color:var(--mu);font-size:13px}
+
+.launcher-back-btn{display:block;width:min(520px,calc(100% - 28px));margin:14px auto calc(14px + env(safe-area-inset-bottom));padding:12px 14px;border:1px solid #d8cabb;border-radius:12px;background:#fff;color:#4b2e21;font-size:14px;font-weight:800;text-align:center;cursor:pointer;position:relative;z-index:5}
+.launcher-back-btn:active{opacity:.85}
+</style></head>
+<body>
+<header class="hdr">
+  <div class="badge">E</div>
+  <div class="brand"><b>Ethan English Medium</b><small>Administration</small></div>
+  <button class="menu" id="menuBtn" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+</header>
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer">
+  <div class="dh">Menu <button class="x" id="drawerClose">×</button></div>
+  <nav id="drawerNav"></nav>
+</aside>
+<main class="main" id="main"></main>
+<div class="toast" id="toast"></div>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ini=n=>String(n||'?').split(/\s+/).map(w=>w[0]||'').join('').slice(0,2).toUpperCase();
+function toast(m){const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(toast._t);toast._t=setTimeout(()=>t.classList.remove('show'),2200)}
+function thumb(name,size){const cls='thumb'+(size?' '+size:'');return `<div class="${cls}" data-thumb="${esc(ini(name))}">${esc(ini(name))}</div>`}
+function openViewer(init){const v=document.createElement('div');v.className='viewer';v.innerHTML=`<div>${esc(init)}</div>`;v.onclick=()=>v.remove();document.body.appendChild(v)}
+function wa(phone,msg){const p=String(phone||'').replace(/[^\d]/g,'');const m=encodeURIComponent(msg||'');return `<a class="wa" href="https://wa.me/${p}?text=${m}" target="_blank" onclick="event.stopPropagation()" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.2-1.7-.8-2-.9-.3-.1-.5-.2-.7.2-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6 0-.3-.2-1.3-.5-2.5-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6.1-.1.3-.4.4-.5.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5 0-.1-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4 0 1.4 1 2.8 1.2 3 .1.2 1.9 2.9 4.6 4 2.7 1.1 2.7.7 3.2.7.5 0 1.7-.7 1.9-1.3.2-.7.2-1.2.1-1.3-.1-.1-.2-.2-.4-.3zM12 2C6.5 2 2 6.5 2 12c0 1.8.5 3.5 1.3 5L2 22l5-1.3c1.5.8 3.2 1.3 5 1.3 5.5 0 10-4.5 10-10S17.5 2 12 2zm0 18c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3C4 14.9 3.5 13.5 3.5 12 3.5 7.3 7.3 3.5 12 3.5S20.5 7.3 20.5 12 16.7 20 12 20z"/></svg></a>`}
+function callBtn(phone){const p=String(phone||'').replace(/[^\d+]/g,'');return `<a class="call" href="tel:${p}" onclick="event.stopPropagation()" aria-label="Call"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.2.2 2.4.6 3.6.1.4 0 .8-.3 1l-2.2 2.2z"/></svg></a>`}
+function acc(id,title,count,bodyHtml,isOpen){return `<div class="acc ${isOpen?'open':''}" data-acc="${esc(id)}"><div class="acc-hd">${esc(title)}${count!==undefined?`<span class="cnt">${esc(String(count))}</span>`:''}</div><div class="acc-body">${bodyHtml}</div></div>`}
+
+/* ---------- data ---------- */
+const CLASSES=[
+ {id:'1A',name:'Standard 1A',teacher:'Ms. Boitumelo Modise',sub:'Mr. Thabo Molefe',asst:'Ms. Lorato Tlhage',room:'Room 101',learners:['S-101','S-102','S-103','S-104','S-105']},
+ {id:'1B',name:'Standard 1B',teacher:'Mr. Tumelo Dintwe',sub:'Ms. Mpho Sebego',asst:'Ms. Dineo Seretse',room:'Room 102',learners:['S-106','S-107','S-108','S-109','S-110']},
+ {id:'2A',name:'Standard 2A',teacher:'Ms. Kelebogile Ndlovu',sub:'Mr. Kabelo Ditshwanelo',asst:'Ms. Neoentle Mokgosi',room:'Room 201',learners:['S-201','S-202','S-203','S-204','S-205']},
+ {id:'2B',name:'Standard 2B',teacher:'Ms. Masego Basupi',sub:'Ms. Lorato Tlhage',asst:'Mr. Tebogo Kgosi',room:'Room 202',learners:['S-206','S-207','S-208','S-209','S-210']},
+ {id:'3A',name:'Standard 3A',teacher:'Ms. Neoentle Mokgosi',sub:'Ms. Kelebogile Ndlovu',asst:'Mr. Tumelo Dintwe',room:'Room 301',learners:['S-301','S-302','S-303','S-304','S-305']},
+ {id:'3B',name:'Standard 3B',teacher:'Mr. Kabelo Ditshwanelo',sub:'Ms. Masego Basupi',asst:'Ms. Boitumelo Modise',room:'Room 302',learners:['S-306','S-307','S-308','S-309','S-310']},
+ {id:'4A',name:'Standard 4A',teacher:'Mr. Thabo Molefe',sub:'Ms. Lorato Tlhage',asst:'Ms. Mpho Sebego',room:'Room 401',learners:['S-401','S-402','S-403','S-404','S-405']},
+ {id:'4B',name:'Standard 4B',teacher:'Ms. Mpho Sebego',sub:'Mr. Thabo Molefe',asst:'Ms. Dineo Seretse',room:'Room 402',learners:['S-406','S-407','S-408','S-409','S-410']},
+ {id:'5A',name:'Standard 5A',teacher:'Ms. Lorato Tlhage',sub:'Mr. Tumelo Dintwe',asst:'Ms. Neoentle Mokgosi',room:'Room 501',learners:['S-501','S-502','S-503','S-504','S-505']},
+ {id:'5B',name:'Standard 5B',teacher:'Ms. Dineo Seretse',sub:'Mr. Kabelo Ditshwanelo',asst:'Ms. Kelebogile Ndlovu',room:'Room 502',learners:['S-506','S-507','S-508','S-509','S-510']},
+ {id:'6A',name:'Standard 6A',teacher:'Mr. Tumelo Dintwe',sub:'Ms. Boitumelo Modise',asst:'Mr. Tebogo Kgosi',room:'Room 601',learners:['S-601','S-602','S-603','S-604','S-605']},
+ {id:'6B',name:'Standard 6B',teacher:'Ms. Kelebogile Ndlovu',sub:'Ms. Mpho Sebego',asst:'Mr. Kagiso Tau',room:'Room 602',learners:['S-606','S-607','S-608','S-609','S-610']},
+ {id:'7A',name:'Standard 7A',teacher:'Mr. Kagiso Tau',sub:'Ms. Neoentle Mokgosi',asst:'Mr. Thabo Molefe',room:'Room 701',learners:['S-701','S-702','S-703','S-704','S-705']},
+ {id:'7B',name:'Standard 7B',teacher:'Ms. Masego Basupi',sub:'Ms. Lorato Tlhage',asst:'Mr. Tumelo Dintwe',room:'Room 702',learners:['S-706','S-707','S-708','S-709','S-710']}
+];
+const NAMES=['Neo','Amantle','Aobakwe','Lesedi','Kago','Tumelo','Warona','Boitumelo','Katlego','Dineo','Onalenna','Tshepo','Lorato','Kabelo','Mpho','Goitseone','Thato','Naledi','Kgotso','Sethunya','Baruti','Kefilwe','Resego','Keitumetse','Bame','Tebogo','Tsaone','Refilwe','Bontle','Kgomotso'];
+const LNAMES=['Kelebeng','Ramasu','Kgare','Motsumi','Sekgoma','Pitso','Ndlovu','Basupi','Thipe','Mogami','Moeng','Kgosidintsi','Molefe','Modise','Sebego','Ditshwanelo','Tlhage','Seretse','Mokgosi','Tau','Dintwe','Ntwayagae','Mogwe','Rabasha','Mooketsi','Moipolai','Mokobi','Ntsima','Moagi','Moseki'];
+const HOUSES=['Kalahari','Okavango','Chobe','Kgale'];
+const STUDENTS=[];
+CLASSES.forEach((c,ci)=>{c.learners.forEach((id,li)=>{const n=NAMES[(ci*5+li)%NAMES.length];const l=LNAMES[(ci*7+li*3)%LNAMES.length];const age=6+Math.floor(ci/2)+(li%2);STUDENTS.push({id,name:n+' '+l,first:n,last:l,class_id:c.id,class_name:c.name,house:HOUSES[(ci+li)%HOUSES.length],age,gender:li%2?'F':'M',guardian:'Parent of '+n,guardian_phone:'+267 7'+(10000000+ci*1000+li).toString().slice(-8),guardian_email:l.toLowerCase()+'.parent@demo.bw',guardian_rel:li%2?'Mother':'Father',allergies:li===0&&ci%3===0?['Peanut (high)']:li===1&&ci%4===0?['Dairy (moderate)']:[],conditions:li===2&&ci%2===0?'Mild asthma':'',meds:li===2&&ci%2===0?['Salbutamol inhaler as needed']:[],blood:['O+','A+','B+','AB+'][(ci+li)%4],diet:li===1&&ci%4===0?'Dairy-free':'',doctor:'Dr. '+(li%2?'Motsumi':'Phiri')+' (+267 39X XXXX)',enrolled:'2022-01-17',photo_consent:li%5!==0,whatsapp_consent:li%7!==0,address:'Block '+(5+ci%8)+', Gaborone',fee_status:li%6===0?'Outstanding':'Paid',balance:li%6===0?1250:0,transport:li%3===0?'B8-N':'—',house_role:li===0?'Captain':'Member'})})});
+const STAFF=[
+ {id:'ST-001',name:'Ms. Boitumelo Modise',role:'Class teacher',dept:'Languages',group:'Teachers',phone:'+267 71 100 001',classes:['1A']},
+ {id:'ST-002',name:'Mr. Thabo Molefe',role:'Head of Mathematics',dept:'Mathematics',group:'Leadership',phone:'+267 71 100 002',classes:['4A']},
+ {id:'ST-003',name:'Ms. Mpho Sebego',role:'Head of RME',dept:'RME',group:'Leadership',phone:'+267 71 100 006',classes:['4B']},
+ {id:'ST-004',name:'Mr. Kabelo Ditshwanelo',role:'Head of Sciences',dept:'Sciences',group:'Leadership',phone:'+267 71 100 003',classes:['3B']},
+ {id:'ST-005',name:'Ms. Lorato Tlhage',role:'Head of Creative Arts',dept:'CAP',group:'Leadership',phone:'+267 71 100 008',classes:['5A']},
+ {id:'ST-006',name:'Ms. Neoentle Mokgosi',role:'Class teacher',dept:'Languages',group:'Teachers',phone:'+267 71 100 009',classes:['3A']},
+ {id:'ST-007',name:'Ms. Dineo Seretse',role:'Class teacher',dept:'Mathematics',group:'Teachers',phone:'+267 71 100 010',classes:['5B']},
+ {id:'ST-008',name:'Mr. Kagiso Tau',role:'Head of Agriculture',dept:'Agriculture',group:'Leadership',phone:'+267 71 100 005',classes:['7A']},
+ {id:'ST-009',name:'Mr. Tumelo Dintwe',role:'Class teacher',dept:'Mathematics',group:'Teachers',phone:'+267 71 100 012',classes:['1B']},
+ {id:'ST-010',name:'Ms. Kelebogile Ndlovu',role:'Class teacher',dept:'Languages',group:'Teachers',phone:'+267 71 100 013',classes:['2A']},
+ {id:'ST-011',name:'Ms. Masego Basupi',role:'Class teacher',dept:'Humanities',group:'Teachers',phone:'+267 71 100 014',classes:['2B']},
+ {id:'ST-012',name:'Mr. Tebogo Kgosi',role:'PE teacher',dept:'CAP',group:'Sports',phone:'+267 71 100 015',classes:[]},
+ {id:'ST-013',name:'Mr. Thabo Motswagole',role:'Head of ICT',dept:'ICT',group:'Leadership',phone:'+267 71 100 007',classes:[]},
+ {id:'ST-014',name:'Ms. Naledi Kgosidintsi',role:'Music teacher',dept:'CAP',group:'Teachers',phone:'+267 71 100 011',classes:[]},
+ {id:'ST-015',name:'Mr. Onalenna Ramasu',role:'Sports coach',dept:'Sports',group:'Sports',phone:'+267 71 100 020',classes:[]},
+ {id:'ST-016',name:'Ms. Boitumelo Sekgoma',role:'Administrator',dept:'Administration',group:'Support',phone:'+267 71 100 021',classes:[]},
+ {id:'ST-017',name:'Mr. Kago Basupi',role:'Finance officer',dept:'Finance',group:'Support',phone:'+267 71 100 022',classes:[]},
+ {id:'ST-018',name:'Ms. Lesedi Ndlovu',role:'Librarian',dept:'Library',group:'Support',phone:'+267 71 100 023',classes:[]},
+ {id:'ST-019',name:'Ms. Warona Pitso',role:'School nurse',dept:'Health',group:'Support',phone:'+267 71 100 024',classes:[]}
+];
+const ADMISSIONS=[
+ {id:'APP-2031',name:'Resego Motsumi',age:6,class_req:'1A',guardian:'Naledi Motsumi',phone:'+267 73 220 118',email:'n.motsumi@demo.bw',status:'Pending',submitted:'2026-11-24',docs:['Birth Certificate','Parent ID'],missing:['Report Card'],urgent:false},
+ {id:'APP-2032',name:'Kabelo Tau',age:7,class_req:'2A',guardian:'Boitumelo Tau',phone:'+267 74 511 002',email:'b.tau@demo.bw',status:'Pending',submitted:'2026-11-26',docs:['Birth Certificate','Parent ID','Report Card'],missing:[],urgent:false},
+ {id:'APP-2033',name:'Lerato Mosweu',age:8,class_req:'3A',guardian:'Mpho Mosweu',phone:'+267 72 915 408',email:'m.mosweu@demo.bw',status:'Approved',submitted:'2026-11-18',docs:['Birth Certificate','Parent ID','Report Card'],missing:[],urgent:false},
+ {id:'APP-2034',name:'Oatile Rammutla',age:10,class_req:'5A',guardian:'Kagiso Rammutla',phone:'+267 71 890 214',email:'k.rammutla@demo.bw',status:'Rejected',submitted:'2026-11-12',docs:['Birth Certificate'],missing:['Parent ID','Report Card'],urgent:false},
+ {id:'APP-2035',name:'Keitumetse Phiri',age:5,class_req:'1B',guardian:'Tebogo Phiri',phone:'+267 75 802 991',email:'t.phiri@demo.bw',status:'Enrolled',submitted:'2026-11-05',docs:['Birth Certificate','Parent ID','Report Card'],missing:[],urgent:false}
+];
+const REQUESTS=[
+ {id:'REQ-101',type:'Pickup change',student_name:'Neo Kelebeng',student_id:'S-401',class_name:'Standard 4A',parent:'Lesego Kelebeng',phone:'+267 71 482 910',detail:'Authorise Mma-Neo Kelebeng (grandmother) to collect on Fridays.',received:'08:42',date:'2026-12-02',status:'Pending',urgent:true},
+ {id:'REQ-102',type:'Emergency contact',student_name:'Amantle Ramasu',student_id:'S-206',class_name:'Standard 2B',parent:'Keabetswe Ramasu',phone:'+267 72 915 408',detail:'Add Onalenna Ramasu (aunt) as secondary emergency contact.',received:'07:55',date:'2026-12-02',status:'Pending',urgent:false},
+ {id:'REQ-103',type:'Medical update',student_name:'Neo Kelebeng',student_id:'S-401',class_name:'Standard 4A',parent:'Lesego Kelebeng',phone:'+267 71 482 910',detail:'Update asthma plan — new spacer prescribed.',received:'07:15',date:'2026-12-02',status:'Pending',urgent:true},
+ {id:'REQ-104',type:'Early pick-up',student_name:'Aobakwe Kgare',student_id:'S-701',class_name:'Standard 7A',parent:'Kgabo Kgare',phone:'+267 71 890 214',detail:'Collect at 12:30 for doctor appointment.',received:'06:40',date:'2026-12-02',status:'Approved',urgent:true},
+ {id:'REQ-105',type:'Absence',student_name:'Tumelo Motsumi',student_id:'S-505',class_name:'Standard 5A',parent:'Naledi Motsumi',phone:'+267 73 220 118',detail:'Unwell today, will return tomorrow.',received:'06:15',date:'2026-12-02',status:'Done',urgent:false}
+];
+const INCIDENTS=[
+ {id:'INC-041',title:'Minor disruption during Maths',student:'Neo Kelebeng',class_name:'Standard 4A',location:'Room 401',type:'Behaviour',priority:'Low',status:'In Progress',date:'2026-11-20',assigned:'Ms. Boitumelo Modise',desc:'Talking during independent work. Follow-up complete with teacher.'},
+ {id:'INC-042',title:'Repeated late arrival',student:'Aobakwe Kgare',class_name:'Standard 7A',location:'Gate',type:'Behaviour',priority:'Medium',status:'Awaiting Parent',date:'2026-11-28',assigned:'Mr. Tumelo Dintwe',desc:'Third late arrival this week. Parent notified.'},
+ {id:'INC-043',title:'Fall in playground',student:'Tumelo Motsumi',class_name:'Standard 5A',location:'Playground',type:'Injury',priority:'High',status:'New',date:'2026-12-01',assigned:'Ms. Warona Pitso',desc:'Slipped on wet grass, minor graze to knee. First aid applied.'},
+ {id:'INC-044',title:'Vandalism — library window',student:'—',class_name:'—',location:'Library',type:'Property',priority:'Medium',status:'In Progress',date:'2026-11-30',assigned:'Mr. Kago Basupi',desc:'Window cracked in the east corner. Reported by librarian.'}
+];
+const EVENTS=[
+ {id:'E-01',title:'Heritage Week exhibition',date:'2026-12-04',time:'14:00',end:'16:00',venue:'Main Hall',audience:'All parents',classes:'All',category:'Parents',rsvp:'Open',status:'RSVP Open'},
+ {id:'E-02',title:'End-of-Term Maths Assessment',date:'2026-12-07',time:'08:30',end:'09:30',venue:'Exam hall',audience:'Std 4-7',classes:'4A,4B,5A,5B,6A,6B,7A,7B',category:'Academic',status:'Permission Needed'},
+ {id:'E-03',title:'Standard 7 final assessments',date:'2026-12-09',time:'08:00',end:'11:00',venue:'Exam hall',audience:'Std 7',classes:'7A,7B',category:'Academic',status:'Permission Needed'},
+ {id:'E-04',title:'Drawing & Painting Showcase',date:'2026-12-10',time:'14:30',end:'16:00',venue:'School Hall',audience:'Parents',classes:'All',category:'Parents',status:'RSVP Open'},
+ {id:'E-05',title:'Cultural & Dance Performance',date:'2026-12-11',time:'14:00',end:'15:00',venue:'School Hall',audience:'Parents',classes:'All',category:'Parents',status:'RSVP Open'},
+ {id:'E-06',title:'Term 3 ends',date:'2026-12-15',time:'13:00',end:'13:00',venue:'—',audience:'All',classes:'All',category:'Holidays',status:'Fully Booked'},
+ {id:'E-07',title:'Inter-House Athletics',date:'2026-12-05',time:'08:00',end:'12:00',venue:'Main Field',audience:'All learners',classes:'All',category:'Sports',status:'RSVP Open'}
+];
+const ASSESSMENTS=[
+ {date:'2026-12-04',subject:'Mathematics',class:'Standard 4A',teacher:'Mr. Thabo Molefe',start:'08:30',end:'09:15',venue:'Exam hall',type:'Test',duration:'45 minutes',marks:50,topics:'Fractions and decimals',status:'Upcoming'},
+ {date:'2026-12-04',subject:'English',class:'Standard 3A',teacher:'Ms. Neoentle Mokgosi',start:'10:00',end:'10:45',venue:'Room 301',type:'Test',duration:'45 minutes',marks:30,topics:'Reading comprehension',status:'Upcoming'},
+ {date:'2026-12-07',subject:'Mathematics',class:'Standard 4A',teacher:'Mr. Thabo Molefe',start:'08:30',end:'09:30',venue:'Exam hall',type:'Exam',duration:'60 minutes',marks:100,topics:'Chapters 4–6',status:'Upcoming'},
+ {date:'2026-12-09',subject:'All',class:'Standard 7A',teacher:'Mr. Kagiso Tau',start:'08:00',end:'11:00',venue:'Exam hall',type:'Exam',duration:'90 minutes',marks:200,topics:'All subjects',status:'Upcoming'}
+];
+const MARKS_OUTSTANDING=[
+ {teacher:'Mr. Thabo Molefe',dept:'Mathematics',outstanding:2,items:[{class:'Standard 4A',subject:'Mathematics',assessment:'Fractions check',due:'2026-11-27',submitted:'0 of 5',status:'Overdue',daysLate:5},{class:'Standard 4A',subject:'Mathematics',assessment:'Times tables drill',due:'2026-11-30',submitted:'2 of 5',status:'In Progress',daysLate:2}]},
+ {teacher:'Ms. Kelebogile Ndlovu',dept:'Languages',outstanding:1,items:[{class:'Standard 2A',subject:'English',assessment:'Persuasive writing',due:'2026-11-28',submitted:'1 of 5',status:'In Progress',daysLate:4}]},
+ {teacher:'Ms. Boitumelo Modise',dept:'Languages',outstanding:1,items:[{class:'Standard 1A',subject:'Social Studies',assessment:'Heritage project',due:'2026-11-30',submitted:'3 of 5',status:'Not Started',daysLate:2}]}
+];
+const ACHIEVEMENTS={
+ achievers:[
+  {class:'Standard 4A',subject:'Mathematics',title:'Top Achievers',students:[{name:'Neo Kelebeng',mark:92,prev:88},{name:'Warona Pitso',mark:89,prev:86},{name:'Amantle M.',mark:85,prev:80}]},
+  {class:'Standard 4A',subject:'Mathematics',title:'Most Improved',students:[{name:'Tumelo Motsumi',mark:78,prev:65},{name:'Onalenna K.',mark:74,prev:62}]}
+ ],
+ awards:[
+  {category:'Academic',items:[{name:'Star Reader',learner:'Amantle Ramasu',class:'Standard 2B',date:'2026-11-05',by:'Ms. Neoentle Mokgosi',reason:'Outstanding reading progress'},{name:'Maths Challenge Bronze',learner:'Neo Kelebeng',class:'Standard 4A',date:'2026-11-15',by:'Mr. Thabo Molefe',reason:'80%+ on in-class challenge'}]},
+  {category:'Sports',items:[{name:'Gold — Karate',learner:'Aobakwe Kgare',class:'Standard 7A',date:'2026-11-21',by:'Sensei Kagiso Tau',reason:'Gold medal kata & kumite U13'}]}
+ ]
+};
+const CONTACTS=[
+ {group:'Emergency',items:[{name:'School Office',role:'Front office',phone:'+267 390 4412',wa:true,urgent:true},{name:'School Nurse',role:'Sickbay',phone:'+267 71 100 024',wa:true,urgent:true},{name:'Head — Mr. K. Dintwe',role:'Headmaster',phone:'+267 71 100 000',wa:true,urgent:true}]},
+ {group:'Leadership',items:[{name:'Mr. Thabo Molefe',role:'Head of Mathematics',phone:'+267 71 100 002',wa:true},{name:'Mr. Kabelo Ditshwanelo',role:'Head of Sciences',phone:'+267 71 100 003',wa:true},{name:'Ms. Lorato Tlhage',role:'Head of Creative Arts',phone:'+267 71 100 008',wa:true}]},
+ {group:'Class Teachers',items:[{name:'Ms. Boitumelo Modise',role:'Standard 1A',phone:'+267 71 100 001',wa:true},{name:'Mr. Tumelo Dintwe',role:'Standard 1B',phone:'+267 71 100 012',wa:true},{name:'Ms. Kelebogile Ndlovu',role:'Standard 2A',phone:'+267 71 100 013',wa:true}]},
+ {group:'Support',items:[{name:'Ms. Boitumelo Sekgoma',role:'Administrator',phone:'+267 71 100 021',wa:true},{name:'Mr. Kago Basupi',role:'Finance',phone:'+267 71 100 022',wa:true},{name:'Ms. Lesedi Ndlovu',role:'Library',phone:'+267 71 100 023',wa:true}]},
+ {group:'WhatsApp Groups',items:[{name:'Standard 3A Parents',role:'Class group · 28 members',phone:'',wa:true,group:true},{name:'Sports Updates',role:'Sports · 156 members',phone:'',wa:true,group:true},{name:'Whole School Notices',role:'School · 420 members',phone:'',wa:true,group:true}]}
+];
+const OPERATIONS_DEFAULT=['Register','Submitted Marks','Absentees','Pending Admissions','Upcoming Activities','Notice Board'];
+const OPERATIONS_ALL=[
+ {key:'Register',desc:'Mark attendance for today'},
+ {key:'Submitted Marks',desc:'Teachers with outstanding marks'},
+ {key:'Absentees',desc:'Learners absent today'},
+ {key:'Pending Admissions',desc:'Applications awaiting decision'},
+ {key:'Upcoming Activities',desc:'Trips and events'},
+ {key:'Notice Board',desc:'Manage school notice board'},
+ {key:'Parent Requests',desc:'Requests from parents today'},
+ {key:'Open Incidents',desc:'Unresolved incidents'},
+ {key:'Assessment Timetable',desc:'Today and this week'},
+ {key:'High Achievers',desc:'Auto-generated rankings'},
+ {key:'Fees Outstanding',desc:'Families with balances'},
+ {key:'Staff Absent',desc:'Staff off today'},
+ {key:'Classes Today',desc:'Classes in session'}
+];
+const NOTICES_DEFAULT=[
+ {id:'NB-1',date:'2026-12-01',title:'Outdoor learning',text:'Thursday science outdoors — sunscreen and a hat.'},
+ {id:'NB-2',date:'2026-11-27',title:'Science model materials',text:'Bring a shoebox and recyclables on Friday.'}
+];
+
+/* ---------- store ---------- */
+const LS_KEY='eem-admin-v2';
+const defaults={ops:OPERATIONS_DEFAULT.slice(),notices:NOTICES_DEFAULT.slice(),admissions:ADMISSIONS.map(a=>({...a})),requests:REQUESTS.map(r=>({...r})),incidents:INCIDENTS.map(i=>({...i})),events:EVENTS.map(e=>({...e})),attendance:{},registerMarked:{},customGroups:{},hidden:{},order:OPERATIONS_DEFAULT.slice(),feedsSeen:[],selectedDate:'2026-12-02'};
+let state=loadState();
+function loadState(){try{const raw=localStorage.getItem(LS_KEY);if(!raw)return JSON.parse(JSON.stringify(defaults));return {...JSON.parse(JSON.stringify(defaults)),...JSON.parse(raw)}}catch(e){return JSON.parse(JSON.stringify(defaults))}}
+function save(){try{localStorage.setItem(LS_KEY,JSON.stringify(state))}catch(e){}}
+function studentById(id){return STUDENTS.find(s=>s.id===id)}
+function staffByName(n){return STAFF.find(s=>s.name===n)}
+function classById(id){return CLASSES.find(c=>c.id===id)}
+
+/* ---------- router ---------- */
+const S={page:'dashboard',sub:null,subParam:null,filters:{},search:{},openAcc:{}};
+function setSearch(k,v){S.search[k]=v;render()}
+function setFilter(k,v){S.filters[k]=v;render()}
+function toggleAcc(id){state.openAcc=state.openAcc||{};state.openAcc[id]=!state.openAcc[id];render()}
+function go(page,sub,subParam){S.page=page;S.sub=sub||null;S.subParam=subParam||null;S.search={};S.filters={};render();window.scrollTo(0,0)}
+function back(){if(S.sub){S.sub=null;S.subParam=null;render();window.scrollTo(0,0)}else{S.page='dashboard';render();window.scrollTo(0,0)}}
+
+/* ---------- nav ---------- */
+const NAV=[
+ ['dashboard','Dashboard','<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>'],
+ ['students','Students','<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><path d="M3 20a6 6 0 0 1 12 0"/><circle cx="17" cy="9" r="2.5"/></svg>'],
+ ['admissions','Admissions','<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3h5a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7"/><path d="M9 15l-5-5 5-5M4 10h11"/></svg>'],
+ ['classes','Classes Today','<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21V7l9-4 9 4v14"/><path d="M9 21v-6h6v6"/></svg>'],
+ ['staff','Staff','<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="7" r="3"/><path d="M5 21a7 7 0 0 1 14 0"/></svg>'],
+ ['attendance','Attendance','<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>'],
+ ['academics','Academics','<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg>'],
+ ['comms','Communications','<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v12H7l-3 3z"/></svg>'],
+ ['requests','Requests','<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9"/></svg>'],
+ ['incidents','Incidents','<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 16H3z"/><path d="M12 9v4M12 17h.01"/></svg>'],
+ ['calendar','Calendar','<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>'],
+ ['settings','Settings','<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a7 7 0 0 0 0-6l2-1-2-3.5-2 1a7 7 0 0 0-5-3l-1-2-2 2-3-2-1 2a7 7 0 0 0-5 3l-2-1-2 3.5 2 1a7 7 0 0 0 0 6l-2 1 2 3.5 2-1a7 7 0 0 0 5 3l1 2 2-2 3 2 1-2a7 7 0 0 0 5-3l2 1 2-3.5z"/></svg>']
+];
+function renderDrawer(){$('drawerNav').innerHTML=NAV.map(([k,l,ic])=>`<button data-nav="${k}" class="${S.page===k?'on':''}">${ic}<span>${l}</span></button>`).join('')}
+
+/* ---------- dashboard ---------- */
+function pageDashboard(){
+  const absent=S.search.absent||'';
+  const counts={
+    learners:STUDENTS.length,classes:CLASSES.length,staff:STAFF.length,
+    attendPct:'96.8%',pending:S.admissions?0:0,
+    pendingAdm:state.admissions.filter(a=>a.status==='Pending').length,
+    pendingReq:state.requests.filter(r=>r.status==='Pending').length,
+    incidents:state.incidents.filter(i=>i.status!=='Resolved').length,
+    events:state.events.filter(e=>e.date>='2026-12-02').length
+  };
+  const opsList=state.order.filter(k=>!state.hidden[k]);
+  let opsHtml='';
+  opsList.forEach(k=>{
+    let body='';
+    if(k==='Register'){
+      const rows=CLASSES.filter(c=>c.id.startsWith('3')||c.id.startsWith('2')).slice(0,4).map(c=>{
+        const marked=state.registerMarked[c.id];
+        return `<div class="li"><span class="dot ${marked?'':'wn'}"></span><div class="li-body"><b>${esc(c.name)}</b><div class="m">${esc(c.teacher)}</div></div><span class="pill ${marked?'ok':'wn'}">${marked?'Marked':'Not marked'}</span></div>`;
+      }).join('');
+      body=rows||'<div class="empty">All registers complete.</div>';
+    } else if(k==='Submitted Marks'){
+      body=MARKS_OUTSTANDING.map(m=>`<div class="li"><div class="li-body"><b>${esc(m.teacher)}</b><div class="m">${esc(m.dept)} · ${m.outstanding} outstanding</div></div>${wa(staffByName(m.teacher)?.phone||'')}</div>`).join('');
+    } else if(k==='Absentees'){
+      const list=['Amantle Ramasu','Kago Basupi'].filter(n=>n.toLowerCase().includes(absent.toLowerCase()));
+      body=(list.length?list:['Amantle Ramasu','Kago Basupi'].filter(n=>n.toLowerCase().includes(absent.toLowerCase()))).map(n=>{
+        const s=STUDENTS.find(x=>x.name===n)||{name:n,class_name:'—'};
+        return `<button class="li" data-open-student="${esc(s.id||'')}" style="width:100%">${thumb(s.first||n.split(' ')[0],'sm')}<div class="li-body"><b>${esc(n)}</b><div class="m">${esc(s.class_name||'—')}</div></div><span class="dot red"></span></button>`;
+      }).join('') || '<div class="empty">No absentees.</div>';
+    } else if(k==='Pending Admissions'){
+      body=state.admissions.filter(a=>a.status==='Pending').slice(0,3).map(a=>`<div class="li"><div class="li-body"><b>${esc(a.name)}</b><div class="m">${esc(a.class_req)} · ${esc(a.submitted)}</div></div><span class="pill wn">Pending</span></div>`).join('')||'<div class="empty">None pending.</div>';
+    } else if(k==='Upcoming Activities'){
+      body=state.events.filter(e=>e.date>='2026-12-02').slice(0,3).map(e=>`<div class="li"><div class="li-body"><b>${esc(e.title)}</b><div class="m">${esc(e.date)} · ${esc(e.venue)}</div></div></div>`).join('')||'<div class="empty">None upcoming.</div>';
+    } else if(k==='Notice Board'){
+      body=state.notices.map(n=>`<div class="li"><div class="li-body"><b>${esc(n.title)}</b><div class="m">${esc(n.date)} · ${esc(n.text)}</div></div></div>`).join('')||'<div class="empty">No notices.</div>';
+    } else if(k==='Parent Requests'){
+      body=state.requests.filter(r=>r.status==='Pending').slice(0,3).map(r=>`<div class="li"><div class="li-body"><b>${esc(r.student_name)}</b><div class="m">${esc(r.type)} · ${esc(r.received)}</div></div>${r.urgent?'<span class="pill bad">Urgent</span>':'<span class="pill wn">Pending</span>'}</div>`).join('')||'<div class="empty">No pending requests.</div>';
+    } else if(k==='Open Incidents'){
+      body=state.incidents.filter(i=>i.status!=='Resolved').slice(0,3).map(i=>`<div class="li"><div class="li-body"><b>${esc(i.title)}</b><div class="m">${esc(i.class_name)} · ${esc(i.priority)}</div></div><span class="pill ${i.priority==='High'?'bad':'wn'}">${esc(i.status)}</span></div>`).join('')||'<div class="empty">No open incidents.</div>';
+    } else if(k==='Assessment Timetable'){
+      body=ASSESSMENTS.slice(0,3).map(a=>`<div class="li"><div class="li-body"><b>${esc(a.subject)} · ${esc(a.class)}</b><div class="m">${esc(a.date)} · ${esc(a.start)}–${esc(a.end)}</div></div></div>`).join('');
+    } else if(k==='High Achievers'){
+      body=ACHIEVEMENTS.achievers.slice(0,2).map(g=>`<div class="li"><div class="li-body"><b>${esc(g.class)} — ${esc(g.title)}</b><div class="m">${g.students.map(s=>esc(s.name)).join(', ')}</div></div></div>`).join('');
+    } else if(k==='Fees Outstanding'){
+      const rows=STUDENTS.filter(s=>s.fee_status==='Outstanding').slice(0,3).map(s=>`<div class="li"><div class="li-body"><b>${esc(s.name)}</b><div class="m">${esc(s.class_name)} · BWP ${s.balance}</div></div>${wa(s.guardian_phone)}</div>`).join('');
+      body=rows||'<div class="empty">No outstanding fees.</div>';
+    } else if(k==='Staff Absent'){
+      body='<div class="li"><div class="li-body"><b>Ms. Dineo Seretse</b><div class="m">Sick · substitute arranged</div></div></div>';
+    } else if(k==='Classes Today'){
+      body=CLASSES.slice(0,3).map(c=>`<div class="li"><div class="li-body"><b>${esc(c.name)}</b><div class="m">${esc(c.teacher)} · ${esc(c.room)}</div></div></div>`).join('');
+    }
+    opsHtml+=acc(k,k,state.accCounts!==false?'':undefined,body,false);
+  });
+  const duoHtml=`
+    <div class="duo">
+      <button class="duo-btn" data-nav="students"><div class="ic">${counts.learners}</div><b>Enrolled Learners</b><span>${counts.classes} classes · ${counts.learners} learners</span></button>
+      <button class="duo-btn" data-nav="staff"><div class="ic">${counts.staff}</div><b>Staff</b><span>Teachers, leadership, support</span></button>
+    </div>
+    <div class="duo">
+      <button class="duo-btn" data-nav="classes"><div class="ic">${CLASSES.length}</div><b>Classes Today</b><span>${CLASSES.length} in session</span></button>
+      <button class="duo-btn" data-nav="attendance"><div class="ic">${counts.attendPct}</div><b>Attendance Today</b><span>School-wide</span></button>
+    </div>
+    <div class="duo">
+      <button class="duo-btn" data-nav="admissions"><div class="ic">${counts.pendingAdm}</div><b>Pending Admissions</b><span>Awaiting decision</span></button>
+      <button class="duo-btn" data-nav="requests"><div class="ic">${counts.pendingReq}</div><b>Parent Requests</b><span>Today</span></button>
+    </div>
+    <div class="duo">
+      <button class="duo-btn" data-nav="incidents"><div class="ic">${counts.incidents}</div><b>Open Incidents</b><span>Follow-up needed</span></button>
+      <button class="duo-btn" data-nav="calendar"><div class="ic">${counts.events}</div><b>Upcoming Events</b><span>Next 30 days</span></button>
+    </div>
+  `;
+  const feed=`<div class="card"><h2>Activity Feed</h2><div class="li"><div class="li-body"><b>Admissions</b><div class="m">2 applications pending review · Today 09:15</div></div></div><div class="li"><div class="li-body"><b>Requests</b><div class="m">Pickup change for Neo Kelebeng · Today 08:42</div></div></div><div class="li"><div class="li-body"><b>Attendance</b><div class="m">Registers incomplete for 2B and 7A · Today 08:05</div></div></div></div>`;
+  return `<h1 class="ptitle">Dashboard</h1>${duoHtml}<h3 style="color:var(--brd);margin:20px 4px 8px;font-family:Georgia,serif">Operations</h3>${opsHtml}${acc('ActivityFeed','Activity Feed',undefined,feed,false)}`;
+}
+
+/* ---------- students ---------- */
+function pageStudents(){
+  const q=(S.search.stu||'').toLowerCase();
+  if(S.sub==='profile'&&S.subParam){return pageStudentProfile(S.subParam)}
+  const standards={};
+  CLASSES.forEach(c=>{const std=c.id[0];(standards[std]=standards[std]||[]).push(c)});
+  let stdHtml='';
+  Object.keys(standards).sort().forEach(std=>{
+    const classes=standards[std];
+    const total=classes.reduce((a,c)=>a+c.learners.length,0);
+    const inner=classes.map(c=>{
+      const cls=classById(c.id);
+      const list=cls.learners.map(id=>studentById(id)).filter(s=>s&&(!q||s.name.toLowerCase().includes(q)));
+      return acc('std'+c.id,c.name,cls.learners.length,list.map(s=>`<div class="li" data-open-student="${esc(s.id)}">${thumb(s.first,'sm')}<div class="li-body"><b>${esc(s.name)}</b><div class="m">Age ${s.age} · ${esc(s.house)}</div></div>${wa(s.guardian_phone)}</div>`).join(''),false);
+    }).join('');
+    stdHtml+=acc('std-'+std,'Standard '+std,total,inner,false);
+  });
+  return `<h1 class="ptitle">Students</h1><input class="search" placeholder="Search by name, ID, class, house, guardian or phone" data-input="stu" value="${esc(S.search.stu||'')}"><button class="btn full" data-nav="addclass">+ Add Class</button>${stdHtml}`;
+}
+
+function pageStudentProfile(id){
+  const s=studentById(id);if(!s)return pageStudents();
+  const c=classById(s.class_id);
+  const identity=`<div class="thumb-row">${thumb(s.first)}<div class="thumb-detail"><b>${esc(s.name)}</b><div class="meta">${esc(s.id)} · ${esc(s.class_name)} · ${esc(s.house)}</div><div class="meta">Age ${s.age} · ${esc(s.gender)}</div></div></div>`;
+  return `
+    <h1 class="ptitle">${esc(s.name)}</h1>
+    ${acc('id','Identity',undefined,identity,true)}
+    ${acc('class','Class',undefined,`
+      <div class="row"><span>Class teacher</span><b>${esc(c.teacher)}</b></div>
+      <div class="row"><span>Substitute</span><b>${esc(c.sub)}</b></div>
+      <div class="row"><span>Assistant</span><b>${esc(c.asst)}</b></div>
+      <div class="row"><span>Classroom</span><b>${esc(c.room)}</b></div>
+    `,false)}
+    ${acc('guard','Guardians',undefined,`
+      <div class="li">${thumb(s.guardian)}<div class="li-body"><b>${esc(s.guardian)}</b><div class="m">${esc(s.guardian_rel)} · ${esc(s.guardian_phone)}</div></div>${wa(s.guardian_phone)}${callBtn(s.guardian_phone)}</div>
+      <div class="li"><div class="li-body"><b>${esc(s.guardian_email)}</b><div class="m">${esc(s.address)}</div></div></div>
+    `,false)}
+    ${acc('att','Attendance',undefined,`
+      <div class="row"><span>Present (term)</span><b>53</b></div>
+      <div class="row"><span>Absent</span><b>2</b></div>
+      <div class="row"><span>Late</span><b>1</b></div>
+      <div class="row"><span>Last absence</span><b>2026-11-24 · Sick</b></div>
+    `,false)}
+    ${acc('acad','Academics',undefined,`
+      <div class="row"><span>Term average</span><b>${78+(s.age%8)}%</b></div>
+      <div class="row"><span>Position</span><b>${3+(s.age%5)} of 5</b></div>
+      <div class="row"><span>Latest report</span><b>Term 2 · Available</b></div>
+    `,false)}
+    ${acc('clubs','Clubs and Sports',undefined,`
+      <div class="row"><span>Chess Club</span><b>Mr. Thabo Molefe · Thu</b></div>
+      <div class="row"><span>Football U10</span><b>Mr. Tebogo Kgosi · Mon/Wed</b></div>
+    `,false)}
+    ${acc('med','Medical Info',undefined,`
+      ${s.allergies.length?`<div class="row"><span>Allergies</span><b>${s.allergies.map(a=>esc(a)).join('<br>')}</b></div>`:''}
+      ${s.conditions?`<div class="row"><span>Conditions</span><b>${esc(s.conditions)}</b></div>`:''}
+      ${s.meds.length?`<div class="row"><span>Medications</span><b>${s.meds.map(m=>esc(m)).join('<br>')}</b></div>`:''}
+      <div class="row"><span>Blood type</span><b>${esc(s.blood)}</b></div>
+      <div class="row"><span>Doctor</span><b>${esc(s.doctor)}</b></div>
+    `,false)}
+    ${acc('diet','Diet Info',undefined,`<div class="row"><span>Diet</span><b>${esc(s.diet||'Standard')}</b></div>`,false)}
+    ${acc('fees','Fees and Admin',undefined,`
+      <div class="row"><span>Fee status</span><b>${esc(s.fee_status)}</b></div>
+      <div class="row"><span>Balance</span><b>BWP ${s.balance}</b></div>
+      <div class="row"><span>Transport</span><b>${esc(s.transport)}</b></div>
+      <div class="row"><span>Enrolled</span><b>${esc(s.enrolled)}</b></div>
+    `,false)}
+    ${acc('incid','Incidents and Notes',undefined,`<div class="row"><span>Open incidents</span><b>—</b></div>`,false)}
+    ${acc('perm','Permissions',undefined,`
+      <div class="row"><span>Photo consent</span><b>${s.photo_consent?'Yes':'No'}</b></div>
+      <div class="row"><span>WhatsApp contact</span><b>${s.whatsapp_consent?'Yes':'No'}</b></div>
+    `,false)}
+    <div class="back"><button data-back>Back to Students</button></div>
+  `;
+}
+
+/* ---------- admissions ---------- */
+function pageAdmissions(){
+  const tab=S.filters.admTab||'Pending';
+  const q=(S.search.adm||'').toLowerCase();
+  if(S.sub==='detail'&&S.subParam){return pageAdmissionDetail(S.subParam)}
+  const list=state.admissions.filter(a=>a.status===tab).filter(a=>!q||a.name.toLowerCase().includes(q)||a.guardian.toLowerCase().includes(q));
+  const grouped={};
+  list.forEach(a=>{(grouped[a.class_req]=grouped[a.class_req]||[]).push(a)});
+  let listHtml='';
+  Object.keys(grouped).sort().forEach(cls=>{
+    const items=grouped[cls];
+    listHtml+=acc('adm-'+cls,'Applied for Standard '+cls,items.length,items.map(a=>`<div class="li" data-open-adm="${esc(a.id)}">${thumb(a.name.split(' ')[0],'sm')}<div class="li-body"><b>${esc(a.name)}</b><div class="m">Age ${a.age} · ${esc(a.status)} · ${esc(a.submitted)}</div></div>${wa(a.phone,'Hello '+a.guardian+', regarding '+a.name+"'s application")}</div>`).join(''),false);
+  });
+  return `<h1 class="ptitle">Admissions</h1><input class="search" placeholder="Search applicant, guardian, phone or class" data-input="adm" value="${esc(S.search.adm||'')}"><div class="chips">${['Pending','Approved','Rejected'].map(t=>`<button class="chip ${tab===t?'on':''}" data-filter="admTab" data-value="${t}">${t} (${state.admissions.filter(a=>a.status===t).length})</button>`).join('')}</div>${listHtml||'<div class="empty">No applications match.</div>'}`;
+}
+
+function pageAdmissionDetail(id){
+  const a=state.admissions.find(x=>x.id===id);if(!a)return pageAdmissions();
+  const body=`
+    ${acc('id','Identity',undefined,`<div class="thumb-row">${thumb(a.name.split(' ')[0])}<div class="thumb-detail"><b>${esc(a.name)}</b><div class="meta">Age ${a.age} · ${esc(a.id)}</div><div class="meta">Applied ${esc(a.class_req)} · Submitted ${esc(a.submitted)}</div></div></div>`,true)}
+    ${acc('guard','Guardian',undefined,`<div class="li"><div class="li-body"><b>${esc(a.guardian)}</b><div class="m">${esc(a.phone)} · ${esc(a.email)}</div></div>${wa(a.phone,'Hello '+a.guardian+', regarding '+a.name+"'s application")}</div>`,false)}
+    ${acc('docs','Documents',undefined,a.docs.map(d=>`<div class="row"><span>${esc(d)}</span><b>Uploaded</b></div>`).join('')+(a.missing.length?a.missing.map(d=>`<div class="row"><span>${esc(d)}</span><b style="color:var(--bad)">Missing</b></div>`).join(''):''),false)}
+    ${acc('int','Interview and Assessment',undefined,`<div class="row"><span>Interview</span><b>Not booked</b></div>`,false)}
+    ${acc('decision','Decision',undefined,`<div class="row"><span>Status</span><b>${esc(a.status)}</b></div>`,false)}
+  `;
+  return `<h1 class="ptitle">${esc(a.name)}</h1>${body}
+    <button class="btn ok full" data-adm-approve="${esc(a.id)}">Approve — assign class</button>
+    <button class="btn ghost full" data-adm-waitlist="${esc(a.id)}">Waitlist</button>
+    <button class="btn bad full" data-adm-reject="${esc(a.id)}">Reject</button>
+    <div class="back"><button data-back>Back</button></div>
+  `;
+}
+
+/* ---------- classes ---------- */
+function pageClasses(){
+  return `<h1 class="ptitle">Classes Today</h1>${CLASSES.map(c=>acc('cls'+c.id,c.name,`${c.learners.length} learners`,`
+    <div class="li">${thumb(c.teacher,'sm')}<div class="li-body"><b>${esc(c.teacher)}</b><div class="m">Class teacher · ${esc(c.room)}</div></div></div>
+    <div class="li">${thumb(c.sub,'sm')}<div class="li-body"><b>${esc(c.sub)}</b><div class="m">Substitute</div></div></div>
+    <div class="li">${thumb(c.asst,'sm')}<div class="li-body"><b>${esc(c.asst)}</b><div class="m">Assistant</div></div></div>
+  `,false)).join('')}`;
+}
+
+/* ---------- staff ---------- */
+function pageStaff(){
+  const q=(S.search.staff||'').toLowerCase();
+  const groups={};
+  STAFF.filter(s=>!q||s.name.toLowerCase().includes(q)||s.role.toLowerCase().includes(q)||s.dept.toLowerCase().includes(q)).forEach(s=>{(groups[s.group]=groups[s.group]||[]).push(s)});
+  let html='';
+  ['Leadership','Teachers','Sports','Support'].forEach(g=>{
+    if(!groups[g])return;
+    html+=acc('stf'+g,g,groups[g].length,groups[g].sort((a,b)=>a.name.localeCompare(b.name)).map(s=>`<div class="li">${thumb(s.name.split(' ').slice(-1)[0],'sm')}<div class="li-body"><b>${esc(s.name)}</b><div class="m">${esc(s.role)} · ${esc(s.dept)}</div></div>${wa(s.phone)}</div>`).join(''),false);
+  });
+  return `<h1 class="ptitle">Staff</h1><input class="search" placeholder="Search staff by name, role, department" data-input="staff" value="${esc(S.search.staff||'')}">${html||'<div class="empty">No staff match.</div>'}`;
+}
+
+/* ---------- attendance ---------- */
+function pageAttendance(){
+  if(S.sub==='teacher'){return pageTeacherMarking()}
+  const tab=S.filters.attTab||'All';
+  const classesStatus=CLASSES.map(c=>{const marked=state.registerMarked[c.id];const present=marked?c.learners.length:Math.max(0,c.learners.length-1);return {...c,marked,present,total:c.learners.length,markedAt:marked?'07:45':'—'}});
+  const filtered=classesStatus.filter(c=>{
+    if(tab==='Absent')return c.present<c.total;
+    if(tab==='Late')return false;
+    if(tab==='Not Marked')return !c.marked;
+    return true;
+  }).sort((a,b)=>Number(a.marked)-Number(b.marked));
+  const presentTotal=classesStatus.reduce((a,c)=>a+c.present,0);
+  const absentTotal=classesStatus.reduce((a,c)=>a+(c.total-c.present),0);
+  const pct=Math.round(presentTotal/(presentTotal+absentTotal)*100);
+  let html='';
+  filtered.forEach(c=>{
+    html+=acc('att-'+c.id,c.name,`${c.present}/${c.total}`,
+      `<div class="li">${thumb(c.teacher,'sm')}<div class="li-body"><b>${esc(c.teacher)}</b><div class="m">${c.marked?'Marked at '+c.markedAt:'Not marked'}</div></div><span class="dot ${c.marked?'':'wn'}"></span></div>`+
+      (c.present<c.total?`<div class="li"><div class="li-body"><b>1 absent</b><div class="m">No reason given</div></div><span class="pill bad">Absent</span></div>`:'')
+    ,false);
+  });
+  return `<h1 class="ptitle">Attendance Today</h1><div class="sub" style="margin-bottom:14px">Wednesday 2 December 2026</div>
+    <div class="card"><div style="display:grid;grid-template-columns:repeat(3,1fr);text-align:center;gap:10px">
+      <div><div class="sub" style="font-size:11px;text-transform:uppercase">Present</div><div style="font-family:Georgia,serif;font-size:28px;font-weight:700;color:var(--ok)">${presentTotal}</div></div>
+      <div><div class="sub" style="font-size:11px;text-transform:uppercase">Absent</div><div style="font-family:Georgia,serif;font-size:28px;font-weight:700;color:var(--bad)">${absentTotal}</div></div>
+      <div><div class="sub" style="font-size:11px;text-transform:uppercase">Late</div><div style="font-family:Georgia,serif;font-size:28px;font-weight:700;color:var(--wn)">0</div></div>
+    </div>
+    <div class="bar" style="height:8px;background:#eadfd2;border-radius:99px;margin-top:14px;overflow:hidden"><div style="width:${pct}%;height:100%;background:var(--ok)"></div></div>
+    <div class="sub" style="text-align:center;margin-top:6px">${pct}% present</div></div>
+    <div class="chips">${['All','Absent','Late','Not Marked'].map(t=>`<button class="chip ${tab===t?'on':''}" data-filter="attTab" data-value="${t}">${t}</button>`).join('')}</div>${html}
+    <div class="back"><button data-go-teacher>Mark Attendance for teachers</button></div>
+  `;
+}
+
+function pageTeacherMarking(){
+  const cls=CLASSES.find(c=>c.teacher==='Ms. Boitumelo Modise')||CLASSES[0];
+  return `<h1 class="ptitle">${esc(cls.name)}</h1><div class="sub" style="margin-bottom:14px">Wednesday 2 December 2026 · ${cls.learners.length} learners</div>
+    <button class="btn full ok">Mark All Present</button>
+    ${cls.learners.map(id=>{const s=studentById(id);if(!s)return '';return `<div class="li">${thumb(s.first,'sm')}<div class="li-body"><b>${esc(s.name)}</b><div class="m">Present</div></div>
+      <div style="display:flex;gap:4px"><button class="btn sm ok">P</button><button class="btn sm bad">A</button><button class="btn sm tan">L</button></div></div>`}).join('')}
+    <div class="card"><div class="sub">Running count: ${cls.learners.length} present · 0 absent · 0 late</div></div>
+    <button class="btn full">Submit Register</button>
+    <div class="back"><button data-back>Back to Attendance</button></div>
+  `;
+}
+
+/* ---------- academics ---------- */
+function pageAcademics(){
+  const tab=S.filters.acadTab||'Timetable';
+  if(tab==='Timetable'){
+    const dateGroups={};
+    ASSESSMENTS.forEach(a=>{(dateGroups[a.date]=dateGroups[a.date]||[]).push(a)});
+    let listHtml='';
+    Object.keys(dateGroups).sort().forEach(d=>{
+      listHtml+=acc('asm-'+d,d,dateGroups[d].length,dateGroups[d].map(a=>`<div class="li"><div class="li-body"><b>${esc(a.subject)}</b><div class="m">${esc(a.class)} · ${esc(a.teacher)}</div><div class="m">${esc(a.start)}–${esc(a.end)} · ${esc(a.venue)}</div><div class="m">${esc(a.type)} · ${a.duration} · ${a.marks} marks</div></div></div>`).join(''),false);
+    });
+    return `<h1 class="ptitle">Assessment Timetable</h1><div class="chips">${['Timetable','Marks','Achievers'].map(t=>`<button class="chip ${tab===t?'on':''}" data-filter="acadTab" data-value="${t}">${t==='Timetable'?'Assessment Timetable':t==='Marks'?'Mark Submissions':'High Achievers &amp; Awards'}</button>`).join('')}</div>${listHtml}`;
+  }
+  if(tab==='Marks'){
+    return `<h1 class="ptitle">Mark Submissions Outstanding</h1><div class="chips">${['Timetable','Marks','Achievers'].map(t=>`<button class="chip ${tab===t?'on':''}" data-filter="acadTab" data-value="${t}">${t==='Timetable'?'Assessment Timetable':t==='Marks'?'Mark Submissions':'High Achievers &amp; Awards'}</button>`).join('')}</div>
+    ${MARKS_OUTSTANDING.map(m=>acc('mko'+m.teacher,m.teacher,`${m.outstanding} outstanding`,m.items.map(i=>`<div class="li"><div class="li-body"><b>${esc(i.class)} — ${esc(i.assessment)}</b><div class="m">${esc(i.subject)} · Due ${esc(i.due)} · ${esc(i.submitted)} marked</div></div><span class="pill ${i.status==='Overdue'?'bad':'wn'}">${esc(i.status)}</span></div>`).join('')+`<div style="margin-top:8px">${wa(staffByName(m.teacher)?.phone||'')}</div>`,false)).join('')}`;
+  }
+  const inner=`
+    ${ACHIEVEMENTS.achievers.map(g=>acc('ach'+g.class+g.subject,g.class+' · '+g.subject+' — '+g.title,g.students.length,g.students.map(s=>`<div class="li">${thumb(s.name.split(' ')[0],'sm')}<div class="li-body"><b>${esc(s.name)}</b><div class="m">${s.mark}% (prev ${s.prev}%)</div></div></div>`).join(''),false)).join('')}
+    ${ACHIEVEMENTS.awards.map(g=>acc('awd'+g.category,'Awards — '+g.category,g.items.length,g.items.map(a=>`<div class="li">${thumb(a.learner.split(' ')[0],'sm')}<div class="li-body"><b>${esc(a.name)}</b><div class="m">${esc(a.learner)} · ${esc(a.class)} · ${esc(a.date)}</div></div></div>`).join(''),false)).join('')}
+  `;
+  return `<h1 class="ptitle">High Achievers &amp; Awards</h1><div class="chips">${['Timetable','Marks','Achievers'].map(t=>`<button class="chip ${tab===t?'on':''}" data-filter="acadTab" data-value="${t}">${t==='Timetable'?'Assessment Timetable':t==='Marks'?'Mark Submissions':'High Achievers &amp; Awards'}</button>`).join('')}</div>${inner}`;
+}
+
+/* ---------- comms ---------- */
+function pageComms(){
+  const q=(S.search.comms||'').toLowerCase();
+  const groups=CONTACTS.map(g=>({...g,items:g.items.filter(c=>!q||c.name.toLowerCase().includes(q)||c.role.toLowerCase().includes(q))})).filter(g=>g.items.length);
+  return `<h1 class="ptitle">Communications</h1><input class="search" placeholder="Search contacts by name, role or group" data-input="comms" value="${esc(S.search.comms||'')}">
+    ${groups.map(g=>acc('cm'+g.group,g.group,g.items.length,g.items.map(c=>`<div class="li">${thumb(c.name.split(' ')[0],'sm')}<div class="li-body"><b>${esc(c.name)}</b><div class="m">${esc(c.role)}</div></div>${c.phone?wa(c.phone,'Hello '+c.name):wa('','Open '+c.name)}${c.urgent?callBtn(c.phone):''}</div>`).join(''),false)).join('')}`;
+}
+
+/* ---------- requests ---------- */
+function pageRequests(){
+  const tab=S.filters.reqTab||'All';
+  const list=state.requests.filter(r=>{
+    if(tab==='All')return true;
+    if(tab==='Pending')return r.status==='Pending';
+    if(tab==='Urgent')return r.urgent;
+    if(tab==='Done')return r.status==='Done';
+    return true;
+  }).sort((a,b)=>(b.urgent?1:0)-(a.urgent?1:0)||a.received.localeCompare(b.received));
+  return `<h1 class="ptitle">Parent Requests Today</h1><div class="sub" style="margin-bottom:14px">Wednesday 2 December 2026</div>
+    <div class="chips">${['All','Pending','Urgent','Done'].map(t=>`<button class="chip ${tab===t?'on':''}" data-filter="reqTab" data-value="${t}">${t}</button>`).join('')}</div>
+    ${list.map(r=>`<div class="card"><div class="li" style="padding:0;border:none">${thumb(r.student_name.split(' ')[0],'sm')}<div class="li-body"><b>${esc(r.student_name)}</b><div class="m">${esc(r.class_name)} · ${esc(r.parent)} · ${esc(r.type)}</div><div class="m">${esc(r.detail)}</div></div>${r.urgent?'<span class="pill bad">Urgent</span>':''}</div>
+      <div style="display:flex;gap:8px;margin-top:10px"><button class="btn sm ok" data-req-approve="${esc(r.id)}">Approve</button><button class="btn sm ghost" data-req-reply="${esc(r.id)}">Reply</button><button class="btn sm bad" data-req-decline="${esc(r.id)}">Decline</button></div></div>`).join('')||'<div class="empty">No requests.</div>'}`;
+}
+
+/* ---------- incidents ---------- */
+function pageIncidents(){
+  const tab=S.filters.incTab||'All';
+  const list=state.incidents.filter(i=>{
+    if(tab==='All')return true;
+    if(tab==='High Priority')return i.priority==='High';
+    if(tab==='Injury')return i.type==='Injury';
+    if(tab==='Behaviour')return i.type==='Behaviour';
+    if(tab==='Property')return i.type==='Property';
+    return true;
+  });
+  return `<h1 class="ptitle">Open Incidents</h1><div class="chips">${['All','High Priority','Injury','Behaviour','Property'].map(t=>`<button class="chip ${tab===t?'on':''}" data-filter="incTab" data-value="${t}">${t}</button>`).join('')}</div>
+    ${list.map(i=>`<div class="card"><div class="li" style="padding:0;border:none">${thumb(i.title.split(' ')[0],'sm')}<div class="li-body"><b>${esc(i.title)}</b><div class="m">${esc(i.student)} · ${esc(i.class_name)} · ${esc(i.location)}</div><div class="m">${esc(i.desc)}</div></div><span class="pill ${i.priority==='High'?'bad':i.priority==='Medium'?'wn':'ok'}">${esc(i.priority)}</span></div>
+      <div style="display:flex;gap:8px;margin-top:10px"><button class="btn sm ghost" data-inc-update="${esc(i.id)}">Update</button><button class="btn sm ok" data-inc-close="${esc(i.id)}">Close</button></div></div>`).join('')||'<div class="empty">No incidents.</div>'}`;
+}
+
+/* ---------- calendar ---------- */
+function pageCalendar(){
+  const dates=['2026-11-29','2026-11-30','2026-12-01','2026-12-02','2026-12-03','2026-12-04','2026-12-05','2026-12-06','2026-12-07','2026-12-08','2026-12-09','2026-12-10','2026-12-11','2026-12-12','2026-12-13','2026-12-14','2026-12-15','2026-12-16','2026-12-17','2026-12-18','2026-12-19','2026-12-20','2026-12-21','2026-12-22','2026-12-23','2026-12-24','2026-12-25','2026-12-26','2026-12-27','2026-12-28','2026-12-29','2026-12-30','2026-12-31','2027-01-01','2027-01-02'];
+  const sel=state.selectedDate||'2026-12-02';
+  const selEvents=state.events.filter(e=>e.date===sel);
+  const dow=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+  const startDow=new Date('2026-11-29T00:00:00').getDay();
+  let cells='';
+  for(let i=0;i<startDow;i++)cells+='<div style="aspect-ratio:1"></div>';
+  dates.forEach(d=>{
+    const dt=new Date(d+'T00:00:00');const n=dt.getDate();const isToday=d==='2026-12-02';const hasEvents=state.events.some(e=>e.date===d);
+    cells+=`<button class="cal-cell ${isToday?'today':''} ${sel===d?'sel':''}" data-seldate="${d}"><span class="n">${n}</span>${hasEvents?'<span class="dots"><i></i></span>':''}</button>`;
+  });
+  return `<h1 class="ptitle">Calendar</h1>
+    <div class="cal"><div class="cal-hd"><button class="navbtn">Prev</button><b>December 2026</b><button class="navbtn">Next</button></div>
+      <div class="cal-dow">${dow.map(d=>`<div>${d}</div>`).join('')}</div>
+      <div class="cal-grid">${cells}</div>
+    </div>
+    <h3 style="color:var(--brd);margin:16px 4px 8px;font-family:Georgia,serif">${new Date(sel+'T00:00:00').toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}</h3>
+    ${selEvents.length?selEvents.map(e=>`<div class="card"><div class="sline"><b>${esc(e.title)}</b><span class="pill ${e.category==='Academic'?'sky':e.category==='Parents'?'ok':'wn'}">${esc(e.category)}</span></div><div class="m" style="font-size:13px;color:var(--mu);margin-top:4px">${esc(e.time)}–${esc(e.end)} · ${esc(e.venue)}</div><div class="m" style="font-size:12px;color:var(--mu)">${esc(e.classes)}</div></div>`).join(''):'<div class="card"><div class="empty">No events on this date.</div><button class="btn full">+ Add Event</button></div>'}
+  `;
+}
+
+/* ---------- settings ---------- */
+function pageSettings(){
+  if(S.sub==='ops'){return pageCustomiseOps()}
+  return `<h1 class="ptitle">Settings</h1>
+    <button class="card" style="width:100%;text-align:left" data-nav="ops"><div class="li" style="padding:0;border:none"><div class="li-body"><b>Customise Operations</b><div class="m">Add, remove or reorder Dashboard operations</div></div><span style="font-size:20px;color:var(--mu)">›</span></div></button>
+    <div class="card"><h2>Profile &amp; account</h2><div class="row"><span>Name</span><b>Principal K. Dintwe</b></div><div class="row"><span>WhatsApp</span><b>+267 71 100 000</b></div></div>
+    <div class="card"><h2>School settings</h2><div class="row"><span>School</span><b>Ethan English Medium</b></div><div class="row"><span>Current term</span><b>Term 3 · 2026</b></div></div>
+  `;
+}
+
+function pageCustomiseOps(){
+  const visible=state.order.filter(k=>!state.hidden[k]);
+  const hidden=state.order.filter(k=>state.hidden[k]);
+  const renderRow=(f,isVisible)=>`<div class="li"><div class="li-body"><b>${esc(f.key)}</b><div class="m">${esc(f.desc)}</div></div><label style="display:flex;align-items:center;gap:6px"><input type="checkbox" ${isVisible?'checked':''} data-toggle-op="${esc(f.key)}"><span class="sub" style="font-size:12px">Show</span></label></div>`;
+  return `<h1 class="ptitle">Customise Operations</h1>
+    ${acc('vis','Visible in Operations',visible.length,visible.map(k=>{const f=OPERATIONS_ALL.find(x=>x.key===k);return f?renderRow(f,true):''}).join(''),true)}
+    ${acc('hid','Hidden Features',hidden.length,hidden.map(k=>{const f=OPERATIONS_ALL.find(x=>x.key===k);return f?renderRow(f,false):''}).join(''),false)}
+    <button class="btn ghost full" data-reset-ops>Reset to default</button>
+    <div class="back"><button data-back>Back</button></div>
+  `;
+}
+
+/* ---------- render ---------- */
+function render(){
+  renderDrawer();
+  const map={dashboard:pageDashboard,students:pageStudents,admissions:pageAdmissions,classes:pageClasses,staff:pageStaff,attendance:pageAttendance,academics:pageAcademics,comms:pageComms,requests:pageRequests,incidents:pageIncidents,calendar:pageCalendar,settings:pageSettings};
+  $('main').innerHTML=(map[S.page]||pageDashboard)();
+  window.scrollTo(0,0);
+}
+
+/* ---------- events ---------- */
+document.addEventListener('click',e=>{
+  const t=e.target;
+  if(t.closest('[data-acc]')&&t.closest('.acc-hd')){const acc=t.closest('[data-acc]');acc.classList.toggle('open');return}
+  const nav=t.closest('[data-nav]');if(nav){$('drawer').classList.remove('open');$('scrim').classList.remove('on');if(nav.dataset.nav==='ops'){S.page='settings';S.sub='ops'}else{S.page=nav.dataset.nav;S.sub=null;S.subParam=null}S.search={};S.filters={};render();return}
+  if(t.closest('[data-back]')){back();return}
+  if(t.closest('[data-go-teacher]')){S.sub='teacher';render();return}
+  const thumbEl=t.closest('[data-thumb]');if(thumbEl){openViewer(thumbEl.dataset.thumb);return}
+  const filt=t.closest('[data-filter]');if(filt){S.filters[filt.dataset.filter]=filt.dataset.value;render();return}
+  const stu=t.closest('[data-open-student]');if(stu){S.page='students';S.sub='profile';S.subParam=stu.dataset.openStudent;render();return}
+  const adm=t.closest('[data-open-adm]');if(adm){S.page='admissions';S.sub='detail';S.subParam=adm.dataset.openAdm;render();return}
+  const admA=t.closest('[data-adm-approve]');if(admA){const a=state.admissions.find(x=>x.id===admA.dataset.admApprove);if(a){a.status='Approved';save();toast('Approved');render()}return}
+  const admW=t.closest('[data-adm-waitlist]');if(admW){const a=state.admissions.find(x=>x.id===admW.dataset.admWaitlist);if(a){a.status='Pending';a.waitlist=true;save();toast('Waitlisted');render()}return}
+  const admR=t.closest('[data-adm-reject]');if(admR){const a=state.admissions.find(x=>x.id===admR.dataset.admReject);if(a){a.status='Rejected';save();toast('Rejected');render()}return}
+  const reqA=t.closest('[data-req-approve]');if(reqA){const r=state.requests.find(x=>x.id===reqA.dataset.reqApprove);if(r){r.status='Approved';save();toast('Approved');render()}return}
+  const reqR=t.closest('[data-req-reply]');if(reqR){toast('Reply opened');return}
+  const reqD=t.closest('[data-req-decline]');if(reqD){const r=state.requests.find(x=>x.id===reqD.dataset.reqDecline);if(r){r.status='Done';save();toast('Declined');render()}return}
+  const incU=t.closest('[data-inc-update]');if(incU){toast('Update added');return}
+  const incC=t.closest('[data-inc-close]');if(incC){const i=state.incidents.find(x=>x.id===incC.dataset.incClose);if(i){i.status='Resolved';save();toast('Closed');render()}return}
+  const sd=t.closest('[data-seldate]');if(sd){state.selectedDate=sd.dataset.seldate;save();render();return}
+  const res=t.closest('[data-reset-ops]');if(res){state.order=OPERATIONS_DEFAULT.slice();state.hidden={};save();toast('Reset');render();return}
+  const opChk=t.closest('[data-toggle-op]');
+  if(opChk){const key=opChk.dataset.toggleOp;state.hidden=state.hidden||{};state.hidden[key]=!opChk.checked;save();render();return}
+});
+
+document.addEventListener('input',e=>{
+  const inp=e.target;
+  if(inp.dataset.input){S.search[inp.dataset.input]=inp.value;const pos=inp.selectionStart;render();const n=document.querySelector(`[data-input="${inp.dataset.input}"]`);if(n){n.focus();n.setSelectionRange(pos,pos)}}
+});
+
+$('menuBtn').addEventListener('click',()=>{$('drawer').classList.add('open');$('scrim').classList.add('on')});
+$('drawerClose').addEventListener('click',()=>{$('drawer').classList.remove('open');$('scrim').classList.remove('on')});
+$('scrim').addEventListener('click',()=>{$('drawer').classList.remove('open');$('scrim').classList.remove('on')});
+
+render();
+</script>
+
+<button type="button" class="launcher-back-btn" data-launcher-back onclick="if(history.length>1){history.back();}else{location.href='../index.html';}">Back</button>
+</body></html>

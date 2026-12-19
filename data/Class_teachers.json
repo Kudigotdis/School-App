@@ -1,0 +1,21 @@
+{
+  "class_teachers": [
+    {"assignment_id":"CT-0001","class_id":"CLS-RECA","teacher_id":"TCH-0009","academic_year_id":"AY-2027","start_date":"2027-01-12","end_date":"2027-12-03","status":"active"},
+    {"assignment_id":"CT-0002","class_id":"CLS-RECB","teacher_id":"TCH-0010","academic_year_id":"AY-2027","start_date":"2027-01-12","end_date":"2027-12-03","status":"active"},
+    {"assignment_id":"CT-0003","class_id":"CLS-STD1A","teacher_id":"TCH-0011","academic_year_id":"AY-2027","start_date":"2027-01-12","end_date":"2027-12-03","status":"active"},
+    {"assignment_id":"CT-0004","class_id":"CLS-STD1B","teacher_id":"TCH-0012","academic_year_id":"AY-2027","start_date":"2027-01-12","end_date":"2027-12-03","status":"active"},
+    {"assignment_id":"CT-0005","class_id":"CLS-STD2A","teacher_id":"TCH-0013","academic_year_id":"AY-2027","start_date":"2027-01-12","end_date":"2027-12-03","status":"active"},
+    {"assignment_id":"CT-0006","class_id":"CLS-STD2B","teacher_id":"TCH-0014","academic_year_id":"AY-2027","start_date":"2027-01-12","end_date":"2027-12-03","status":"active"},
+    {"assignment_id":"CT-0007","class_id":"CLS-STD3A","teacher_id":"TCH-0015","academic_year_id":"AY-2027","start_date":"2027-01-12","end_date":"2027-12-03","status":"active"},
+    {"assignment_id":"CT-0008","class_id":"CLS-STD3B","teacher_id":"TCH-0016","academic_year_id":"AY-2027","start_date":"2027-01-12","end_date":"2027-12-03","status":"active"},
+    {"assignment_id":"CT-0009","class_id":"CLS-STD4A","teacher_id":"TCH-0017","academic_year_id":"AY-2027","start_date":"2027-01-12","end_date":"2027-12-03","status":"active"},
+    {"assignment_id":"CT-0010","class_id":"CLS-STD4B","teacher_id":"TCH-0018","academic_year_id":"AY-2027","start_date":"2027-01-12","end_date":"2027-12-03","status":"active"},
+    {"assignment_id":"CT-0011","class_id":"CLS-STD5A","teacher_id":"TCH-0019","academic_year_id":"AY-2027","start_date":"2027-01-12","end_date":"2027-12-03","status":"active"},
+    {"assignment_id":"CT-0012","class_id":"CLS-STD5B","teacher_id":"TCH-0020","academic_year_id":"AY-2027","start_date":"2027-01-12","end_date":"2027-12-03","status":"active"},
+    {"assignment_id":"CT-0013","class_id":"CLS-STD6A","teacher_id":"TCH-0021","academic_year_id":"AY-2027","start_date":"2027-01-12","end_date":"2027-12-03","status":"active"},
+    {"assignment_id":"CT-0014","class_id":"CLS-STD6B","teacher_id":"TCH-0022","academic_year_id":"AY-2027","start_date":"2027-01-12","end_date":"2027-12-03","status":"active"},
+    {"assignment_id":"CT-0015","class_id":"CLS-STD7A","teacher_id":"TCH-0023","academic_year_id":"AY-2027","start_date":"2027-01-12","end_date":"2027-12-03","status":"active"},
+    {"assignment_id":"CT-0016","class_id":"CLS-STD7B","teacher_id":"TCH-0024","academic_year_id":"AY-2027","start_date":"2027-01-12","end_date":"2027-12-03","status":"active"}
+  ],
+  "totals": { "assignments": 16, "academic_year_id": "AY-2027" }
+}

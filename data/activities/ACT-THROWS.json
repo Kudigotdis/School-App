@@ -1,0 +1,161 @@
+{
+  "id": "ACT-THROWS",
+  "name": "Throws (Shot Put, Discus & Javelin)",
+  "kind": "sport",
+  "group": "Athletics Disciplines",
+  "info": {
+    "quick_glance": {
+      "participants": "Individual attempts; team points by event",
+      "equipment_tier": "Event-specific implement and marked throwing sector",
+      "surface": "Dedicated throwing circle / runway and landing sector",
+      "school_match_format": "Usually 3 attempts; additional attempts only under published meet rules"
+    },
+    "context": "Throwing events measure how far an athlete can send an implement using a controlled technique. Shot put, discus and javelin are different events with different equipment and safety zones, so the school must select the implement and event before practice.",
+    "setup": {
+      "recommended_dimensions": "Official circles, runways and sector angles differ by event. School practice needs a dedicated clear sector with a substantial no-entry landing zone; dimensions must be set by an athletics-qualified supervisor.",
+      "markings_and_layout": "Mark throwing circle / runway, sector boundaries, waiting line and retrieval lane; all throwers face the same direction.",
+      "low_resource_alternative": "Primary learners use foam javelins or beanbags only in a controlled open area; never substitute stones, metal discs or improvised spears.",
+      "diagram": {
+        "kind": "throw_sector",
+        "labels": [
+          "Throwing line / circle",
+          "Sector boundaries",
+          "Landing sector",
+          "Waiting line",
+          "Retrieval route"
+        ],
+        "caption": "Generic throwing sector; each implement has its own legal facility.",
+        "not_to_scale": true,
+        "render_hint": "Render as a simple labelled SVG schematic; never use the diagram as a measurement drawing."
+      }
+    },
+    "equipment": [
+      "Correct age / event implement",
+      "Measuring tape",
+      "Sector markers",
+      "Whistle / flags",
+      "Safety barriers"
+    ],
+    "roles": [
+      "Thrower",
+      "Event judge",
+      "Sector marshal",
+      "Measurer / recorder"
+    ],
+    "skills": [
+      {
+        "name": "Explosive power",
+        "level": 5
+      },
+      {
+        "name": "Coordination",
+        "level": 4
+      },
+      {
+        "name": "Balance",
+        "level": 4
+      },
+      {
+        "name": "Technique",
+        "level": 5
+      },
+      {
+        "name": "Discipline",
+        "level": 5
+      }
+    ],
+    "inclusion_note": "Offer adapted roles and equipment so every learner can participate meaningfully."
+  },
+  "rules": {
+    "objective": "Record the longest valid throw within the event’s sector using the correct throwing technique and implement.",
+    "how_to_play": [
+      {
+        "step": 1,
+        "title": "Brief",
+        "description": "Identify event, implement, throwing order, sector and stop / retrieval signals."
+      },
+      {
+        "step": 2,
+        "title": "Check",
+        "description": "Marshal confirms sector is empty and gives the throw signal."
+      },
+      {
+        "step": 3,
+        "title": "Throw",
+        "description": "Athlete performs the event-specific controlled throw from the circle / runway."
+      },
+      {
+        "step": 4,
+        "title": "Wait",
+        "description": "All participants remain behind the line until the marshal declares the sector safe."
+      },
+      {
+        "step": 5,
+        "title": "Retrieve / record",
+        "description": "Retrieve only on signal; measure from the nearest mark and record the best valid attempt."
+      }
+    ],
+    "scoring_or_outcomes": "Best valid distance wins. A throw outside the sector, beyond the circle / line or using an incorrect release is a foul.",
+    "school_variations": {
+      "primary": {
+        "label": "Primary / younger learners",
+        "format": "Short rounds, simple instructions and flexible team sizes",
+        "modifications": [
+          "Beanbag or foam-javelin throwing only, under direct teacher control; one thrower at a time; generous clear zone."
+        ],
+        "teacher_check": "Do not run real implement throwing without a controlled sector, adult sector marshal and an emergency plan."
+      },
+      "secondary": {
+        "label": "Secondary / older learners",
+        "format": "Longer rounds and more complete tactical or technical rules",
+        "modifications": [
+          "Use age- and sex-appropriate approved implements only under event specialist supervision; publish attempt sequence."
+        ],
+        "teacher_check": "Do not run real implement throwing without a controlled sector, adult sector marshal and an emergency plan."
+      },
+      "mixed_age": {
+        "label": "Mixed-age / inclusive group",
+        "format": "Balanced participation with adjustable roles and challenge",
+        "modifications": [
+          "Offer seated beanbag throw, lighter foam implement or scoring / measuring role; no learner retrieves while throws continue."
+        ],
+        "teacher_check": "Do not run real implement throwing without a controlled sector, adult sector marshal and an emergency plan."
+      }
+    },
+    "fouls_and_penalties": [
+      "Stepping over the circle rim / foul line before the implement lands: foul.",
+      "Implement landing outside the sector: foul.",
+      "Entering or crossing the sector before the all-clear: immediate event stop."
+    ],
+    "safety": [
+      "This is a high-risk activity. Only qualified staff may supervise real shot, discus or javelin.",
+      "No learner enters the sector while any implement is being thrown; use a single throw signal and retrieval signal.",
+      "Primary school must use soft foam implements / beanbags only; never use metal or pointed equipment."
+    ],
+    "rules_basis": "School-ready guidance, not a substitute for the current governing-body rulebook. The organiser must name the code, age group and local competition rules before play.",
+    "official_rule_sources": [
+      {
+        "organisation": "World Athletics – 2026 Competition & Technical Rules",
+        "url": "https://worldathletics.org/download/download?filename=e7faf2e8-0385-4686-bbd0-acdb5d958e8f.pdf&urlslug=Competition%2520and%2520Technical%2520Rules%2520%E2%80%93%202026%20Edition"
+      }
+    ]
+  },
+  "requires_subdiscipline_selection": true,
+  "sub_disciplines": [
+    {
+      "id": "shot-put",
+      "name": "Shot Put",
+      "rules_note": "Use a shot-put circle, correct age-grade implement and sector."
+    },
+    {
+      "id": "discus",
+      "name": "Discus Throw",
+      "rules_note": "Use a protected throwing cage / sector and correct discus."
+    },
+    {
+      "id": "javelin",
+      "name": "Javelin Throw",
+      "rules_note": "Use a dedicated runway / sector and age-appropriate javelin."
+    }
+  ]
+}

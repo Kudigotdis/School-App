@@ -1,0 +1,113 @@
+{
+  "title": "Ethan School Word Match Pack",
+  "words": [
+    {
+      "word": "Persevere",
+      "match": "Keep trying when something is difficult",
+      "level": "Primary",
+      "kind": "English"
+    },
+    {
+      "word": "Curious",
+      "match": "Eager to learn or discover something",
+      "level": "Primary",
+      "kind": "English"
+    },
+    {
+      "word": "Generous",
+      "match": "Willing to give or share with others",
+      "level": "Primary",
+      "kind": "English"
+    },
+    {
+      "word": "Enormous",
+      "match": "Very large",
+      "level": "Primary",
+      "kind": "English"
+    },
+    {
+      "word": "Ancient",
+      "match": "Very old; belonging to the distant past",
+      "level": "Primary",
+      "kind": "English"
+    },
+    {
+      "word": "Observe",
+      "match": "To watch carefully and notice details",
+      "level": "Primary",
+      "kind": "English"
+    },
+    {
+      "word": "Hypothesis",
+      "match": "A testable proposed explanation or idea",
+      "level": "Secondary",
+      "kind": "English"
+    },
+    {
+      "word": "Ecosystem",
+      "match": "Living things interacting with each other and their environment",
+      "level": "Secondary",
+      "kind": "English"
+    },
+    {
+      "word": "Evidence",
+      "match": "Information or facts that support a conclusion",
+      "level": "Secondary",
+      "kind": "English"
+    },
+    {
+      "word": "Consequence",
+      "match": "A result or effect of an action",
+      "level": "Secondary",
+      "kind": "English"
+    },
+    {
+      "word": "Sekolo",
+      "match": "School",
+      "level": "Primary",
+      "kind": "Setswana"
+    },
+    {
+      "word": "Buka",
+      "match": "Book",
+      "level": "Primary",
+      "kind": "Setswana"
+    },
+    {
+      "word": "Metsi",
+      "match": "Water",
+      "level": "Primary",
+      "kind": "Setswana"
+    },
+    {
+      "word": "Tsala",
+      "match": "Friend",
+      "level": "Primary",
+      "kind": "Setswana"
+    },
+    {
+      "word": "Tiro",
+      "match": "Work",
+      "level": "Primary",
+      "kind": "Setswana"
+    },
+    {
+      "word": "Boikarabelo",
+      "match": "Responsibility",
+      "level": "Secondary",
+      "kind": "Setswana"
+    },
+    {
+      "word": "Tikologo",
+      "match": "Environment or surroundings",
+      "level": "Secondary",
+      "kind": "Setswana"
+    },
+    {
+      "word": "Kutlwano",
+      "match": "Unity or harmony",
+      "level": "Secondary",
+      "kind": "Setswana"
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "rooms": [
+    { "room_id": "ROOM-101", "name": "Reception A Classroom", "type": "classroom", "campus_id": "CAM-BROADHURST", "floor": "Ground", "capacity": 20, "home_class_id": "CLS-RECA",  "features": ["carpet", "low tables", "wash basin", "play corner"], "specialist": false, "bookable": false },
+    { "room_id": "ROOM-102", "name": "Reception B Classroom", "type": "classroom", "campus_id": "CAM-BROADHURST", "floor": "Ground", "capacity": 20, "home_class_id": "CLS-RECB",  "features": ["carpet", "low tables", "wash basin", "play corner"], "specialist": false, "bookable": false },
+    { "room_id": "ROOM-103", "name": "Standard 1A Classroom", "type": "classroom", "campus_id": "CAM-BROADHURST", "floor": "Ground", "capacity": 25, "home_class_id": "CLS-STD1A", "features": ["whiteboard", "reading corner"], "specialist": false, "bookable": false },
+    { "room_id": "ROOM-104", "name": "Standard 1B Classroom", "type": "classroom", "campus_id": "CAM-BROADHURST", "floor": "Ground", "capacity": 25, "home_class_id": "CLS-STD1B", "features": ["whiteboard", "reading corner"], "specialist": false, "bookable": false },
+
+    { "room_id": "ROOM-201", "name": "Standard 2A Classroom", "type": "classroom", "campus_id": "CAM-BROADHURST", "floor": "First", "capacity": 25, "home_class_id": "CLS-STD2A", "features": ["whiteboard", "display boards"], "specialist": false, "bookable": false },
+    { "room_id": "ROOM-202", "name": "Standard 2B Classroom", "type": "classroom", "campus_id": "CAM-BROADHURST", "floor": "First", "capacity": 25, "home_class_id": "CLS-STD2B", "features": ["whiteboard", "display boards"], "specialist": false, "bookable": false },
+    { "room_id": "ROOM-203", "name": "Standard 3A Classroom", "type": "classroom", "campus_id": "CAM-BROADHURST", "floor": "First", "capacity": 25, "home_class_id": "CLS-STD3A", "features": ["whiteboard", "projector"], "specialist": false, "bookable": false },
+    { "room_id": "ROOM-204", "name": "Standard 3B Classroom", "type": "classroom", "campus_id": "CAM-BROADHURST", "floor": "First", "capacity": 25, "home_class_id": "CLS-STD3B", "features": ["whiteboard", "projector"], "specialist": false, "bookable": false },
+
+    { "room_id": "ROOM-301", "name": "Standard 4A Classroom", "type": "classroom", "campus_id": "CAM-BROADHURST", "floor": "Second", "capacity": 30, "home_class_id": "CLS-STD4A", "features": ["whiteboard", "projector"], "specialist": false, "bookable": false },
+    { "room_id": "ROOM-302", "name": "Standard 4B Classroom", "type": "classroom", "campus_id": "CAM-BROADHURST", "floor": "Second", "capacity": 30, "home_class_id": "CLS-STD4B", "features": ["whiteboard", "projector"], "specialist": false, "bookable": false },
+    { "room_id": "ROOM-303", "name": "Standard 5A Classroom", "type": "classroom", "campus_id": "CAM-BROADHURST", "floor": "Second", "capacity": 30, "home_class_id": "CLS-STD5A", "features": ["whiteboard", "projector"], "specialist": false, "bookable": false },
+    { "room_id": "ROOM-304", "name": "Standard 5B Classroom", "type": "classroom", "campus_id": "CAM-BROADHURST", "floor": "Second", "capacity": 30, "home_class_id": "CLS-STD5B", "features": ["whiteboard", "projector"], "specialist": false, "bookable": false },
+
+    { "room_id": "ROOM-401", "name": "Standard 6A Classroom", "type": "classroom", "campus_id": "CAM-BROADHURST", "floor": "Second", "capacity": 30, "home_class_id": "CLS-STD6A", "features": ["whiteboard", "projector", "exam desks"], "specialist": false, "bookable": false },
+    { "room_id": "ROOM-402", "name": "Standard 6B Classroom", "type": "classroom", "campus_id": "CAM-BROADHURST", "floor": "Second", "capacity": 30, "home_class_id": "CLS-STD6B", "features": ["whiteboard", "projector", "exam desks"], "specialist": false, "bookable": false },
+    { "room_id": "ROOM-403", "name": "Standard 7A Classroom", "type": "classroom", "campus_id": "CAM-BROADHURST", "floor": "Second", "capacity": 30, "home_class_id": "CLS-STD7A", "features": ["whiteboard", "projector", "exam desks", "PSLE notice board"], "specialist": false, "bookable": false },
+    { "room_id": "ROOM-404", "name": "Standard 7B Classroom", "type": "classroom", "campus_id": "CAM-BROADHURST", "floor": "Second", "capacity": 30, "home_class_id": "CLS-STD7B", "features": ["whiteboard", "projector", "exam desks", "PSLE notice board"], "specialist": false, "bookable": false },
+
+    { "room_id": "ROOM-SCI", "name": "Science Laboratory", "type": "laboratory", "campus_id": "CAM-BROADHURST", "floor": "Ground", "capacity": 30, "home_class_id": null, "features": ["lab benches", "sink", "gas taps", "microscopes", "safety station", "fume hood"], "specialist": true, "bookable": true },
+    { "room_id": "ROOM-ICT", "name": "ICT Laboratory", "type": "computer_lab", "campus_id": "CAM-BROADHURST", "floor": "First", "capacity": 30, "home_class_id": null, "features": ["25 workstations", "projector", "printer", "interactive board"], "specialist": true, "bookable": true },
+    { "room_id": "ROOM-LIB", "name": "School Library", "type": "library", "campus_id": "CAM-BROADHURST", "floor": "First", "capacity": 50, "home_class_id": null, "features": ["reading tables", "reference section", "story corner", "librarian desk"], "specialist": true, "bookable": true },
+    { "room_id": "ROOM-HALL", "name": "Assembly & Multi-Purpose Hall", "type": "hall", "campus_id": "CAM-BROADHURST", "floor": "Ground", "capacity": 300, "home_class_id": null, "features": ["stage", "PA system", "projector", "sports equipment store"], "specialist": true, "bookable": true },
+    { "room_id": "ROOM-PLAY", "name": "Covered Play Area & Sports Court", "type": "outdoor", "campus_id": "CAM-BROADHURST", "floor": "Outdoor", "capacity": 120, "home_class_id": null, "features": ["shade netting", "netball court", "play equipment", "athletics strip"], "specialist": true, "bookable": true }
+  ],
+  "totals": {
+    "rooms": 21,
+    "classrooms": 16,
+    "specialist_rooms": 5,
+    "campus_id": "CAM-BROADHURST"
+  }
+}

@@ -1,0 +1,177 @@
+{
+  "id": "ACT-POOL-STROKES-IM",
+  "name": "Competitive Pool Strokes & Individual Medley",
+  "kind": "sport",
+  "group": "Swimming & Aquatics",
+  "info": {
+    "quick_glance": {
+      "participants": "Individual swimmers; age / lane groups",
+      "equipment_tier": "Swimsuit, cap, goggles and lane equipment",
+      "surface": "Lifeguarded swimming pool",
+      "school_match_format": "Timed heats; event distances such as 25 m, 50 m, 100 m and age-appropriate IM"
+    },
+    "context": "Competitive pool swimming includes freestyle, backstroke, breaststroke, butterfly and the individual medley, which combines all four in a set order. It builds water confidence, fitness and technique, but every school event depends on verified swimming competence, lifeguard cover and clear pool rules.",
+    "setup": {
+      "recommended_dimensions": "A 25 m short-course or 50 m long-course pool is common; lane count and depth vary. School lessons may use a shallow teaching pool or shorter lane section.",
+      "markings_and_layout": "Mark lanes, start / finish ends, turn walls and non-swimmer waiting area; ensure lifeguard stations provide unobstructed views.",
+      "low_resource_alternative": "Use a shallow supervised pool with short lengths and floating lane markers; if the pool lacks safe lane separation, conduct skills lessons rather than racing.",
+      "diagram": {
+        "kind": "swimming_pool",
+        "labels": [
+          "Lane 1",
+          "Lane 2",
+          "Start / finish wall",
+          "Turn wall",
+          "Lifeguard station"
+        ],
+        "caption": "Pool lane layout; local pool dimensions and depth must be checked.",
+        "not_to_scale": true,
+        "render_hint": "Render as a simple labelled SVG schematic; never use the diagram as a measurement drawing."
+      }
+    },
+    "equipment": [
+      "Lifeguard cover",
+      "Swimwear",
+      "Caps / goggles",
+      "Lane ropes",
+      "Kickboards / rescue equipment"
+    ],
+    "roles": [
+      "Swimmer",
+      "Starter",
+      "Turn judge",
+      "Timekeeper",
+      "Lifeguard"
+    ],
+    "skills": [
+      {
+        "name": "Water confidence",
+        "level": 5
+      },
+      {
+        "name": "Aerobic endurance",
+        "level": 5
+      },
+      {
+        "name": "Coordination",
+        "level": 5
+      },
+      {
+        "name": "Breath control",
+        "level": 4
+      },
+      {
+        "name": "Self-discipline",
+        "level": 5
+      }
+    ],
+    "inclusion_note": "Offer adapted roles and equipment so every learner can participate meaningfully."
+  },
+  "rules": {
+    "objective": "Complete the chosen stroke and distance in the shortest valid time while following the technical requirements and pool safety directions.",
+    "how_to_play": [
+      {
+        "step": 1,
+        "title": "Check competency",
+        "description": "Confirm every swimmer’s ability, event distance and lane assignment; lifeguard gives the safety briefing."
+      },
+      {
+        "step": 2,
+        "title": "Start",
+        "description": "Swimmers start from block, wall or in-water position as approved for their ability."
+      },
+      {
+        "step": 3,
+        "title": "Swim",
+        "description": "Complete the chosen stroke using its required body position, arm / leg action and breathing technique."
+      },
+      {
+        "step": 4,
+        "title": "Turn / finish",
+        "description": "Turn and finish according to stroke rules; touch the correct wall and remain in lane."
+      },
+      {
+        "step": 5,
+        "title": "Record",
+        "description": "Time the swim, confirm finish and direct swimmers to the recovery area."
+      }
+    ],
+    "scoring_or_outcomes": "Individual event ranking is by time. IM order is butterfly, backstroke, breaststroke, freestyle; the exact school distance and order should match the announced event rules.",
+    "school_variations": {
+      "primary": {
+        "label": "Primary / younger learners",
+        "format": "Short rounds, simple instructions and flexible team sizes",
+        "modifications": [
+          "Use short 10–25 m swims in shallow area, one stroke skill at a time, flotation aids under instructor direction and no timed race for beginners."
+        ],
+        "teacher_check": "Require lifeguard confirmation, swimmer competency list, pool depth / lane inspection and emergency action plan before publishing a meet."
+      },
+      "secondary": {
+        "label": "Secondary / older learners",
+        "format": "Longer rounds and more complete tactical or technical rules",
+        "modifications": [
+          "Use formal stroke rules and age-appropriate distances; start from wall if blocks are unsuitable."
+        ],
+        "teacher_check": "Require lifeguard confirmation, swimmer competency list, pool depth / lane inspection and emergency action plan before publishing a meet."
+      },
+      "mixed_age": {
+        "label": "Mixed-age / inclusive group",
+        "format": "Balanced participation with adjustable roles and challenge",
+        "modifications": [
+          "Offer shorter distance, kickboard / adaptive support and accessible entry; no swimmer is compelled to race."
+        ],
+        "teacher_check": "Require lifeguard confirmation, swimmer competency list, pool depth / lane inspection and emergency action plan before publishing a meet."
+      }
+    },
+    "fouls_and_penalties": [
+      "Freestyle: incorrect finish / interference / leaving lane may invalidate result.",
+      "Backstroke, breaststroke, butterfly and IM each have stroke-specific start, turn and finish requirements.",
+      "False start, lane interference, walking on pool bottom in events where prohibited or ignoring lifeguard instruction: warning / disqualification / removal."
+    ],
+    "safety": [
+      "A qualified lifeguard must be present and actively supervising; a teacher is not a substitute unless qualified and assigned as lifeguard.",
+      "Verify swimming competency and match distance to ability; non-swimmers remain in designated safe area.",
+      "No breath-holding contests, underwater endurance challenges or unsupervised pool access.",
+      "Use pool emergency plan, rescue equipment, head count and safe entry / exit."
+    ],
+    "rules_basis": "School-ready guidance, not a substitute for the current governing-body rulebook. The organiser must name the code, age group and local competition rules before play.",
+    "official_rule_sources": [
+      {
+        "organisation": "World Aquatics – Competition Regulations",
+        "url": "https://www.worldaquatics.com/rules/competition-regulations"
+      },
+      {
+        "organisation": "World Aquatics – Swimming Rules",
+        "url": "https://www.worldaquatics.com/swimming/rules"
+      }
+    ]
+  },
+  "requires_subdiscipline_selection": true,
+  "sub_disciplines": [
+    {
+      "id": "freestyle",
+      "name": "Freestyle",
+      "rules_note": "Freestyle event with stroke / finish requirements."
+    },
+    {
+      "id": "backstroke",
+      "name": "Backstroke",
+      "rules_note": "Backstroke start, body position, turn and finish requirements."
+    },
+    {
+      "id": "breaststroke",
+      "name": "Breaststroke",
+      "rules_note": "Breaststroke kick, arm timing, turn and finish requirements."
+    },
+    {
+      "id": "butterfly",
+      "name": "Butterfly",
+      "rules_note": "Simultaneous arm action, kick and two-hand wall touch requirements."
+    },
+    {
+      "id": "individual-medley",
+      "name": "Individual Medley",
+      "rules_note": "Butterfly, backstroke, breaststroke and freestyle in the required order."
+    }
+  ]
+}

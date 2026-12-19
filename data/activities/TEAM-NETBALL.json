@@ -1,0 +1,149 @@
+{
+  "id": "TEAM-NETBALL",
+  "name": "Netball",
+  "kind": "sport",
+  "group": "Sports",
+  "info": {
+    "quick_glance": {
+      "participants": "7 per side; modified 4v4–6v6",
+      "equipment_tier": "Single ball / basic bibs",
+      "surface": "Outdoor or indoor marked court",
+      "school_match_format": "4 quarters; school fixture commonly 4 × 6–10 minutes"
+    },
+    "context": "Netball is a passing invasion game in which each position has a defined area and only the shooting circle players may score. It suits school leagues because it develops movement, spatial awareness, communication and fair team play without dribbling.",
+    "setup": {
+      "recommended_dimensions": "Standard court: 30.5 m × 15.25 m, divided into thirds with a centre circle and two shooting circles. Reduce dimensions for younger learners.",
+      "markings_and_layout": "Mark two transverse lines, two goal circles and a centre circle; use two posts with rings at each end, with safe post padding.",
+      "low_resource_alternative": "Use cones or chalk for a smaller court and taped hoops / safe freestanding targets for introductory drills; do not improvise unstable raised posts.",
+      "diagram": {
+        "kind": "netball_court",
+        "labels": [
+          "Goal circle",
+          "Defensive third",
+          "Centre third",
+          "Attacking third",
+          "Goal circle"
+        ],
+        "caption": "Netball thirds and shooting circles.",
+        "not_to_scale": true,
+        "render_hint": "Render as a simple labelled SVG schematic; never use the diagram as a measurement drawing."
+      }
+    },
+    "equipment": [
+      "Netball or suitable soft ball",
+      "Seven position bibs per team",
+      "Two stable goal posts and rings",
+      "Court markers",
+      "Whistle"
+    ],
+    "roles": [
+      "Goal Shooter / GS",
+      "Goal Attack / GA",
+      "Wing Attack / WA",
+      "Centre / C",
+      "Wing Defence / WD",
+      "Goal Defence / GD",
+      "Goal Keeper / GK"
+    ],
+    "skills": [
+      {
+        "name": "Agility",
+        "level": 4
+      },
+      {
+        "name": "Endurance",
+        "level": 4
+      },
+      {
+        "name": "Passing accuracy",
+        "level": 5
+      },
+      {
+        "name": "Teamwork",
+        "level": 5
+      },
+      {
+        "name": "Spatial awareness",
+        "level": 5
+      }
+    ],
+    "inclusion_note": "Offer adapted roles and equipment so every learner can participate meaningfully."
+  },
+  "rules": {
+    "objective": "Score more goals than the other team by shooting the ball through the opponent’s ring from inside the shooting circle.",
+    "how_to_play": [
+      {
+        "step": 1,
+        "title": "Start",
+        "description": "Teams line up in their starting thirds; Centre takes the centre pass after the whistle."
+      },
+      {
+        "step": 2,
+        "title": "Pass",
+        "description": "Players catch and pass; the ball cannot be dribbled and a player holding it must obey the footwork rule."
+      },
+      {
+        "step": 3,
+        "title": "Move",
+        "description": "Players may enter only the areas allowed for their position; defenders mark without contact."
+      },
+      {
+        "step": 4,
+        "title": "Shoot",
+        "description": "Only Goal Shooter and Goal Attack may shoot, and they must be in the attacking goal circle."
+      },
+      {
+        "step": 5,
+        "title": "Restart / win",
+        "description": "After a goal, the opposing Centre restarts; after an infringement, award the appropriate pass or shot; most goals wins."
+      }
+    ],
+    "scoring_or_outcomes": "Each successful goal from the shooting circle is one point. A match is won by the higher score after four quarters.",
+    "school_variations": {
+      "primary": {
+        "label": "Primary / younger learners",
+        "format": "Short rounds, simple instructions and flexible team sizes",
+        "modifications": [
+          "4v4 or 5v5; smaller court and softer ball; shorter quarters; teach footwork with a pivot before full speed.",
+          "Use flexible rotations so all children try multiple positions."
+        ],
+        "teacher_check": "Check post stability, spacing, jewellery, surface and warm-up."
+      },
+      "secondary": {
+        "label": "Secondary / older learners",
+        "format": "Longer rounds and more complete tactical or technical rules",
+        "modifications": [
+          "7v7 and full positional restrictions; 4 × 8–10 minute quarters; introduce match clock and centre-pass procedures."
+        ],
+        "teacher_check": "Check post stability, spacing, jewellery, surface and warm-up."
+      },
+      "mixed_age": {
+        "label": "Mixed-age / inclusive group",
+        "format": "Balanced participation with adjustable roles and challenge",
+        "modifications": [
+          "Rotate positions; use a safe no-contact zone; allow a bounce-catch only in beginner play and record it as a learning adaptation."
+        ],
+        "teacher_check": "Check post stability, spacing, jewellery, surface and warm-up."
+      }
+    },
+    "fouls_and_penalties": [
+      "Contact: penalty pass or shot; keep safe distance and do not push, hold or trip.",
+      "Footwork: player must not run while holding the ball; award a free pass.",
+      "Obstruction: defender must allow the required space when marking; award penalty pass / shot.",
+      "Offside: a player enters an area not permitted for their position; award free pass.",
+      "Held ball: pass or shoot within the allowed time; award free pass if exceeded."
+    ],
+    "safety": [
+      "Use stable posts, padding and clear run-off space; check court surface for moisture or cracks.",
+      "Teach landing and stopping technique; remove jewellery and secure hair.",
+      "No intentional body contact; adapt intensity and court size to age and ability."
+    ],
+    "rules_basis": "School-ready guidance, not a substitute for the current governing-body rulebook. The organiser must name the code, age group and local competition rules before play.",
+    "official_rule_sources": [
+      {
+        "organisation": "netball",
+        "url": "https://netball.sport/game/the-rules-of-netball/"
+      }
+    ]
+  }
+}

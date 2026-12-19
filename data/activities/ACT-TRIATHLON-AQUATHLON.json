@@ -1,0 +1,162 @@
+{
+  "id": "ACT-TRIATHLON-AQUATHLON",
+  "name": "Triathlon & Aquathlon / Biathle",
+  "kind": "sport",
+  "group": "Athletics Disciplines",
+  "info": {
+    "quick_glance": {
+      "participants": "Individual competitors; relay formats optional",
+      "equipment_tier": "Swimming and running; triathlon also cycling",
+      "surface": "Lifeguarded pool plus closed run / bike routes",
+      "school_match_format": "Swim–bike–run; aquathlon / biathle omit bike; youth distances only"
+    },
+    "context": "Triathlon combines swimming, cycling and running; aquathlon combines swimming and running, while biathle uses a swim–run format with age-specific rules. These sports can introduce multisport skills, but should be offered only where the aquatic and cycling safety systems are fully in place.",
+    "setup": {
+      "recommended_dimensions": "Course distances vary by age and federation; use short pool swim and closed-ground run / cycle legs. There is no universal school course dimension.",
+      "markings_and_layout": "Separate pool entry / exit, transition, bike route and run route; ensure lifeguard sight lines and controlled crossing points.",
+      "low_resource_alternative": "If safe pool and cycling provision is not available, run a dry-land multisport skills festival; never replace pool swimming with open water improvisation.",
+      "diagram": {
+        "kind": "triathlon_sequence",
+        "labels": [
+          "Swim / pool",
+          "Transition 1",
+          "Bike leg (triathlon)",
+          "Transition 2",
+          "Run finish"
+        ],
+        "caption": "Multisport legs and transition areas.",
+        "not_to_scale": true,
+        "render_hint": "Render as a simple labelled SVG schematic; never use the diagram as a measurement drawing."
+      }
+    },
+    "equipment": [
+      "Lifeguarded pool",
+      "Swim cap / goggles",
+      "Roadworthy bike and helmet for triathlon",
+      "Course markers",
+      "First aid / water safety plan"
+    ],
+    "roles": [
+      "Athlete",
+      "Lifeguard",
+      "Transition marshal",
+      "Course marshal",
+      "First-aider"
+    ],
+    "skills": [
+      {
+        "name": "Aerobic endurance",
+        "level": 5
+      },
+      {
+        "name": "Swimming skill",
+        "level": 5
+      },
+      {
+        "name": "Cycling control",
+        "level": 4
+      },
+      {
+        "name": "Transitions",
+        "level": 4
+      },
+      {
+        "name": "Pacing",
+        "level": 5
+      }
+    ],
+    "inclusion_note": "Offer adapted roles and equipment so every learner can participate meaningfully."
+  },
+  "rules": {
+    "objective": "Complete the announced sequence of swim, cycle where included, and run legs in the shortest valid time while following all safety directions.",
+    "how_to_play": [
+      {
+        "step": 1,
+        "title": "Confirm format",
+        "description": "State triathlon, aquathlon or biathle; publish age-grade distances and sequence."
+      },
+      {
+        "step": 2,
+        "title": "Swim",
+        "description": "Start under lifeguard supervision, stay within marked lane / course and exit at the designated point."
+      },
+      {
+        "step": 3,
+        "title": "Transition",
+        "description": "Move carefully to transition; put on required equipment and follow mount / dismount lines if cycling."
+      },
+      {
+        "step": 4,
+        "title": "Continue",
+        "description": "Complete bike leg where included and then run the marked course."
+      },
+      {
+        "step": 5,
+        "title": "Finish / account",
+        "description": "Cross finish line, report to recovery and verify every participant is accounted for."
+      }
+    ],
+    "scoring_or_outcomes": "Total time includes all legs and transitions. Rank by finish time; school events may use relay completion and participation bands.",
+    "school_variations": {
+      "primary": {
+        "label": "Primary / younger learners",
+        "format": "Short rounds, simple instructions and flexible team sizes",
+        "modifications": [
+          "Use pool-only water confidence / short supervised swim then run, or dry-land transitions; no bike unless closed course is safe."
+        ],
+        "teacher_check": "If the school cannot guarantee lifeguard cover and verified swimming competence, remove the swim leg entirely."
+      },
+      "secondary": {
+        "label": "Secondary / older learners",
+        "format": "Longer rounds and more complete tactical or technical rules",
+        "modifications": [
+          "Use federation age-group distances and full transition / equipment checks; open-water only under specialist governance."
+        ],
+        "teacher_check": "If the school cannot guarantee lifeguard cover and verified swimming competence, remove the swim leg entirely."
+      },
+      "mixed_age": {
+        "label": "Mixed-age / inclusive group",
+        "format": "Balanced participation with adjustable roles and challenge",
+        "modifications": [
+          "Offer aquathlon without cycling, adapted swim aid / accessible route and team relay; never force a swim."
+        ],
+        "teacher_check": "If the school cannot guarantee lifeguard cover and verified swimming competence, remove the swim leg entirely."
+      }
+    },
+    "fouls_and_penalties": [
+      "Leaving the designated swim area, unsafe contact / overtaking in pool or ignoring lifeguard: immediate removal.",
+      "Helmet not secured, mounting / dismounting incorrectly or route deviation: penalty / removal.",
+      "Unsafe transition or interference with another competitor: warning / penalty."
+    ],
+    "safety": [
+      "Only confident swimmers with verified competency may enter the swim leg; lifeguard and rescue plan are mandatory.",
+      "No open-water school event without specialist event organiser, risk assessment, rescue craft / lifeguards and safe conditions.",
+      "Bike leg requires helmets and a closed course; otherwise omit cycling."
+    ],
+    "rules_basis": "School-ready guidance, not a substitute for the current governing-body rulebook. The organiser must name the code, age group and local competition rules before play.",
+    "official_rule_sources": [
+      {
+        "organisation": "World Athletics – 2026 Competition & Technical Rules",
+        "url": "https://worldathletics.org/download/download?filename=e7faf2e8-0385-4686-bbd0-acdb5d958e8f.pdf&urlslug=Competition%2520and%2520Technical%2520Rules%2520%E2%80%93%202026%20Edition"
+      }
+    ]
+  },
+  "requires_subdiscipline_selection": true,
+  "sub_disciplines": [
+    {
+      "id": "triathlon",
+      "name": "Triathlon",
+      "rules_note": "Swim–bike–run; requires pool / water safety and closed cycling route."
+    },
+    {
+      "id": "aquathlon",
+      "name": "Aquathlon",
+      "rules_note": "Swim–run; use lifeguarded pool or approved specialist open-water venue."
+    },
+    {
+      "id": "biathle",
+      "name": "Biathle",
+      "rules_note": "Age-specific swim–run format; verify the current governing rules."
+    }
+  ]
+}

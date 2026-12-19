@@ -1,0 +1,59 @@
+ETHAN SCHOOL — WORDPLAY & MATHSPLAY JSON CONTENT GUIDE
+
+GENERAL
+- Save files as UTF-8 JSON.
+- Keep property names exactly as shown below.
+- The level value should be "Primary" or "Secondary".
+- Each standalone game has built-in starter content. These files add or replace the relevant game section after import.
+- Learners can use the Load JSON button inside a mini-game. School administrators can also import the files through the main app's Settings / JSON import flow.
+
+word_games.json
+Root object properties:
+
+1) "scramble": array of objects
+   Required: word, clue, level
+   Optional: explanation
+   Example: {"word":"garden","clue":"A place where plants are grown.","level":"Primary"}
+
+2) "spelling": array of objects
+   Required: word, clue, level, options
+   options must contain exactly four distinct strings, including the correctly spelled word.
+   Example: {"word":"because","clue":"A word used to give a reason.","level":"Primary","options":["because","becaus","beacause","becose"]}
+
+3) "relationships": array of objects
+   Required: word, synonym, antonym, level
+   Example: {"word":"rapid","synonym":"quick","antonym":"slow","level":"Primary"}
+
+4) "builder": array of objects
+   Required: word, clue, level
+   Optional: explanation
+   Example: {"word":"planet","clue":"A large object that orbits a star.","level":"Primary"}
+
+math_games.json
+Root object properties:
+
+1) "timesTables": object
+   minFactor, maxFactor and questionCount are numbers. availableTables is an array of table numbers.
+   Example: {"minFactor":2,"maxFactor":12,"questionCount":10,"availableTables":[2,3,4,5,6,7,8,9,10,11,12]}
+
+2) "fractions": array of objects
+   Required: level, prompt, options, answer
+   Optional: topic, explanation
+   options should have four values and must include answer. Answers are compared as text, so keep answer exactly the same as its option.
+
+3) "sequences": array of objects
+   Required: level, sequence, options, answer
+   Optional: explanation
+   sequence is the display string, for example "2, 4, 6, 8, ?". options must include answer.
+
+4) "equations": array of objects
+   Required: level, question, options, answer
+   Optional: explanation
+   question is the equation shown to the learner. options must include answer.
+
+CONTENT QUALITY
+- Keep clues age-appropriate, accurate and unambiguous.
+- Avoid adding two identical answer options.
+- For word games, make sure the answer matches the clue and the selected level.
+- For fractions, sequences and equations, independently verify each answer and explanation before publishing.
+- Replace demonstration or sample material with school-approved curriculum content where required.

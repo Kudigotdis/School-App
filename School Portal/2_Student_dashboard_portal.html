@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ethan English Medium · Student Portal</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--br:#4b2e21;--brd:#2d1a12;--brl:#7a5340;--tan:#dcbc8f;--cr:#fbf6ee;--ink:#2a1b13;--mu:#6f5a4e;--ln:#eadfd2;--bad:#b23b2e;--ok:#2f6b3a;--wn:#9c5a14;--bg:#f4eee5;--sky:#2f5f8a;--plum:#6d3f8f}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5;min-height:100vh;font-size:15px;padding-bottom:88px}
+body.junior{font-size:17px}
+body.junior .main{max-width:640px}
+button{font:inherit;color:inherit;background:none;border:none;cursor:pointer;text-align:left}
+input,select,textarea{font:inherit;color:var(--ink)}
+
+.hdr{position:sticky;top:0;z-index:30;height:58px;background:#fff;color:var(--brd);display:flex;align-items:center;gap:10px;padding:0 14px;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.hdr .badge{width:38px;height:38px;border-radius:50%;background:var(--br);color:var(--tan);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:17px;font-family:Georgia,serif;flex-shrink:0}
+.hdr .brand{font-weight:700;font-size:15px;line-height:1.15}
+.hdr .brand small{display:block;font-size:11px;color:var(--mu);font-weight:600;text-transform:uppercase;letter-spacing:.06em}
+.hdr .mode{margin-left:auto;display:flex;gap:4px;background:#f1ece7;padding:3px;border-radius:10px}
+.hdr .mode button{padding:6px 10px;border-radius:8px;font-size:12px;font-weight:600;color:var(--mu);min-height:32px}
+.hdr .mode button.on{background:var(--br);color:#fff}
+
+.main{max-width:860px;margin:0 auto;padding:16px 14px 24px}
+.eyebrow{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mu);margin:0 2px 4px;font-weight:600}
+.ptitle{font-family:Georgia,serif;font-size:24px;font-weight:700;color:var(--brd);margin:2px 2px 14px;line-height:1.2}
+body.junior .ptitle{font-size:28px}
+.card{background:#fff;border-radius:14px;padding:16px;box-shadow:0 1px 2px rgba(0,0,0,.04);margin-bottom:14px}
+.card h2{font-size:16px;color:var(--brd);margin-bottom:10px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.card h3{font-size:14px;color:var(--brd);margin:12px 0 6px}
+.sub{font-size:13px;color:var(--mu);line-height:1.45}
+.hint{color:var(--mu);font-size:13px;margin-bottom:10px}
+
+/* square thumbs */
+.thumbsq{width:56px;height:56px;border-radius:14px;flex-shrink:0;overflow:hidden;background:var(--br);color:var(--tan);display:flex;align-items:center;justify-content:center;font-family:Georgia,serif;font-weight:700;font-size:20px;border:1px solid rgba(0,0,0,.06)}
+.thumbsq img{width:100%;height:100%;object-fit:cover;display:block}
+.thumbsq.sm{width:44px;height:44px;font-size:16px;border-radius:11px}
+.thumbsq.lg{width:72px;height:72px;font-size:24px;border-radius:16px}
+.thumbsq.xl{width:96px;height:96px;font-size:32px;border-radius:20px}
+.thumb-row{display:flex;align-items:center;gap:12px}
+.thumb-detail{flex:1;min-width:0}
+.thumb-detail b{font-size:15px;color:var(--brd);display:block}
+.thumb-detail .meta{font-size:12px;color:var(--mu)}
+
+/* pills */
+.pill{display:inline-block;font-size:11px;font-weight:600;padding:3px 9px;border-radius:12px;background:#efe4d6;color:var(--br);white-space:nowrap}
+.pill.ok{background:#e3f1e6;color:var(--ok)}.pill.wn{background:#faebd9;color:var(--wn)}.pill.bad{background:#fbe3df;color:var(--bad)}.pill.mu{background:#eee;color:var(--mu)}
+
+/* stat grid */
+.stats{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-bottom:14px}
+body.junior .stats{grid-template-columns:repeat(2,1fr)}
+.stat{background:#fff;border-radius:14px;padding:14px;box-shadow:0 1px 2px rgba(0,0,0,.04);border-left:4px solid var(--tan)}
+.stat.warn{border-left-color:var(--wn)}.stat.bad{border-left-color:var(--bad)}.stat.ok{border-left-color:var(--ok)}
+.stat .lbl{font-size:11px;color:var(--mu);text-transform:uppercase;letter-spacing:.05em;font-weight:600}
+.stat .val{font-family:Georgia,serif;font-size:24px;font-weight:700;color:var(--brd);margin-top:2px;line-height:1.1}
+body.junior .stat .val{font-size:30px}
+.stat .delta{font-size:12px;color:var(--mu)}
+
+/* rows & lists */
+.list-item{display:block;width:100%;padding:12px 0;border-bottom:1px solid var(--ln);color:var(--ink)}
+.list-item:last-child{border-bottom:none}
+.list-item:hover{background:#faf6f0}
+.sline{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.sline b{color:var(--brd);font-size:14px}
+.score{font-size:17px;font-weight:700;color:var(--brd)}
+.bar{height:8px;border-radius:99px;background:#eadfd2;overflow:hidden;margin:6px 0 3px}
+.bar>i{display:block;height:100%;background:var(--br)}
+.bar>i.ok{background:var(--ok)}.bar>i.wn{background:var(--wn)}.bar>i.bad{background:var(--bad)}
+
+/* tabs & chips */
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--ln);margin-bottom:12px;overflow-x:auto}
+.tabs button{padding:8px 12px;font-size:13px;font-weight:600;color:var(--mu);border-bottom:2px solid transparent;white-space:nowrap}
+.tabs button.on{color:var(--brd);border-bottom-color:var(--br)}
+.chips{display:flex;gap:6px;overflow-x:auto;margin-bottom:10px;padding-bottom:4px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex-shrink:0;padding:8px 14px;border-radius:18px;background:#fff;border:1px solid var(--ln);font-size:13px;font-weight:600;color:var(--mu);min-height:38px;display:inline-flex;align-items:center}
+body.junior .chip{min-height:44px;padding:10px 18px;font-size:15px}
+.chip.on{background:var(--tan);color:var(--brd);border-color:var(--tan)}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:9px 14px;border-radius:8px;background:var(--br);color:#fff;font-weight:600;font-size:13px;min-height:38px;white-space:nowrap}
+.btn:hover{background:var(--brl)}
+.btn.ghost{background:#fff;color:var(--br);box-shadow:inset 0 0 0 1.5px var(--ln)}
+.btn.sm{padding:6px 10px;font-size:12px;min-height:32px}
+body.junior .btn{min-height:48px;font-size:15px;padding:12px 18px}
+.btn.bad{background:var(--bad)}.btn.ok{background:var(--ok)}.btn.tan{background:var(--tan);color:var(--brd)}
+
+/* form */
+.field{margin-bottom:12px}.field label{display:block;font-size:12px;font-weight:600;color:var(--brd);margin-bottom:4px}
+.field input,.field select,.field textarea{width:100%;padding:9px 12px;border:1.5px solid var(--ln);border-radius:8px;font-size:14px;background:#fff;outline:none}
+.field textarea{min-height:70px;resize:vertical}
+.field .err{color:var(--bad);font-size:12px;margin-top:3px;display:none}
+.field.invalid input,.field.invalid select,.field.invalid textarea{border-color:var(--bad)}
+.field.invalid .err{display:block}
+
+/* quote / feedback */
+.quote{border-left:4px solid var(--br);background:#faf6f0;border-radius:10px;padding:10px 12px;margin-top:8px}
+.quote .who{font-weight:700;color:var(--brd);font-size:13px}
+.quote .when{color:var(--mu);font-size:12px}
+.quote p{margin-top:4px;font-size:13px}
+
+/* empty */
+.empty{padding:28px 16px;text-align:center;color:var(--mu);font-size:13px}
+
+/* learning journey */
+.journey{position:relative;padding-left:28px}
+.journey::before{content:'';position:absolute;left:8px;top:6px;bottom:6px;width:2px;background:var(--ln)}
+.jstep{position:relative;margin-bottom:16px}
+.jstep::before{content:'';position:absolute;left:-24px;top:6px;width:14px;height:14px;border-radius:50%;background:var(--br);border:3px solid #fff;box-shadow:0 0 0 1.5px var(--br)}
+.jstep.praise::before{background:var(--ok);box-shadow:0 0 0 1.5px var(--ok)}
+.jstep.milestone::before{background:var(--plum);box-shadow:0 0 0 1.5px var(--plum)}
+.jstep.upcoming::before{background:var(--tan);box-shadow:0 0 0 1.5px var(--tan)}
+.jstep b{font-size:14px;color:var(--brd);display:block}
+.jstep .meta{font-size:12px;color:var(--mu)}
+.jstep .body{font-size:13px;margin-top:4px}
+.jdate{font-size:11px;color:var(--mu);text-transform:uppercase;letter-spacing:.04em;font-weight:600}
+
+/* leadership (senior) */
+.lead-card{background:linear-gradient(135deg,var(--br),var(--brl));color:#fff;border-radius:14px;padding:16px;margin-bottom:14px}
+.lead-card h2{color:#fff;margin-bottom:6px}
+.lead-card .sub{color:rgba(255,255,255,.85)}
+.lead-card .rowline{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid rgba(255,255,255,.15);font-size:13px}
+.lead-card .rowline:last-child{border-bottom:none}
+
+/* activities */
+.act-chip{display:inline-flex;align-items:center;gap:6px;font-size:12px;padding:5px 10px;border-radius:12px;background:#faf6f0;color:var(--mu);font-weight:600;margin:2px 4px 2px 0}
+
+/* timetable cells */
+.tt-wrap{overflow-x:auto}
+.tt{width:100%;border-collapse:collapse;font-size:12px;min-width:560px}
+.tt th,.tt td{border:1px solid var(--ln);padding:8px;text-align:left;vertical-align:top}
+.tt th{background:#faf6f0;color:var(--mu);font-weight:600;font-size:11px;text-transform:uppercase;letter-spacing:.04em}
+.tt .lesson{background:var(--cr);border-radius:6px;padding:4px 6px;margin-bottom:3px;font-size:11px;border-left:3px solid var(--br)}
+.tt .lesson b{display:block;color:var(--brd);font-size:11px}
+.tt .lesson span{color:var(--mu)}
+
+/* study planner */
+.plan-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:8px}
+.plan-grid .cell{background:#faf6f0;border-radius:8px;padding:8px 4px;text-align:center;min-height:64px;font-size:11px}
+.plan-grid .cell b{display:block;font-size:10px;color:var(--mu);text-transform:uppercase;letter-spacing:.04em}
+.plan-grid .cell.on{background:var(--tan);color:var(--brd);font-weight:600}
+.plan-grid .cell.on b{color:var(--brd)}
+
+/* achievements badges */
+.badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
+.badge-card{background:#faf6f0;border-radius:12px;padding:12px;text-align:center;border:1px solid var(--ln)}
+.badge-card .ic{width:48px;height:48px;border-radius:12px;background:var(--tan);color:var(--brd);display:flex;align-items:center;justify-content:center;font-family:Georgia,serif;font-weight:700;font-size:22px;margin:0 auto 8px}
+.badge-card b{display:block;font-size:13px;color:var(--brd)}
+.badge-card .sub{font-size:11px;margin-top:2px}
+
+/* gallery grid (activities) */
+.gal{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px}
+.gthumb{position:relative;aspect-ratio:1;border-radius:12px;overflow:hidden;background:#eadfd2}
+.gthumb img{width:100%;height:100%;object-fit:cover;display:block}
+
+/* nav */
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--brd);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom,0px);box-shadow:0 -2px 10px rgba(0,0,0,.2)}
+.navin{display:flex;width:100%;max-width:860px;overflow-x:auto;scrollbar-width:none}
+.navin::-webkit-scrollbar{display:none}
+.nb{flex:1;min-width:54px;height:60px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:#fff;opacity:.55;position:relative;font-size:10px;padding:0 4px}
+body.junior .nb{min-height:68px;height:68px;font-size:12px}
+.nb.on{opacity:1}.nb.on::after{content:'';position:absolute;bottom:0;left:30%;right:30%;height:3px;background:#fff;border-radius:3px 3px 0 0}
+.nb svg{width:22px;height:22px}
+body.junior .nb svg{width:26px;height:26px}
+
+.toast{position:fixed;bottom:88px;left:50%;transform:translate(-50%,20px);background:var(--brd);color:#fff;padding:12px 18px;border-radius:10px;font-size:14px;z-index:600;opacity:0;transition:opacity .2s,transform .2s;pointer-events:none;max-width:90%;text-align:center;box-shadow:0 4px 20px rgba(0,0,0,.25)}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+@media(min-width:700px){.nb{font-size:11px}}
+
+.launcher-back-btn{display:block;width:min(520px,calc(100% - 28px));margin:14px auto calc(14px + env(safe-area-inset-bottom));padding:12px 14px;border:1px solid #d8cabb;border-radius:12px;background:#fff;color:#4b2e21;font-size:14px;font-weight:800;text-align:center;cursor:pointer;position:relative;z-index:5}
+.launcher-back-btn:active{opacity:.85}
+</style></head>
+<body>
+
+<header class="hdr">
+  <div class="badge">E</div>
+  <div class="brand">Ethan English Medium<small>Student Portal</small></div>
+  <div class="mode" id="modeToggle">
+    <button data-mode="junior">Junior</button>
+    <button data-mode="senior">Senior</button>
+  </div>
+</header>
+
+<main class="main" id="main"></main>
+<nav class="nav" id="nav"><div class="navin" id="navin"></div></nav>
+<div class="toast" id="toast"></div>
+
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ini=n=>String(n||'?').split(/\s+/).map(w=>w[0]||'').join('').slice(0,2).toUpperCase();
+function toast(m){const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(toast._t);toast._t=setTimeout(()=>t.classList.remove('show'),2200)}
+function thumb(name,size,src){const cls='thumbsq'+(size?' '+size:'');return src?`<div class="${cls}"><img src="${esc(src)}" alt="${esc(name)}"></div>`:`<div class="${cls}">${esc(ini(name))}</div>`}
+
+/* ---------- learner accounts (consistent with other portals) ---------- */
+const LEARNERS={
+ neo:{id:'STU-2026-041',name:'Neo Kelebeng',first:'Neo',cls:'4A',clsName:'Standard 4A',house:'Kalahari',mode:'junior',avg:78.5,pos:'5 of 32',
+   subjects:[
+     {id:'eng',name:'English Language',teacher:'Ms. Boitumelo Modise',mark:77,status:'Good'},
+     {id:'mat',name:'Mathematics',teacher:'Mr. Thabo Molefe',mark:71,status:'Developing'},
+     {id:'set',name:'Setswana',teacher:'Ms. Mpho Sebego',mark:84,status:'Strong'},
+     {id:'sci',name:'Science & Technology',teacher:'Mr. Kabelo Ditshwanelo',mark:80,status:'Good'},
+     {id:'soc',name:'Social Studies',teacher:'Ms. Boitumelo Modise',mark:76,status:'Good'},
+     {id:'cpa',name:'Creative & Performing Arts',teacher:'Ms. Lorato Tlhage',mark:83,status:'Standout'}
+   ],
+   homework:[
+     {id:'h1',sid:'mat',title:'Equivalent Fractions Worksheet',task:'Pages 34–35, questions 1 to 12.',expect:'Show each step.',due:'2026-12-03',status:'due'},
+     {id:'h2',sid:'eng',title:'Reading log: Kgosi and the River',task:'Read chapter 3 and record three new words.',expect:'Full sentences.',due:'2026-11-30',status:'submitted'},
+     {id:'h3',sid:'sci',title:'Plant growth observation',task:'Measure the bean plant every two days.',expect:'Record height.',due:'2026-11-27',status:'submitted'},
+     {id:'h4',sid:'set',title:'Setswana comprehension',task:'Answer questions 1–6.',expect:'Full sentences.',due:'2026-12-07',status:'due'},
+     {id:'h5',sid:'cpa',title:'Landscape sketch',task:'Sketch and label three colours.',expect:'Pencil first.',due:'2026-12-02',status:'due'}
+   ],
+   tests:[
+     {sid:'eng',date:'2026-11-12',title:'Reading comprehension',score:77},
+     {sid:'mat',date:'2026-10-22',title:'Multiplication check',score:66},
+     {sid:'mat',date:'2026-11-19',title:'Fractions check',score:58},
+     {sid:'set',date:'2026-11-13',title:'Oral assessment',score:84},
+     {sid:'sci',date:'2026-11-16',title:'Plant growth report',score:80},
+     {sid:'soc',date:'2026-11-10',title:'Heritage project',score:76},
+     {sid:'cpa',date:'2026-11-06',title:'Poster design',score:83}
+   ],
+   upcoming:[
+     {sid:'mat',date:'2026-12-07',title:'End-of-Term Maths Assessment'},
+     {sid:'cpa',date:'2026-12-10',title:'Drawing & Painting Showcase'}
+   ],
+   timetable:[
+     {day:'Mon',lessons:[{time:'08:00',sid:'eng'},{time:'10:00',sid:'mat'},{time:'13:00',sid:'soc'}]},
+     {day:'Tue',lessons:[{time:'08:00',sid:'set'},{time:'10:00',sid:'sci'},{time:'14:30',sid:'cpa'}]},
+     {day:'Wed',lessons:[{time:'08:00',sid:'eng'},{time:'10:00',sid:'mat'},{time:'13:00',sid:'set'}]},
+     {day:'Thu',lessons:[{time:'08:00',sid:'eng'},{time:'10:00',sid:'mat'},{time:'14:30',sid:'sci'}]},
+     {day:'Fri',lessons:[{time:'08:00',sid:'eng'},{time:'10:00',sid:'soc'},{time:'13:00',sid:'cpa'}]}
+   ],
+   activities:[
+     {id:'chess',name:'Chess Club',cat:'STEM & Strategy',day:'Thu',time:'14:30–15:30',coach:'Mr. Thabo Molefe',venue:'Library',registered:true},
+     {id:'art',name:'Drawing & Painting Club',cat:'Arts & Culture',day:'Tue',time:'14:30–15:30',coach:'Ms. Lorato Tlhage',venue:'Art Room 2',registered:true},
+     {id:'foot',name:'Football U10 Squad',cat:'Sports',day:'Mon & Wed',time:'15:00–16:00',coach:'Mr. Tebogo Kgosi',venue:'Main Field',registered:true},
+     {id:'swim',name:'Learn-to-Swim (Stage 2)',cat:'Sports',day:'Fri',time:'14:00–14:45',coach:'Coach Lerato Mosime',venue:'Gaborone Aquatic Club',registered:true},
+     {id:'ath',name:'Athletics & House Sport',cat:'Sports',day:'—',time:'—',coach:'Ms. Lorato Tlhage',venue:'Main Field',registered:true}
+   ],
+   achievements:[
+     {name:'Best Classroom Poster',when:'Term 2 · Heritage Week'},
+     {name:'Merit Badge: Consistent Effort & Politeness',when:'Term 3'},
+     {name:'Reading Log: 20 books',when:'Term 3'}
+   ],
+   feedback:[
+     {by:'Ms. Boitumelo Modise',when:'2026-11-18',text:'Cheerful, helpful at tidy-up, strong oral reader. Slow down pacing on timed sums.'},
+     {by:'Mr. Thabo Molefe',when:'2026-11-24',text:'Fractions are not yet secure. Please practise equivalent fractions for 10 minutes each evening.'},
+     {by:'Ms. Lorato Tlhage',when:'2026-11-05',text:'Excellent use of colour in the landscape painting.'}
+   ],
+   messages:[
+     {from:'Mr. Thabo Molefe',date:'2026-11-24',text:'Fractions are not yet secure — please practise equivalent fractions for 10 minutes each evening.'},
+     {from:'Ms. Lorato Tlhage',date:'2026-11-05',text:'Excellent use of colour in the landscape painting. Keep experimenting with shading.'},
+     {from:'Mr. Tebogo Kgosi',date:'2026-10-29',text:'Good wing positioning in U10 training. Used inhaler before warm-up as planned.'}
+   ],
+   journey:[
+     {date:'2026-09-05',type:'milestone',title:'Term 3 begins',meta:'Kalahari House · Stream A'},
+     {date:'2026-10-22',type:'result',title:'Multiplication check — 66%',meta:'Mathematics'},
+     {date:'2026-11-05',type:'praise',title:'Praise from Ms. Lorato Tlhage',meta:'Creative Arts'},
+     {date:'2026-11-10',type:'result',title:'Heritage project — 76%',meta:'Social Studies'},
+     {date:'2026-11-12',type:'result',title:'Reading comprehension — 77%',meta:'English Language'},
+     {date:'2026-11-16',type:'result',title:'Plant growth report — 80%',meta:'Science & Technology'},
+     {date:'2026-11-19',type:'result',title:'Fractions check — 58%',meta:'Mathematics'},
+     {date:'2026-11-24',type:'followup',title:'Follow-up: fractions',meta:'Mathematics'},
+     {date:'2026-12-01',type:'praise',title:'Praise from Ms. Mpho Sebego',meta:'Setswana'},
+     {date:'2026-12-07',type:'upcoming',title:'End-of-Term Maths Assessment',meta:'Mathematics'},
+     {date:'2026-12-10',type:'upcoming',title:'Drawing & Painting Showcase',meta:'Creative Arts'}
+   ]
+ },
+ amantle:{id:'STU-2026-019',name:'Amantle Ramasu',first:'Amantle',cls:'2B',clsName:'Standard 2B',house:'Okavango',mode:'junior',avg:83.0,pos:'3 of 30',
+   subjects:[
+     {id:'eng',name:'English Phonics & Reading',teacher:'Ms. Neoentle Mokgosi',mark:84,status:'Strong'},
+     {id:'mat',name:'Numeracy',teacher:'Ms. Dineo Seretse',mark:81,status:'Good'},
+     {id:'set',name:'Setswana',teacher:'Ms. Mpho Sebego',mark:86,status:'Standout'},
+     {id:'env',name:'Environmental Studies',teacher:'Ms. Neoentle Mokgosi',mark:79,status:'Good'},
+     {id:'mus',name:'Music, Dance & Movement',teacher:'Mr. Kagiso Tau',mark:85,status:'Strong'}
+   ],
+   homework:[
+     {id:'h1',sid:'eng',title:'Phonics & Setswana picture match sheet',task:'Match pictures to sh, ch and new Setswana words.',expect:'Say each word aloud.',due:'2026-12-09',status:'due'},
+     {id:'h2',sid:'mat',title:'Number bonds to 20 cards',task:'Complete cards 1 to 10.',expect:'Use counters first.',due:'2026-12-01',status:'submitted'},
+     {id:'h3',sid:'env',title:'Community helper picture',task:'Draw one community helper.',expect:'Label name and job.',due:'2026-11-25',status:'submitted'},
+     {id:'h4',sid:'mus',title:'Dance rhythm log',task:'Clap and step the new rhythm for 5 minutes.',expect:'Write the pattern.',due:'2026-12-04',status:'due'}
+   ],
+   tests:[
+     {sid:'eng',date:'2026-11-12',title:'Phonics blending',score:84},
+     {sid:'mat',date:'2026-11-10',title:'Number bonds',score:79},
+     {sid:'set',date:'2026-11-13',title:'Setswana rhymes',score:86},
+     {sid:'env',date:'2026-11-18',title:'Environment picture',score:79},
+     {sid:'mus',date:'2026-11-05',title:'Dance assessment',score:85}
+   ],
+   upcoming:[
+     {sid:'eng',date:'2026-12-08',title:'Junior Reading & Numeracy Check'},
+     {sid:'mus',date:'2026-12-11',title:'Cultural & Dance Performance'}
+   ],
+   timetable:[
+     {day:'Mon',lessons:[{time:'08:00',sid:'eng'},{time:'10:00',sid:'mat'},{time:'13:00',sid:'set'},{time:'14:15',sid:'mus'}]},
+     {day:'Tue',lessons:[{time:'08:00',sid:'eng'},{time:'10:00',sid:'mat'},{time:'13:00',sid:'env'}]},
+     {day:'Wed',lessons:[{time:'08:00',sid:'set'},{time:'10:00',sid:'eng'},{time:'13:00',sid:'mat'}]},
+     {day:'Thu',lessons:[{time:'08:00',sid:'eng'},{time:'10:00',sid:'env'},{time:'13:00',sid:'mus'}]},
+     {day:'Fri',lessons:[{time:'08:00',sid:'eng'},{time:'10:00',sid:'mat'},{time:'13:00',sid:'set'}]}
+   ],
+   activities:[
+     {id:'dance',name:'Traditional Dance Club',cat:'Arts & Culture',day:'Mon',time:'14:15–15:15',coach:'Mr. Kagiso Tau',venue:'Music Hall',registered:true},
+     {id:'story',name:'Storytelling & Reading Circle',cat:'Arts & Culture',day:'Wed',time:'14:15–15:00',coach:'Ms. Neoentle Mokgosi',venue:'Library',registered:true},
+     {id:'swim2',name:'Beginners Swimming',cat:'Sports',day:'Tue',time:'15:00–15:45',coach:'Ms. Mpho Ntwaagae',venue:'Broadhurst Aquatic',registered:true}
+   ],
+   achievements:[
+     {name:'Star Reader Award',when:'Aug & Oct 2026'},
+     {name:'Most Expressive Performer',when:'Cultural Day 2026'}
+   ],
+   feedback:[
+     {by:'Ms. Neoentle Mokgosi',when:'2026-11-24',text:'Bright, polite and kind to peers. A big jump in reading fluency this term.'},
+     {by:'Mr. Kagiso Tau',when:'2026-11-05',text:'Great rhythm and energy in Traditional Dance rehearsals.'},
+     {by:'Ms. Dineo Seretse',when:'2026-11-11',text:'Good progress with number bonds. Practise making 10 and 20 with beans at home.'}
+   ],
+   messages:[
+     {from:'Mr. Kagiso Tau',date:'2026-11-05',text:'Great rhythm and energy in Traditional Dance rehearsals.'},
+     {from:'Ms. Neoentle Mokgosi',date:'2026-11-24',text:'Bright, polite and kind to peers.'},
+     {from:'Ms. Mpho Sebego',date:'2026-12-01',text:'Amantle sang the new rhyme for the class with great expression.'}
+   ],
+   journey:[
+     {date:'2026-09-05',type:'milestone',title:'Term 3 begins',meta:'Okavango House · Stream B'},
+     {date:'2026-10-08',type:'praise',title:'Star Reader Award',meta:'Aug & Oct 2026'},
+     {date:'2026-11-05',type:'result',title:'Dance assessment — 85%',meta:'Music, Dance & Movement'},
+     {date:'2026-11-10',type:'result',title:'Number bonds — 79%',meta:'Numeracy'},
+     {date:'2026-11-12',type:'result',title:'Phonics blending — 84%',meta:'English'},
+     {date:'2026-11-13',type:'result',title:'Setswana rhymes — 86%',meta:'Setswana'},
+     {date:'2026-11-24',type:'praise',title:'Praise from Class teacher',meta:'Reading fluency'},
+     {date:'2026-12-08',type:'upcoming',title:'Junior Reading & Numeracy Check',meta:'English / Numeracy'},
+     {date:'2026-12-11',type:'upcoming',title:'Cultural & Dance Performance',meta:'Music, Dance & Movement'}
+   ]
+ },
+ aobakwe:{id:'STU-2026-008',name:'Aobakwe Kgare',first:'Aobakwe',cls:'7A',clsName:'Standard 7A',house:'Chobe',mode:'senior',avg:84.7,pos:'2 of 28',
+   subjects:[
+     {id:'eng',name:'English Language',teacher:'Ms. Kelebogile Ndlovu',mark:83,status:'Strong'},
+     {id:'mat',name:'Mathematics',teacher:'Mr. Tumelo Dintwe',mark:86,status:'Strong'},
+     {id:'set',name:'Setswana',teacher:'Ms. Mpho Sebego',mark:82,status:'Good'},
+     {id:'sci',name:'Integrated Science',teacher:'Mr. Kabelo Ditshwanelo',mark:89,status:'Standout'},
+     {id:'soc',name:'Social Studies',teacher:'Mr. Tumelo Dintwe',mark:84,status:'Strong'},
+     {id:'ict',name:'ICT & Study Skills',teacher:'Mr. Thabo Molefe',mark:84,status:'Strong'}
+   ],
+   homework:[
+     {id:'h1',sid:'sci',title:'Forces & Energy revision pack',task:'Pages 1 to 6.',expect:'Explain each force with a real example.',due:'2026-12-04',status:'due'},
+     {id:'h2',sid:'mat',title:'Ratio & percentage practice',task:'Exercises 4A and 4B.',expect:'Show working for each change.',due:'2026-11-30',status:'submitted'},
+     {id:'h3',sid:'eng',title:'Persuasive essay outline',task:'Outline a 300-word essay.',expect:'Thesis, three reasons, counter-argument.',due:'2026-11-24',status:'submitted'},
+     {id:'h4',sid:'ict',title:'Term 4 study plan',task:'Write a weekly plan for exam revision.',expect:'Include timed practice.',due:'2026-12-08',status:'due'},
+     {id:'h5',sid:'set',title:'Idioms & proverbs quiz prep',task:'Learn 12 idioms.',expect:'Use each in a sentence.',due:'2026-12-01',status:'late'}
+   ],
+   tests:[
+     {sid:'eng',date:'2026-11-11',title:'Persuasive writing',score:81},
+     {sid:'mat',date:'2026-11-18',title:'Ratios and percentages',score:88},
+     {sid:'set',date:'2026-11-13',title:'Proverbs & idioms',score:82},
+     {sid:'sci',date:'2026-11-20',title:'Forces & energy',score:89},
+     {sid:'soc',date:'2026-11-24',title:'Local government',score:84},
+     {sid:'ict',date:'2026-11-26',title:'Study skills portfolio',score:84}
+   ],
+   upcoming:[
+     {sid:'sci',date:'2026-12-09',title:'Standard 7 final assessments'},
+     {sid:'all',date:'2026-12-12',title:'Karate belt grading & handover'}
+   ],
+   timetable:[
+     {day:'Mon',lessons:[{time:'08:00',sid:'eng'},{time:'10:00',sid:'mat'},{time:'13:00',sid:'sci'},{time:'15:00',sid:'—'}]},
+     {day:'Tue',lessons:[{time:'08:00',sid:'set'},{time:'10:00',sid:'soc'},{time:'13:00',sid:'ict'},{time:'15:00',sid:'—'}]},
+     {day:'Wed',lessons:[{time:'08:00',sid:'eng'},{time:'10:00',sid:'mat'},{time:'13:00',sid:'sci'},{time:'15:00',sid:'—'}]},
+     {day:'Thu',lessons:[{time:'08:00',sid:'set'},{time:'10:00',sid:'soc'},{time:'13:00',sid:'eng'}]},
+     {day:'Fri',lessons:[{time:'08:00',sid:'mat'},{time:'10:00',sid:'ict'},{time:'13:00',sid:'sci'},{time:'14:15',sid:'—'}]}
+   ],
+   activities:[
+     {id:'karate',name:'Karate Club',cat:'Sports',day:'Mon & Wed',time:'15:00–16:15',coach:'Sensei Kagiso Tau',venue:'Dojo',registered:true,role:'Captain'},
+     {id:'ath2',name:'Athletics (100m & hurdles)',cat:'Sports',day:'Tue',time:'15:00–16:00',coach:'Mr. Tebogo Kgosi',venue:'Main Field',registered:true},
+     {id:'ment',name:'Peer Mentors & Prefects',cat:'Leadership',day:'Fri',time:'14:15–15:00',coach:'Mr. Tumelo Dintwe',venue:'Council Room',registered:true,role:'Captain'}
+   ],
+   achievements:[
+     {name:'Gold medal: Kata & Kumite (U13)',when:'Nov 2026'},
+     {name:'School captain badge',when:'2026'},
+     {name:'Top science project award',when:'Term 2'}
+   ],
+   feedback:[
+     {by:'Mr. Tumelo Dintwe',when:'2026-11-12',text:'Dependable role model in Standard 7A who helps peers constructively.'},
+     {by:'Mr. Kabelo Ditshwanelo',when:'2026-11-20',text:'Top science project this term. Practise planning longer written answers for exams.'},
+     {by:'Sensei Kagiso Tau',when:'2026-11-26',text:'Leads warm-ups and drills with strong discipline.'}
+   ],
+   messages:[
+     {from:'Mr. Kabelo Ditshwanelo',date:'2026-11-20',text:'Top science project this term. Practise planning longer written answers for exams.'},
+     {from:'Mr. Thabo Molefe',date:'2026-12-01',text:'Please complete the Term 4 study plan before Friday.'},
+     {from:'Sensei Kagiso Tau',date:'2026-11-26',text:'Leads warm-ups and drills with discipline.'}
+   ],
+   journey:[
+     {date:'2026-09-05',type:'milestone',title:'Term 3 begins',meta:'Chobe House · Stream A'},
+     {date:'2026-10-10',type:'milestone',title:'Elected Karate Club captain',meta:'Leadership'},
+     {date:'2026-11-11',type:'result',title:'Persuasive writing — 81%',meta:'English'},
+     {date:'2026-11-13',type:'result',title:'Proverbs & idioms — 82%',meta:'Setswana'},
+     {date:'2026-11-18',type:'result',title:'Ratios & percentages — 88%',meta:'Mathematics'},
+     {date:'2026-11-20',type:'result',title:'Forces & energy — 89%',meta:'Integrated Science'},
+     {date:'2026-11-21',type:'praise',title:'Gold medal · Inter-Schools Karate',meta:'Kata & Kumite U13'},
+     {date:'2026-11-24',type:'result',title:'Local government — 84%',meta:'Social Studies'},
+     {date:'2026-12-09',type:'upcoming',title:'Standard 7 final assessments',meta:'All subjects'},
+     {date:'2026-12-12',type:'upcoming',title:'Karate belt grading & handover',meta:'Sports'}
+   ]
+ }
+};
+
+/* ---------- state ---------- */
+const S={kid:'neo',mode:'auto',page:'home',tab:{hw:'Due'},sel:{subject:null},study:LEARNERS.neo.studyPlan||[],interests:{},msgsRead:0};
+
+/* ---------- nav ---------- */
+const NAV_JUNIOR=[
+ ['home','Home','<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8v10H3z"/></svg>'],
+ ['timetable','Timetable','<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>'],
+ ['homework','Homework','<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2z"/></svg>'],
+ ['subjects','Subjects','<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2z"/><path d="M8 8h8M8 12h8"/></svg>'],
+ ['journey','Journey','<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/></svg>'],
+ ['activities','Clubs','<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18"/></svg>'],
+ ['achievements','Awards','<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="5"/><path d="M8 14l-2 7 6-3 6 3-2-7"/></svg>'],
+ ['profile','Me','<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="7" r="3"/><path d="M5 21a7 7 0 0 1 14 0"/></svg>']
+];
+const NAV_SENIOR=[
+ ['home','Home','<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8v10H3z"/></svg>'],
+ ['timetable','Timetable','<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>'],
+ ['homework','Homework','<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2z"/></svg>'],
+ ['subjects','Subjects','<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2z"/><path d="M8 8h8M8 12h8"/></svg>'],
+ ['planner','Planner','<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M8 9h8M8 13h5M8 17h3"/></svg>'],
+ ['assessments','Tests','<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>'],
+ ['journey','Journey','<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/></svg>'],
+ ['activities','Clubs','<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18"/></svg>'],
+ ['achievements','Awards','<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="5"/><path d="M8 14l-2 7 6-3 6 3-2-7"/></svg>'],
+ ['messages','Messages','<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v12H7l-3 3z"/></svg>'],
+ ['leadership','Leadership','<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3 7h7l-5.5 4 2 7L12 16l-6.5 4 2-7L2 9h7z"/></svg>'],
+ ['profile','Me','<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="7" r="3"/><path d="M5 21a7 7 0 0 1 14 0"/></svg>']
+];
+
+/* ---------- helpers ---------- */
+function L(){return LEARNERS[S.kid]}
+function curMode(){return S.mode==='auto'?L().mode:S.mode}
+function sidName(id){const s=L().subjects.find(x=>x.id===id);return s?s.name:'General'}
+function teacherOf(id){const s=L().subjects.find(x=>x.id===id);return s?s.teacher:'—'}
+function scoreClass(n){return n>=85?'ok':n>=72?'':n>=65?'wn':'bad'}
+function hwDue(){return L().homework.filter(h=>h.status==='due').length}
+
+/* ---------- rendering ---------- */
+function renderNav(){
+  const nav=curMode()==='junior'?NAV_JUNIOR:NAV_SENIOR;
+  $('navin').innerHTML=nav.map(([k,l,ic])=>`<button class="nb ${S.page===k?'on':''}" data-page="${k}" title="${l}">${ic}<span>${l}</span></button>`).join('');
+  $('modeToggle').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.mode===S.mode));
+}
+
+function render(){
+  document.body.classList.toggle('junior',curMode()==='junior');
+  renderNav();
+  const map={home:pageHome,timetable:pageTimetable,homework:pageHomework,subjects:pageSubjects,planner:pagePlanner,assessments:pageAssessments,journey:pageJourney,activities:pageActivities,achievements:pageAchievements,messages:pageMessages,leadership:pageLeadership,profile:pageProfile};
+  $('main').innerHTML=(map[S.page]||pageHome)();
+  window.scrollTo(0,0);
+}
+
+/* ---------- HOME ---------- */
+function pageHome(){
+  const l=L();
+  const todayTimetable=l.timetable[0]; // Monday demo
+  const dueHw=l.homework.filter(h=>h.status==='due');
+  const upcoming=l.upcoming.slice(0,2);
+  const recentFeedback=l.feedback.slice(0,2);
+  return `
+    <div class="eyebrow">${curMode()==='junior'?'My learning':'Dashboard'}</div>
+    <h1 class="ptitle">${curMode()==='junior'?'Hi '+esc(l.first)+'! 👋':'Welcome back, '+esc(l.first)}</h1>
+
+    <div class="stats">
+      <div class="stat ok"><div class="lbl">Average</div><div class="val">${l.avg}%</div><div class="delta">${esc(l.pos)} in class</div></div>
+      <div class="stat warn"><div class="lbl">Homework due</div><div class="val">${hwDue()}</div><div class="delta">this week</div></div>
+      <div class="stat"><div class="lbl">Upcoming tests</div><div class="val">${l.upcoming.length}</div><div class="delta">next 14 days</div></div>
+      <div class="stat"><div class="lbl">Clubs</div><div class="val">${l.activities.length}</div><div class="delta">registered</div></div>
+    </div>
+
+    <div class="card">
+      <h2>Today's timetable</h2>
+      ${todayTimetable.lessons.map(x=>`<div class="list-item"><div class="thumb-row">${thumb(sidName(x.sid),'sm',null)}<div class="thumb-detail"><b>${esc(sidName(x.sid))}</b><div class="meta">${esc(x.time)} · ${esc(teacherOf(x.sid))}</div></div></div></div>`).join('')}
+    </div>
+
+    <div class="card">
+      <h2>Homework due soon</h2>
+      ${dueHw.length?dueHw.slice(0,3).map(h=>`<button class="list-item" data-hw="${esc(h.id)}"><div class="sline"><b>${esc(h.title)}</b><span class="pill wn">Due ${esc(h.due)}</span></div><div class="sub">${esc(sidName(h.sid))}</div></button>`).join(''):'<div class="empty">No homework due. 🎉</div>'}
+    </div>
+
+    <div class="card">
+      <h2>Upcoming tests</h2>
+      ${upcoming.map(t=>`<div class="list-item"><div class="sline"><b>${esc(t.title)}</b><span class="pill">${esc(t.date)}</span></div><div class="sub">${esc(sidName(t.sid))}</div></div>`).join('')}
+    </div>
+
+    <div class="card">
+      <h2>Recent teacher feedback</h2>
+      ${recentFeedback.map(f=>`<div class="quote"><div class="who">${esc(f.by)}</div><div class="when">${esc(f.when)}</div><p>${esc(f.text)}</p></div>`).join('')}
+    </div>
+
+    <div class="card">
+      <h2>Clubs &amp; sport coming up</h2>
+      ${l.activities.map(a=>`<div class="list-item"><div class="thumb-row">${thumb(a.name,'sm',null)}<div class="thumb-detail"><b>${esc(a.name)}</b><div class="meta">${esc(a.day)} · ${esc(a.time)} · ${esc(a.venue)}</div></div></div></div>`).join('')}
+    </div>
+
+    ${curMode()==='senior'?`<div class="card"><h2>Your learning targets</h2>
+      <div class="row"><span>Maths — maintain above 86%</span><b>86%</b></div>
+      <div class="row"><span>English — reach 85% by end of term</span><b>83%</b></div>
+      <div class="row"><span>Science — hold at 89%</span><b>89%</b></div>
+      <div class="row"><span>All subjects — stay in top 3</span><b>#2 of 28</b></div>
+    </div>`:''}
+  `;
+}
+
+/* ---------- TIMETABLE ---------- */
+function pageTimetable(){
+  return `
+    <div class="eyebrow">Timetable</div>
+    <h1 class="ptitle">My week</h1>
+    <div class="card">
+      <div class="tt-wrap"><table class="tt">
+        <thead><tr><th></th>${L().timetable.map(d=>`<th>${esc(d.day)}</th>`).join('')}</tr></thead>
+        <tbody>
+          ${['08:00','10:00','13:00','14:15/15:00'].map((slot,i)=>{
+            return `<tr><td style="background:#faf6f0;font-size:11px;font-weight:600">${esc(slot)}</td>${L().timetable.map(d=>{
+              const l=d.lessons[i];return `<td>${l?`<div class="lesson"><b>${esc(sidName(l.sid))}</b><span>${esc(l.time)}</span></div>`:''}</td>`
+            }).join('')}</tr>`;
+          }).join('')}
+        </tbody>
+      </table></div>
+    </div>
+  `;
+}
+
+/* ---------- HOMEWORK ---------- */
+function pageHomework(){
+  const l=L();
+  const tab=S.tab.hw;
+  const list=l.homework.filter(h=>tab==='All'||(tab==='Due'&&h.status==='due')||(tab==='Submitted'&&h.status==='submitted')||(tab==='Late'&&h.status==='late'));
+  return `
+    <div class="eyebrow">Homework</div>
+    <h1 class="ptitle">My homework</h1>
+    <div class="tabs">${['Due','Submitted','Late','All'].map(t=>`<button class="${tab===t?'on':''}" data-hw-tab="${t}">${t}</button>`).join('')}</div>
+    <div class="card">
+      ${list.length?list.map(h=>`<div class="list-item">
+        <div class="sline"><b>${esc(h.title)}</b><span class="pill ${h.status==='due'?'wn':h.status==='late'?'bad':'ok'}">${h.status}</span></div>
+        <div class="sub">${esc(sidName(h.sid))} · Due ${esc(h.due)}</div>
+        <div style="margin-top:4px;font-size:13px">${esc(h.task)}</div>
+        ${h.status!=='submitted'?`<button class="btn ghost sm" data-hw-done="${esc(h.id)}" style="margin-top:8px">Mark as completed (demo)</button>`:''}
+      </div>`).join(''):'<div class="empty">Nothing here. Well done! 🎉</div>'}
+    </div>
+  `;
+}
+
+/* ---------- SUBJECTS ---------- */
+function pageSubjects(){
+  const l=L();
+  if(S.sel.subject){const s=l.subjects.find(x=>x.id===S.sel.subject);
+    const tests=l.tests.filter(t=>t.sid===s.id);
+    const notes=l.feedback.filter(f=>f.by===s.teacher);
+    return `
+      <div class="toolbar"><button class="btn ghost sm" data-back>‹ Back</button></div>
+      <div class="card"><div class="thumb-row">${thumb(s.name,'xl',null)}<div class="thumb-detail"><b style="font-size:18px">${esc(s.name)}</b><div class="meta">${esc(s.teacher)}</div></div></div>
+        <div class="stats" style="margin-top:12px">
+          <div class="stat ${scoreClass(s.mark)!==''?'bad':''}"><div class="lbl">My mark</div><div class="val">${s.mark}%</div></div>
+          <div class="stat"><div class="lbl">Status</div><div class="val" style="font-size:18px">${esc(s.status)}</div></div>
+        </div>
+        <h3>Tests</h3>${tests.map(t=>`<div class="row"><span>${esc(t.title)}<br>${esc(t.date)}</span><b>${t.score}%</b></div>`).join('')||'<div class="empty">None yet.</div>'}
+        <h3>Teacher feedback</h3>${notes.map(n=>`<div class="quote"><div class="who">${esc(n.by)}</div><div class="when">${esc(n.when)}</div><p>${esc(n.text)}</p></div>`).join('')||'<div class="empty">No feedback.</div>'}
+      </div>`;
+  }
+  return `
+    <div class="eyebrow">Subjects</div>
+    <h1 class="ptitle">My subjects</h1>
+    ${l.subjects.map(s=>`<button class="card" data-subject="${esc(s.id)}" style="width:100%;text-align:left">
+      <div class="thumb-row">${thumb(s.name,'lg',null)}<div class="thumb-detail"><b>${esc(s.name)}</b><div class="meta">${esc(s.teacher)} · ${esc(s.status)}</div></div><span class="score">${s.mark}%</span></div>
+      <div class="bar" style="margin-top:8px"><i class="${scoreClass(s.mark)}" style="width:${s.mark}%"></i></div>
+    </button>`).join('')}
+  `;
+}
+
+/* ---------- PLANNER (senior only) ---------- */
+function pagePlanner(){
+  const l=L();
+  if(curMode()!=='senior'){return `<div class="empty">Study Planner is available in Senior mode.</div>`}
+  const subjects=l.subjects.map(s=>s.name);
+  const days=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+  const plan=S.study;
+  return `
+    <div class="eyebrow">Study planner</div>
+    <h1 class="ptitle">My study plan</h1>
+    <div class="card">
+      <h2>Weekly schedule</h2>
+      <div class="plan-grid">
+        ${days.map(d=>{const day=plan.find(p=>p.day===d);return `<div class="cell ${day&&day.subjects.length?'on':''}"><b>${d}</b>${day&&day.subjects.length?day.subjects.map(s=>esc(s)).join('<br>'):'—'}</div>`}).join('')}
+      </div>
+    </div>
+    <div class="card">
+      <h2>Add a study slot</h2>
+      <form id="planForm">
+        <div class="field"><label>Day</label><select name="day">${days.map(d=>`<option>${d}</option>`).join('')}</select></div>
+        <div class="field"><label>Subject</label><select name="subject">${subjects.map(s=>`<option>${esc(s)}</option>`).join('')}</select></div>
+        <button class="btn" type="submit">Add slot (demo)</button>
+      </form>
+    </div>
+    <div class="card">
+      <h2>Suggested from upcoming tests</h2>
+      ${l.upcoming.map(t=>`<div class="row"><span>${esc(t.title)}<br>${esc(t.date)}</span><b>${esc(sidName(t.sid))}</b></div>`).join('')}
+    </div>
+  `;
+}
+
+/* ---------- ASSESSMENTS (senior) ---------- */
+function pageAssessments(){
+  const l=L();
+  if(curMode()!=='senior'){return `<div class="empty">Assessments are available in Senior mode.</div>`}
+  return `
+    <div class="eyebrow">Assessments</div>
+    <h1 class="ptitle">Tests &amp; results</h1>
+    <div class="card"><h2>Upcoming</h2>
+      ${l.upcoming.map(t=>`<div class="list-item"><div class="sline"><b>${esc(t.title)}</b><span class="pill wn">${esc(t.date)}</span></div><div class="sub">${esc(sidName(t.sid))}</div></div>`).join('')}
+    </div>
+    <div class="card"><h2>Recorded results</h2>
+      ${l.tests.slice().sort((a,b)=>b.date.localeCompare(a.date)).map(t=>`<div class="list-item"><div class="sline"><b>${esc(t.title)}</b><span class="pill ${scoreClass(t.score)==='bad'?'bad':scoreClass(t.score)==='wn'?'wn':'ok'}">${t.score}%</span></div><div class="sub">${esc(sidName(t.sid))} · ${esc(t.date)}</div></div>`).join('')}
+    </div>
+  `;
+}
+
+/* ---------- JOURNEY ---------- */
+function pageJourney(){
+  const l=L();
+  const ordered=l.journey.slice().sort((a,b)=>b.date.localeCompare(a.date));
+  return `
+    <div class="eyebrow">My Learning Journey</div>
+    <h1 class="ptitle">My learning journey</h1>
+    <p class="hint">A timeline of assignments, assessment results, praise and milestones.</p>
+    <div class="card">
+      <div class="journey">
+        ${ordered.map(j=>`<div class="jstep ${esc(j.type)}">
+          <div class="jdate">${esc(j.date)}</div>
+          <b>${esc(j.title)}</b>
+          <div class="meta">${esc(j.meta)}</div>
+        </div>`).join('')}
+      </div>
+    </div>
+  `;
+}
+
+/* ---------- ACTIVITIES ---------- */
+function pageActivities(){
+  const l=L();
+  return `
+    <div class="eyebrow">Activities</div>
+    <h1 class="ptitle">Clubs &amp; sport</h1>
+    <p class="hint">${curMode()==='junior'?'Tap an activity to see more.':''}</p>
+    ${l.activities.map(a=>`<div class="card">
+      <div class="thumb-row">${thumb(a.name,'lg',null)}<div class="thumb-detail"><b>${esc(a.name)}</b><div class="meta">${esc(a.cat)} · ${esc(a.day)} · ${esc(a.time)}</div></div><span class="pill ok">${a.registered?'Registered':'Available'}</span></div>
+      <div class="sub" style="margin-top:8px">Coach: ${esc(a.coach)} · ${esc(a.venue)}</div>
+      ${a.role?`<div class="act-chip">★ ${esc(a.role)}</div>`:''}
+    </div>`).join('')}
+    ${curMode()==='senior'?`<div class="card"><h2>Register interest in another club</h2>
+      <form id="interestForm">
+        <div class="field"><label>Club name</label><input name="name" required></div>
+        <div class="field"><label>Reason (optional)</label><textarea name="reason"></textarea></div>
+        <button class="btn" type="submit">Register interest (demo)</button>
+      </form>
+    </div>`:''}
+  `;
+}
+
+/* ---------- ACHIEVEMENTS ---------- */
+function pageAchievements(){
+  const l=L();
+  return `
+    <div class="eyebrow">Achievements</div>
+    <h1 class="ptitle">Certificates &amp; badges</h1>
+    <div class="badges">
+      ${l.achievements.map(a=>`<div class="badge-card"><div class="ic">★</div><b>${esc(a.name)}</b><div class="sub">${esc(a.when)}</div></div>`).join('')}
+    </div>
+    <div class="card" style="margin-top:14px"><h2>Milestones</h2>
+      ${l.journey.filter(j=>j.type==='milestone'||j.type==='praise').map(j=>`<div class="row"><span>${esc(j.title)}<br><span style="font-size:12px;color:var(--mu)">${esc(j.meta)}</span></span><b>${esc(j.date)}</b></div>`).join('')}
+    </div>
+  `;
+}
+
+/* ---------- MESSAGES (senior only) ---------- */
+function pageMessages(){
+  const l=L();
+  if(curMode()!=='senior'){return `<div class="empty">Messages are available in Senior mode.</div>`}
+  return `
+    <div class="eyebrow">Messages</div>
+    <h1 class="ptitle">Inbox</h1>
+    <div class="card">
+      ${l.messages.map(m=>`<div class="list-item"><div class="sline"><b>${esc(m.from)}</b><span class="pill">${esc(m.date)}</span></div><p style="font-size:13px;margin-top:4px">${esc(m.text)}</p></div>`).join('')}
+    </div>
+  `;
+}
+
+/* ---------- LEADERSHIP (senior) ---------- */
+function pageLeadership(){
+  if(curMode()!=='senior'){return `<div class="empty">Leadership is available in Senior mode.</div>`}
+  return `
+    <div class="eyebrow">Leadership</div>
+    <h1 class="ptitle">Prefect &amp; captain dashboard</h1>
+    <div class="lead-card">
+      <h2>Captain — Karate Club</h2>
+      <div class="sub">Lead warm-ups and support junior belts.</div>
+      <div class="rowline"><span>Next duty</span><span>Mon 15:00 · Dojo</span></div>
+      <div class="rowline"><span>Junior belts mentored</span><span>6</span></div>
+      <div class="rowline"><span>Captain’s handover</span><span>12 Dec 2026</span></div>
+    </div>
+    <div class="card">
+      <h2>Peer mentoring</h2>
+      <div class="row"><span>Standard 4A · Maths support</span><b>Thursday</b></div>
+      <div class="row"><span>Standard 2B · Reading buddy</span><b>Friday</b></div>
+    </div>
+  `;
+}
+
+/* ---------- PROFILE ---------- */
+function pageProfile(){
+  const l=L();
+  return `
+    <div class="eyebrow">My profile</div>
+    <h1 class="ptitle">${esc(l.name)}</h1>
+    <div class="card"><div class="thumb-row">${thumb(l.name,'xl',null)}<div class="thumb-detail"><b>${esc(l.name)}</b><div class="meta">${esc(l.clsName)} · ${esc(l.house)} House</div><div class="meta">Student ID ${esc(l.id)}</div></div></div>
+      <div class="row"><span>Preferred name</span><b>${esc(l.first)}</b></div>
+      <div class="row"><span>Class</span><b>${esc(l.clsName)}</b></div>
+      <div class="row"><span>House</span><b>${esc(l.house)}</b></div>
+      <div class="row"><span>Term average</span><b>${l.avg}%</b></div>
+      <div class="row"><span>Position in class</span><b>${esc(l.pos)}</b></div>
+    </div>
+    <div class="card"><h2>Mode</h2>
+      <p class="sub">Mode is set from your age/level. You can preview the other mode using the toggle at the top.</p>
+    </div>
+  `;
+}
+
+/* ---------- events ---------- */
+document.addEventListener('click',e=>{
+  const pageBtn=e.target.closest('[data-page]');if(pageBtn){S.page=pageBtn.dataset.page;S.sel.subject=null;render();return}
+  if(e.target.closest('[data-back]')){S.sel.subject=null;render();return}
+  const sub=e.target.closest('[data-subject]');if(sub){S.sel.subject=sub.dataset.subject;render();return}
+  const hwTab=e.target.closest('[data-hw-tab]');if(hwTab){S.tab.hw=hwTab.dataset.hwTab;render();return}
+  const hwView=e.target.closest('[data-hw]');if(hwView){S.page='homework';render();return}
+  const hwDone=e.target.closest('[data-hw-done]');if(hwDone){const h=L().homework.find(x=>x.id===hwDone.dataset.hwDone);if(h){h.status='submitted';toast('Marked as completed (demo)');render()}return}
+  const mt=e.target.closest('[data-mode]');if(mt){S.mode=mt.dataset.mode;render();return}
+});
+document.addEventListener('submit',e=>{
+  const f=e.target;
+  if(f.id==='planForm'){e.preventDefault();const d=f.day.value,s=f.subject.value;const existing=S.study.find(p=>p.day===d);if(existing){existing.subjects.push(s)}else{S.study.push({day:d,subjects:[s]})}toast('Study slot added (demo)');render();return}
+  if(f.id==='interestForm'){e.preventDefault();toast('Interest registered — coach will be notified (demo)');f.reset();return}
+});
+
+render();
+</script>
+
+<button type="button" class="launcher-back-btn" data-launcher-back onclick="if(history.length>1){history.back();}else{location.href='../index.html';}">Back</button>
+</body></html>

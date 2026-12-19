@@ -1,0 +1,68 @@
+{
+  "current_academic_year_id": "AY-2027",
+  "current_term_id": "TERM-2027-2",
+  "academic_years": [
+    {
+      "academic_year_id": "AY-2026",
+      "label": "2026 Academic Year",
+      "start_date": "2026-01-13",
+      "end_date": "2026-12-04",
+      "status": "completed",
+      "terms": ["TERM-2026-1", "TERM-2026-2", "TERM-2026-3"]
+    },
+    {
+      "academic_year_id": "AY-2027",
+      "label": "2027 Academic Year",
+      "start_date": "2027-01-12",
+      "end_date": "2027-12-03",
+      "status": "active",
+      "terms": ["TERM-2027-1", "TERM-2027-2", "TERM-2027-3"]
+    },
+    {
+      "academic_year_id": "AY-2028",
+      "label": "2028 Academic Year",
+      "start_date": "2028-01-11",
+      "end_date": "2028-12-01",
+      "status": "planned",
+      "terms": ["TERM-2028-1", "TERM-2028-2", "TERM-2028-3"]
+    }
+  ],
+  "terms": [
+    {
+      "term_id": "TERM-2027-1",
+      "academic_year_id": "AY-2027",
+      "term_number": 1,
+      "label": "Term 1",
+      "start_date": "2027-01-12",
+      "end_date": "2027-04-09",
+      "mid_term_break": { "start": "2027-02-19", "end": "2027-02-23" },
+      "exam_period": { "start": "2027-03-15", "end": "2027-03-26" },
+      "report_release_date": "2027-04-08",
+      "status": "completed"
+    },
+    {
+      "term_id": "TERM-2027-2",
+      "academic_year_id": "AY-2027",
+      "term_number": 2,
+      "label": "Term 2",
+      "start_date": "2027-05-04",
+      "end_date": "2027-08-06",
+      "mid_term_break": { "start": "2027-06-14", "end": "2027-06-18" },
+      "exam_period": { "start": "2027-07-19", "end": "2027-07-30" },
+      "report_release_date": "2027-08-05",
+      "status": "active"
+    },
+    {
+      "term_id": "TERM-2027-3",
+      "academic_year_id": "AY-2027",
+      "term_number": 3,
+      "label": "Term 3",
+      "start_date": "2027-09-07",
+      "end_date": "2027-12-03",
+      "mid_term_break": { "start": "2027-10-18", "end": "2027-10-22" },
+      "exam_period": { "start": "2027-11-08", "end": "2027-11-19" },
+      "report_release_date": "2027-12-02",
+      "status": "upcoming"
+    }
+  ]
+}

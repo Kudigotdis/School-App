@@ -1,0 +1,11 @@
+{
+  "categories": [
+    {"category_id":"CAT-OFFICIAL","name":"Official School Notice","slug":"official","description":"Administrative and official school communications — term dates, exams, policy, safety.","color":"#1F3A5F","icon":"bell","moderated_by":"ADM-0001","postable_by":["administration"],"default_expiry_days":null,"is_pinnable":true,"sort_order":1},
+    {"category_id":"CAT-PARENT","name":"Parent Advert","slug":"parent-advert","description":"Approved parent businesses, services and second-hand sales.","color":"#0F766E","icon":"storefront","moderated_by":"ADM-0004","postable_by":["guardians"],"default_expiry_days":60,"is_pinnable":false,"sort_order":2},
+    {"category_id":"CAT-CLUB","name":"Club Notice","slug":"club","description":"Club meetings, tryouts and news from coordinators.","color":"#15803D","icon":"people","moderated_by":"ADM-0002","postable_by":["teachers","support_staff"],"default_expiry_days":90,"is_pinnable":false,"sort_order":3},
+    {"category_id":"CAT-EVENT","name":"Event Announcement","slug":"event","description":"School events, sports fixtures, holiday camps and community days.","color":"#E8B23A","icon":"calendar","moderated_by":"ADM-0002","postable_by":["administration","teachers"],"default_expiry_days":90,"is_pinnable":false,"sort_order":4},
+    {"category_id":"CAT-ENRICH","name":"Enrichment & Workshops","slug":"enrichment","description":"External and school-run workshops, tutoring, music/art/drama programmes.","color":"#7E22CE","icon":"sparkle","moderated_by":"ADM-0004","postable_by":["guardians","teachers"],"default_expiry_days":60,"is_pinnable":false,"sort_order":5},
+    {"category_id":"CAT-LOST","name":"Lost & Found","slug":"lost-found","description":"Lost property records and reunification notices.","color":"#4B5563","icon":"magnifier","moderated_by":"ADM-0004","postable_by":["administration"],"default_expiry_days":30,"is_pinnable":false,"sort_order":6}
+  ],
+  "totals": {"categories": 6}
+}

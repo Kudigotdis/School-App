@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#4b2e21">
+<title>Fact Trivia · Ethan English Medium</title>
+<style>
+*{box-sizing:border-box}
+:root{--brown:#4b2e21;--brown-d:#2d1a12;--brown-l:#7a5340;--tan:#dcbc8f;--cream:#fbf6ee;--ink:#2a1b13;--muted:#6f5a4e;--line:#eadfd2;--ok:#2f6b3a;--bad:#a8322a;--warn:#9c5a14;--white:#fff}
+[hidden]{display:none!important}
+html{font-size:16px;scroll-behavior:smooth}
+body{margin:0;background:var(--brown);color:#fff;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;font-size:16px;line-height:1.5;min-height:100vh;padding-bottom:100px;-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+button:disabled{opacity:.42;cursor:not-allowed}
+.hdr{position:sticky;top:0;z-index:30;min-height:62px;background:#fff;color:var(--brown-d);display:flex;align-items:center;gap:9px;padding:8px 12px;box-shadow:0 1px 6px rgba(0,0,0,.18)}
+.hdr-left{display:flex;align-items:center;gap:7px;min-width:0}
+.back{width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--brown-d);background:#f5efe8;border:0;font-size:25px;line-height:1;flex-shrink:0}
+.badge{width:42px;height:42px;border-radius:50%;background:var(--brown);color:var(--tan);display:flex;align-items:center;justify-content:center;font-size:19px;font-weight:800;overflow:hidden;flex-shrink:0}
+.badge img{width:100%;height:100%;object-fit:cover}
+.hdr-name{font-size:14px;font-weight:750;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-left:auto;text-align:right;min-width:0}
+.hub-btn{border:1px solid var(--line);border-radius:22px;background:#fff;color:var(--brown);font-weight:750;padding:8px 12px;min-height:40px;flex-shrink:0}
+.main{width:min(100%,600px);margin:0 auto;padding:13px 13px 22px}
+.pagetitle{font-family:Georgia,"Times New Roman",serif;font-size:27px;line-height:1.15;color:#fff;margin:7px 2px 5px;font-weight:700}
+.lead{font-size:14px;color:#f0dfce;margin:0 2px 14px;line-height:1.45}
+.sec,.module-card{background:var(--cream);color:var(--ink);border-radius:16px;padding:15px;margin:0 0 13px;box-shadow:0 3px 10px rgba(0,0,0,.10)}
+.sec h2,.module-card h2{font-size:18px;line-height:1.25;color:var(--brown-d);margin:0 0 9px}
+.sec h3,.module-card h3{font-size:16px;color:var(--brown-d);margin:0 0 5px}
+.muted,.hint{font-size:13px;color:var(--muted);line-height:1.45}
+.eyebrow{font-size:11px;letter-spacing:.08em;font-weight:800;text-transform:uppercase;color:var(--brown-l);margin-bottom:5px}
+.pills{display:flex;gap:7px;overflow-x:auto;padding:2px 1px 10px;margin-bottom:6px;scrollbar-width:none}
+.pills::-webkit-scrollbar{display:none}
+.pill{white-space:nowrap;border:1px solid rgba(255,255,255,.32);border-radius:22px;padding:8px 13px;min-height:38px;background:rgba(255,255,255,.10);color:#fff;font-size:13px;font-weight:700}
+.pill.active{background:var(--tan);border-color:var(--tan);color:var(--brown-d)}
+.pills.light .pill{background:#fff;border-color:var(--line);color:var(--brown)}
+.pills.light .pill.active{background:var(--brown);border-color:var(--brown);color:#fff}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:3px 0 12px}
+.stat{background:#fff;border-radius:12px;padding:10px 7px;text-align:center;border:1px solid var(--line);min-width:0}
+.stat b{display:block;font-size:21px;line-height:1.2;color:var(--brown-d);font-variant-numeric:tabular-nums}
+.stat span{display:block;font-size:10px;letter-spacing:.06em;font-weight:800;color:var(--muted);margin-top:3px}
+.btn{border:0;border-radius:11px;padding:10px 14px;min-height:43px;font-size:14px;font-weight:750;display:inline-flex;align-items:center;justify-content:center;gap:6px;text-align:center}
+.btn-primary{background:var(--brown);color:#fff}
+.btn-tan{background:var(--tan);color:var(--brown-d)}
+.btn-light{background:#fff;color:var(--brown);border:1px solid var(--line)}
+.btn-danger{background:#f7e6e2;color:#84251f}
+.btn-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.field{display:flex;flex-direction:column;gap:5px;margin:9px 0}
+.field label{font-size:12px;font-weight:800;color:var(--brown)}
+.field input,.field select,.field textarea,.search-input{width:100%;min-height:44px;padding:10px 12px;border:1px solid #dfd1c2;border-radius:10px;background:#fff;color:var(--ink);outline:none;font-size:15px}
+.field textarea{min-height:72px;resize:vertical}
+.field input:focus,.field select:focus,.field textarea:focus,.search-input:focus{border-color:var(--brown-l);box-shadow:0 0 0 2px rgba(122,83,64,.12)}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.choice{display:block;width:100%;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);padding:12px;text-align:left;min-height:48px;font-size:14px;font-weight:650}
+.choice:active,.choice.selected{border-color:var(--brown-l);background:#f3e7d7}
+.choice.correct{border-color:#76a57c;background:#e8f2e8;color:#24572d}
+.choice.wrong{border-color:#d48a82;background:#f8e9e6;color:#822b25}
+.match-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.match-col{display:grid;gap:9px;align-content:start}
+.match-card{min-height:74px;display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.3;padding:12px 8px;font-size:14px;overflow-wrap:anywhere}
+.match-card small{display:block;font-size:10px;color:var(--muted);font-weight:600;margin-top:4px}
+.match-card.selected{background:#f2e2cd;border:2px solid var(--brown-l)}
+.match-card.matched{background:#e6f1e6;border-color:#8db394;color:#275b31;opacity:.78}
+.progress{height:8px;border-radius:20px;background:rgba(255,255,255,.25);overflow:hidden;margin:6px 0 12px}
+.progress>span{display:block;height:100%;background:var(--tan);width:0;transition:width .2s}
+.divider{height:1px;background:var(--line);margin:12px 0}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.tag{display:inline-flex;align-items:center;border-radius:20px;padding:4px 8px;background:#efe4d6;color:var(--brown);font-size:11px;font-weight:800}
+.empty{border:1px dashed #ccbba8;border-radius:13px;padding:22px 14px;text-align:center;color:var(--muted);font-size:14px;background:rgba(255,255,255,.55)}
+.toast{position:fixed;left:50%;bottom:85px;transform:translate(-50%,12px);z-index:80;background:var(--brown-d);color:#fff;border:1px solid rgba(255,255,255,.18);border-radius:24px;padding:10px 16px;font-size:13px;font-weight:700;box-shadow:0 6px 22px rgba(0,0,0,.25);opacity:0;pointer-events:none;transition:.2s;max-width:calc(100vw - 32px);text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.bottom{position:fixed;bottom:0;left:0;right:0;z-index:25;background:var(--brown-d);padding:10px 14px calc(10px + env(safe-area-inset-bottom));box-shadow:0 -3px 15px rgba(0,0,0,.16)}
+.bottom button{display:block;width:min(100%,560px);margin:0 auto;border:1px solid rgba(220,188,143,.35);border-radius:12px;color:var(--tan);background:transparent;padding:10px 14px;min-height:44px;font-weight:800;text-align:center}
+.switchbar{display:flex;gap:7px;overflow:auto;padding:1px 0 10px;scrollbar-width:none}
+.switchbar button{white-space:nowrap;border-radius:11px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.12);color:#fff;padding:9px 12px;font-size:13px;font-weight:750}
+.switchbar button.active{background:var(--tan);color:var(--brown-d);border-color:var(--tan)}
+.answerbox{font-size:clamp(30px,8vw,46px);font-weight:850;line-height:1.2;text-align:center;padding:17px 8px;color:var(--brown-d);font-variant-numeric:tabular-nums}
+.keypad{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin-top:10px}
+.keypad button{min-height:50px;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--brown);font-weight:800;font-size:17px}
+.list-row{display:flex;gap:10px;align-items:flex-start;padding:11px 0;border-bottom:1px solid var(--line)}
+.list-row:last-child{border-bottom:0}
+.check{width:22px;height:22px;accent-color:var(--brown);flex-shrink:0;margin-top:2px}
+.task-title{font-weight:750;color:var(--brown-d);font-size:14px;line-height:1.35}
+.task-done{text-decoration:line-through;opacity:.55}
+.count-badge{min-width:68px;text-align:center;border-radius:12px;padding:8px 7px;background:#efe4d6;color:var(--brown);font-weight:850;font-size:13px}
+.timer-readout{font-size:clamp(52px,15vw,76px);font-weight:850;color:var(--brown-d);text-align:center;line-height:1.1;font-variant-numeric:tabular-nums;padding:16px 0 6px}
+.ring{width:min(100%,300px);margin:0 auto}
+.note-content{font-size:14px;line-height:1.55;color:#4d3a2e}
+.note-content p{margin:8px 0}
+.masked{display:inline-block;filter:blur(5px);user-select:none;cursor:pointer;background:#efe4d6;border-radius:5px;padding:0 4px}
+.note-toggle{border:0;color:var(--brown);font-weight:800;background:transparent;padding:6px 0;font-size:13px}
+@media(max-width:380px){.main{padding-left:10px;padding-right:10px}.sec,.module-card{padding:13px}.pagetitle{font-size:25px}.stats{gap:6px}.stat b{font-size:19px}.match-card{font-size:13px;min-height:68px}.grid2{gap:7px}}
+</style>
+</head>
+<body>
+<header class="hdr">
+  <div class="hdr-left"><button class="back" aria-label="Back to School Hub" data-action="hub">‹</button><div class="badge" id="brandMark">E</div></div>
+  <div class="hdr-name" id="schoolName">Ethan English Medium</div>
+  <button class="hub-btn" data-action="hub">Hub</button>
+</header>
+<main class="main">
+  <h1 class="pagetitle">Fact Trivia</h1>
+  <p class="lead">Test what you know across school subjects and Botswana / Southern African topics.</p>
+  <div id="app"></div>
+</main>
+<footer class="bottom"><button data-action="hub">← Back to School Hub</button></footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<input id="packInput" type="file" accept=".json,application/json" hidden>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const STORE = 'ethan-school-tool:';
+function loadSaved(key, fallback){try{const v=localStorage.getItem(STORE+key);return v===null?fallback:JSON.parse(v)}catch(_){return fallback}}
+function saveSaved(key,value){try{localStorage.setItem(STORE+key,JSON.stringify(value))}catch(_){toast('This browser could not save the change.')}}
+function toast(message){const el=$('toast');if(!el)return;el.textContent=message;el.classList.add('show');clearTimeout(window.__toastTimer);window.__toastTimer=setTimeout(()=>el.classList.remove('show'),2200)}
+function shuffle(a){const x=[...a];for(let i=x.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[x[i],x[j]]=[x[j],x[i]]}return x}
+function rand(min,max){return Math.floor(Math.random()*(max-min+1))+min}
+function localISO(d=new Date()){const x=new Date(d.getTime()-d.getTimezoneOffset()*60000);return x.toISOString().slice(0,10)}
+function dateLabel(s,opts={day:'numeric',month:'short',year:'numeric'}){if(!s)return '';const d=new Date(String(s).slice(0,10)+'T12:00:00');return Number.isNaN(d.getTime())?'':d.toLocaleDateString(undefined,opts)}
+function dayDelta(s){const a=new Date(localISO()+'T00:00:00');const b=new Date(String(s).slice(0,10)+'T00:00:00');return Math.round((b-a)/86400000)}
+function openSchoolDB(){return new Promise((resolve,reject)=>{if(!('indexedDB'in window))return reject(new Error('IndexedDB unavailable'));const r=indexedDB.open('ethan_school_app_v2',1);r.onupgradeneeded=()=>{if(!r.result.objectStoreNames.contains('kv'))r.result.createObjectStore('kv')};r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error||new Error('Could not open school data'))})}
+async function readSchoolStore(){try{const db=await openSchoolDB();return await new Promise((resolve,reject)=>{const out={files:{},logo:null,session:null};const tx=db.transaction('kv','readonly');const store=tx.objectStore('kv');const cur=store.openCursor();cur.onsuccess=()=>{const c=cur.result;if(c){const k=String(c.key);if(k.startsWith('file:'))out.files[k.slice(5).toLowerCase().replace(/\.json$/,'')]=c.value;else if(k==='logo')out.logo=c.value;else if(k==='session')out.session=c.value;c.continue()}else{db.close();resolve(out)}};cur.onerror=()=>{db.close();reject(cur.error)}})}catch(_){return {files:{},logo:null,session:null}}}
+function flattenRecords(data){if(Array.isArray(data))return data.flatMap(x=>x&&typeof x==='object'&&!Array.isArray(x)?[x]:[]);if(data&&typeof data==='object'){for(const k of ['records','data','items','questions','words','notes','assessments','events','homework'])if(Array.isArray(data[k]))return flattenRecords(data[k]);return [data]}return []}
+function pickSchoolFiles(names){const files=window.SCHOOL_FILES||{};for(const n of names){const k=n.toLowerCase().replace(/\.json$/,'');if(files[k]!==undefined)return files[k]}return null}
+function goHub(){let from=false;try{const f=sessionStorage.getItem('ethanSchoolHubLaunch');if(f){sessionStorage.removeItem('ethanSchoolHubLaunch');from=true}}catch(_){}if(from){history.back();return}try{if(document.referrer){const u=new URL(document.referrer);if(u.origin===location.origin&&/(0-School_Portal_Main_2|0-School_Portal_Main|Ethan_School_App_v3)\.html$/i.test(u.pathname)){history.back();return}}}catch(_){}location.href='../0-School_Portal_Main.html'}
+async function initSchoolShell(){const data=await readSchoolStore();window.SCHOOL_FILES=data.files;const mark=$('brandMark');if(data.logo?.blob&&mark){try{const u=URL.createObjectURL(data.logo.blob);mark.innerHTML=`<img src="${u}" alt="School logo">`}catch(_){}}const name=(()=>{for(const [k,v] of Object.entries(data.files)){if(/school_settings|school_profile|school_information/.test(k)){const x=flattenRecords(v)[0]||{};return x.school_name||x.schoolName||x.name||x.school||''}}return ''})();if(name)$('schoolName').textContent=name;if(window.PAGE&&PAGE.init)PAGE.init(data)}
+function importPack(){const f=$('packInput');if(f)f.click()}
+$('packInput')?.addEventListener('change',async e=>{const f=e.target.files?.[0];e.target.value='';if(!f)return;try{const d=JSON.parse(await f.text());if(window.PAGE?.setCustom){PAGE.setCustom(d);toast('Study pack loaded');PAGE.render()}else toast('This page does not accept a custom pack.')}catch(_){toast('That file is not valid JSON.')}});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-action]');if(!b||b.matches('input,select'))return;const a=b.dataset.action,v=b.dataset.value||'';if(a==='hub')return goHub();if(a==='import')return importPack();if(window.PAGE?.handle)PAGE.handle(a,v,b)});
+document.addEventListener('change',e=>{const b=e.target.closest('[data-action]');if(!b||!b.matches('input,select'))return;const a=b.dataset.action,v=b.dataset.value||'';if(window.PAGE?.handle)PAGE.handle(a,v,b)});
+document.addEventListener('submit',e=>{const f=e.target.closest('[data-form]');if(!f)return;e.preventDefault();if(window.PAGE?.submit)PAGE.submit(f.dataset.form,f)});
+window.addEventListener('DOMContentLoaded',initSchoolShell);
+
+
+const TRIVIA=[
+ {subject:'Social Studies / Geography',level:'Primary',q:'What is the capital city of Botswana?',o:['Francistown','Gaborone','Maun','Kasane'],a:1,why:'Gaborone is Botswana’s capital city.'},
+ {subject:'Science',level:'Primary',q:'Which part of a plant usually absorbs water from the soil?',o:['Flower','Leaf','Root','Fruit'],a:2,why:'Roots anchor a plant and absorb water and mineral salts.'},
+ {subject:'Setswana & Culture',level:'Primary',q:'What does the Setswana word “metsi” mean?',o:['Water','Book','Friend','House'],a:0,why:'“Metsi” is the Setswana word for water.'},
+ {subject:'General Knowledge',level:'Primary',q:'How many days are there in a leap year?',o:['364','365','366','367'],a:2,why:'A leap year has 366 days, including 29 February.'},
+ {subject:'Science',level:'Primary',q:'Which force pulls objects towards the Earth?',o:['Magnetism','Gravity','Friction','Electricity'],a:1,why:'Gravity attracts objects with mass towards one another.'},
+ {subject:'Social Studies / Geography',level:'Primary',q:'Which desert covers much of Botswana?',o:['Sahara','Namib','Kalahari','Gobi'],a:2,why:'The Kalahari is a large semi-arid sandy region covering much of Botswana.'},
+ {subject:'Setswana & Culture',level:'Primary',q:'Which greeting is commonly used in Setswana?',o:['Dumela','Bonjour','Hola','Danke'],a:0,why:'“Dumela” is a common Setswana greeting.'},
+ {subject:'General Knowledge',level:'Primary',q:'Which animal is the largest land mammal?',o:['Giraffe','African elephant','Hippopotamus','Rhinoceros'],a:1,why:'The African elephant is the largest living land mammal.'},
+ {subject:'Science',level:'Secondary',q:'What is the name of the process by which green plants make glucose using light?',o:['Respiration','Fermentation','Photosynthesis','Digestion'],a:2,why:'Photosynthesis uses light energy to make glucose from carbon dioxide and water.'},
+ {subject:'Science',level:'Secondary',q:'What is the chemical symbol for sodium?',o:['So','S','Na','N'],a:2,why:'Na comes from the Latin name natrium.'},
+ {subject:'Science',level:'Secondary',q:'Which cell structure contains most of the genetic material in a typical human cell?',o:['Nucleus','Cell membrane','Ribosome','Cytoplasm'],a:0,why:'The nucleus contains the chromosomes in most human body cells.'},
+ {subject:'Social Studies / Geography',level:'Secondary',q:'Which river system feeds the Okavango Delta from Angola?',o:['Orange','Cubango–Okavango','Limpopo','Zambezi'],a:1,why:'The Cubango–Okavango river system flows from the Angolan highlands into Botswana’s Okavango Delta.'},
+ {subject:'Social Studies / Geography',level:'Secondary',q:'Which line of latitude is at 0 degrees?',o:['Tropic of Capricorn','Arctic Circle','Equator','Prime Meridian'],a:2,why:'The Equator is the line of latitude at 0 degrees.'},
+ {subject:'General Knowledge',level:'Secondary',q:'How many provinces does South Africa have?',o:['7','8','9','10'],a:2,why:'South Africa is divided into nine provinces.'},
+ {subject:'Setswana & Culture',level:'Secondary',q:'What is the closest meaning of “botho” in common Setswana usage?',o:['Competition','Humanness and respect','Silence','Wealth'],a:1,why:'Botho expresses humanness, compassion, dignity and respect for others.'},
+ {subject:'General Knowledge',level:'Secondary',q:'Which organisation is responsible for international civil aviation standards?',o:['WHO','ICAO','UNESCO','WMO'],a:1,why:'The International Civil Aviation Organization (ICAO) develops international aviation standards.'},
+ {subject:'Science',level:'Primary',q:'At what temperature does pure water freeze at standard pressure?',o:['0°C','10°C','50°C','100°C'],a:0,why:'Pure water freezes at 0°C at standard atmospheric pressure.'},
+ {subject:'Social Studies / Geography',level:'Primary',q:'Which continent is Botswana part of?',o:['Asia','Africa','Europe','South America'],a:1,why:'Botswana is a country in Southern Africa.'},
+ {subject:'General Knowledge',level:'Primary',q:'Which instrument is used to measure temperature?',o:['Barometer','Thermometer','Ruler','Compass'],a:1,why:'A thermometer measures temperature.'},
+ {subject:'Science',level:'Secondary',q:'What is the SI unit of electrical current?',o:['Volt','Ohm','Ampere','Watt'],a:2,why:'The ampere (A) is the SI base unit of electric current.'}
+];
+const PAGE={subject:'All',level:'All',questions:TRIVIA,round:[],index:0,score:0,answered:false,selected:null,custom:null,counts:{},
+ init(){const d=pickSchoolFiles(['trivia_questions.json','fact_trivia.json']);if(d)this.setCustom(d);else{const s=loadSaved('trivia-custom',null);if(s)this.setCustom(s)}this.newRound()},
+ setCustom(d){const raw=flattenRecords(d);const parsed=raw.map(x=>({subject:x.subject||x.category||'General Knowledge',level:/secondary/i.test(x.level||'')?'Secondary':'Primary',q:x.question||x.prompt||x.q,o:x.options||x.choices||x.answers,a:Number(x.correctIndex??x.answerIndex??x.correct_answer??0),why:x.explanation||x.why||x.reason||''})).filter(x=>x.q&&Array.isArray(x.o)&&x.o.length>=2);if(parsed.length){this.custom=parsed;this.questions=[...TRIVIA,...parsed];saveSaved('trivia-custom',d)}},
+ available(){return this.questions.filter(q=>(this.subject==='All'||q.subject===this.subject)&&(this.level==='All'||q.level===this.level))},
+ newRound(){const a=shuffle(this.available());this.round=a.slice(0,8);this.index=0;this.score=0;this.answered=false;this.selected=null;this.counts={};this.render()},
+ render(){const q=this.round[this.index];let body='';if(q){body=`<div class="module-card"><div class="row"><span class="tag">Question ${this.index+1} of ${this.round.length}</span><span class="tag">${esc(q.subject)}</span></div><h2 style="margin-top:13px">${esc(q.q)}</h2><div style="display:grid;gap:8px;margin-top:14px">${q.o.map((o,i)=>`<button class="choice ${this.answered&&i===q.a?'correct':''} ${this.answered&&this.selected===i&&i!==q.a?'wrong':''}" data-action="answer" data-value="${i}" ${this.answered?'disabled':''}><b>${String.fromCharCode(65+i)}.</b> ${esc(o)}</button>`).join('')}</div>${this.answered?`<div class="sec" style="margin:13px 0 0;border-left:4px solid ${this.selected===q.a?'#5b9362':'#ba6b62'}"><b>${this.selected===q.a?'✓ Correct!':'Not quite.'}</b><p class="muted">${esc(q.why||`The correct answer is ${q.o[q.a]}.`)}</p><button class="btn btn-primary" data-action="next">${this.index===this.round.length-1?'See results':'Next Question →'}</button></div>`:''}</div>`}else{const total=this.round.length;body=`<div class="sec"><div class="eyebrow">Round complete</div><h2>Your result</h2><div class="answerbox">${this.score} / ${total*10}</div><p>You answered ${total} questions. Your score is ${total?Math.round(this.score/(total*10)*100):0}%.</p><div class="divider"></div><h3>Category recap</h3>${Object.entries(this.counts).map(([k,v])=>`<div class="row"><span class="muted">${esc(k)}</span><b>${v.correct}/${v.total}</b></div>`).join('')}<button class="btn btn-primary" data-action="again">Play Again</button></div>`}
+$('app').innerHTML=`<div class="pills"><button class="pill ${this.level==='All'?'active':''}" data-action="level" data-value="All">All Levels</button><button class="pill ${this.level==='Primary'?'active':''}" data-action="level" data-value="Primary">Primary</button><button class="pill ${this.level==='Secondary'?'active':''}" data-action="level" data-value="Secondary">Secondary</button></div><div class="pills"><button class="pill ${this.subject==='All'?'active':''}" data-action="subject" data-value="All">All Subjects</button>${['Science','Social Studies / Geography','Setswana & Culture','General Knowledge'].map(s=>`<button class="pill ${this.subject===s?'active':''}" data-action="subject" data-value="${esc(s)}">${esc(s==='Social Studies / Geography'?'Social Studies':s)}</button>`).join('')}</div><div class="stats"><div class="stat"><b>${this.score}</b><span>SCORE</span></div><div class="stat"><b>${Math.min(this.index+(this.answered?1:0),this.round.length)}/${this.round.length}</b><span>ANSWERED</span></div><div class="stat"><b>${Object.values(this.counts).reduce((n,x)=>n+x.correct,0)}</b><span>CORRECT</span></div></div>${body}<div class="sec"><p class="muted">Questions cover school subjects and Botswana / Southern African knowledge. Some questions are sourced from optional school JSON packs.</p><button class="btn btn-light" data-action="import">Load trivia JSON</button></div>`},
+ handle(a,v){if(a==='subject'){this.subject=v;return this.newRound()}if(a==='level'){this.level=v;return this.newRound()}if(a==='answer'){if(this.answered)return;const q=this.round[this.index];this.selected=+v;this.answered=true;const ok=this.selected===q.a;if(ok)this.score+=10;const c=this.counts[q.subject]||(this.counts[q.subject]={correct:0,total:0});c.total++;if(ok)c.correct++;return this.render()}if(a==='next'){this.index++;this.answered=false;this.selected=null;return this.render()}if(a==='again')return this.newRound()},
+};
+
+
+// Expose the page controller: shared shell and delegated events use window.PAGE.
+window.PAGE = PAGE;
+</script>
+</body>
+</html>
