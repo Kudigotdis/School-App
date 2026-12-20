@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.0",
+  "schemaVersion": "1.1",
   "ui": {
     "infoButton": "info",
     "rulesButton": "rules",
@@ -7,73 +7,3905 @@
     "renderRule": "Use activity.id to load /activity/:id/info or /activity/:id/rules; render info or rules object; show back button fixed at bottom."
   },
   "activities": [
-    {"id":"TEAM-FOOTBALL","name":"Football","type":"sport","category":"team","info":{"badges":{"players":"11v11; 7v7 school","equipment":"Ball + goals","surface":"Grass/tarmac","format":"2 x 35 min halves"},"context":"Football is a team invasion game built on passing, movement and finishing. It works well in schools because it needs one ball and can be adapted to any safe open space.","setup":"Full pitch 90-120m x 45-90m; school pitch 60m x 40m. Mark touchlines, goal lines, centre circle and penalty areas.","diy":"No paint: use cones or rags for lines; school bags or jumpers as goals.","skills":["Speed","Agility","Teamwork","Endurance","Hand-eye coordination"],"diagram":{"svgKey":"football-pitch","caption":"Pitch zones, goals and penalty areas"}},"rules":{"objective":"Score more goals than the opponent within regulation time.","howToPlay":["Start with a kick-off at the centre; ball must go forward.","Move the ball with feet or body, not hands or arms.","Score when the whole ball crosses the goal line between the posts.","Restart with throw-in, corner, goal kick or free kick.","Swap ends at half-time."],"schoolMods":["Rolling substitutions","No offside for primary learners","Sin-bin instead of red card","Mercy rule at 8-goal lead"],"fouls":["Handball","Tripping or pushing","Dangerous play","Dissent"],"safety":["No tackles above the waist","Shin pads recommended","Stop play for head injury"]}},
-    {"id":"TEAM-NETBALL","name":"Netball","type":"sport","category":"team","info":{"badges":{"players":"7v7; 5v5 school","equipment":"Ball + netball posts","surface":"Court","format":"4 x 10 min quarters"},"context":"Netball is a fast passing and shooting game with fixed playing zones. It anchors inter-house rivalry because positions are clear and the court can be marked cheaply.","setup":"Court 30.5m x 15.25m; school court 20m x 10m. Mark goal circles, centre circle and thirds.","diy":"Chalk or rope on tarmac; use two poles with bike tyres or hoops as goals.","skills":["Agility","Teamwork","Hand-eye coordination","Speed","Communication"],"diagram":{"svgKey":"netball-court","caption":"Thirds, centre circle and goal circles"}},"rules":{"objective":"Score more goals than the opponent by shooting through the opposing goal ring.","howToPlay":["Start with a centre pass in the centre third.","Pass the ball within three seconds; do not run with it.","Players stay in their assigned zones.","Shoot only from inside the goal circle.","Restart after a goal with a centre pass."],"schoolMods":["5v5 or 6v6 for smaller classes","Rolling substitutions","No contact rule strictly enforced","Short quarters for primary"],"fouls":["Contact","Obstruction","Holding the ball over three seconds","Footwork"],"safety":["No jewellery","Trim nails","Stop for ankle or head injury"]}},
-    {"id":"TEAM-ATHLETICS","name":"Athletics","type":"sport","category":"team","info":{"badges":{"players":"Individual/team","equipment":"Track + field kit","surface":"Track/field","format":"Meet-based points"},"context":"Athletics is the umbrella sport of running, jumping and throwing. It suits schools because it is measurable, inclusive and can run on a field with minimal equipment.","setup":"Use a 400m track or marked grass loop; mark sprint lanes, jumping pits and throwing sectors.","diy":"Measure with rope and cones; use sand or soft soil for jumps; chalk throwing arcs.","skills":["Speed","Power","Endurance","Coordination","Discipline"],"diagram":{"svgKey":"athletics-oval","caption":"Track lanes and field event sectors"}},"rules":{"objective":"Accumulate the most team points across track and field events.","howToPlay":["Register athletes for events.","Run heats and field trials by age group.","Record times and distances.","Apply scoring points to top placings.","Sum points to decide team winner."],"schoolMods":["Age-graded events","No spikes for primary","Participation points for every finisher","Shortened distances"],"fouls":["Lane violation","False start","Throwing out of sector","Unsafe footwear"],"safety":["Warm up before events","Clear throwing sectors","Use soft landing areas"]}},
-    {"id":"TEAM-CHESS","name":"Chess","type":"sport","category":"mind","info":{"badges":{"players":"1v1; team boards","equipment":"Boards + clocks","surface":"Table/classroom","format":"Swiss/round-robin"},"context":"Chess is a strategy board sport of calculated moves and time control. It works in schools because it builds concentration and can be played in any classroom.","setup":"Set boards with white on rank 1; place clocks at side; record results.","diy":"Print boards or draw on cardboard; use bottle caps as pieces; phone timer as clock.","skills":["Logic","Concentration","Pattern recognition","Patience","Decision-making"],"diagram":{"svgKey":"chess-board","caption":"Board orientation and piece setup"}},"rules":{"objective":"Checkmate the opponent’s king or win on time/resignation.","howToPlay":["White moves first.","Move one piece per turn according to piece rules.","Give check; checkmate ends the game.","Use touch-move and clock rules.","Record result and reset board."],"schoolMods":["No clocks for beginners","10-minute rapid for school","Takeback allowed in practice","Team points per board"],"fouls":["Illegal move","Touch-move breach","Clock misuse","Distracting opponent"],"safety":["No running with pieces","Keep boards away from walkways","Supervise clock use"]}},
-    {"id":"TEAM-BASKETBALL","name":"Basketball","type":"sport","category":"team","info":{"badges":{"players":"5v5; 3v3 school","equipment":"Ball + hoops","surface":"Court","format":"4 x 8 min quarters"},"context":"Basketball is a fast scoring invasion game of dribbling, passing and shooting. It is school-friendly because half-court and 3v3 versions need little space.","setup":"Court 28m x 15m; school 20m x 12m. Mark sidelines, key, centre circle and three-point arc.","diy":"Chalk court; use two hoops or crates as targets; cones for boundaries.","skills":["Agility","Hand-eye coordination","Teamwork","Speed","Jumping"],"diagram":{"svgKey":"basketball-court","caption":"Key, centre circle and three-point arc"}},"rules":{"objective":"Score more baskets than the opponent.","howToPlay":["Start with a jump ball or alternate possession.","Dribble or pass to advance; do not double-dribble.","Shoot to score; two points inside arc, three outside.","Restart with throw-in, free throw or inbound after score.","Swap ends at half-time."],"schoolMods":["3v3 half-court","No shot clock for primary","Rolling subs","Mercy cap at 15 points"],"fouls":["Traveling","Double dribble","Personal foul","Charging"],"safety":["No hanging on rims","Cut nails","Stop for ankle injury"]}},
-    {"id":"TEAM-VOLLEYBALL","name":"Volleyball","type":"sport","category":"team","info":{"badges":{"players":"6v6; 4v4 school","equipment":"Ball + net","surface":"Court/hall","format":"Best of 3 sets"},"context":"Volleyball is a net game of serve, pass, set and spike. It works in schools because it is non-contact and can be played in a hall or on sand.","setup":"Court 18m x 9m; net 2.43m men, 2.24m women, lower for school. Mark attack lines and service zone.","diy":"Rope or net between poles; chalk lines; use a soft ball for beginners.","skills":["Hand-eye coordination","Teamwork","Jumping","Communication","Agility"],"diagram":{"svgKey":"volleyball-court","caption":"Court zones, net and service area"}},"rules":{"objective":"Win sets by landing the ball in the opponent’s court.","howToPlay":["Serve from behind the service line.","Each team may contact the ball up to three times.","Do not let the ball touch the floor on your side.","Rotate after winning serve.","Win set at 25 points; deciding set at 15."],"schoolMods":["Lower net","4v4 or 6v6","Catch-and-throw allowed for beginners","No rotation for primary"],"fouls":["Double contact","Four hits","Net touch","Foot fault on serve"],"safety":["No jewellery","Call the ball","Use soft ball for beginners"]}},
-    {"id":"TEAM-HOCKEY","name":"Hockey","type":"sport","category":"team","info":{"badges":{"players":"11v11; 7v7 school","equipment":"Sticks + ball","surface":"Grass/turf","format":"2 x 35 min halves"},"context":"Hockey is a stick-and-ball invasion game focused on passing and scoring. It is school-friendly with mini-hockey and no-contact rules.","setup":"Pitch 91m x 55m; school 60m x 40m. Mark shooting circles and goals.","diy":"Cones for goals; chalk circle; use plastic sticks and soft ball.","skills":["Agility","Teamwork","Hand-eye coordination","Speed","Discipline"],"diagram":{"svgKey":"hockey-pitch","caption":"Shooting circles, goals and half-way line"}},"rules":{"objective":"Score more goals than the opponent.","howToPlay":["Start with a centre pass.","Use the stick to hit or push the ball.","Score only from inside the shooting circle.","Restart with free hit, sideline hit or corner.","Swap ends at half-time."],"schoolMods":["No contact for primary","7v7 mini-hockey","Rolling subs","Sin-bin"],"fouls":["Stick obstruction","Dangerous lifting","Tripping","Playing without stick control"],"safety":["Mouthguard recommended","No raised sticks above waist","Use soft ball for beginners"]}},
-    {"id":"TEAM-CRICKET","name":"Cricket","type":"sport","category":"team","info":{"badges":{"players":"11v11; 8v8 school","equipment":"Bat, ball, wickets","surface":"Field/net","format":"Overs or pairs"},"context":"Cricket is a bat-and-ball game of runs, wickets and fielding. It suits schools through pairs cricket and tape-ball versions that need little kit.","setup":"Pitch 20.12m; mark creases and boundary; place wickets.","diy":"Chalk crease; use a bin or three sticks as wickets; tape tennis ball.","skills":["Hand-eye coordination","Teamwork","Concentration","Throwing","Running"],"diagram":{"svgKey":"cricket-pitch","caption":"Pitch, creases and boundary"}},"rules":{"objective":"Score more runs than the opponent or take more wickets.","howToPlay":["Batting side scores runs between wickets.","Bowler delivers legal balls; batter defends or hits.","Fielders catch or stop the ball to limit runs.","Dismissals include bowled, caught, run-out and LBW.","Teams swap innings after agreed overs."],"schoolMods":["Pairs cricket","Tape-ball","No LBW for primary","Short overs and boundary"],"fouls":["No-ball","Wide","Dangerous bowling","Running on pitch"],"safety":["Use soft ball for beginners","Clear field","No throwing at batters"]}},
-    {"id":"TEAM-RUGBY","name":"Rugby","type":"sport","category":"team","info":{"badges":{"players":"15v15; 7v7 school","equipment":"Ball + tags/balls","surface":"Grass","format":"2 x 30 min halves"},"context":"Rugby is a contact or tag invasion game of passing, running and scoring tries. Schools use tag and touch versions to teach teamwork safely.","setup":"Pitch 100m x 70m; school 60m x 40m. Mark try lines and halfway.","diy":"Cones for try lines; use tags or belts for non-contact.","skills":["Speed","Teamwork","Agility","Passing","Endurance"],"diagram":{"svgKey":"rugby-pitch","caption":"Try lines, halfway and offside zones"}},"rules":{"objective":"Score more tries than the opponent.","howToPlay":["Start with a kick-off.","Pass backwards or run forward.","Score by grounding the ball beyond the try line.","Restart with a drop-out or scrum/restart.","Tackle or tag below waist in school versions."],"schoolMods":["Tag rugby only for primary","No scrums","Rolling subs","Sin-bin"],"fouls":["Forward pass","High tackle","Offside","Not releasing"],"safety":["No tackling above waist","Mouthguard recommended","Tag only for beginners"]}},
-    {"id":"TEAM-RACQUET-TARGET","name":"Racquet & Target","type":"sport","category":"multi","info":{"badges":{"players":"1v1/2v2","equipment":"Racquets + balls","surface":"Court/hall","format":"Sets or points"},"context":"Racquet and target sports combine striking, aiming and rally skills. It is a flexible umbrella for badminton, table tennis, pickleball, tennis and target games.","setup":"Mark court by discipline; place net or target; define service areas.","diy":"Chalk lines; rope net; wall target with chalk circles.","skills":["Hand-eye coordination","Agility","Concentration","Footwork","Power"],"diagram":{"svgKey":"racquet-target","caption":"Generic court, net and target zones"}},"rules":{"objective":"Win points by forcing errors or landing shots in target areas.","howToPlay":["Serve or start according to discipline.","Rally by striking the ball after one bounce or on volley if allowed.","Score when opponent misses or hits out.","Rotate serve after agreed points.","Play best of sets or timed points."],"schoolMods":["Short sets","No-volley for beginners","Larger targets","Doubles rotation"],"fouls":["Out of area","Net touch","Wrong serve","Dangerous swing"],"safety":["Keep distance from swing","No running behind courts","Use soft balls"]}},
-    {"id":"CLB-CHESS","name":"Chess Club","type":"club","category":"club","info":{"badges":{"players":"Individual/pairs","equipment":"Boards + clocks","surface":"Classroom","format":"Weekly ladder"},"context":"Chess Club develops strategy, patience and friendly competition. It is easy to run in a classroom with boards and a ladder.","setup":"Tables in pairs; boards set; score sheets and ladder chart.","diy":"Cardboard boards; bottle-cap pieces; phone timers.","skills":["Logic","Concentration","Sportsmanship","Pattern recognition"],"diagram":{"svgKey":"club-chess","caption":"Club table layout and ladder chart"}},"rules":{"objective":"Improve chess skills and compete fairly in club sessions.","howToPlay":["Sign in and pair by ladder.","Play agreed time control.","Record result.","Review one key position.","Update ladder."],"schoolMods":["Beginner teaching table","No clocks for juniors","Puzzle round","Team matches"],"fouls":["Illegal moves","Distracting others","Clock misuse","Unsporting conduct"],"safety":["Keep walkways clear","No running","Supervise equipment"]}},
-    {"id":"CLB-DEBATE","name":"Debate Club","type":"club","category":"club","info":{"badges":{"players":"Teams of 2-4","equipment":"Motion cards + timer","surface":"Classroom/hall","format":"Motions and rebuttals"},"context":"Debate Club builds reasoning, public speaking and listening. It works in schools with simple motions and timed speeches.","setup":"Two teams facing; chair and timer; motion board; scoring sheet.","diy":"Paper motions; phone timer; chalk scoreboard.","skills":["Public speaking","Logic","Listening","Research","Confidence"],"diagram":{"svgKey":"club-debate","caption":"Debate room layout and speaker order"}},"rules":{"objective":"Persuade the chair and audience with the stronger reasoned case.","howToPlay":["Announce motion and sides.","First speakers present cases.","Rebuttals challenge arguments.","Summaries close cases.","Chair scores and gives feedback."],"schoolMods":["Short 2-minute speeches","No research round","Friendly scoring","Primary simplified motions"],"fouls":["Personal attacks","Interrupting","Time abuse","Unsourced claims"],"safety":["Respectful language","No heckling","Safe topic selection"]}},
-    {"id":"CLB-SPELL","name":"Spelling Bee Club","type":"club","category":"club","info":{"badges":{"players":"Individual","equipment":"Word list + bell","surface":"Classroom/hall","format":"Rounds and elimination"},"context":"Spelling Bee Club builds vocabulary, memory and confidence. It is low-resource and easy to run with word lists.","setup":"Pronouncer table; contestant line; bell; score sheet.","diy":"Handwritten word cards; bell or clap; chalkboard scores.","skills":["Memory","Vocabulary","Listening","Confidence"],"diagram":{"svgKey":"club-spell","caption":"Pronouncer, contestants and scoring table"}},"rules":{"objective":"Spell words correctly through rounds without elimination.","howToPlay":["Pronouncer says word and gives sentence.","Contestant repeats word and spells.","Judge confirms correct or incorrect.","Incorrect spellers leave unless school rule allows life.","Continue until winner."],"schoolMods":["Word bank by grade","One life for juniors","Team spelling round","Practice-only rounds"],"fouls":["Asking for unfair hints","Speaking out of turn","Disrupting pronouncer","Copying"],"safety":["No shaming","Supportive audience","Clear volume"]}},
-    {"id":"CLB-GARDEN","name":"Garden Club","type":"club","category":"club","info":{"badges":{"players":"Small groups","equipment":"Seeds, tools, water","surface":"Garden bed","format":"Weekly work sessions"},"context":"Garden Club teaches food growing, ecology and responsibility. It works with a small bed, containers or recycled bottles.","setup":"Mark beds; assign tools; compost and watering roster.","diy":"Bottle gardens; tyre beds; bucket watering.","skills":["Responsibility","Observation","Teamwork","Environmental care"],"diagram":{"svgKey":"club-garden","caption":"Bed layout, compost and watering points"}},"rules":{"objective":"Grow healthy plants while learning sustainable gardening.","howToPlay":["Wear appropriate clothing.","Prepare bed and plant seeds.","Water and weed on roster.","Record growth observations.","Harvest and share produce."],"schoolMods":["Container garden","No-dig bed","Holiday roster","Eco club link"],"fouls":["Misusing tools","Damaging plants","Leaving tools out","Wasting water"],"safety":["Tool safety","Wash hands","No eating unknown plants"]}},
-    {"id":"CLB-MUSIC","name":"Music Club","type":"club","category":"club","info":{"badges":{"players":"Individual/ensemble","equipment":"Instruments/voices","surface":"Music room/hall","format":"Rehearsals and showcases"},"context":"Music Club develops rhythm, listening and ensemble performance. It can run with voices, buckets or a few instruments.","setup":"Seating in ensemble layout; tuning area; rehearsal schedule.","diy":"Bucket drums; clapping rhythms; phone speaker.","skills":["Rhythm","Listening","Teamwork","Performance","Creativity"],"diagram":{"svgKey":"club-music","caption":"Ensemble seating and conductor position"}},"rules":{"objective":"Rehearse and perform music as a group.","howToPlay":["Warm up voices or instruments.","Learn parts section by section.","Rehearse ensemble timing.","Perform showcase.","Reflect and improve."],"schoolMods":["Body percussion","Choir-only","Beginner recorder group","Lunchtime showcase"],"fouls":["Playing out of turn","Disrupting rehearsal","Misusing instruments","Late arrival"],"safety":["Hearing protection for loud sound","No running with instruments","Cable safety"]}},
-    {"id":"CLB-ART","name":"Art Club","type":"club","category":"club","info":{"badges":{"players":"Individual/groups","equipment":"Paper, paint, pencils","surface":"Art room","format":"Weekly projects"},"context":"Art Club builds creativity, observation and fine motor skills. It is inclusive and needs only basic materials.","setup":"Tables with covers; materials tray; drying area; display wall.","diy":"Recycled paper; charcoal sticks; natural pigments.","skills":["Creativity","Fine motor","Observation","Patience","Presentation"],"diagram":{"svgKey":"club-art","caption":"Worktables, drying area and display wall"}},"rules":{"objective":"Create and present artwork safely and respectfully.","howToPlay":["Choose project theme.","Prepare materials.","Create artwork.","Dry and display.","Give positive feedback."],"schoolMods":["Recycled art","Group mural","No-paint drawing week","Display showcase"],"fouls":["Misusing materials","Painting furniture","Copying without credit","Unsporting critique"],"safety":["Ventilate paint area","Wash hands","No eating materials"]}},
-    {"id":"CLB-DRAMA","name":"Drama Club","type":"club","category":"club","info":{"badges":{"players":"Groups","equipment":"Scripts + costumes","surface":"Hall/classroom","format":"Rehearsals and performance"},"context":"Drama Club builds confidence, voice and teamwork. It works with scripts, improvisation and simple costumes.","setup":"Open stage area; script table; costume box; rehearsal schedule.","diy":"Handwritten scripts; old clothes as costumes; phone music.","skills":["Confidence","Voice","Teamwork","Creativity","Memory"],"diagram":{"svgKey":"club-drama","caption":"Stage areas, audience and backstage"}},"rules":{"objective":"Rehearse and perform a short play or improvisation.","howToPlay":["Warm up voice and body.","Read script and assign roles.","Block scenes.","Rehearse with cues.","Perform and reflect."],"schoolMods":["Improvisation only","Reader’s theatre","Short 5-minute plays","No costumes"],"fouls":["Disrupting rehearsal","Missing cues","Unsafe stage play","Disrespecting roles"],"safety":["Clear stage edges","No real weapons","Supervise costumes"]}},
-    {"id":"CLB-READING","name":"Reading Club","type":"club","category":"club","info":{"badges":{"players":"Individual/groups","equipment":"Books + reading log","surface":"Library/classroom","format":"Weekly reading circles"},"context":"Reading Club builds fluency, vocabulary and enjoyment. It works with shared books, library time and book talks.","setup":"Circle seating; book display; reading log; discussion prompts.","diy":"Shared printed stories; recycled books; oral storytelling.","skills":["Reading","Vocabulary","Comprehension","Speaking","Empathy"],"diagram":{"svgKey":"club-reading","caption":"Reading circle and book display"}},"rules":{"objective":"Read regularly and discuss books respectfully.","howToPlay":["Choose book or passage.","Read silently or aloud.","Discuss a prompt.","Record reading log.","Share a recommendation."],"schoolMods":["Shared reading","Picture books","Audio-assisted reading","Book swap"],"fouls":["Disrupting reading","Damaging books","Unkind book comments","Not returning books"],"safety":["Quiet space","No running","Respect privacy"]}},
-    {"id":"CLB-MEDIA","name":"Media Club","type":"club","category":"club","info":{"badges":{"players":"Small teams","equipment":"Phone/camera + editor","surface":"Classroom","format":"Weekly productions"},"context":"Media Club teaches storytelling, filming and responsible publishing. It works with phones, simple scripts and editing apps.","setup":"Storyboard table; filming area; editing station; consent checklist.","diy":"Phone camera; paper storyboard; free editor.","skills":["Storytelling","Technical skills","Teamwork","Ethics","Presentation"],"diagram":{"svgKey":"club-media","caption":"Filming area, editing station and consent desk"}},"rules":{"objective":"Produce accurate, respectful media content.","howToPlay":["Plan storyboard.","Assign roles.","Film with consent.","Edit and review.","Publish internally."],"schoolMods":["Photo story only","School announcement video","No social media","Teacher review required"],"fouls":["Filming without consent","False content","Copyright breach","Unsafe filming"],"safety":["No filming in private areas","Cable safety","Teacher approval before publish"]}},
-    {"id":"CLB-GAMES","name":"Games Club","type":"club","category":"club","info":{"badges":{"players":"Small groups","equipment":"Boards/cards","surface":"Classroom","format":"Rotating stations"},"context":"Games Club builds strategy, social skills and fair play. It works with board games, cards and local games.","setup":"Station tables; game rules cards; rotation timer; score sheet.","diy":"Handmade boards; bottle caps; paper cards.","skills":["Strategy","Social skills","Fair play","Math","Communication"],"diagram":{"svgKey":"club-games","caption":"Game stations and rotation flow"}},"rules":{"objective":"Play fair, learn rules and rotate stations.","howToPlay":["Choose station.","Read rules card.","Play within time.","Record result.","Rotate on signal."],"schoolMods":["Cooperative games","No-elimination games","Math games","Local traditional games"],"fouls":["Cheating","Arguing","Packing up early","Misusing pieces"],"safety":["Small-piece choking check","No running","Tidy stations"]}},
-    {"id":"SOC-STEM","name":"STEM Society","type":"society","category":"society","info":{"badges":{"players":"Teams","equipment":"Design kit + recycled materials","surface":"Lab/classroom","format":"Challenges and projects"},"context":"STEM Society develops problem-solving through science, technology, engineering and maths. It works with recycled materials and team challenges.","setup":"Project tables; materials corner; safety station; challenge brief.","diy":"Bottle rockets; cardboard bridges; paper towers.","skills":["Problem-solving","Teamwork","Design thinking","Measurement","Creativity"],"diagram":{"svgKey":"soc-stem","caption":"Design, build, test and reflect zones"}},"rules":{"objective":"Design, build and test a solution to a STEM challenge.","howToPlay":["Read challenge and constraints.","Plan design.","Build prototype.","Test and measure.","Present improvements."],"schoolMods":["Recycled-only build","No-power challenges","Mixed-age teams","Teacher-led demo"],"fouls":["Unsafe tool use","Breaking constraints","Plagiarism","Mess left"],"safety":["Goggles for cutting","No open flame","Supervise tools"]}},
-    {"id":"SOC-ECO","name":"Eco Society","type":"society","category":"society","info":{"badges":{"players":"Small groups","equipment":"Gloves + bags + audit sheets","surface":"School grounds","format":"Audits and action projects"},"context":"Eco Society promotes sustainability and environmental action. It works through clean-ups, audits and recycling projects.","setup":"Audit route; recycling stations; gloves; data sheet.","diy":"Reused bags; hand-drawn audit chart; compost bucket.","skills":["Environmental awareness","Teamwork","Data collection","Leadership"],"diagram":{"svgKey":"soc-eco","caption":"Audit route and recycling stations"}},"rules":{"objective":"Improve school sustainability through safe action projects.","howToPlay":["Choose audit or project.","Wear gloves.","Collect data or litter safely.","Sort waste.","Report findings and actions."],"schoolMods":["Litter audit only","Compost project","No glass collection","Class-level eco reps"],"fouls":["Handling dangerous waste","Leaving sorted waste","Damaging gardens","False data"],"safety":["No sharps or glass","Gloves mandatory","Wash hands"]}},
-    {"id":"SOC-SCIENCE","name":"Science Society","type":"society","category":"society","info":{"badges":{"players":"Teams","equipment":"Lab kit/safe demos","surface":"Lab/classroom","format":"Experiments and talks"},"context":"Science Society builds inquiry and explanation skills. It works through safe demonstrations, experiments and science talks.","setup":"Lab benches; safety station; experiment cards; report sheets.","diy":"Kitchen science; recycled materials; phone microscope.","skills":["Inquiry","Observation","Explanation","Safety","Teamwork"],"diagram":{"svgKey":"soc-science","caption":"Lab bench, safety station and demo area"}},"rules":{"objective":"Investigate questions safely and explain findings.","howToPlay":["State question and prediction.","Follow safety brief.","Conduct experiment.","Record observations.","Explain conclusion."],"schoolMods":["Teacher demo only","Kitchen chemistry","No chemicals for juniors","Poster presentation"],"fouls":["Unsafe behavior","Tasting materials","Ignoring safety","False results"],"safety":["Goggles where needed","No tasting","Supervise heat/chemicals"]}},
-    {"id":"SOC-SERVICE","name":"Service Society","type":"society","category":"society","info":{"badges":{"players":"Groups","equipment":"Service plan + gloves","surface":"School/community","format":"Service projects"},"context":"Service Society builds citizenship and empathy through practical help. It works with school clean-ups, peer support and community drives.","setup":"Project brief; risk check; volunteer roster; reflection sheet.","diy":"Handmade posters; donation boxes; peer tutoring schedule.","skills":["Empathy","Leadership","Teamwork","Organisation","Citizenship"],"diagram":{"svgKey":"soc-service","caption":"Project planning, action and reflection cycle"}},"rules":{"objective":"Plan and complete safe service that benefits the school or community.","howToPlay":["Identify need.","Plan action and risk check.","Complete service.","Record impact.","Reflect and share."],"schoolMods":["School clean-up","Peer reading help","No off-campus without consent","Teacher-supervised drive"],"fouls":["Unsigned off-campus activity","Harassment","Misuse of donations","Unsafe task"],"safety":["Adult supervision","Consent for off-campus","No heavy lifting"]}},
-    {"id":"SOC-ENTERPRISE","name":"Enterprise Society","type":"society","category":"society","info":{"badges":{"players":"Teams","equipment":"Budget + stall kit","surface":"Classroom/grounds","format":"Mini-enterprise projects"},"context":"Enterprise Society teaches budgeting, marketing and teamwork. It works through small school stalls or service projects.","setup":"Project teams; budget sheet; stall plan; sales record.","diy":"Handmade products; pre-loved stall; paper receipts.","skills":["Budgeting","Teamwork","Marketing","Communication","Ethics"],"diagram":{"svgKey":"soc-enterprise","caption":"Budget, build, sell and review flow"}},"rules":{"objective":"Run a small ethical enterprise and review its impact.","howToPlay":["Choose product or service.","Make budget.","Produce and price.","Sell safely.","Record profit and review."],"schoolMods":["No cash for primary","Pre-order model","Charity profit","Teacher-approved pricing"],"fouls":["Unapproved sales","Misleading claims","Unsafe products","Poor record keeping"],"safety":["Food hygiene","No open flame","Cash security"]}},
-    {"id":"SOC-HISTORY","name":"History Society","type":"society","category":"society","info":{"badges":{"players":"Groups","equipment":"Sources + timeline","surface":"Classroom","format":"Talks and source work"},"context":"History Society builds source analysis and heritage awareness. It works with local history, timelines and presentations.","setup":"Source table; timeline wall; presentation area.","diy":"Oral history; local photos; hand-drawn timeline.","skills":["Research","Source analysis","Presentation","Empathy","Chronology"],"diagram":{"svgKey":"soc-history","caption":"Source table, timeline and presentation area"}},"rules":{"objective":"Investigate and present historical questions using evidence.","howToPlay":["Choose question.","Collect sources.","Analyse bias and context.","Build timeline.","Present findings."],"schoolMods":["Local history only","Oral history project","No internet research","Poster presentation"],"fouls":["Plagiarism","Invented sources","Disrespectful content","Missing citations"],"safety":["Respect privacy in oral history","Consent for photos","Safe online research"]}},
-    {"id":"SOC-MUN","name":"Model UN Society","type":"society","category":"society","info":{"badges":{"players":"Delegates","equipment":"Placards + resolutions","surface":"Classroom/hall","format":"Simulated committees"},"context":"Model UN Society builds diplomacy, research and public speaking. It works through simplified committees and resolution writing.","setup":"Country placards; chair table; speakers’ list; resolution template.","diy":"Paper placards; chalk board; simple resolution format.","skills":["Diplomacy","Public speaking","Research","Negotiation","Writing"],"diagram":{"svgKey":"soc-mun","caption":"Committee seating, chair and speakers’ list"}},"rules":{"objective":"Represent a country and negotiate a resolution.","howToPlay":["Assign countries.","Research position.","Make speeches.","Negotiate and draft resolution.","Vote."],"schoolMods":["Beginner committee","No formal points","Short speeches","Local issues"],"fouls":["Disrespectful language","False representation","Speaking out of turn","Plagiarism"],"safety":["Respectful debate","No personal attacks","Safe topics"]}},
-    {"id":"SOC-WELLNESS","name":"Wellness Society","type":"society","category":"society","info":{"badges":{"players":"Groups","equipment":"Mats + water","surface":"Hall/grounds","format":"Weekly wellness sessions"},"context":"Wellness Society promotes healthy habits, movement and mental wellbeing. It works through short exercise, mindfulness and peer support.","setup":"Open space; mats; water station; calm corner.","diy":"Towel mats; water bottles; breathing prompts.","skills":["Self-care","Flexibility","Stress management","Teamwork","Health literacy"],"diagram":{"svgKey":"soc-wellness","caption":"Movement, mindfulness and hydration zones"}},"rules":{"objective":"Practice safe habits that support physical and mental wellbeing.","howToPlay":["Check in.","Warm up.","Do movement or mindfulness.","Hydrate.","Reflect."],"schoolMods":["No-contact exercise","Chair yoga","Breathing only","Peer support circle"],"fouls":["Unsafe exercise","Mocking others","Ignoring boundaries","Sharing private info"],"safety":["Medical needs known","No forced exercise","Confidentiality"]}},
-    {"id":"KHO-KHO","name":"Kho Kho","type":"sport","category":"field","info":{"badges":{"players":"9v9; 7v7 school","equipment":"Zero equipment","surface":"Field","format":"2 x 7 min turns"},"context":"Kho Kho is a chasing and tagging team game built on speed and strategy. It works in schools with zero equipment and a simple marked field.","setup":"Field 27m x 16m; two central lanes; poles at ends.","diy":"Scratch lanes in dirt; use jumpers as poles.","skills":["Agility","Speed","Teamwork","Strategy","Endurance"],"diagram":{"svgKey":"kho-kho-field","caption":"Central lanes, poles and chasing zones"}},"rules":{"objective":"Tag all opposing runners before the turn clock expires.","howToPlay":["Chasers sit in alternating lanes.","One active chaser runs and tags.","Use Kho to pass chasing duty.","Runners dodge without crossing lanes illegally.","Swap turns after agreed time."],"schoolMods":["7v7","Short turns","No diving","Soft tagging only"],"fouls":["Crossing lanes","False Kho","Diving tag","Holding runners"],"safety":["Tag only below shoulders","No diving","Clear poles"]}},
-    {"id":"GOLF","name":"Golf","type":"sport","category":"target","info":{"badges":{"players":"Individual/pairs","equipment":"Clubs + balls","surface":"Field/practice net","format":"Stroke or stableford"},"context":"Golf is a target game of strokes and distance control. Schools use mini-golf, target golf and practice nets.","setup":"Mark tees, fairway targets and putting green; set safe direction.","diy":"Target hoops; sock balls; putting line with chalk.","skills":["Hand-eye coordination","Concentration","Power control","Patience"],"diagram":{"svgKey":"golf-target","caption":"Tee, target, putting green and safety line"}},"rules":{"objective":"Complete holes in the fewest strokes.","howToPlay":["Tee off from marked area.","Play ball toward target.","Count every stroke.","Putt into target.","Record score."],"schoolMods":["Mini-golf only","No full swings","Target points","Pairs scramble"],"fouls":["Playing out of turn","Dangerous swing","Hitting toward people","False score"],"safety":["One swinger at a time","Clear swing zone","Soft balls only"]}},
-    {"id":"OBSTACLE-TAG","name":"Obstacle Tag","type":"sport","category":"yard","info":{"badges":{"players":"Teams/groups","equipment":"Cones + bibs","surface":"Field/hall","format":"Timed rounds"},"context":"Obstacle Tag combines chasing with safe movement challenges. It works in schools because it builds agility with cones and bibs.","setup":"Mark obstacle course and safe zones; assign taggers and runners.","diy":"Cones, bags, hoops; chalk safe zones.","skills":["Agility","Speed","Teamwork","Decision-making"],"diagram":{"svgKey":"obstacle-tag","caption":"Obstacle course, safe zones and tagger areas"}},"rules":{"objective":"Reach the safe zone or tag runners within the round.","howToPlay":["Taggers start in marked area.","Runners move through obstacles.","Tag below shoulder ends runner’s run.","Runners score by reaching safe zone.","Rotate roles each round."],"schoolMods":["Walk-only course","No elimination","Soft tags only","Team relay"],"fouls":["High tag","Moving obstacles","Leaving course","Pushing"],"safety":["No obstacles above waist","Soft tags","Clear floor"]}},
-    {"id":"TOUCH-RUGBY","name":"Touch Rugby / Tag Rugby","type":"sport","category":"team","info":{"badges":{"players":"7v7","equipment":"Ball + tags","surface":"Grass","format":"2 x 10 min halves"},"context":"Touch/Tag Rugby is a non-contact invasion game teaching passing and space. It is ideal for schools because tackling is replaced by touch or tag.","setup":"Pitch 60m x 40m; mark try lines and halfway.","diy":"Cones for try lines; tags or belts; no scrum.","skills":["Speed","Passing","Teamwork","Agility","Communication"],"diagram":{"svgKey":"touch-rugby","caption":"Try lines, offside line and tag zones"}},"rules":{"objective":"Score more tries by grounding the ball beyond the try line.","howToPlay":["Start with a tap.","Pass backwards or run.","Defender tags/touches; attacker restarts.","Score by grounding ball.","Restart with tap."],"schoolMods":["Tag only","No scrums","Rolling subs","No kicking"],"fouls":["Forward pass","High tag","Offside","Not releasing tag"],"safety":["No contact","Soft tags","Mouthguard recommended"]}},
-    {"id":"DODGEBALL","name":"Dodgeball (or Local Tsoro / Raka-Raka Variants)","type":"sport","category":"yard","info":{"badges":{"players":"Teams of 6","equipment":"Soft balls","surface":"Court/hall","format":"Timed sets"},"context":"Dodgeball is a throwing and dodging team game. Schools use soft balls and head-free rules for safety.","setup":"Mark court and centre line; safe throwing zones.","diy":"Soft balls or rolled socks; chalk lines.","skills":["Agility","Throwing","Teamwork","Reflexes"],"diagram":{"svgKey":"dodgeball-court","caption":"Centre line, throwing zones and safe areas"}},"rules":{"objective":"Eliminate opposing players or have more players left at time.","howToPlay":["Start with balls on centre line.","Throw below shoulder only.","Hit player is out.","Catch eliminates thrower.","Play timed sets."],"schoolMods":["Head-free rule","No elimination for primary","Soft balls only","Team revive"],"fouls":["Head shot","Holding ball too long","Crossing line","Dangerous throw"],"safety":["No head shots","Soft balls","Clear sidelines"]}},
-    {"id":"TEAM-HANDBALL","name":"Team Handball","type":"sport","category":"team","info":{"badges":{"players":"7v7; 5v5 school","equipment":"Ball + goals","surface":"Court","format":"2 x 15 min halves"},"context":"Team Handball is a fast throwing and shooting invasion game. It works in schools on a small court with goals or crates.","setup":"Court 40m x 20m; school 25m x 15m. Mark goal area and centre.","diy":"Crates or poles as goals; chalk goal area.","skills":["Throwing","Agility","Teamwork","Speed","Jumping"],"diagram":{"svgKey":"handball-court","caption":"Goal area, centre line and shooting zones"}},"rules":{"objective":"Throw more goals than the opponent.","howToPlay":["Start with a throw-off.","Pass or dribble to advance.","Shoot from outside goal area.","Goalkeeper defends inside area.","Restart after goal."],"schoolMods":["5v5","No body contact","Soft ball","Short halves"],"fouls":["Traveling","Double dribble","Entering goal area","Pushing"],"safety":["No head shots","Soft ball","Clear goal area"]}},
-    {"id":"ULTIMATE-FRISBEE","name":"Ultimate Frisbee","type":"sport","category":"team","info":{"badges":{"players":"7v7; 5v5 school","equipment":"Frisbee","surface":"Field","format":"Timed or point cap"},"context":"Ultimate Frisbee is a self-officiated passing game with a disc. It works in schools because it is non-contact and needs one disc.","setup":"Field 100m x 37m; school 60m x 30m. Mark end zones.","diy":"Cones for end zones; open field.","skills":["Agility","Teamwork","Throwing","Communication","Endurance"],"diagram":{"svgKey":"ultimate-field","caption":"End zones, sidelines and stack positions"}},"rules":{"objective":"Catch the disc in the opponent’s end zone to score.","howToPlay":["Start with a pull.","Pass forward only; no running with disc.","Turnover on drop, block or out.","Score in end zone.","Spirit of the game self-officiating."],"schoolMods":["5v5","No hand block for primary","Short field","Spirit points"],"fouls":["Travel","Discrimination","Dangerous play","Arguing"],"safety":["No contact","Call injuries","Soft disc"]}},
-    {"id":"PICKLEBALL","name":"Pickleball","type":"sport","category":"racquet","info":{"badges":{"players":"1v1/2v2","equipment":"Paddle + perforated ball","surface":"Court","format":"Games to 11"},"context":"Pickleball is a low-impact racquet game combining tennis, badminton and table tennis. It is school-friendly because courts are small and rallies are quick.","setup":"Court 13.4m x 6.1m; net 86cm; mark kitchen and service areas.","diy":"Chalk court; rope net; wooden paddles.","skills":["Hand-eye coordination","Agility","Concentration","Teamwork"],"diagram":{"svgKey":"pickleball-court","caption":"Kitchen, service zones and net"}},"rules":{"objective":"Win points by landing the ball in the opponent’s court.","howToPlay":["Serve underhand diagonally.","Ball must bounce once on each side before volleying.","Score when opponent faults.","Serve rotates after points.","Play to 11 win by 2."],"schoolMods":["No-volley beginner rule","Shorter games to 7","Doubles only","Larger paddle"],"fouls":["Kitchen volley","Foot fault","Out ball","Net touch"],"safety":["Keep distance from paddles","Soft ball","Clear court"]}},
-    {"id":"3X3-BASKETBALL","name":"3x3 Basketball (Streetball)","type":"sport","category":"team","info":{"badges":{"players":"3v3","equipment":"Ball + half court","surface":"Court","format":"10 min or 21 points"},"context":"3x3 Basketball is a half-court fast game with one hoop. It works in schools because it needs little space and keeps all players active.","setup":"Half court; mark arc and free-throw area; one hoop.","diy":"Chalk arc; one hoop or crate target.","skills":["Agility","Shooting","Teamwork","Speed","Decision-making"],"diagram":{"svgKey":"3x3-court","caption":"Half court, arc and clear-out zones"}},"rules":{"objective":"Score more points or reach 21 first.","howToPlay":["Start with check ball.","Clear ball behind arc after rebound.","Score inside arc 1 point, outside 2.","Play to 21 or 10 minutes.","First to 21 wins."],"schoolMods":["No shot clock","Make-it-take-it off","Short games to 11","Rolling subs"],"fouls":["Travel","Double dribble","Clear-out violation","Holding"],"safety":["No hanging on rim","Cut nails","Clear court"]}},
-    {"id":"BADMINTON","name":"Badminton","type":"sport","category":"racquet","info":{"badges":{"players":"1v1/2v2","equipment":"Racquets + shuttle","surface":"Court/hall","format":"Best of 3 games to 21"},"context":"Badminton is a fast racquet game of serves, clears and drops. It works in schools because it is non-contact and can be played indoors.","setup":"Court 13.4m x 6.1m; net 1.55m at posts; mark service lines.","diy":"Rope net; chalk lines; plastic shuttles.","skills":["Hand-eye coordination","Agility","Footwork","Concentration"],"diagram":{"svgKey":"badminton-court","caption":"Service boxes, net and sidelines"}},"rules":{"objective":"Win rallies by landing the shuttle in the opponent’s court.","howToPlay":["Serve diagonally.","Rally; shuttle may not touch floor.","Score when opponent faults.","Change ends at agreed points.","Win game at 21."],"schoolMods":["Games to 11","No deception serves","Larger court for beginners","Doubles rotation"],"fouls":["Net touch","Foot fault","Out shuttle","Double hit"],"safety":["No running behind courts","Keep racquets controlled","Clear floor"]}},
-    {"id":"TABLE-TENNIS","name":"Table Tennis (Ping Pong)","type":"sport","category":"racquet","info":{"badges":{"players":"1v1/2v2","equipment":"Bats + ball + table","surface":"Hall/classroom","format":"Games to 11"},"context":"Table Tennis is a fast reaction racquet game. It works in schools with one table or improvised tables.","setup":"Table 2.74m x 1.525m; net 15.25cm; mark centre line for doubles.","diy":"Desks pushed together; books as net; chalk line.","skills":["Hand-eye coordination","Reflexes","Concentration","Footwork"],"diagram":{"svgKey":"table-tennis","caption":"Table, net and service zones"}},"rules":{"objective":"Win points by making the opponent miss or fault.","howToPlay":["Serve from behind end line.","Ball must bounce once on each side.","Score when opponent faults.","Serve alternates every 2 points.","Win game at 11."],"schoolMods":["Games to 7","No spin serves","Doubles rotation","Larger ball"],"fouls":["Wrong serve","Net touch on serve","Out ball","Edge dispute"],"safety":["Keep distance","No leaning on table","Clear floor"]}},
-    {"id":"ROUNDERS-SOFTBALL","name":"Rounders / Softball","type":"sport","category":"bat","info":{"badges":{"players":"9v9; 7v7 school","equipment":"Bat + soft ball + bases","surface":"Field","format":"Innings"},"context":"Rounders and softball are bat-and-ball games of hitting and fielding. They work in schools with soft balls and simple bases.","setup":"Mark home, bases and boundary; batting and fielding zones.","diy":"Cones as bases; soft ball; hand-drawn boundary.","skills":["Hand-eye coordination","Teamwork","Throwing","Running","Fielding"],"diagram":{"svgKey":"rounders-field","caption":"Bases, home plate and boundary"}},"rules":{"objective":"Score more rounders/runs than the opponent.","howToPlay":["Batter hits ball.","Run bases in order.","Fielders catch or return ball.","Score on safe base completion.","Swap after agreed innings."],"schoolMods":["Soft ball only","Pairs batting","No head-first slide","Short innings"],"fouls":["Throwing at runner","Bat throwing","Running out of line","Dangerous slide"],"safety":["Soft ball","Clear bases","No head-first slides"]}},
-    {"id":"ROUNDNET","name":"Roundnet (Spikeball)","type":"sport","category":"yard","info":{"badges":{"players":"2v2","equipment":"Roundnet + ball","surface":"Court/grass","format":"Games to 15"},"context":"Roundnet is a fast 2v2 game around a central net. It works in schools because it needs small space and encourages teamwork.","setup":"Roundnet centred; 2m clear radius; mark service zones.","diy":"Use a roundnet set or small trampoline net; chalk circle.","skills":["Agility","Hand-eye coordination","Teamwork","Communication"],"diagram":{"svgKey":"roundnet-court","caption":"Central net, service zones and clear radius"}},"rules":{"objective":"Make the ball touch the net so opponent cannot return.","howToPlay":["Serve from marked zone.","Teams have up to 3 touches.","Ball must hit net to be live.","Score when opponent fails return.","Serve rotates."],"schoolMods":["Larger clear zone","Softer ball","Games to 11","No spike for beginners"],"fouls":["Double hit","Carry","Out of radius","Dangerous play"],"safety":["Clear radius","No diving into net","Soft ball"]}},
-    {"id":"PETANQUE-BOCCE","name":"Pétanque / Bocce","type":"sport","category":"target","info":{"badges":{"players":"1v1/2v2","equipment":"Boules + jack","surface":"Gravel/grass","format":"Points to 13"},"context":"Pétanque/Bocce is a target game of throwing boules close to a jack. It works in schools with soft boules and marked lanes.","setup":"Mark throwing circle and lane; place jack at 6-10m.","diy":"Soft balls or socks; chalk circle; stone as jack.","skills":["Concentration","Hand-eye coordination","Strategy","Patience"],"diagram":{"svgKey":"petanque-lane","caption":"Throwing circle, jack and scoring zone"}},"rules":{"objective":"Have more boules closer to the jack than the opponent.","howToPlay":["Throw jack within lane.","Players alternate throwing boules.","Measure closest boules.","Award points per closest boule.","Play to 13."],"schoolMods":["Short lane","Soft boules","Team scramble","No measuring tape by students"],"fouls":["Foot over circle","Out of lane","Dangerous throw","False measure"],"safety":["One thrower at a time","Clear lane","Soft boules"]}},
-    {"id":"CROSS-COUNTRY","name":"Cross-Country Running","type":"sport","category":"running","info":{"badges":{"players":"Individual/team","equipment":"Running shoes","surface":"Trail/field","format":"Timed races"},"context":"Cross-country running builds endurance and pacing over natural terrain. It works in schools with a marked loop and age-graded distances.","setup":"Mark safe loop 1-3km; start/finish; marshal points.","diy":"Cones and flour/chalk arrows; school field loop.","skills":["Endurance","Pacing","Discipline","Strength"],"diagram":{"svgKey":"cross-country-loop","caption":"Loop, start/finish and marshal points"}},"rules":{"objective":"Complete the course in the fastest time.","howToPlay":["Start behind line.","Follow marked course.","Pass marshals safely.","Finish through chute.","Record time and placing."],"schoolMods":["Age-graded distances","Run/walk allowed","No spikes","Participation points"],"fouls":["Cutting course","Pushing","Missing marshal","Unsporting conduct"],"safety":["Check course hazards","Water station","First aid"]}},
-    {"id":"TRACK-SPRINTS-HURDLES","name":"Track Sprints & Hurdles","type":"athletics","category":"track","info":{"badges":{"players":"Individual/relay","equipment":"Lanes + hurdles","surface":"Track","format":"Timed heats"},"context":"Sprints and hurdles develop speed, power and technique. Schools can run them on a marked grass track or playground.","setup":"Mark lanes 60-400m; hurdles at safe heights; start/finish lines.","diy":"Chalk lanes; cones; soft hurdles or sticks.","skills":["Speed","Power","Coordination","Technique"],"diagram":{"svgKey":"track-sprints","caption":"Lanes, start line, hurdle zones and finish"}},"rules":{"objective":"Finish the race first in your lane.","howToPlay":["Take set position.","Start on signal; false start restarts.","Stay in lane.","Clear hurdles safely.","Finish through line."],"schoolMods":["No spikes","Lower hurdles","Short distances","Walk-back recovery"],"fouls":["False start","Lane violation","Knocking hurdle into lane","Dangerous start"],"safety":["Warm up","Safe hurdle height","Clear finish area"]}},
-    {"id":"TRACK-RELAYS","name":"Track Relays","type":"athletics","category":"track","info":{"badges":{"players":"Teams of 4","equipment":"Baton + lanes","surface":"Track","format":"Timed finals"},"context":"Relays teach speed, baton exchange and teamwork. They work in schools with chalk lanes and a baton or stick.","setup":"Mark exchange zones and lanes; baton check.","diy":"Chalk zones; bottle or stick baton.","skills":["Speed","Teamwork","Coordination","Timing"],"diagram":{"svgKey":"track-relay","caption":"Exchange zones and baton handover"}},"rules":{"objective":"Complete the relay first with legal baton exchanges.","howToPlay":["Runner 1 starts on signal.","Exchange baton inside zone.","Stay in lane.","Final runner finishes.","Record time."],"schoolMods":["Short exchange zone","No spikes","Mixed-age teams","Medley relay"],"fouls":["Exchange outside zone","Dropped baton","Lane violation","False start"],"safety":["Clear exchange area","No spikes","Warm up"]}},
-    {"id":"HORIZONTAL-JUMPS","name":"Horizontal Jumps","type":"athletics","category":"field","info":{"badges":{"players":"Individual","equipment":"Sand pit + tape","surface":"Pit/field","format":"Trials and finals"},"context":"Long and triple jump develop speed, power and landing control. Schools can use a sand pit or soft soil area.","setup":"Runway 20-40m; take-off board; sand pit; measure from take-off.","diy":"Scratch take-off line; soft soil; rope measure.","skills":["Speed","Power","Coordination","Technique"],"diagram":{"svgKey":"horizontal-jump","caption":"Runway, take-off line and landing pit"}},"rules":{"objective":"Jump the greatest legal distance.","howToPlay":["Run up and take off from board.","Land in pit safely.","Measure from take-off line.","Foul if over line.","Best of trials wins."],"schoolMods":["No spikes","Soft soil","Standing long jump","No board for primary"],"fouls":["Over take-off line","Landing outside pit","Unsafe landing","Walking through pit"],"safety":["Rake pit","One jumper at a time","Clear runway"]}},
-    {"id":"VERTICAL-JUMPS","name":"Vertical Jumps","type":"athletics","category":"field","info":{"badges":{"players":"Individual","equipment":"High jump bar + mat","surface":"Mat/field","format":"Progressive heights"},"context":"High jump develops power and coordination. Schools must use safe mats and simple scissors technique.","setup":"High jump mat; bar; measured stands; clear approach.","diy":"Soft mats; elastic bar; chalk approach.","skills":["Power","Coordination","Technique","Confidence"],"diagram":{"svgKey":"high-jump","caption":"Approach, bar and landing mat"}},"rules":{"objective":"Clear the highest bar legally.","howToPlay":["Approach and jump.","Clear bar without knocking it.","Land safely on mat.","Three attempts per height.","Progress until one winner."],"schoolMods":["Scissors technique","Elastic bar","No spikes","Lower heights"],"fouls":["Knocking bar","Unsafe landing","Approach violation","Missing mat"],"safety":["Mandatory mat","One jumper at a time","Clear approach"]}},
-    {"id":"THROWS","name":"Throws","type":"athletics","category":"field","info":{"badges":{"players":"Individual","equipment":"Shot/discus/javelin","surface":"Sector","format":"Trials and finals"},"context":"Throws develop power, rotation and release control. Schools use soft implements and strict sector safety.","setup":"Mark throwing circle/runway and sector; clear safety zone.","diy":"Soft shot; foam javelin; chalk sector.","skills":["Power","Coordination","Technique","Balance"],"diagram":{"svgKey":"throws-sector","caption":"Circle, runway, sector and safety line"}},"rules":{"objective":"Throw the implement the greatest legal distance.","howToPlay":["Wait for signal.","Throw from circle/runway.","Land inside sector.","Measure from mark.","Retrieve only on signal."],"schoolMods":["Soft implements","No full javelin for primary","Standing shot","Teacher-only retrieval"],"fouls":["Out of sector","Foot foul","Throwing before signal","Retrieving early"],"safety":["Strict sector control","One thrower at a time","Never retrieve without signal"]}},
-    {"id":"ROAD-RUNNING","name":"Road Running","type":"athletics","category":"running","info":{"badges":{"players":"Individual/team","equipment":"Running shoes","surface":"Road/track","format":"5K/10K/half"},"context":"Road running builds endurance and pacing. Schools use safe loops or measured school-ground routes.","setup":"Mark start/finish; route map; water and marshal points.","diy":"School loop; cone turns; water table.","skills":["Endurance","Pacing","Discipline","Strength"],"diagram":{"svgKey":"road-running","caption":"Route map, start/finish and water points"}},"rules":{"objective":"Complete the measured route in the fastest time.","howToPlay":["Start behind line.","Follow route and marshals.","Hydrate at stations.","Finish through chute.","Record time."],"schoolMods":["School loop only","Run/walk","No road closure","Age-graded distances"],"fouls":["Cutting route","Pushing","Unsporting conduct","Ignoring marshal"],"safety":["Traffic-free route","First aid","Water station"]}},
-    {"id":"TRAIL-BUSH","name":"Trail & Bush Running","type":"athletics","category":"running","info":{"badges":{"players":"Individual/team","equipment":"Trail shoes + whistle","surface":"Trail/bush","format":"Timed loop"},"context":"Trail running builds endurance and terrain awareness. Schools use safe marked loops with marshals and headcounts.","setup":"Mark loop; marshal points; check hazards; headcount.","diy":"Cones and ribbons; mapped school bush loop.","skills":["Endurance","Agility","Navigation","Discipline"],"diagram":{"svgKey":"trail-loop","caption":"Trail loop, marshals and hazard points"}},"rules":{"objective":"Complete the marked trail loop safely and fastest.","howToPlay":["Start in waves.","Follow markers.","Report to marshals.","Finish through chute.","Headcount confirmed."],"schoolMods":["Short loop","Run/walk","No remote sections","Buddy pairs"],"fouls":["Leaving trail","Cutting route","Ignoring marshal","Littering"],"safety":["Hazard check","Whistle and first aid","Headcount"]}},
-    {"id":"RACE-WALKING","name":"Race Walking","type":"athletics","category":"track","info":{"badges":{"players":"Individual","equipment":"Running shoes","surface":"Track/road","format":"3000m/5000m"},"context":"Race walking teaches rhythm and legal walking technique. It works on a track with judges and clear rules.","setup":"Mark track loop; judge zones; finish line.","diy":"School loop; cones; judge cards.","skills":["Endurance","Technique","Rhythm","Discipline"],"diagram":{"svgKey":"race-walk","caption":"Track loop, judge zones and finish"}},"rules":{"objective":"Finish the walk first without losing legal technique.","howToPlay":["Start on signal.","Keep one foot on ground.","Keep knee straight on support.","Receive warnings for technique.","Finish through line."],"schoolMods":["Short 1000m","Teaching walk","No disqualification for juniors","Judge feedback"],"fouls":["Running","Bent knee","Both feet off ground","Cutting course"],"safety":["Clear track","Hydration","Warm up"]}},
-    {"id":"COMBINED-EVENTS","name":"Combined Events","type":"athletics","category":"multi","info":{"badges":{"players":"Individual","equipment":"Event kit","surface":"Track/field","format":"Points across events"},"context":"Combined events score athletes across multiple track and field disciplines. Schools use youth pentathlon or simplified heptathlon.","setup":"Event schedule; scoring table; rest areas; safety zones.","diy":"School pentathlon: sprint, jump, throw, endurance, agility.","skills":["All-round fitness","Pacing","Technique","Resilience"],"diagram":{"svgKey":"combined-events","caption":"Event rotation and scoring flow"}},"rules":{"objective":"Score the most points across all events.","howToPlay":["Register events.","Complete each event.","Record marks.","Convert to points.","Sum points for winner."],"schoolMods":["Youth pentathlon","No decathlon for primary","Participation points","Short events"],"fouls":["Missing event","False start","Unsafe attempt","False marks"],"safety":["Rotate safely","Rest between events","Clear sectors"]}},
-    {"id":"DUATHLON","name":"Duathlon & Cross Duathlon","type":"athletics","category":"multi","info":{"badges":{"players":"Individual/relay","equipment":"Run gear + bike","surface":"Track/trail","format":"Run-bike-run"},"context":"Duathlon combines running and cycling. Schools use cross duathlon on safe off-road loops with bike checks.","setup":"Transition area; run loop; bike loop; mount/dismount lines.","diy":"Cones for transition; school field loop; bike safety check.","skills":["Endurance","Transition","Cycling","Pacing"],"diagram":{"svgKey":"duathlon","caption":"Run loop, transition and bike loop"}},"rules":{"objective":"Complete run-bike-run fastest with legal transitions.","howToPlay":["Start run.","Enter transition and helmet check.","Complete bike loop.","Rack bike and run final leg.","Finish through chute."],"schoolMods":["Off-road only","No traffic","Relay teams","Short distances"],"fouls":["No helmet","Drafting","Mount before line","Cutting course"],"safety":["Helmet mandatory","Bike check","Traffic-free course"]}},
-    {"id":"TRIATHLON-AQUATHLON","name":"Triathlon & Aquathlon / Biathle","type":"athletics","category":"multi","info":{"badges":{"players":"Individual/relay","equipment":"Swim + run + bike","surface":"Pool/field","format":"Swim-run or swim-bike-run"},"context":"Triathlon and aquathlon combine swimming, running and cycling. Schools use pool-based aquathlon and safe off-road legs.","setup":"Pool lanes; transition; run loop; bike loop if used.","diy":"Pool widths; cone transition; school loop.","skills":["Endurance","Swimming","Transition","Pacing"],"diagram":{"svgKey":"triathlon","caption":"Swim, transition, bike and run flow"}},"rules":{"objective":"Complete all legs fastest with legal transitions.","howToPlay":["Start swim.","Exit to transition.","Complete bike if included.","Rack and run final leg.","Finish through chute."],"schoolMods":["Pool aquathlon","No open water for primary","Relay teams","Short legs"],"fouls":["Drafting","Transition breach","Cutting course","No helmet"],"safety":["Lifeguard","Helmet","Traffic-free route"]}},
-    {"id":"LASER-RUN","name":"Laser Run","type":"athletics","category":"multi","info":{"badges":{"players":"Individual","equipment":"Run loop + laser targets","surface":"Field/hall","format":"Run-shoot-repeat"},"context":"Laser Run combines running and target shooting. Schools use safe laser or foam target versions.","setup":"Run loop; shooting range; safe direction; target reset.","diy":"Foam targets; toy laser; cones for loop.","skills":["Endurance","Concentration","Accuracy","Pacing"],"diagram":{"svgKey":"laser-run","caption":"Run loop, shooting range and safe direction"}},"rules":{"objective":"Complete run-shoot cycles fastest with accurate hits.","howToPlay":["Start run loop.","Enter range safely.","Shoot required hits.","Run next loop.","Finish through line."],"schoolMods":["Foam targets","No lasers for primary","Short loop","Teacher-supervised range"],"fouls":["Unsafe muzzle direction","Running in range","False hit","Cutting loop"],"safety":["Range direction control","Eye protection if required","One shooter at a time"]}},
-    {"id":"KARATE","name":"Karate (Kata & Kumite)","type":"martial","category":"combat","info":{"badges":{"players":"Individual/pairs","equipment":"Gi + pads","surface":"Mat","format":"Kata/kumite bouts"},"context":"Karate develops discipline, technique and controlled sparring. Schools use non-contact kata and light-contact kumite.","setup":"Mat area; safety perimeter; judges; padding.","diy":"Mats or grass; no-contact kata; foam pads.","skills":["Discipline","Balance","Flexibility","Control","Respect"],"diagram":{"svgKey":"karate-mat","caption":"Mat, judges and safety perimeter"}},"rules":{"objective":"Score by clean technique or win kata decision.","howToPlay":["Bow and start.","Kata: perform form.","Kumite: score with controlled technique.","Referee stops after point.","Bow and end."],"schoolMods":["No-contact kumite","Kata only for primary","Foam pads","Short bouts"],"fouls":["Excessive contact","Striking prohibited areas","Leaving mat","Disrespect"],"safety":["Pads mandatory","No head contact","Mat safety"]}},
-    {"id":"TAEKWONDO","name":"Taekwondo (Poomsae & Kyorugi)","type":"martial","category":"combat","info":{"badges":{"players":"Individual/pairs","equipment":"Dobok + pads","surface":"Mat","format":"Forms/sparring"},"context":"Taekwondo builds kicking technique, discipline and controlled sparring. Schools use poomsae and light-contact kyorugi.","setup":"Mat; judges; pads; safety perimeter.","diy":"Foam pads; no-contact forms; soft targets.","skills":["Flexibility","Balance","Discipline","Control","Power"],"diagram":{"svgKey":"taekwondo-mat","caption":"Mat, judges and kick target zones"}},"rules":{"objective":"Win by poomsae score or controlled sparring points.","howToPlay":["Bow.","Poomsae: perform form.","Kyorugi: score with legal kicks.","Referee stops and scores.","Bow and end."],"schoolMods":["No head contact","Poomsae only","Foam pads","Short rounds"],"fouls":["Excessive contact","Head strike","Leaving mat","Disrespect"],"safety":["Helmet/chest guard","No head contact for school","Mat safety"]}},
-    {"id":"JUDO","name":"Judo","type":"martial","category":"combat","info":{"badges":{"players":"Individual","equipment":"Gi + mats","surface":"Mat","format":"Bouts"},"context":"Judo teaches throws, grips and controlled groundwork. Schools use safe mat work and no submissions for juniors.","setup":"Mat; safety perimeter; referee; breakfall area.","diy":"Mats; no standing throws for beginners; grip games.","skills":["Balance","Strength","Technique","Respect","Falling safely"],"diagram":{"svgKey":"judo-mat","caption":"Mat, safety area and referee position"}},"rules":{"objective":"Score by clean throw, hold or penalty.","howToPlay":["Bow and grip.","Attack with controlled throw.","Groundwork hold.","Referee stops.","Bow and end."],"schoolMods":["No chokes/submissions","Breakfall teaching","Light randori","Mat-only"],"fouls":["Dangerous throw","Locking","Head drop","Disrespect"],"safety":["Breakfalls","Mat safety","No submissions"]}},
-    {"id":"AMATEUR-BOXING","name":"Amateur Boxing","type":"martial","category":"combat","info":{"badges":{"players":"Individual","equipment":"Gloves + headgear","surface":"Ring/mat","format":"Rounds"},"context":"Amateur boxing teaches footwork, defence and controlled punches. Schools must use non-contact or light-contact with supervision.","setup":"Ring or mat; padded corners; referee; safety perimeter.","diy":"Shadow boxing; pad work; no sparring for primary.","skills":["Footwork","Defence","Fitness","Control","Discipline"],"diagram":{"svgKey":"boxing-ring","caption":"Ring, corners, referee and safety zone"}},"rules":{"objective":"Score with controlled punches or win on points.","howToPlay":["Touch gloves.","Box in rounds.","Land legal punches.","Referee counts or stops.","Touch gloves and end."],"schoolMods":["No head contact","Pads only","Shadow boxing","Teacher-supervised"],"fouls":["Low blow","Holding","Head butt","Excessive contact"],"safety":["Headgear","Mouthguard","No sparring without supervision"]}},
-    {"id":"WRESTLING","name":"Freestyle & Greco-Roman Wrestling","type":"martial","category":"combat","info":{"badges":{"players":"Individual","equipment":"Mats","surface":"Mat","format":"Bouts"},"context":"Wrestling teaches balance, grappling and control. Schools use mat wrestling with strict safety and no dangerous holds.","setup":"Mat; safety perimeter; referee; weight/age groups.","diy":"Mats; grip and balance games; no slams.","skills":["Strength","Balance","Technique","Control","Resilience"],"diagram":{"svgKey":"wrestling-mat","caption":"Mat, safety area and referee position"}},"rules":{"objective":"Score by takedown, control or pin.","howToPlay":["Start standing or par terre.","Grip and control.","Score takedown.","Pin ends bout.","Referee stops."],"schoolMods":["No slams","No submissions","Mat-only","Age/weight matched"],"fouls":["Slamming","Locking","Striking","Leaving mat"],"safety":["Mat safety","No dangerous holds","Supervision"]}},
-    {"id":"WUSHU-KUNG-FU","name":"Wushu / Kung Fu (Taolu & Sanda)","type":"martial","category":"combat","info":{"badges":{"players":"Individual/pairs","equipment":"Uniform + pads","surface":"Mat","format":"Forms/sparring"},"context":"Wushu builds forms, flexibility and controlled sparring. Schools use taolu forms and light-contact sanda.","setup":"Mat; judges; pads; safety perimeter.","diy":"Forms only; foam pads; no-contact.","skills":["Flexibility","Balance","Discipline","Coordination","Control"],"diagram":{"svgKey":"wushu-mat","caption":"Mat, judges and form area"}},"rules":{"objective":"Score by form or controlled sanda points.","howToPlay":["Bow.","Taolu: perform form.","Sanda: score legal strikes.","Referee stops.","Bow and end."],"schoolMods":["Taolu only","No head contact","Foam pads","Short forms"],"fouls":["Excessive contact","Illegal strike","Leaving mat","Disrespect"],"safety":["Pads","No head contact","Mat safety"]}},
-    {"id":"CAPOEIRA-AIKIDO-TAICHI","name":"Capoeira, Aikido & Tai Chi","type":"martial","category":"combat","info":{"badges":{"players":"Groups","equipment":"Mats + music","surface":"Hall","format":"Movement sessions"},"context":"Capoeira, Aikido and Tai Chi teach movement, balance and respect. Schools use non-contact and slow partner work.","setup":"Open mat; circle; music; safety perimeter.","diy":"Circle on ground; clapping rhythm; slow partner.","skills":["Balance","Flexibility","Respect","Coordination","Calm focus"],"diagram":{"svgKey":"movement-martial","caption":"Circle, mat and partner distance"}},"rules":{"objective":"Practise controlled movement and partner respect.","howToPlay":["Warm up.","Learn basic movement.","Partner drill slowly.","Reflect on control.","Cool down."],"schoolMods":["No-contact","Slow partner work","Music only","Chair Tai Chi"],"fouls":["Rough play","Ignoring partner boundary","Disrespect","Unsafe movement"],"safety":["Clear space","Slow partner work","No throws for beginners"]}},
-    {"id":"BJJ-KICKBOXING-MUAY-THAI","name":"Brazilian Jiu-Jitsu, Kickboxing & Youth Muay Thai","type":"martial","category":"combat","info":{"badges":{"players":"Individual/pairs","equipment":"Mats + pads","surface":"Mat","format":"Drills/bouts"},"context":"BJJ, kickboxing and youth Muay Thai teach control and fitness. Schools use no-submission grappling and pad-only striking.","setup":"Mat; pads; referee; safety perimeter.","diy":"Pad work; grip games; no sparring for primary.","skills":["Control","Fitness","Balance","Discipline","Technique"],"diagram":{"svgKey":"combat-drill","caption":"Mat, pad area and safety zone"}},"rules":{"objective":"Practise controlled techniques and score in supervised drills.","howToPlay":["Warm up.","Drill technique.","Partner pad work.","Supervised bout.","Cool down."],"schoolMods":["No submissions","No head strikes","Pads only","Teacher-supervised"],"fouls":["Excessive contact","Joint locks","Head strike","Disrespect"],"safety":["Pads","No submissions for school","Supervision"]}},
-    {"id":"FENCING","name":"Fencing (Foil, Épée, Sabre)","type":"martial","category":"combat","info":{"badges":{"players":"1v1","equipment":"Mask + weapon + jacket","surface":"Piste","format":"Bouts to 5/15"},"context":"Fencing teaches distance, timing and controlled thrusting. Schools use foam or plastic weapons and masks.","setup":"Piste 14m x 1.5-2m; mask; jacket; referee.","diy":"Foam swords; chalk piste; masks.","skills":["Agility","Timing","Concentration","Footwork","Control"],"diagram":{"svgKey":"fencing-piste","caption":"Piste, en garde lines and referee"}},"rules":{"objective":"Score touches with legal weapon actions.","howToPlay":["Put on mask.","En garde and start.","Score legal touch.","Referee awards point.","First to target score wins."],"schoolMods":["Foam weapons","No head target for primary","Short bouts","Mask mandatory"],"fouls":["Target outside area","Dangerous lunge","Mask off during bout","Disrespect"],"safety":["Mask mandatory","Foam weapons","Clear piste"]}},
-    {"id":"POOL-STROKES-IM","name":"Competitive Pool Strokes & Individual Medley","type":"aquatic","category":"swim","info":{"badges":{"players":"Individual/relay","equipment":"Pool + lane ropes","surface":"Pool","format":"Timed heats"},"context":"Pool strokes and IM develop technique, endurance and water safety. Schools use lane swimming with lifeguards.","setup":"Lanes; start blocks or wall; touch pads; lifeguard.","diy":"Pool widths; kickboard; stopwatch.","skills":["Swimming","Endurance","Technique","Breathing","Discipline"],"diagram":{"svgKey":"pool-lanes","caption":"Lanes, start wall, turns and finish"}},"rules":{"objective":"Complete the stroke distance fastest with legal technique.","howToPlay":["Start on signal.","Swim assigned stroke.","Touch wall at turns.","Finish at wall.","Record time."],"schoolMods":["Width swims","Kickboard events","No diving for primary","Lifeguard mandatory"],"fouls":["False start","Illegal stroke","Lane violation","Touching bottom"],"safety":["Lifeguard","Water depth check","No diving in shallow"]}},
-    {"id":"POOL-RELAYS-GALA","name":"Pool Relays & Gala/Developmental Events","type":"aquatic","category":"swim","info":{"badges":{"players":"Teams","equipment":"Pool + kickboards","surface":"Pool","format":"Relay heats"},"context":"Pool relays and gala events build teamwork and water confidence. Schools use width relays, kickboard races and novelty events.","setup":"Lanes; relay zones; lifeguard; kickboards.","diy":"Width relays; kickboard races; shallow water.","skills":["Swimming","Teamwork","Water confidence","Timing"],"diagram":{"svgKey":"pool-relay","caption":"Relay zones, lanes and finish wall"}},"rules":{"objective":"Complete relay first with legal wall touches.","howToPlay":["Start on signal.","Swim lane.","Touch wall before next swimmer.","Finish at wall.","Record time."],"schoolMods":["Width relays","Kickboard events","No diving","Novelty relays"],"fouls":["Early start","Missed wall touch","Lane violation","Unsafe entry"],"safety":["Lifeguard","Shallow entry","Clear poolside"]}},
-    {"id":"OPEN-WATER-SWIMMING","name":"Open-Water Distance Swimming","type":"aquatic","category":"swim","info":{"badges":{"players":"Individual","equipment":"Cap + buoy + escort","surface":"Open water","format":"Distance swim"},"context":"Open-water swimming builds endurance and navigation. Schools should use only supervised, shallow, warm, calm water with escorts.","setup":"Marked course; escort kayaks; safety boats; headcount.","diy":"Pool-based equivalent; supervised lake only with permits.","skills":["Endurance","Navigation","Breathing","Confidence"],"diagram":{"svgKey":"open-water","caption":"Course buoys, escort and safety boat"}},"rules":{"objective":"Complete the marked open-water course safely.","howToPlay":["Wear cap and buoy.","Start in waves.","Swim around buoys.","Exit through finish.","Headcount confirmed."],"schoolMods":["Pool-only for primary","Shallow supervised water","Short course","Escort mandatory"],"fouls":["Cutting buoys","No buoy","Unsafe entry","Ignoring escort"],"safety":["Lifeguards","Escort boats","Water quality check"]}},
-    {"id":"WATER-POLO","name":"Water Polo (and Aquatic Multisport legs)","type":"aquatic","category":"team","info":{"badges":{"players":"7v7; 5v5 school","equipment":"Ball + goals + caps","surface":"Pool","format":"4 x 7 min quarters"},"context":"Water Polo is a team aquatic game of passing and shooting. Schools use shallow-water, no-contact versions with lifeguards.","setup":"Pool; floating goals; caps; lane area; lifeguard.","diy":"Shallow pool; floating goals; soft ball.","skills":["Swimming","Teamwork","Throwing","Water confidence","Endurance"],"diagram":{"svgKey":"water-polo","caption":"Goals, half-way and exclusion areas"}},"rules":{"objective":"Score more goals than the opponent.","howToPlay":["Start with swim-off or throw.","Pass or swim with ball.","Shoot at goal.","Defend without contact.","Restart after goal."],"schoolMods":["Shallow water","No contact","5v5","Soft ball"],"fouls":["Holding","Sinking opponent","Splash distraction","Dangerous kick"],"safety":["Lifeguard","Depth check","No head contact"]}}
+    {
+      "id": "TEAM-FOOTBALL",
+      "name": "Football",
+      "type": "sport",
+      "category": "team",
+      "group": "Sports",
+      "requires_subdiscipline_selection": false,
+      "sub_disciplines": [],
+      "info": {
+        "badges": {
+          "players": "11v11; 7v7 school",
+          "equipment": "Ball + goals",
+          "surface": "Grass/tarmac",
+          "format": "2 x 35 min halves"
+        },
+        "context": "Football is a team invasion game built on passing, movement and finishing. It works well in schools because it needs one ball and can be adapted to any safe open space.",
+        "setup": "Full pitch 90-120m x 45-90m; school pitch 60m x 40m. Mark touchlines, goal lines, centre circle and penalty areas.",
+        "diy": "No paint: use cones or rags for lines; school bags or jumpers as goals.",
+        "skills": [
+          "Speed",
+          "Agility",
+          "Teamwork",
+          "Endurance",
+          "Hand-eye coordination"
+        ],
+        "diagram": {
+          "svgKey": "football-pitch",
+          "caption": "Pitch zones, goals and penalty areas"
+        }
+      },
+      "rules": {
+        "objective": "Score more goals than the opponent within regulation time.",
+        "howToPlay": [
+          "Start with a kick-off at the centre; ball must go forward.",
+          "Move the ball with feet or body, not hands or arms.",
+          "Score when the whole ball crosses the goal line between the posts.",
+          "Restart with throw-in, corner, goal kick or free kick.",
+          "Swap ends at half-time."
+        ],
+        "schoolMods": [
+          "Rolling substitutions",
+          "No offside for primary learners",
+          "Sin-bin instead of red card",
+          "Mercy rule at 8-goal lead"
+        ],
+        "fouls": [
+          "Handball",
+          "Tripping or pushing",
+          "Dangerous play",
+          "Dissent"
+        ],
+        "safety": [
+          "No tackles above the waist",
+          "Shin pads recommended",
+          "Stop play for head injury"
+        ]
+      }
+    },
+    {
+      "id": "TEAM-NETBALL",
+      "name": "Netball",
+      "type": "sport",
+      "category": "team",
+      "group": "Sports",
+      "requires_subdiscipline_selection": false,
+      "sub_disciplines": [],
+      "info": {
+        "badges": {
+          "players": "7v7; 5v5 school",
+          "equipment": "Ball + netball posts",
+          "surface": "Court",
+          "format": "4 x 10 min quarters"
+        },
+        "context": "Netball is a fast passing and shooting game with fixed playing zones. It anchors inter-house rivalry because positions are clear and the court can be marked cheaply.",
+        "setup": "Court 30.5m x 15.25m; school court 20m x 10m. Mark goal circles, centre circle and thirds.",
+        "diy": "Chalk or rope on tarmac; use two poles with bike tyres or hoops as goals.",
+        "skills": [
+          "Agility",
+          "Teamwork",
+          "Hand-eye coordination",
+          "Speed",
+          "Communication"
+        ],
+        "diagram": {
+          "svgKey": "netball-court",
+          "caption": "Thirds, centre circle and goal circles"
+        }
+      },
+      "rules": {
+        "objective": "Score more goals than the opponent by shooting through the opposing goal ring.",
+        "howToPlay": [
+          "Start with a centre pass in the centre third.",
+          "Pass the ball within three seconds; do not run with it.",
+          "Players stay in their assigned zones.",
+          "Shoot only from inside the goal circle.",
+          "Restart after a goal with a centre pass."
+        ],
+        "schoolMods": [
+          "5v5 or 6v6 for smaller classes",
+          "Rolling substitutions",
+          "No contact rule strictly enforced",
+          "Short quarters for primary"
+        ],
+        "fouls": [
+          "Contact",
+          "Obstruction",
+          "Holding the ball over three seconds",
+          "Footwork"
+        ],
+        "safety": [
+          "No jewellery",
+          "Trim nails",
+          "Stop for ankle or head injury"
+        ]
+      }
+    },
+    {
+      "id": "TEAM-ATHLETICS",
+      "name": "Athletics",
+      "type": "sport",
+      "category": "team",
+      "group": "Sports",
+      "requires_subdiscipline_selection": false,
+      "sub_disciplines": [],
+      "info": {
+        "badges": {
+          "players": "Individual/team",
+          "equipment": "Track + field kit",
+          "surface": "Track/field",
+          "format": "Meet-based points"
+        },
+        "context": "Athletics is the umbrella sport of running, jumping and throwing. It suits schools because it is measurable, inclusive and can run on a field with minimal equipment.",
+        "setup": "Use a 400m track or marked grass loop; mark sprint lanes, jumping pits and throwing sectors.",
+        "diy": "Measure with rope and cones; use sand or soft soil for jumps; chalk throwing arcs.",
+        "skills": [
+          "Speed",
+          "Power",
+          "Endurance",
+          "Coordination",
+          "Discipline"
+        ],
+        "diagram": {
+          "svgKey": "athletics-oval",
+          "caption": "Track lanes and field event sectors"
+        }
+      },
+      "rules": {
+        "objective": "Accumulate the most team points across track and field events.",
+        "howToPlay": [
+          "Register athletes for events.",
+          "Run heats and field trials by age group.",
+          "Record times and distances.",
+          "Apply scoring points to top placings.",
+          "Sum points to decide team winner."
+        ],
+        "schoolMods": [
+          "Age-graded events",
+          "No spikes for primary",
+          "Participation points for every finisher",
+          "Shortened distances"
+        ],
+        "fouls": [
+          "Lane violation",
+          "False start",
+          "Throwing out of sector",
+          "Unsafe footwear"
+        ],
+        "safety": [
+          "Warm up before events",
+          "Clear throwing sectors",
+          "Use soft landing areas"
+        ]
+      }
+    },
+    {
+      "id": "TEAM-BASKETBALL",
+      "name": "Basketball",
+      "type": "sport",
+      "category": "team",
+      "group": "Sports",
+      "requires_subdiscipline_selection": false,
+      "sub_disciplines": [],
+      "info": {
+        "badges": {
+          "players": "5v5; 3v3 school",
+          "equipment": "Ball + hoops",
+          "surface": "Court",
+          "format": "4 x 8 min quarters"
+        },
+        "context": "Basketball is a fast scoring invasion game of dribbling, passing and shooting. It is school-friendly because half-court and 3v3 versions need little space.",
+        "setup": "Court 28m x 15m; school 20m x 12m. Mark sidelines, key, centre circle and three-point arc.",
+        "diy": "Chalk court; use two hoops or crates as targets; cones for boundaries.",
+        "skills": [
+          "Agility",
+          "Hand-eye coordination",
+          "Teamwork",
+          "Speed",
+          "Jumping"
+        ],
+        "diagram": {
+          "svgKey": "basketball-court",
+          "caption": "Key, centre circle and three-point arc"
+        }
+      },
+      "rules": {
+        "objective": "Score more baskets than the opponent.",
+        "howToPlay": [
+          "Start with a jump ball or alternate possession.",
+          "Dribble or pass to advance; do not double-dribble.",
+          "Shoot to score; two points inside arc, three outside.",
+          "Restart with throw-in, free throw or inbound after score.",
+          "Swap ends at half-time."
+        ],
+        "schoolMods": [
+          "3v3 half-court",
+          "No shot clock for primary",
+          "Rolling subs",
+          "Mercy cap at 15 points"
+        ],
+        "fouls": [
+          "Traveling",
+          "Double dribble",
+          "Personal foul",
+          "Charging"
+        ],
+        "safety": [
+          "No hanging on rims",
+          "Cut nails",
+          "Stop for ankle injury"
+        ]
+      }
+    },
+    {
+      "id": "TEAM-VOLLEYBALL",
+      "name": "Volleyball",
+      "type": "sport",
+      "category": "team",
+      "group": "Sports",
+      "requires_subdiscipline_selection": false,
+      "sub_disciplines": [],
+      "info": {
+        "badges": {
+          "players": "6v6; 4v4 school",
+          "equipment": "Ball + net",
+          "surface": "Court/hall",
+          "format": "Best of 3 sets"
+        },
+        "context": "Volleyball is a net game of serve, pass, set and spike. It works in schools because it is non-contact and can be played in a hall or on sand.",
+        "setup": "Court 18m x 9m; net 2.43m men, 2.24m women, lower for school. Mark attack lines and service zone.",
+        "diy": "Rope or net between poles; chalk lines; use a soft ball for beginners.",
+        "skills": [
+          "Hand-eye coordination",
+          "Teamwork",
+          "Jumping",
+          "Communication",
+          "Agility"
+        ],
+        "diagram": {
+          "svgKey": "volleyball-court",
+          "caption": "Court zones, net and service area"
+        }
+      },
+      "rules": {
+        "objective": "Win sets by landing the ball in the opponent’s court.",
+        "howToPlay": [
+          "Serve from behind the service line.",
+          "Each team may contact the ball up to three times.",
+          "Do not let the ball touch the floor on your side.",
+          "Rotate after winning serve.",
+          "Win set at 25 points; deciding set at 15."
+        ],
+        "schoolMods": [
+          "Lower net",
+          "4v4 or 6v6",
+          "Catch-and-throw allowed for beginners",
+          "No rotation for primary"
+        ],
+        "fouls": [
+          "Double contact",
+          "Four hits",
+          "Net touch",
+          "Foot fault on serve"
+        ],
+        "safety": [
+          "No jewellery",
+          "Call the ball",
+          "Use soft ball for beginners"
+        ]
+      }
+    },
+    {
+      "id": "TEAM-HOCKEY",
+      "name": "Hockey",
+      "type": "sport",
+      "category": "team",
+      "group": "Sports",
+      "requires_subdiscipline_selection": false,
+      "sub_disciplines": [],
+      "info": {
+        "badges": {
+          "players": "11v11; 7v7 school",
+          "equipment": "Sticks + ball",
+          "surface": "Grass/turf",
+          "format": "2 x 35 min halves"
+        },
+        "context": "Hockey is a stick-and-ball invasion game focused on passing and scoring. It is school-friendly with mini-hockey and no-contact rules.",
+        "setup": "Pitch 91m x 55m; school 60m x 40m. Mark shooting circles and goals.",
+        "diy": "Cones for goals; chalk circle; use plastic sticks and soft ball.",
+        "skills": [
+          "Agility",
+          "Teamwork",
+          "Hand-eye coordination",
+          "Speed",
+          "Discipline"
+        ],
+        "diagram": {
+          "svgKey": "hockey-pitch",
+          "caption": "Shooting circles, goals and half-way line"
+        }
+      },
+      "rules": {
+        "objective": "Score more goals than the opponent.",
+        "howToPlay": [
+          "Start with a centre pass.",
+          "Use the stick to hit or push the ball.",
+          "Score only from inside the shooting circle.",
+          "Restart with free hit, sideline hit or corner.",
+          "Swap ends at half-time."
+        ],
+        "schoolMods": [
+          "No contact for primary",
+          "7v7 mini-hockey",
+          "Rolling subs",
+          "Sin-bin"
+        ],
+        "fouls": [
+          "Stick obstruction",
+          "Dangerous lifting",
+          "Tripping",
+          "Playing without stick control"
+        ],
+        "safety": [
+          "Mouthguard recommended",
+          "No raised sticks above waist",
+          "Use soft ball for beginners"
+        ]
+      }
+    },
+    {
+      "id": "TEAM-CRICKET",
+      "name": "Cricket",
+      "type": "sport",
+      "category": "team",
+      "group": "Sports",
+      "requires_subdiscipline_selection": false,
+      "sub_disciplines": [],
+      "info": {
+        "badges": {
+          "players": "11v11; 8v8 school",
+          "equipment": "Bat, ball, wickets",
+          "surface": "Field/net",
+          "format": "Overs or pairs"
+        },
+        "context": "Cricket is a bat-and-ball game of runs, wickets and fielding. It suits schools through pairs cricket and tape-ball versions that need little kit.",
+        "setup": "Pitch 20.12m; mark creases and boundary; place wickets.",
+        "diy": "Chalk crease; use a bin or three sticks as wickets; tape tennis ball.",
+        "skills": [
+          "Hand-eye coordination",
+          "Teamwork",
+          "Concentration",
+          "Throwing",
+          "Running"
+        ],
+        "diagram": {
+          "svgKey": "cricket-pitch",
+          "caption": "Pitch, creases and boundary"
+        }
+      },
+      "rules": {
+        "objective": "Score more runs than the opponent or take more wickets.",
+        "howToPlay": [
+          "Batting side scores runs between wickets.",
+          "Bowler delivers legal balls; batter defends or hits.",
+          "Fielders catch or stop the ball to limit runs.",
+          "Dismissals include bowled, caught, run-out and LBW.",
+          "Teams swap innings after agreed overs."
+        ],
+        "schoolMods": [
+          "Pairs cricket",
+          "Tape-ball",
+          "No LBW for primary",
+          "Short overs and boundary"
+        ],
+        "fouls": [
+          "No-ball",
+          "Wide",
+          "Dangerous bowling",
+          "Running on pitch"
+        ],
+        "safety": [
+          "Use soft ball for beginners",
+          "Clear field",
+          "No throwing at batters"
+        ]
+      }
+    },
+    {
+      "id": "TEAM-RUGBY",
+      "name": "Rugby",
+      "type": "sport",
+      "category": "team",
+      "group": "Sports",
+      "requires_subdiscipline_selection": false,
+      "sub_disciplines": [],
+      "info": {
+        "badges": {
+          "players": "15v15; 7v7 school",
+          "equipment": "Ball + tags/balls",
+          "surface": "Grass",
+          "format": "2 x 30 min halves"
+        },
+        "context": "Rugby is a contact or tag invasion game of passing, running and scoring tries. Schools use tag and touch versions to teach teamwork safely.",
+        "setup": "Pitch 100m x 70m; school 60m x 40m. Mark try lines and halfway.",
+        "diy": "Cones for try lines; use tags or belts for non-contact.",
+        "skills": [
+          "Speed",
+          "Teamwork",
+          "Agility",
+          "Passing",
+          "Endurance"
+        ],
+        "diagram": {
+          "svgKey": "rugby-pitch",
+          "caption": "Try lines, halfway and offside zones"
+        }
+      },
+      "rules": {
+        "objective": "Score more tries than the opponent.",
+        "howToPlay": [
+          "Start with a kick-off.",
+          "Pass backwards or run forward.",
+          "Score by grounding the ball beyond the try line.",
+          "Restart with a drop-out or scrum/restart.",
+          "Tackle or tag below waist in school versions."
+        ],
+        "schoolMods": [
+          "Tag rugby only for primary",
+          "No scrums",
+          "Rolling subs",
+          "Sin-bin"
+        ],
+        "fouls": [
+          "Forward pass",
+          "High tackle",
+          "Offside",
+          "Not releasing"
+        ],
+        "safety": [
+          "No tackling above waist",
+          "Mouthguard recommended",
+          "Tag only for beginners"
+        ]
+      }
+    },
+    {
+      "id": "TEAM-RACQUET-TARGET",
+      "name": "Racquet & Target",
+      "type": "sport",
+      "category": "multi",
+      "group": "Sports",
+      "requires_subdiscipline_selection": true,
+      "sub_disciplines": [
+        "Tennis",
+        "Badminton",
+        "Table Tennis",
+        "Pickleball",
+        "Target Games"
+      ],
+      "info": {
+        "badges": {
+          "players": "1v1/2v2",
+          "equipment": "Racquets + balls",
+          "surface": "Court/hall",
+          "format": "Sets or points"
+        },
+        "context": "Racquet and target sports combine striking, aiming and rally skills. It is a flexible umbrella for badminton, table tennis, pickleball, tennis and target games.",
+        "setup": "Mark court by discipline; place net or target; define service areas.",
+        "diy": "Chalk lines; rope net; wall target with chalk circles.",
+        "skills": [
+          "Hand-eye coordination",
+          "Agility",
+          "Concentration",
+          "Footwork",
+          "Power"
+        ],
+        "diagram": {
+          "svgKey": "racquet-target",
+          "caption": "Generic court, net and target zones"
+        }
+      },
+      "rules": {
+        "objective": "Win points by forcing errors or landing shots in target areas.",
+        "howToPlay": [
+          "Serve or start according to discipline.",
+          "Rally by striking the ball after one bounce or on volley if allowed.",
+          "Score when opponent misses or hits out.",
+          "Rotate serve after agreed points.",
+          "Play best of sets or timed points."
+        ],
+        "schoolMods": [
+          "Short sets",
+          "No-volley for beginners",
+          "Larger targets",
+          "Doubles rotation"
+        ],
+        "fouls": [
+          "Out of area",
+          "Net touch",
+          "Wrong serve",
+          "Dangerous swing"
+        ],
+        "safety": [
+          "Keep distance from swing",
+          "No running behind courts",
+          "Use soft balls"
+        ]
+      }
+    },
+    {
+      "id": "CLB-CHESS",
+      "name": "Chess Club",
+      "type": "club",
+      "category": "club",
+      "group": "Clubs",
+      "requires_subdiscipline_selection": false,
+      "sub_disciplines": [],
+      "info": {
+        "badges": {
+          "players": "Individual/pairs",
+          "equipment": "Boards + clocks",
+          "surface": "Classroom",
+          "format": "Weekly ladder"
+        },
+        "context": "Chess Club develops strategy, patience and friendly competition. It is easy to run in a classroom with boards and a ladder.",
+        "setup": "Tables in pairs; boards set; score sheets and ladder chart.",
+        "diy": "Cardboard boards; bottle-cap pieces; phone timers.",
+        "skills": [
+          "Logic",
+          "Concentration",
+          "Sportsmanship",
+          "Pattern recognition"
+        ],
+        "diagram": {
+          "svgKey": "club-chess",
+          "caption": "Club table layout and ladder chart"
+        }
+      },
+      "rules": {
+        "objective": "Improve chess skills and compete fairly in club sessions.",
+        "howToPlay": [
+          "Sign in and pair by ladder.",
+          "Play agreed time control.",
+          "Record result.",
+          "Review one key position.",
+          "Update ladder."
+        ],
+        "schoolMods": [
+          "Beginner teaching table",
+          "No clocks for juniors",
+          "Puzzle round",
+          "Team matches"
+        ],
+        "fouls": [
+          "Illegal moves",
+          "Distracting others",
+          "Clock misuse",
+          "Unsporting conduct"
+        ],
+        "safety": [
+          "Keep walkways clear",
+          "No running",
+          "Supervise equipment"
+        ]
+      }
+    },
+    {
+      "id": "CLB-DEBATE",
+      "name": "Debate Club",
+      "type": "club",
+      "category": "club",
+      "group": "Clubs",
+      "requires_subdiscipline_selection": false,
+      "sub_disciplines": [],
+      "info": {
+        "badges": {
+          "players": "Teams of 2-4",
+          "equipment": "Motion cards + timer",
+          "surface": "Classroom/hall",
+          "format": "Motions and rebuttals"
+        },
+        "context": "Debate Club builds reasoning, public speaking and listening. It works in schools with simple motions and timed speeches.",
+        "setup": "Two teams facing; chair and timer; motion board; scoring sheet.",
+        "diy": "Paper motions; phone timer; chalk scoreboard.",
+        "skills": [
+          "Public speaking",
+          "Logic",
+          "Listening",
+          "Research",
+          "Confidence"
+        ],
+        "diagram": {
+          "svgKey": "club-debate",
+          "caption": "Debate room layout and speaker order"
+        }
+      },
+      "rules": {
+        "objective": "Persuade the chair and audience with the stronger reasoned case.",
+        "howToPlay": [
+          "Announce motion and sides.",
+          "First speakers present cases.",
+          "Rebuttals challenge arguments.",
+          "Summaries close cases.",
+          "Chair scores and gives feedback."
+        ],
+        "schoolMods": [
+          "Short 2-minute speeches",
+          "No research round",
+          "Friendly scoring",
+          "Primary simplified motions"
+        ],
+        "fouls": [
+          "Personal attacks",
+          "Interrupting",
+          "Time abuse",
+          "Unsourced claims"
+        ],
+        "safety": [
+          "Respectful language",
+          "No heckling",
+          "Safe topic selection"
+        ]
+      }
+    },
+    {
+      "id": "CLB-SPELL",
+      "name": "Spelling Bee Club",
+      "type": "club",
+      "category": "club",
+      "group": "Clubs",
+      "requires_subdiscipline_selection": false,
+      "sub_disciplines": [],
+      "info": {
+        "badges": {
+          "players": "Individual",
+          "equipment": "Word list + bell",
+          "surface": "Classroom/hall",
+          "format": "Rounds and elimination"
+        },
+        "context": "Spelling Bee Club builds vocabulary, memory and confidence. It is low-resource and easy to run with word lists.",
+        "setup": "Pronouncer table; contestant line; bell; score sheet.",
+        "diy": "Handwritten word cards; bell or clap; chalkboard scores.",
+        "skills": [
+          "Memory",
+          "Vocabulary",
+          "Listening",
+          "Confidence"
+        ],
+        "diagram": {
+          "svgKey": "club-spell",
+          "caption": "Pronouncer, contestants and scoring table"
+        }
+      },
+      "rules": {
+        "objective": "Spell words correctly through rounds without elimination.",
+        "howToPlay": [
+          "Pronouncer says word and gives sentence.",
+          "Contestant repeats word and spells.",
+          "Judge confirms correct or incorrect.",
+          "Incorrect spellers leave unless school rule allows life.",
+          "Continue until winner."
+        ],
+        "schoolMods": [
+          "Word bank by grade",
+          "One life for juniors",
+          "Team spelling round",
+          "Practice-only rounds"
+        ],
+        "fouls": [
+          "Asking for unfair hints",
+          "Speaking out of turn",
+          "Disrupting pronouncer",
+          "Copying"
+        ],
+        "safety": [
+          "No shaming",
+          "Supportive audience",
+          "Clear volume"
+        ]
+      }
+    },
+    {
+      "id": "CLB-GARDEN",
+      "name": "Garden Club",
+      "type": "club",
+      "category": "club",
+      "group": "Clubs",
+      "requires_subdiscipline_selection": false,
+      "sub_disciplines": [],
+      "info": {
+        "badges": {
+          "players": "Small groups",
+          "equipment": "Seeds, tools, water",
+          "surface": "Garden bed",
+          "format": "Weekly work sessions"
+        },
+        "context": "Garden Club teaches food growing, ecology and responsibility. It works with a small bed, containers or recycled bottles.",
+        "setup": "Mark beds; assign tools; compost and watering roster.",
+        "diy": "Bottle gardens; tyre beds; bucket watering.",
+        "skills": [
+          "Responsibility",
+          "Observation",
+          "Teamwork",
+          "Environmental care"
+        ],
+        "diagram": {
+          "svgKey": "club-garden",
+          "caption": "Bed layout, compost and watering points"
+        }
+      },
+      "rules": {
+        "objective": "Grow healthy plants while learning sustainable gardening.",
+        "howToPlay": [
+          "Wear appropriate clothing.",
+          "Prepare bed and plant seeds.",
+          "Water and weed on roster.",
+          "Record growth observations.",
+          "Harvest and share produce."
+        ],
+        "schoolMods": [
+          "Container garden",
+          "No-dig bed",
+          "Holiday roster",
+          "Eco club link"
+        ],
+        "fouls": [
+          "Misusing tools",
+          "Damaging plants",
+          "Leaving tools out",
+          "Wasting water"
+        ],
+        "safety": [
+          "Tool safety",
+          "Wash hands",
+          "No eating unknown plants"
+        ]
+      }
+    },
+    {
+      "id": "CLB-MUSIC",
+      "name": "Music Club",
+      "type": "club",
+      "category": "club",
+      "group": "Clubs",
+      "requires_subdiscipline_selection": false,
+      "sub_disciplines": [],
+      "info": {
+        "badges": {
+          "players": "Individual/ensemble",
+          "equipment": "Instruments/voices",
+          "surface": "Music room/hall",
+          "format": "Rehearsals and showcases"
+        },
+        "context": "Music Club develops rhythm, listening and ensemble performance. It can run with voices, buckets or a few instruments.",
+        "setup": "Seating in ensemble layout; tuning area; rehearsal schedule.",
+        "diy": "Bucket drums; clapping rhythms; phone speaker.",
+        "skills": [
+          "Rhythm",
+          "Listening",
+          "Teamwork",
+          "Performance",
+          "Creativity"
+        ],
+        "diagram": {
+          "svgKey": "club-music",
+          "caption": "Ensemble seating and conductor position"
+        }
+      },
+      "rules": {
+        "objective": "Rehearse and perform music as a group.",
+        "howToPlay": [
+          "Warm up voices or instruments.",
+          "Learn parts section by section.",
+          "Rehearse ensemble timing.",
+          "Perform showcase.",
+          "Reflect and improve."
+        ],
+        "schoolMods": [
+          "Body percussion",
+          "Choir-only",
+          "Beginner recorder group",
+          "Lunchtime showcase"
+        ],
+        "fouls": [
+          "Playing out of turn",
+          "Disrupting rehearsal",
+          "Misusing instruments",
+          "Late arrival"
+        ],
+        "safety": [
+          "Hearing protection for loud sound",
+          "No running with instruments",
+          "Cable safety"
+        ]
+      }
+    },
+    {
+      "id": "CLB-ART",
+      "name": "Art Club",
+      "type": "club",
+      "category": "club",
+      "group": "Clubs",
+      "requires_subdiscipline_selection": false,
+      "sub_disciplines": [],
+      "info": {
+        "badges": {
+          "players": "Individual/groups",
+          "equipment": "Paper, paint, pencils",
+          "surface": "Art room",
+          "format": "Weekly projects"
+        },
+        "context": "Art Club builds creativity, observation and fine motor skills. It is inclusive and needs only basic materials.",
+        "setup": "Tables with covers; materials tray; drying area; display wall.",
+        "diy": "Recycled paper; charcoal sticks; natural pigments.",
+        "skills": [
+          "Creativity",
+          "Fine motor",
+          "Observation",
+          "Patience",
+          "Presentation"
+        ],
+        "diagram": {
+          "svgKey": "club-art",
+          "caption": "Worktables, drying area and display wall"
+        }
+      },
+      "rules": {
+        "objective": "Create and present artwork safely and respectfully.",
+        "howToPlay": [
+          "Choose project theme.",
+          "Prepare materials.",
+          "Create artwork.",
+          "Dry and display.",
+          "Give positive feedback."
+        ],
+        "schoolMods": [
+          "Recycled art",
+          "Group mural",
+          "No-paint drawing week",
+          "Display showcase"
+        ],
+        "fouls": [
+          "Misusing materials",
+          "Painting furniture",
+          "Copying without credit",
+          "Unsporting critique"
+        ],
+        "safety": [
+          "Ventilate paint area",
+          "Wash hands",
+          "No eating materials"
+        ]
+      }
+    },
+    {
+      "id": "CLB-DRAMA",
+      "name": "Drama Club",
+      "type": "club",
+      "category": "club",
+      "group": "Clubs",
+      "requires_subdiscipline_selection": false,
+      "sub_disciplines": [],
+      "info": {
+        "badges": {
+          "players": "Groups",
+          "equipment": "Scripts + costumes",
+          "surface": "Hall/classroom",
+          "format": "Rehearsals and performance"
+        },
+        "context": "Drama Club builds confidence, voice and teamwork. It works with scripts, improvisation and simple costumes.",
+        "setup": "Open stage area; script table; costume box; rehearsal schedule.",
+        "diy": "Handwritten scripts; old clothes as costumes; phone music.",
+        "skills": [
+          "Confidence",
+          "Voice",
+          "Teamwork",
+          "Creativity",
+          "Memory"
+        ],
+        "diagram": {
+          "svgKey": "club-drama",
+          "caption": "Stage areas, audience and backstage"
+        }
+      },
+      "rules": {
+        "objective": "Rehearse and perform a short play or improvisation.",
+        "howToPlay": [
+          "Warm up voice and body.",
+          "Read script and assign roles.",
+          "Block scenes.",
+          "Rehearse with cues.",
+          "Perform and reflect."
+        ],
+        "schoolMods": [
+          "Improvisation only",
+          "Reader’s theatre",
+          "Short 5-minute plays",
+          "No costumes"
+        ],
+        "fouls": [
+          "Disrupting rehearsal",
+          "Missing cues",
+          "Unsafe stage play",
+          "Disrespecting roles"
+        ],
+        "safety": [
+          "Clear stage edges",
+          "No real weapons",
+          "Supervise costumes"
+        ]
+      }
+    },
+    {
+      "id": "CLB-READING",
+      "name": "Reading Club",
+      "type": "club",
+      "category": "club",
+      "group": "Clubs",
+      "requires_subdiscipline_selection": false,
+      "sub_disciplines": [],
+      "info": {
+        "badges": {
+          "players": "Individual/groups",
+          "equipment": "Books + reading log",
+          "surface": "Library/classroom",
+          "format": "Weekly reading circles"
+        },
+        "context": "Reading Club builds fluency, vocabulary and enjoyment. It works with shared books, library time and book talks.",
+        "setup": "Circle seating; book display; reading log; discussion prompts.",
+        "diy": "Shared printed stories; recycled books; oral storytelling.",
+        "skills": [
+          "Reading",
+          "Vocabulary",
+          "Comprehension",
+          "Speaking",
+          "Empathy"
+        ],
+        "diagram": {
+          "svgKey": "club-reading",
+          "caption": "Reading circle and book display"
+        }
+      },
+      "rules": {
+        "objective": "Read regularly and discuss books respectfully.",
+        "howToPlay": [
+          "Choose book or passage.",
+          "Read silently or aloud.",
+          "Discuss a prompt.",
+          "Record reading log.",
+          "Share a recommendation."
+        ],
+        "schoolMods": [
+          "Shared reading",
+          "Picture books",
+          "Audio-assisted reading",
+          "Book swap"
+        ],
+        "fouls": [
+          "Disrupting reading",
+          "Damaging books",
+          "Unkind book comments",
+          "Not returning books"
+        ],
+        "safety": [
+          "Quiet space",
+          "No running",
+          "Respect privacy"
+        ]
+      }
+    },
+    {
+      "id": "CLB-MEDIA",
+      "name": "Media Club",
+      "type": "club",
+      "category": "club",
+      "group": "Clubs",
+      "requires_subdiscipline_selection": false,
+      "sub_disciplines": [],
+      "info": {
+        "badges": {
+          "players": "Small teams",
+          "equipment": "Phone/camera + editor",
+          "surface": "Classroom",
+          "format": "Weekly productions"
+        },
+        "context": "Media Club teaches storytelling, filming and responsible publishing. It works with phones, simple scripts and editing apps.",
+        "setup": "Storyboard table; filming area; editing station; consent checklist.",
+        "diy": "Phone camera; paper storyboard; free editor.",
+        "skills": [
+          "Storytelling",
+          "Technical skills",
+          "Teamwork",
+          "Ethics",
+          "Presentation"
+        ],
+        "diagram": {
+          "svgKey": "club-media",
+          "caption": "Filming area, editing station and consent desk"
+        }
+      },
+      "rules": {
+        "objective": "Produce accurate, respectful media content.",
+        "howToPlay": [
+          "Plan storyboard.",
+          "Assign roles.",
+          "Film with consent.",
+          "Edit and review.",
+          "Publish internally."
+        ],
+        "schoolMods": [
+          "Photo story only",
+          "School announcement video",
+          "No social media",
+          "Teacher review required"
+        ],
+        "fouls": [
+          "Filming without consent",
+          "False content",
+          "Copyright breach",
+          "Unsafe filming"
+        ],
+        "safety": [
+          "No filming in private areas",
+          "Cable safety",
+          "Teacher approval before publish"
+        ]
+      }
+    },
+    {
+      "id": "CLB-GAMES",
+      "name": "Games Club",
+      "type": "club",
+      "category": "club",
+      "group": "Clubs",
+      "requires_subdiscipline_selection": false,
+      "sub_disciplines": [],
+      "info": {
+        "badges": {
+          "players": "Small groups",
+          "equipment": "Boards/cards",
+          "surface": "Classroom",
+          "format": "Rotating stations"
+        },
+        "context": "Games Club builds strategy, social skills and fair play. It works with board games, cards and local games.",
+        "setup": "Station tables; game rules cards; rotation timer; score sheet.",
+        "diy": "Handmade boards; bottle caps; paper cards.",
+        "skills": [
+          "Strategy",
+          "Social skills",
+          "Fair play",
+          "Math",
+          "Communication"
+        ],
+        "diagram": {
+          "svgKey": "club-games",
+          "caption": "Game stations and rotation flow"
+        }
+      },
+      "rules": {
+        "objective": "Play fair, learn rules and rotate stations.",
+        "howToPlay": [
+          "Choose station.",
+          "Read rules card.",
+          "Play within time.",
+          "Record result.",
+          "Rotate on signal."
+        ],
+        "schoolMods": [
+          "Cooperative games",
+          "No-elimination games",
+          "Math games",
+          "Local traditional games"
+        ],
+        "fouls": [
+          "Cheating",
+          "Arguing",
+          "Packing up early",
+          "Misusing pieces"
+        ],
+        "safety": [
+          "Small-piece choking check",
+          "No running",
+          "Tidy stations"
+        ]
+      }
+    },
+    {
+      "id": "SOC-STEM",
+      "name": "STEM Society",
+      "type": "society",
+      "category": "society",
+      "group": "Societies",
+      "requires_subdiscipline_selection": false,
+      "sub_disciplines": [],
+      "info": {
+        "badges": {
+          "players": "Teams",
+          "equipment": "Design kit + recycled materials",
+          "surface": "Lab/classroom",
+          "format": "Challenges and projects"
+        },
+        "context": "STEM Society develops problem-solving through science, technology, engineering and maths. It works with recycled materials and team challenges.",
+        "setup": "Project tables; materials corner; safety station; challenge brief.",
+        "diy": "Bottle rockets; cardboard bridges; paper towers.",
+        "skills": [
+          "Problem-solving",
+          "Teamwork",
+          "Design thinking",
+          "Measurement",
+          "Creativity"
+        ],
+        "diagram": {
+          "svgKey": "soc-stem",
+          "caption": "Design, build, test and reflect zones"
+        }
+      },
+      "rules": {
+        "objective": "Design, build and test a solution to a STEM challenge.",
+        "howToPlay": [
+          "Read challenge and constraints.",
+          "Plan design.",
+          "Build prototype.",
+          "Test and measure.",
+          "Present improvements."
+        ],
+        "schoolMods": [
+          "Recycled-only build",
+          "No-power challenges",
+          "Mixed-age teams",
+          "Teacher-led demo"
+        ],
+        "fouls": [
+          "Unsafe tool use",
+          "Breaking constraints",
+          "Plagiarism",
+          "Mess left"
+        ],
+        "safety": [
+          "Goggles for cutting",
+          "No open flame",
+          "Supervise tools"
+        ]
+      }
+    },
+    {
+      "id": "SOC-ECO",
+      "name": "Eco Society",
+      "type": "society",
+      "category": "society",
+      "group": "Societies",
+      "requires_subdiscipline_selection": false,
+      "sub_disciplines": [],
+      "info": {
+        "badges": {
+          "players": "Small groups",
+          "equipment": "Gloves + bags + audit sheets",
+          "surface": "School grounds",
+          "format": "Audits and action projects"
+        },
+        "context": "Eco Society promotes sustainability and environmental action. It works through clean-ups, audits and recycling projects.",
+        "setup": "Audit route; recycling stations; gloves; data sheet.",
+        "diy": "Reused bags; hand-drawn audit chart; compost bucket.",
+        "skills": [
+          "Environmental awareness",
+          "Teamwork",
+          "Data collection",
+          "Leadership"
+        ],
+        "diagram": {
+          "svgKey": "soc-eco",
+          "caption": "Audit route and recycling stations"
+        }
+      },
+      "rules": {
+        "objective": "Improve school sustainability through safe action projects.",
+        "howToPlay": [
+          "Choose audit or project.",
+          "Wear gloves.",
+          "Collect data or litter safely.",
+          "Sort waste.",
+          "Report findings and actions."
+        ],
+        "schoolMods": [
+          "Litter audit only",
+          "Compost project",
+          "No glass collection",
+          "Class-level eco reps"
+        ],
+        "fouls": [
+          "Handling dangerous waste",
+          "Leaving sorted waste",
+          "Damaging gardens",
+          "False data"
+        ],
+        "safety": [
+          "No sharps or glass",
+          "Gloves mandatory",
+          "Wash hands"
+        ]
+      }
+    },
+    {
+      "id": "SOC-SCIENCE",
+      "name": "Science Society",
+      "type": "society",
+      "category": "society",
+      "group": "Societies",
+      "requires_subdiscipline_selection": false,
+      "sub_disciplines": [],
+      "info": {
+        "badges": {
+          "players": "Teams",
+          "equipment": "Lab kit/safe demos",
+          "surface": "Lab/classroom",
+          "format": "Experiments and talks"
+        },
+        "context": "Science Society builds inquiry and explanation skills. It works through safe demonstrations, experiments and science talks.",
+        "setup": "Lab benches; safety station; experiment cards; report sheets.",
+        "diy": "Kitchen science; recycled materials; phone microscope.",
+        "skills": [
+          "Inquiry",
+          "Observation",
+          "Explanation",
+          "Safety",
+          "Teamwork"
+        ],
+        "diagram": {
+          "svgKey": "soc-science",
+          "caption": "Lab bench, safety station and demo area"
+        }
+      },
+      "rules": {
+        "objective": "Investigate questions safely and explain findings.",
+        "howToPlay": [
+          "State question and prediction.",
+          "Follow safety brief.",
+          "Conduct experiment.",
+          "Record observations.",
+          "Explain conclusion."
+        ],
+        "schoolMods": [
+          "Teacher demo only",
+          "Kitchen chemistry",
+          "No chemicals for juniors",
+          "Poster presentation"
+        ],
+        "fouls": [
+          "Unsafe behavior",
+          "Tasting materials",
+          "Ignoring safety",
+          "False results"
+        ],
+        "safety": [
+          "Goggles where needed",
+          "No tasting",
+          "Supervise heat/chemicals"
+        ]
+      }
+    },
+    {
+      "id": "SOC-SERVICE",
+      "name": "Service Society",
+      "type": "society",
+      "category": "society",
+      "group": "Societies",
+      "requires_subdiscipline_selection": false,
+      "sub_disciplines": [],
+      "info": {
+        "badges": {
+          "players": "Groups",
+          "equipment": "Service plan + gloves",
+          "surface": "School/community",
+          "format": "Service projects"
+        },
+        "context": "Service Society builds citizenship and empathy through practical help. It works with school clean-ups, peer support and community drives.",
+        "setup": "Project brief; risk check; volunteer roster; reflection sheet.",
+        "diy": "Handmade posters; donation boxes; peer tutoring schedule.",
+        "skills": [
+          "Empathy",
+          "Leadership",
+          "Teamwork",
+          "Organisation",
+          "Citizenship"
+        ],
+        "diagram": {
+          "svgKey": "soc-service",
+          "caption": "Project planning, action and reflection cycle"
+        }
+      },
+      "rules": {
+        "objective": "Plan and complete safe service that benefits the school or community.",
+        "howToPlay": [
+          "Identify need.",
+          "Plan action and risk check.",
+          "Complete service.",
+          "Record impact.",
+          "Reflect and share."
+        ],
+        "schoolMods": [
+          "School clean-up",
+          "Peer reading help",
+          "No off-campus without consent",
+          "Teacher-supervised drive"
+        ],
+        "fouls": [
+          "Unsigned off-campus activity",
+          "Harassment",
+          "Misuse of donations",
+          "Unsafe task"
+        ],
+        "safety": [
+          "Adult supervision",
+          "Consent for off-campus",
+          "No heavy lifting"
+        ]
+      }
+    },
+    {
+      "id": "SOC-ENTERPRISE",
+      "name": "Enterprise Society",
+      "type": "society",
+      "category": "society",
+      "group": "Societies",
+      "requires_subdiscipline_selection": false,
+      "sub_disciplines": [],
+      "info": {
+        "badges": {
+          "players": "Teams",
+          "equipment": "Budget + stall kit",
+          "surface": "Classroom/grounds",
+          "format": "Mini-enterprise projects"
+        },
+        "context": "Enterprise Society teaches budgeting, marketing and teamwork. It works through small school stalls or service projects.",
+        "setup": "Project teams; budget sheet; stall plan; sales record.",
+        "diy": "Handmade products; pre-loved stall; paper receipts.",
+        "skills": [
+          "Budgeting",
+          "Teamwork",
+          "Marketing",
+          "Communication",
+          "Ethics"
+        ],
+        "diagram": {
+          "svgKey": "soc-enterprise",
+          "caption": "Budget, build, sell and review flow"
+        }
+      },
+      "rules": {
+        "objective": "Run a small ethical enterprise and review its impact.",
+        "howToPlay": [
+          "Choose product or service.",
+          "Make budget.",
+          "Produce and price.",
+          "Sell safely.",
+          "Record profit and review."
+        ],
+        "schoolMods": [
+          "No cash for primary",
+          "Pre-order model",
+          "Charity profit",
+          "Teacher-approved pricing"
+        ],
+        "fouls": [
+          "Unapproved sales",
+          "Misleading claims",
+          "Unsafe products",
+          "Poor record keeping"
+        ],
+        "safety": [
+          "Food hygiene",
+          "No open flame",
+          "Cash security"
+        ]
+      }
+    },
+    {
+      "id": "SOC-HISTORY",
+      "name": "History Society",
+      "type": "society",
+      "category": "society",
+      "group": "Societies",
+      "requires_subdiscipline_selection": false,
+      "sub_disciplines": [],
+      "info": {
+        "badges": {
+          "players": "Groups",
+          "equipment": "Sources + timeline",
+          "surface": "Classroom",
+          "format": "Talks and source work"
+        },
+        "context": "History Society builds source analysis and heritage awareness. It works with local history, timelines and presentations.",
+        "setup": "Source table; timeline wall; presentation area.",
+        "diy": "Oral history; local photos; hand-drawn timeline.",
+        "skills": [
+          "Research",
+          "Source analysis",
+          "Presentation",
+          "Empathy",
+          "Chronology"
+        ],
+        "diagram": {
+          "svgKey": "soc-history",
+          "caption": "Source table, timeline and presentation area"
+        }
+      },
+      "rules": {
+        "objective": "Investigate and present historical questions using evidence.",
+        "howToPlay": [
+          "Choose question.",
+          "Collect sources.",
+          "Analyse bias and context.",
+          "Build timeline.",
+          "Present findings."
+        ],
+        "schoolMods": [
+          "Local history only",
+          "Oral history project",
+          "No internet research",
+          "Poster presentation"
+        ],
+        "fouls": [
+          "Plagiarism",
+          "Invented sources",
+          "Disrespectful content",
+          "Missing citations"
+        ],
+        "safety": [
+          "Respect privacy in oral history",
+          "Consent for photos",
+          "Safe online research"
+        ]
+      }
+    },
+    {
+      "id": "SOC-MUN",
+      "name": "Model UN Society",
+      "type": "society",
+      "category": "society",
+      "group": "Societies",
+      "requires_subdiscipline_selection": false,
+      "sub_disciplines": [],
+      "info": {
+        "badges": {
+          "players": "Delegates",
+          "equipment": "Placards + resolutions",
+          "surface": "Classroom/hall",
+          "format": "Simulated committees"
+        },
+        "context": "Model UN Society builds diplomacy, research and public speaking. It works through simplified committees and resolution writing.",
+        "setup": "Country placards; chair table; speakers’ list; resolution template.",
+        "diy": "Paper placards; chalk board; simple resolution format.",
+        "skills": [
+          "Diplomacy",
+          "Public speaking",
+          "Research",
+          "Negotiation",
+          "Writing"
+        ],
+        "diagram": {
+          "svgKey": "soc-mun",
+          "caption": "Committee seating, chair and speakers’ list"
+        }
+      },
+      "rules": {
+        "objective": "Represent a country and negotiate a resolution.",
+        "howToPlay": [
+          "Assign countries.",
+          "Research position.",
+          "Make speeches.",
+          "Negotiate and draft resolution.",
+          "Vote."
+        ],
+        "schoolMods": [
+          "Beginner committee",
+          "No formal points",
+          "Short speeches",
+          "Local issues"
+        ],
+        "fouls": [
+          "Disrespectful language",
+          "False representation",
+          "Speaking out of turn",
+          "Plagiarism"
+        ],
+        "safety": [
+          "Respectful debate",
+          "No personal attacks",
+          "Safe topics"
+        ]
+      }
+    },
+    {
+      "id": "SOC-WELLNESS",
+      "name": "Wellness Society",
+      "type": "society",
+      "category": "society",
+      "group": "Societies",
+      "requires_subdiscipline_selection": false,
+      "sub_disciplines": [],
+      "info": {
+        "badges": {
+          "players": "Groups",
+          "equipment": "Mats + water",
+          "surface": "Hall/grounds",
+          "format": "Weekly wellness sessions"
+        },
+        "context": "Wellness Society promotes healthy habits, movement and mental wellbeing. It works through short exercise, mindfulness and peer support.",
+        "setup": "Open space; mats; water station; calm corner.",
+        "diy": "Towel mats; water bottles; breathing prompts.",
+        "skills": [
+          "Self-care",
+          "Flexibility",
+          "Stress management",
+          "Teamwork",
+          "Health literacy"
+        ],
+        "diagram": {
+          "svgKey": "soc-wellness",
+          "caption": "Movement, mindfulness and hydration zones"
+        }
+      },
+      "rules": {
+        "objective": "Practice safe habits that support physical and mental wellbeing.",
+        "howToPlay": [
+          "Check in.",
+          "Warm up.",
+          "Do movement or mindfulness.",
+          "Hydrate.",
+          "Reflect."
+        ],
+        "schoolMods": [
+          "No-contact exercise",
+          "Chair yoga",
+          "Breathing only",
+          "Peer support circle"
+        ],
+        "fouls": [
+          "Unsafe exercise",
+          "Mocking others",
+          "Ignoring boundaries",
+          "Sharing private info"
+        ],
+        "safety": [
+          "Medical needs known",
+          "No forced exercise",
+          "Confidentiality"
+        ]
+      }
+    },
+    {
+      "id": "KHO-KHO",
+      "name": "Kho Kho",
+      "type": "sport",
+      "category": "field",
+      "group": "Sports",
+      "requires_subdiscipline_selection": false,
+      "sub_disciplines": [],
+      "info": {
+        "badges": {
+          "players": "9v9; 7v7 school",
+          "equipment": "Zero equipment",
+          "surface": "Field",
+          "format": "2 x 7 min turns"
+        },
+        "context": "Kho Kho is a chasing and tagging team game built on speed and strategy. It works in schools with zero equipment and a simple marked field.",
+        "setup": "Field 27m x 16m; two central lanes; poles at ends.",
+        "diy": "Scratch lanes in dirt; use jumpers as poles.",
+        "skills": [
+          "Agility",
+          "Speed",
+          "Teamwork",
+          "Strategy",
+          "Endurance"
+        ],
+        "diagram": {
+          "svgKey": "kho-kho-field",
+          "caption": "Central lanes, poles and chasing zones"
+        }
+      },
+      "rules": {
+        "objective": "Tag all opposing runners before the turn clock expires.",
+        "howToPlay": [
+          "Chasers sit in alternating lanes.",
+          "One active chaser runs and tags.",
+          "Use Kho to pass chasing duty.",
+          "Runners dodge without crossing lanes illegally.",
+          "Swap turns after agreed time."
+        ],
+        "schoolMods": [
+          "7v7",
+          "Short turns",
+          "No diving",
+          "Soft tagging only"
+        ],
+        "fouls": [
+          "Crossing lanes",
+          "False Kho",
+          "Diving tag",
+          "Holding runners"
+        ],
+        "safety": [
+          "Tag only below shoulders",
+          "No diving",
+          "Clear poles"
+        ]
+      }
+    },
+    {
+      "id": "GOLF",
+      "name": "Golf",
+      "type": "sport",
+      "category": "target",
+      "group": "Sports",
+      "requires_subdiscipline_selection": false,
+      "sub_disciplines": [],
+      "info": {
+        "badges": {
+          "players": "Individual/pairs",
+          "equipment": "Clubs + balls",
+          "surface": "Field/practice net",
+          "format": "Stroke or stableford"
+        },
+        "context": "Golf is a target game of strokes and distance control. Schools use mini-golf, target golf and practice nets.",
+        "setup": "Mark tees, fairway targets and putting green; set safe direction.",
+        "diy": "Target hoops; sock balls; putting line with chalk.",
+        "skills": [
+          "Hand-eye coordination",
+          "Concentration",
+          "Power control",
+          "Patience"
+        ],
+        "diagram": {
+          "svgKey": "golf-target",
+          "caption": "Tee, target, putting green and safety line"
+        }
+      },
+      "rules": {
+        "objective": "Complete holes in the fewest strokes.",
+        "howToPlay": [
+          "Tee off from marked area.",
+          "Play ball toward target.",
+          "Count every stroke.",
+          "Putt into target.",
+          "Record score."
+        ],
+        "schoolMods": [
+          "Mini-golf only",
+          "No full swings",
+          "Target points",
+          "Pairs scramble"
+        ],
+        "fouls": [
+          "Playing out of turn",
+          "Dangerous swing",
+          "Hitting toward people",
+          "False score"
+        ],
+        "safety": [
+          "One swinger at a time",
+          "Clear swing zone",
+          "Soft balls only"
+        ]
+      }
+    },
+    {
+      "id": "OBSTACLE-TAG",
+      "name": "Obstacle Tag",
+      "type": "sport",
+      "category": "yard",
+      "group": "Sports",
+      "requires_subdiscipline_selection": false,
+      "sub_disciplines": [],
+      "info": {
+        "badges": {
+          "players": "Teams/groups",
+          "equipment": "Cones + bibs",
+          "surface": "Field/hall",
+          "format": "Timed rounds"
+        },
+        "context": "Obstacle Tag combines chasing with safe movement challenges. It works in schools because it builds agility with cones and bibs.",
+        "setup": "Mark obstacle course and safe zones; assign taggers and runners.",
+        "diy": "Cones, bags, hoops; chalk safe zones.",
+        "skills": [
+          "Agility",
+          "Speed",
+          "Teamwork",
+          "Decision-making"
+        ],
+        "diagram": {
+          "svgKey": "obstacle-tag",
+          "caption": "Obstacle course, safe zones and tagger areas"
+        }
+      },
+      "rules": {
+        "objective": "Reach the safe zone or tag runners within the round.",
+        "howToPlay": [
+          "Taggers start in marked area.",
+          "Runners move through obstacles.",
+          "Tag below shoulder ends runner’s run.",
+          "Runners score by reaching safe zone.",
+          "Rotate roles each round."
+        ],
+        "schoolMods": [
+          "Walk-only course",
+          "No elimination",
+          "Soft tags only",
+          "Team relay"
+        ],
+        "fouls": [
+          "High tag",
+          "Moving obstacles",
+          "Leaving course",
+          "Pushing"
+        ],
+        "safety": [
+          "No obstacles above waist",
+          "Soft tags",
+          "Clear floor"
+        ]
+      }
+    },
+    {
+      "id": "TOUCH-RUGBY",
+      "name": "Touch Rugby / Tag Rugby",
+      "type": "sport",
+      "category": "team",
+      "group": "Sports",
+      "requires_subdiscipline_selection": false,
+      "sub_disciplines": [],
+      "info": {
+        "badges": {
+          "players": "7v7",
+          "equipment": "Ball + tags",
+          "surface": "Grass",
+          "format": "2 x 10 min halves"
+        },
+        "context": "Touch/Tag Rugby is a non-contact invasion game teaching passing and space. It is ideal for schools because tackling is replaced by touch or tag.",
+        "setup": "Pitch 60m x 40m; mark try lines and halfway.",
+        "diy": "Cones for try lines; tags or belts; no scrum.",
+        "skills": [
+          "Speed",
+          "Passing",
+          "Teamwork",
+          "Agility",
+          "Communication"
+        ],
+        "diagram": {
+          "svgKey": "touch-rugby",
+          "caption": "Try lines, offside line and tag zones"
+        }
+      },
+      "rules": {
+        "objective": "Score more tries by grounding the ball beyond the try line.",
+        "howToPlay": [
+          "Start with a tap.",
+          "Pass backwards or run.",
+          "Defender tags/touches; attacker restarts.",
+          "Score by grounding ball.",
+          "Restart with tap."
+        ],
+        "schoolMods": [
+          "Tag only",
+          "No scrums",
+          "Rolling subs",
+          "No kicking"
+        ],
+        "fouls": [
+          "Forward pass",
+          "High tag",
+          "Offside",
+          "Not releasing tag"
+        ],
+        "safety": [
+          "No contact",
+          "Soft tags",
+          "Mouthguard recommended"
+        ]
+      }
+    },
+    {
+      "id": "DODGEBALL",
+      "name": "Dodgeball (or Local Tsoro / Raka-Raka Variants)",
+      "type": "sport",
+      "category": "yard",
+      "group": "Sports",
+      "requires_subdiscipline_selection": false,
+      "sub_disciplines": [],
+      "info": {
+        "badges": {
+          "players": "Teams of 6",
+          "equipment": "Soft balls",
+          "surface": "Court/hall",
+          "format": "Timed sets"
+        },
+        "context": "Dodgeball is a throwing and dodging team game. Schools use soft balls and head-free rules for safety.",
+        "setup": "Mark court and centre line; safe throwing zones.",
+        "diy": "Soft balls or rolled socks; chalk lines.",
+        "skills": [
+          "Agility",
+          "Throwing",
+          "Teamwork",
+          "Reflexes"
+        ],
+        "diagram": {
+          "svgKey": "dodgeball-court",
+          "caption": "Centre line, throwing zones and safe areas"
+        }
+      },
+      "rules": {
+        "objective": "Eliminate opposing players or have more players left at time.",
+        "howToPlay": [
+          "Start with balls on centre line.",
+          "Throw below shoulder only.",
+          "Hit player is out.",
+          "Catch eliminates thrower.",
+          "Play timed sets."
+        ],
+        "schoolMods": [
+          "Head-free rule",
+          "No elimination for primary",
+          "Soft balls only",
+          "Team revive"
+        ],
+        "fouls": [
+          "Head shot",
+          "Holding ball too long",
+          "Crossing line",
+          "Dangerous throw"
+        ],
+        "safety": [
+          "No head shots",
+          "Soft balls",
+          "Clear sidelines"
+        ]
+      }
+    },
+    {
+      "id": "TEAM-HANDBALL",
+      "name": "Team Handball",
+      "type": "sport",
+      "category": "team",
+      "group": "Sports",
+      "requires_subdiscipline_selection": false,
+      "sub_disciplines": [],
+      "info": {
+        "badges": {
+          "players": "7v7; 5v5 school",
+          "equipment": "Ball + goals",
+          "surface": "Court",
+          "format": "2 x 15 min halves"
+        },
+        "context": "Team Handball is a fast throwing and shooting invasion game. It works in schools on a small court with goals or crates.",
+        "setup": "Court 40m x 20m; school 25m x 15m. Mark goal area and centre.",
+        "diy": "Crates or poles as goals; chalk goal area.",
+        "skills": [
+          "Throwing",
+          "Agility",
+          "Teamwork",
+          "Speed",
+          "Jumping"
+        ],
+        "diagram": {
+          "svgKey": "handball-court",
+          "caption": "Goal area, centre line and shooting zones"
+        }
+      },
+      "rules": {
+        "objective": "Throw more goals than the opponent.",
+        "howToPlay": [
+          "Start with a throw-off.",
+          "Pass or dribble to advance.",
+          "Shoot from outside goal area.",
+          "Goalkeeper defends inside area.",
+          "Restart after goal."
+        ],
+        "schoolMods": [
+          "5v5",
+          "No body contact",
+          "Soft ball",
+          "Short halves"
+        ],
+        "fouls": [
+          "Traveling",
+          "Double dribble",
+          "Entering goal area",
+          "Pushing"
+        ],
+        "safety": [
+          "No head shots",
+          "Soft ball",
+          "Clear goal area"
+        ]
+      }
+    },
+    {
+      "id": "ULTIMATE-FRISBEE",
+      "name": "Ultimate Frisbee",
+      "type": "sport",
+      "category": "team",
+      "group": "Sports",
+      "requires_subdiscipline_selection": false,
+      "sub_disciplines": [],
+      "info": {
+        "badges": {
+          "players": "7v7; 5v5 school",
+          "equipment": "Frisbee",
+          "surface": "Field",
+          "format": "Timed or point cap"
+        },
+        "context": "Ultimate Frisbee is a self-officiated passing game with a disc. It works in schools because it is non-contact and needs one disc.",
+        "setup": "Field 100m x 37m; school 60m x 30m. Mark end zones.",
+        "diy": "Cones for end zones; open field.",
+        "skills": [
+          "Agility",
+          "Teamwork",
+          "Throwing",
+          "Communication",
+          "Endurance"
+        ],
+        "diagram": {
+          "svgKey": "ultimate-field",
+          "caption": "End zones, sidelines and stack positions"
+        }
+      },
+      "rules": {
+        "objective": "Catch the disc in the opponent’s end zone to score.",
+        "howToPlay": [
+          "Start with a pull.",
+          "Pass forward only; no running with disc.",
+          "Turnover on drop, block or out.",
+          "Score in end zone.",
+          "Spirit of the game self-officiating."
+        ],
+        "schoolMods": [
+          "5v5",
+          "No hand block for primary",
+          "Short field",
+          "Spirit points"
+        ],
+        "fouls": [
+          "Travel",
+          "Discrimination",
+          "Dangerous play",
+          "Arguing"
+        ],
+        "safety": [
+          "No contact",
+          "Call injuries",
+          "Soft disc"
+        ]
+      }
+    },
+    {
+      "id": "PICKLEBALL",
+      "name": "Pickleball",
+      "type": "sport",
+      "category": "racquet",
+      "group": "Sports",
+      "requires_subdiscipline_selection": false,
+      "sub_disciplines": [],
+      "info": {
+        "badges": {
+          "players": "1v1/2v2",
+          "equipment": "Paddle + perforated ball",
+          "surface": "Court",
+          "format": "Games to 11"
+        },
+        "context": "Pickleball is a low-impact racquet game combining tennis, badminton and table tennis. It is school-friendly because courts are small and rallies are quick.",
+        "setup": "Court 13.4m x 6.1m; net 86cm; mark kitchen and service areas.",
+        "diy": "Chalk court; rope net; wooden paddles.",
+        "skills": [
+          "Hand-eye coordination",
+          "Agility",
+          "Concentration",
+          "Teamwork"
+        ],
+        "diagram": {
+          "svgKey": "pickleball-court",
+          "caption": "Kitchen, service zones and net"
+        }
+      },
+      "rules": {
+        "objective": "Win points by landing the ball in the opponent’s court.",
+        "howToPlay": [
+          "Serve underhand diagonally.",
+          "Ball must bounce once on each side before volleying.",
+          "Score when opponent faults.",
+          "Serve rotates after points.",
+          "Play to 11 win by 2."
+        ],
+        "schoolMods": [
+          "No-volley beginner rule",
+          "Shorter games to 7",
+          "Doubles only",
+          "Larger paddle"
+        ],
+        "fouls": [
+          "Kitchen volley",
+          "Foot fault",
+          "Out ball",
+          "Net touch"
+        ],
+        "safety": [
+          "Keep distance from paddles",
+          "Soft ball",
+          "Clear court"
+        ]
+      }
+    },
+    {
+      "id": "3X3-BASKETBALL",
+      "name": "3x3 Basketball (Streetball)",
+      "type": "sport",
+      "category": "team",
+      "group": "Sports",
+      "requires_subdiscipline_selection": false,
+      "sub_disciplines": [],
+      "info": {
+        "badges": {
+          "players": "3v3",
+          "equipment": "Ball + half court",
+          "surface": "Court",
+          "format": "10 min or 21 points"
+        },
+        "context": "3x3 Basketball is a half-court fast game with one hoop. It works in schools because it needs little space and keeps all players active.",
+        "setup": "Half court; mark arc and free-throw area; one hoop.",
+        "diy": "Chalk arc; one hoop or crate target.",
+        "skills": [
+          "Agility",
+          "Shooting",
+          "Teamwork",
+          "Speed",
+          "Decision-making"
+        ],
+        "diagram": {
+          "svgKey": "3x3-court",
+          "caption": "Half court, arc and clear-out zones"
+        }
+      },
+      "rules": {
+        "objective": "Score more points or reach 21 first.",
+        "howToPlay": [
+          "Start with check ball.",
+          "Clear ball behind arc after rebound.",
+          "Score inside arc 1 point, outside 2.",
+          "Play to 21 or 10 minutes.",
+          "First to 21 wins."
+        ],
+        "schoolMods": [
+          "No shot clock",
+          "Make-it-take-it off",
+          "Short games to 11",
+          "Rolling subs"
+        ],
+        "fouls": [
+          "Travel",
+          "Double dribble",
+          "Clear-out violation",
+          "Holding"
+        ],
+        "safety": [
+          "No hanging on rim",
+          "Cut nails",
+          "Clear court"
+        ]
+      }
+    },
+    {
+      "id": "BADMINTON",
+      "name": "Badminton",
+      "type": "sport",
+      "category": "racquet",
+      "group": "Sports",
+      "requires_subdiscipline_selection": false,
+      "sub_disciplines": [],
+      "info": {
+        "badges": {
+          "players": "1v1/2v2",
+          "equipment": "Racquets + shuttle",
+          "surface": "Court/hall",
+          "format": "Best of 3 games to 21"
+        },
+        "context": "Badminton is a fast racquet game of serves, clears and drops. It works in schools because it is non-contact and can be played indoors.",
+        "setup": "Court 13.4m x 6.1m; net 1.55m at posts; mark service lines.",
+        "diy": "Rope net; chalk lines; plastic shuttles.",
+        "skills": [
+          "Hand-eye coordination",
+          "Agility",
+          "Footwork",
+          "Concentration"
+        ],
+        "diagram": {
+          "svgKey": "badminton-court",
+          "caption": "Service boxes, net and sidelines"
+        }
+      },
+      "rules": {
+        "objective": "Win rallies by landing the shuttle in the opponent’s court.",
+        "howToPlay": [
+          "Serve diagonally.",
+          "Rally; shuttle may not touch floor.",
+          "Score when opponent faults.",
+          "Change ends at agreed points.",
+          "Win game at 21."
+        ],
+        "schoolMods": [
+          "Games to 11",
+          "No deception serves",
+          "Larger court for beginners",
+          "Doubles rotation"
+        ],
+        "fouls": [
+          "Net touch",
+          "Foot fault",
+          "Out shuttle",
+          "Double hit"
+        ],
+        "safety": [
+          "No running behind courts",
+          "Keep racquets controlled",
+          "Clear floor"
+        ]
+      }
+    },
+    {
+      "id": "TABLE-TENNIS",
+      "name": "Table Tennis (Ping Pong)",
+      "type": "sport",
+      "category": "racquet",
+      "group": "Sports",
+      "requires_subdiscipline_selection": false,
+      "sub_disciplines": [],
+      "info": {
+        "badges": {
+          "players": "1v1/2v2",
+          "equipment": "Bats + ball + table",
+          "surface": "Hall/classroom",
+          "format": "Games to 11"
+        },
+        "context": "Table Tennis is a fast reaction racquet game. It works in schools with one table or improvised tables.",
+        "setup": "Table 2.74m x 1.525m; net 15.25cm; mark centre line for doubles.",
+        "diy": "Desks pushed together; books as net; chalk line.",
+        "skills": [
+          "Hand-eye coordination",
+          "Reflexes",
+          "Concentration",
+          "Footwork"
+        ],
+        "diagram": {
+          "svgKey": "table-tennis",
+          "caption": "Table, net and service zones"
+        }
+      },
+      "rules": {
+        "objective": "Win points by making the opponent miss or fault.",
+        "howToPlay": [
+          "Serve from behind end line.",
+          "Ball must bounce once on each side.",
+          "Score when opponent faults.",
+          "Serve alternates every 2 points.",
+          "Win game at 11."
+        ],
+        "schoolMods": [
+          "Games to 7",
+          "No spin serves",
+          "Doubles rotation",
+          "Larger ball"
+        ],
+        "fouls": [
+          "Wrong serve",
+          "Net touch on serve",
+          "Out ball",
+          "Edge dispute"
+        ],
+        "safety": [
+          "Keep distance",
+          "No leaning on table",
+          "Clear floor"
+        ]
+      }
+    },
+    {
+      "id": "ROUNDERS-SOFTBALL",
+      "name": "Rounders / Softball",
+      "type": "sport",
+      "category": "bat",
+      "group": "Sports",
+      "requires_subdiscipline_selection": true,
+      "sub_disciplines": [
+        "Rounders",
+        "Softball"
+      ],
+      "info": {
+        "badges": {
+          "players": "9v9; 7v7 school",
+          "equipment": "Bat + soft ball + bases",
+          "surface": "Field",
+          "format": "Innings"
+        },
+        "context": "Rounders and softball are bat-and-ball games of hitting and fielding. They work in schools with soft balls and simple bases.",
+        "setup": "Mark home, bases and boundary; batting and fielding zones.",
+        "diy": "Cones as bases; soft ball; hand-drawn boundary.",
+        "skills": [
+          "Hand-eye coordination",
+          "Teamwork",
+          "Throwing",
+          "Running",
+          "Fielding"
+        ],
+        "diagram": {
+          "svgKey": "rounders-field",
+          "caption": "Bases, home plate and boundary"
+        }
+      },
+      "rules": {
+        "objective": "Score more rounders/runs than the opponent.",
+        "howToPlay": [
+          "Batter hits ball.",
+          "Run bases in order.",
+          "Fielders catch or return ball.",
+          "Score on safe base completion.",
+          "Swap after agreed innings."
+        ],
+        "schoolMods": [
+          "Soft ball only",
+          "Pairs batting",
+          "No head-first slide",
+          "Short innings"
+        ],
+        "fouls": [
+          "Throwing at runner",
+          "Bat throwing",
+          "Running out of line",
+          "Dangerous slide"
+        ],
+        "safety": [
+          "Soft ball",
+          "Clear bases",
+          "No head-first slides"
+        ]
+      }
+    },
+    {
+      "id": "ROUNDNET",
+      "name": "Roundnet (Spikeball)",
+      "type": "sport",
+      "category": "yard",
+      "group": "Sports",
+      "requires_subdiscipline_selection": false,
+      "sub_disciplines": [],
+      "info": {
+        "badges": {
+          "players": "2v2",
+          "equipment": "Roundnet + ball",
+          "surface": "Court/grass",
+          "format": "Games to 15"
+        },
+        "context": "Roundnet is a fast 2v2 game around a central net. It works in schools because it needs small space and encourages teamwork.",
+        "setup": "Roundnet centred; 2m clear radius; mark service zones.",
+        "diy": "Use a roundnet set or small trampoline net; chalk circle.",
+        "skills": [
+          "Agility",
+          "Hand-eye coordination",
+          "Teamwork",
+          "Communication"
+        ],
+        "diagram": {
+          "svgKey": "roundnet-court",
+          "caption": "Central net, service zones and clear radius"
+        }
+      },
+      "rules": {
+        "objective": "Make the ball touch the net so opponent cannot return.",
+        "howToPlay": [
+          "Serve from marked zone.",
+          "Teams have up to 3 touches.",
+          "Ball must hit net to be live.",
+          "Score when opponent fails return.",
+          "Serve rotates."
+        ],
+        "schoolMods": [
+          "Larger clear zone",
+          "Softer ball",
+          "Games to 11",
+          "No spike for beginners"
+        ],
+        "fouls": [
+          "Double hit",
+          "Carry",
+          "Out of radius",
+          "Dangerous play"
+        ],
+        "safety": [
+          "Clear radius",
+          "No diving into net",
+          "Soft ball"
+        ]
+      }
+    },
+    {
+      "id": "PETANQUE-BOCCE",
+      "name": "Pétanque / Bocce",
+      "type": "sport",
+      "category": "target",
+      "group": "Sports",
+      "requires_subdiscipline_selection": false,
+      "sub_disciplines": [],
+      "info": {
+        "badges": {
+          "players": "1v1/2v2",
+          "equipment": "Boules + jack",
+          "surface": "Gravel/grass",
+          "format": "Points to 13"
+        },
+        "context": "Pétanque/Bocce is a target game of throwing boules close to a jack. It works in schools with soft boules and marked lanes.",
+        "setup": "Mark throwing circle and lane; place jack at 6-10m.",
+        "diy": "Soft balls or socks; chalk circle; stone as jack.",
+        "skills": [
+          "Concentration",
+          "Hand-eye coordination",
+          "Strategy",
+          "Patience"
+        ],
+        "diagram": {
+          "svgKey": "petanque-lane",
+          "caption": "Throwing circle, jack and scoring zone"
+        }
+      },
+      "rules": {
+        "objective": "Have more boules closer to the jack than the opponent.",
+        "howToPlay": [
+          "Throw jack within lane.",
+          "Players alternate throwing boules.",
+          "Measure closest boules.",
+          "Award points per closest boule.",
+          "Play to 13."
+        ],
+        "schoolMods": [
+          "Short lane",
+          "Soft boules",
+          "Team scramble",
+          "No measuring tape by students"
+        ],
+        "fouls": [
+          "Foot over circle",
+          "Out of lane",
+          "Dangerous throw",
+          "False measure"
+        ],
+        "safety": [
+          "One thrower at a time",
+          "Clear lane",
+          "Soft boules"
+        ]
+      }
+    },
+    {
+      "id": "CROSS-COUNTRY",
+      "name": "Cross-Country Running",
+      "type": "sport",
+      "category": "running",
+      "group": "Sports",
+      "requires_subdiscipline_selection": false,
+      "sub_disciplines": [],
+      "info": {
+        "badges": {
+          "players": "Individual/team",
+          "equipment": "Running shoes",
+          "surface": "Trail/field",
+          "format": "Timed races"
+        },
+        "context": "Cross-country running builds endurance and pacing over natural terrain. It works in schools with a marked loop and age-graded distances.",
+        "setup": "Mark safe loop 1-3km; start/finish; marshal points.",
+        "diy": "Cones and flour/chalk arrows; school field loop.",
+        "skills": [
+          "Endurance",
+          "Pacing",
+          "Discipline",
+          "Strength"
+        ],
+        "diagram": {
+          "svgKey": "cross-country-loop",
+          "caption": "Loop, start/finish and marshal points"
+        }
+      },
+      "rules": {
+        "objective": "Complete the course in the fastest time.",
+        "howToPlay": [
+          "Start behind line.",
+          "Follow marked course.",
+          "Pass marshals safely.",
+          "Finish through chute.",
+          "Record time and placing."
+        ],
+        "schoolMods": [
+          "Age-graded distances",
+          "Run/walk allowed",
+          "No spikes",
+          "Participation points"
+        ],
+        "fouls": [
+          "Cutting course",
+          "Pushing",
+          "Missing marshal",
+          "Unsporting conduct"
+        ],
+        "safety": [
+          "Check course hazards",
+          "Water station",
+          "First aid"
+        ]
+      }
+    },
+    {
+      "id": "TRACK-SPRINTS-HURDLES",
+      "name": "Track Sprints & Hurdles",
+      "type": "athletics",
+      "category": "track",
+      "group": "Athletics",
+      "requires_subdiscipline_selection": true,
+      "sub_disciplines": [
+        "60 m Sprint",
+        "100 m Sprint",
+        "200 m Sprint",
+        "400 m Sprint",
+        "Middle / Long Distance",
+        "Hurdles"
+      ],
+      "info": {
+        "badges": {
+          "players": "Individual/relay",
+          "equipment": "Lanes + hurdles",
+          "surface": "Track",
+          "format": "Timed heats"
+        },
+        "context": "Sprints and hurdles develop speed, power and technique. Schools can run them on a marked grass track or playground.",
+        "setup": "Mark lanes 60-400m; hurdles at safe heights; start/finish lines.",
+        "diy": "Chalk lanes; cones; soft hurdles or sticks.",
+        "skills": [
+          "Speed",
+          "Power",
+          "Coordination",
+          "Technique"
+        ],
+        "diagram": {
+          "svgKey": "track-sprints",
+          "caption": "Lanes, start line, hurdle zones and finish"
+        }
+      },
+      "rules": {
+        "objective": "Finish the race first in your lane.",
+        "howToPlay": [
+          "Take set position.",
+          "Start on signal; false start restarts.",
+          "Stay in lane.",
+          "Clear hurdles safely.",
+          "Finish through line."
+        ],
+        "schoolMods": [
+          "No spikes",
+          "Lower hurdles",
+          "Short distances",
+          "Walk-back recovery"
+        ],
+        "fouls": [
+          "False start",
+          "Lane violation",
+          "Knocking hurdle into lane",
+          "Dangerous start"
+        ],
+        "safety": [
+          "Warm up",
+          "Safe hurdle height",
+          "Clear finish area"
+        ]
+      }
+    },
+    {
+      "id": "TRACK-RELAYS",
+      "name": "Track Relays",
+      "type": "athletics",
+      "category": "track",
+      "group": "Athletics",
+      "requires_subdiscipline_selection": true,
+      "sub_disciplines": [
+        "4 × 100 m Relay",
+        "4 × 400 m Relay",
+        "Mixed 4 × 400 m Relay",
+        "Medley Relay"
+      ],
+      "info": {
+        "badges": {
+          "players": "Teams of 4",
+          "equipment": "Baton + lanes",
+          "surface": "Track",
+          "format": "Timed finals"
+        },
+        "context": "Relays teach speed, baton exchange and teamwork. They work in schools with chalk lanes and a baton or stick.",
+        "setup": "Mark exchange zones and lanes; baton check.",
+        "diy": "Chalk zones; bottle or stick baton.",
+        "skills": [
+          "Speed",
+          "Teamwork",
+          "Coordination",
+          "Timing"
+        ],
+        "diagram": {
+          "svgKey": "track-relay",
+          "caption": "Exchange zones and baton handover"
+        }
+      },
+      "rules": {
+        "objective": "Complete the relay first with legal baton exchanges.",
+        "howToPlay": [
+          "Runner 1 starts on signal.",
+          "Exchange baton inside zone.",
+          "Stay in lane.",
+          "Final runner finishes.",
+          "Record time."
+        ],
+        "schoolMods": [
+          "Short exchange zone",
+          "No spikes",
+          "Mixed-age teams",
+          "Medley relay"
+        ],
+        "fouls": [
+          "Exchange outside zone",
+          "Dropped baton",
+          "Lane violation",
+          "False start"
+        ],
+        "safety": [
+          "Clear exchange area",
+          "No spikes",
+          "Warm up"
+        ]
+      }
+    },
+    {
+      "id": "HORIZONTAL-JUMPS",
+      "name": "Horizontal Jumps",
+      "type": "athletics",
+      "category": "field",
+      "group": "Athletics",
+      "requires_subdiscipline_selection": false,
+      "sub_disciplines": [],
+      "info": {
+        "badges": {
+          "players": "Individual",
+          "equipment": "Sand pit + tape",
+          "surface": "Pit/field",
+          "format": "Trials and finals"
+        },
+        "context": "Long and triple jump develop speed, power and landing control. Schools can use a sand pit or soft soil area.",
+        "setup": "Runway 20-40m; take-off board; sand pit; measure from take-off.",
+        "diy": "Scratch take-off line; soft soil; rope measure.",
+        "skills": [
+          "Speed",
+          "Power",
+          "Coordination",
+          "Technique"
+        ],
+        "diagram": {
+          "svgKey": "horizontal-jump",
+          "caption": "Runway, take-off line and landing pit"
+        }
+      },
+      "rules": {
+        "objective": "Jump the greatest legal distance.",
+        "howToPlay": [
+          "Run up and take off from board.",
+          "Land in pit safely.",
+          "Measure from take-off line.",
+          "Foul if over line.",
+          "Best of trials wins."
+        ],
+        "schoolMods": [
+          "No spikes",
+          "Soft soil",
+          "Standing long jump",
+          "No board for primary"
+        ],
+        "fouls": [
+          "Over take-off line",
+          "Landing outside pit",
+          "Unsafe landing",
+          "Walking through pit"
+        ],
+        "safety": [
+          "Rake pit",
+          "One jumper at a time",
+          "Clear runway"
+        ]
+      }
+    },
+    {
+      "id": "VERTICAL-JUMPS",
+      "name": "Vertical Jumps",
+      "type": "athletics",
+      "category": "field",
+      "group": "Athletics",
+      "requires_subdiscipline_selection": false,
+      "sub_disciplines": [],
+      "info": {
+        "badges": {
+          "players": "Individual",
+          "equipment": "High jump bar + mat",
+          "surface": "Mat/field",
+          "format": "Progressive heights"
+        },
+        "context": "High jump develops power and coordination. Schools must use safe mats and simple scissors technique.",
+        "setup": "High jump mat; bar; measured stands; clear approach.",
+        "diy": "Soft mats; elastic bar; chalk approach.",
+        "skills": [
+          "Power",
+          "Coordination",
+          "Technique",
+          "Confidence"
+        ],
+        "diagram": {
+          "svgKey": "high-jump",
+          "caption": "Approach, bar and landing mat"
+        }
+      },
+      "rules": {
+        "objective": "Clear the highest bar legally.",
+        "howToPlay": [
+          "Approach and jump.",
+          "Clear bar without knocking it.",
+          "Land safely on mat.",
+          "Three attempts per height.",
+          "Progress until one winner."
+        ],
+        "schoolMods": [
+          "Scissors technique",
+          "Elastic bar",
+          "No spikes",
+          "Lower heights"
+        ],
+        "fouls": [
+          "Knocking bar",
+          "Unsafe landing",
+          "Approach violation",
+          "Missing mat"
+        ],
+        "safety": [
+          "Mandatory mat",
+          "One jumper at a time",
+          "Clear approach"
+        ]
+      }
+    },
+    {
+      "id": "THROWS",
+      "name": "Throws",
+      "type": "athletics",
+      "category": "field",
+      "group": "Athletics",
+      "requires_subdiscipline_selection": true,
+      "sub_disciplines": [
+        "Shot Put",
+        "Discus Throw",
+        "Javelin Throw"
+      ],
+      "info": {
+        "badges": {
+          "players": "Individual",
+          "equipment": "Shot/discus/javelin",
+          "surface": "Sector",
+          "format": "Trials and finals"
+        },
+        "context": "Throws develop power, rotation and release control. Schools use soft implements and strict sector safety.",
+        "setup": "Mark throwing circle/runway and sector; clear safety zone.",
+        "diy": "Soft shot; foam javelin; chalk sector.",
+        "skills": [
+          "Power",
+          "Coordination",
+          "Technique",
+          "Balance"
+        ],
+        "diagram": {
+          "svgKey": "throws-sector",
+          "caption": "Circle, runway, sector and safety line"
+        }
+      },
+      "rules": {
+        "objective": "Throw the implement the greatest legal distance.",
+        "howToPlay": [
+          "Wait for signal.",
+          "Throw from circle/runway.",
+          "Land inside sector.",
+          "Measure from mark.",
+          "Retrieve only on signal."
+        ],
+        "schoolMods": [
+          "Soft implements",
+          "No full javelin for primary",
+          "Standing shot",
+          "Teacher-only retrieval"
+        ],
+        "fouls": [
+          "Out of sector",
+          "Foot foul",
+          "Throwing before signal",
+          "Retrieving early"
+        ],
+        "safety": [
+          "Strict sector control",
+          "One thrower at a time",
+          "Never retrieve without signal"
+        ]
+      }
+    },
+    {
+      "id": "ROAD-RUNNING",
+      "name": "Road Running",
+      "type": "athletics",
+      "category": "running",
+      "group": "Athletics",
+      "requires_subdiscipline_selection": true,
+      "sub_disciplines": [
+        "5K",
+        "10K",
+        "Half Marathon"
+      ],
+      "info": {
+        "badges": {
+          "players": "Individual/team",
+          "equipment": "Running shoes",
+          "surface": "Road/track",
+          "format": "5K/10K/half"
+        },
+        "context": "Road running builds endurance and pacing. Schools use safe loops or measured school-ground routes.",
+        "setup": "Mark start/finish; route map; water and marshal points.",
+        "diy": "School loop; cone turns; water table.",
+        "skills": [
+          "Endurance",
+          "Pacing",
+          "Discipline",
+          "Strength"
+        ],
+        "diagram": {
+          "svgKey": "road-running",
+          "caption": "Route map, start/finish and water points"
+        }
+      },
+      "rules": {
+        "objective": "Complete the measured route in the fastest time.",
+        "howToPlay": [
+          "Start behind line.",
+          "Follow route and marshals.",
+          "Hydrate at stations.",
+          "Finish through chute.",
+          "Record time."
+        ],
+        "schoolMods": [
+          "School loop only",
+          "Run/walk",
+          "No road closure",
+          "Age-graded distances"
+        ],
+        "fouls": [
+          "Cutting route",
+          "Pushing",
+          "Unsporting conduct",
+          "Ignoring marshal"
+        ],
+        "safety": [
+          "Traffic-free route",
+          "First aid",
+          "Water station"
+        ]
+      }
+    },
+    {
+      "id": "TRAIL-BUSH",
+      "name": "Trail & Bush Running",
+      "type": "athletics",
+      "category": "running",
+      "group": "Athletics",
+      "requires_subdiscipline_selection": false,
+      "sub_disciplines": [],
+      "info": {
+        "badges": {
+          "players": "Individual/team",
+          "equipment": "Trail shoes + whistle",
+          "surface": "Trail/bush",
+          "format": "Timed loop"
+        },
+        "context": "Trail running builds endurance and terrain awareness. Schools use safe marked loops with marshals and headcounts.",
+        "setup": "Mark loop; marshal points; check hazards; headcount.",
+        "diy": "Cones and ribbons; mapped school bush loop.",
+        "skills": [
+          "Endurance",
+          "Agility",
+          "Navigation",
+          "Discipline"
+        ],
+        "diagram": {
+          "svgKey": "trail-loop",
+          "caption": "Trail loop, marshals and hazard points"
+        }
+      },
+      "rules": {
+        "objective": "Complete the marked trail loop safely and fastest.",
+        "howToPlay": [
+          "Start in waves.",
+          "Follow markers.",
+          "Report to marshals.",
+          "Finish through chute.",
+          "Headcount confirmed."
+        ],
+        "schoolMods": [
+          "Short loop",
+          "Run/walk",
+          "No remote sections",
+          "Buddy pairs"
+        ],
+        "fouls": [
+          "Leaving trail",
+          "Cutting route",
+          "Ignoring marshal",
+          "Littering"
+        ],
+        "safety": [
+          "Hazard check",
+          "Whistle and first aid",
+          "Headcount"
+        ]
+      }
+    },
+    {
+      "id": "RACE-WALKING",
+      "name": "Race Walking",
+      "type": "athletics",
+      "category": "track",
+      "group": "Athletics",
+      "requires_subdiscipline_selection": false,
+      "sub_disciplines": [],
+      "info": {
+        "badges": {
+          "players": "Individual",
+          "equipment": "Running shoes",
+          "surface": "Track/road",
+          "format": "3000m/5000m"
+        },
+        "context": "Race walking teaches rhythm and legal walking technique. It works on a track with judges and clear rules.",
+        "setup": "Mark track loop; judge zones; finish line.",
+        "diy": "School loop; cones; judge cards.",
+        "skills": [
+          "Endurance",
+          "Technique",
+          "Rhythm",
+          "Discipline"
+        ],
+        "diagram": {
+          "svgKey": "race-walk",
+          "caption": "Track loop, judge zones and finish"
+        }
+      },
+      "rules": {
+        "objective": "Finish the walk first without losing legal technique.",
+        "howToPlay": [
+          "Start on signal.",
+          "Keep one foot on ground.",
+          "Keep knee straight on support.",
+          "Receive warnings for technique.",
+          "Finish through line."
+        ],
+        "schoolMods": [
+          "Short 1000m",
+          "Teaching walk",
+          "No disqualification for juniors",
+          "Judge feedback"
+        ],
+        "fouls": [
+          "Running",
+          "Bent knee",
+          "Both feet off ground",
+          "Cutting course"
+        ],
+        "safety": [
+          "Clear track",
+          "Hydration",
+          "Warm up"
+        ]
+      }
+    },
+    {
+      "id": "COMBINED-EVENTS",
+      "name": "Combined Events",
+      "type": "athletics",
+      "category": "multi",
+      "group": "Athletics",
+      "requires_subdiscipline_selection": true,
+      "sub_disciplines": [
+        "Youth Pentathlon",
+        "Heptathlon",
+        "Octathlon",
+        "Decathlon"
+      ],
+      "info": {
+        "badges": {
+          "players": "Individual",
+          "equipment": "Event kit",
+          "surface": "Track/field",
+          "format": "Points across events"
+        },
+        "context": "Combined events score athletes across multiple track and field disciplines. Schools use youth pentathlon or simplified heptathlon.",
+        "setup": "Event schedule; scoring table; rest areas; safety zones.",
+        "diy": "School pentathlon: sprint, jump, throw, endurance, agility.",
+        "skills": [
+          "All-round fitness",
+          "Pacing",
+          "Technique",
+          "Resilience"
+        ],
+        "diagram": {
+          "svgKey": "combined-events",
+          "caption": "Event rotation and scoring flow"
+        }
+      },
+      "rules": {
+        "objective": "Score the most points across all events.",
+        "howToPlay": [
+          "Register events.",
+          "Complete each event.",
+          "Record marks.",
+          "Convert to points.",
+          "Sum points for winner."
+        ],
+        "schoolMods": [
+          "Youth pentathlon",
+          "No decathlon for primary",
+          "Participation points",
+          "Short events"
+        ],
+        "fouls": [
+          "Missing event",
+          "False start",
+          "Unsafe attempt",
+          "False marks"
+        ],
+        "safety": [
+          "Rotate safely",
+          "Rest between events",
+          "Clear sectors"
+        ]
+      }
+    },
+    {
+      "id": "DUATHLON",
+      "name": "Duathlon & Cross Duathlon",
+      "type": "athletics",
+      "category": "multi",
+      "group": "Athletics",
+      "requires_subdiscipline_selection": true,
+      "sub_disciplines": [
+        "Duathlon",
+        "Cross Duathlon"
+      ],
+      "info": {
+        "badges": {
+          "players": "Individual/relay",
+          "equipment": "Run gear + bike",
+          "surface": "Track/trail",
+          "format": "Run-bike-run"
+        },
+        "context": "Duathlon combines running and cycling. Schools use cross duathlon on safe off-road loops with bike checks.",
+        "setup": "Transition area; run loop; bike loop; mount/dismount lines.",
+        "diy": "Cones for transition; school field loop; bike safety check.",
+        "skills": [
+          "Endurance",
+          "Transition",
+          "Cycling",
+          "Pacing"
+        ],
+        "diagram": {
+          "svgKey": "duathlon",
+          "caption": "Run loop, transition and bike loop"
+        }
+      },
+      "rules": {
+        "objective": "Complete run-bike-run fastest with legal transitions.",
+        "howToPlay": [
+          "Start run.",
+          "Enter transition and helmet check.",
+          "Complete bike loop.",
+          "Rack bike and run final leg.",
+          "Finish through chute."
+        ],
+        "schoolMods": [
+          "Off-road only",
+          "No traffic",
+          "Relay teams",
+          "Short distances"
+        ],
+        "fouls": [
+          "No helmet",
+          "Drafting",
+          "Mount before line",
+          "Cutting course"
+        ],
+        "safety": [
+          "Helmet mandatory",
+          "Bike check",
+          "Traffic-free course"
+        ]
+      }
+    },
+    {
+      "id": "TRIATHLON-AQUATHLON",
+      "name": "Triathlon & Aquathlon / Biathle",
+      "type": "athletics",
+      "category": "multi",
+      "group": "Athletics",
+      "requires_subdiscipline_selection": true,
+      "sub_disciplines": [
+        "Triathlon",
+        "Aquathlon",
+        "Biathle"
+      ],
+      "info": {
+        "badges": {
+          "players": "Individual/relay",
+          "equipment": "Swim + run + bike",
+          "surface": "Pool/field",
+          "format": "Swim-run or swim-bike-run"
+        },
+        "context": "Triathlon and aquathlon combine swimming, running and cycling. Schools use pool-based aquathlon and safe off-road legs.",
+        "setup": "Pool lanes; transition; run loop; bike loop if used.",
+        "diy": "Pool widths; cone transition; school loop.",
+        "skills": [
+          "Endurance",
+          "Swimming",
+          "Transition",
+          "Pacing"
+        ],
+        "diagram": {
+          "svgKey": "triathlon",
+          "caption": "Swim, transition, bike and run flow"
+        }
+      },
+      "rules": {
+        "objective": "Complete all legs fastest with legal transitions.",
+        "howToPlay": [
+          "Start swim.",
+          "Exit to transition.",
+          "Complete bike if included.",
+          "Rack and run final leg.",
+          "Finish through chute."
+        ],
+        "schoolMods": [
+          "Pool aquathlon",
+          "No open water for primary",
+          "Relay teams",
+          "Short legs"
+        ],
+        "fouls": [
+          "Drafting",
+          "Transition breach",
+          "Cutting course",
+          "No helmet"
+        ],
+        "safety": [
+          "Lifeguard",
+          "Helmet",
+          "Traffic-free route"
+        ]
+      }
+    },
+    {
+      "id": "LASER-RUN",
+      "name": "Laser Run",
+      "type": "athletics",
+      "category": "multi",
+      "group": "Athletics",
+      "requires_subdiscipline_selection": false,
+      "sub_disciplines": [],
+      "info": {
+        "badges": {
+          "players": "Individual",
+          "equipment": "Run loop + laser targets",
+          "surface": "Field/hall",
+          "format": "Run-shoot-repeat"
+        },
+        "context": "Laser Run combines running and target shooting. Schools use safe laser or foam target versions.",
+        "setup": "Run loop; shooting range; safe direction; target reset.",
+        "diy": "Foam targets; toy laser; cones for loop.",
+        "skills": [
+          "Endurance",
+          "Concentration",
+          "Accuracy",
+          "Pacing"
+        ],
+        "diagram": {
+          "svgKey": "laser-run",
+          "caption": "Run loop, shooting range and safe direction"
+        }
+      },
+      "rules": {
+        "objective": "Complete run-shoot cycles fastest with accurate hits.",
+        "howToPlay": [
+          "Start run loop.",
+          "Enter range safely.",
+          "Shoot required hits.",
+          "Run next loop.",
+          "Finish through line."
+        ],
+        "schoolMods": [
+          "Foam targets",
+          "No lasers for primary",
+          "Short loop",
+          "Teacher-supervised range"
+        ],
+        "fouls": [
+          "Unsafe muzzle direction",
+          "Running in range",
+          "False hit",
+          "Cutting loop"
+        ],
+        "safety": [
+          "Range direction control",
+          "Eye protection if required",
+          "One shooter at a time"
+        ]
+      }
+    },
+    {
+      "id": "KARATE",
+      "name": "Karate (Kata & Kumite)",
+      "type": "martial",
+      "category": "combat",
+      "group": "Martial Arts",
+      "requires_subdiscipline_selection": false,
+      "sub_disciplines": [],
+      "info": {
+        "badges": {
+          "players": "Individual/pairs",
+          "equipment": "Gi + pads",
+          "surface": "Mat",
+          "format": "Kata/kumite bouts"
+        },
+        "context": "Karate develops discipline, technique and controlled sparring. Schools use non-contact kata and light-contact kumite.",
+        "setup": "Mat area; safety perimeter; judges; padding.",
+        "diy": "Mats or grass; no-contact kata; foam pads.",
+        "skills": [
+          "Discipline",
+          "Balance",
+          "Flexibility",
+          "Control",
+          "Respect"
+        ],
+        "diagram": {
+          "svgKey": "karate-mat",
+          "caption": "Mat, judges and safety perimeter"
+        }
+      },
+      "rules": {
+        "objective": "Score by clean technique or win kata decision.",
+        "howToPlay": [
+          "Bow and start.",
+          "Kata: perform form.",
+          "Kumite: score with controlled technique.",
+          "Referee stops after point.",
+          "Bow and end."
+        ],
+        "schoolMods": [
+          "No-contact kumite",
+          "Kata only for primary",
+          "Foam pads",
+          "Short bouts"
+        ],
+        "fouls": [
+          "Excessive contact",
+          "Striking prohibited areas",
+          "Leaving mat",
+          "Disrespect"
+        ],
+        "safety": [
+          "Pads mandatory",
+          "No head contact",
+          "Mat safety"
+        ]
+      }
+    },
+    {
+      "id": "TAEKWONDO",
+      "name": "Taekwondo (Poomsae & Kyorugi)",
+      "type": "martial",
+      "category": "combat",
+      "group": "Martial Arts",
+      "requires_subdiscipline_selection": false,
+      "sub_disciplines": [],
+      "info": {
+        "badges": {
+          "players": "Individual/pairs",
+          "equipment": "Dobok + pads",
+          "surface": "Mat",
+          "format": "Forms/sparring"
+        },
+        "context": "Taekwondo builds kicking technique, discipline and controlled sparring. Schools use poomsae and light-contact kyorugi.",
+        "setup": "Mat; judges; pads; safety perimeter.",
+        "diy": "Foam pads; no-contact forms; soft targets.",
+        "skills": [
+          "Flexibility",
+          "Balance",
+          "Discipline",
+          "Control",
+          "Power"
+        ],
+        "diagram": {
+          "svgKey": "taekwondo-mat",
+          "caption": "Mat, judges and kick target zones"
+        }
+      },
+      "rules": {
+        "objective": "Win by poomsae score or controlled sparring points.",
+        "howToPlay": [
+          "Bow.",
+          "Poomsae: perform form.",
+          "Kyorugi: score with legal kicks.",
+          "Referee stops and scores.",
+          "Bow and end."
+        ],
+        "schoolMods": [
+          "No head contact",
+          "Poomsae only",
+          "Foam pads",
+          "Short rounds"
+        ],
+        "fouls": [
+          "Excessive contact",
+          "Head strike",
+          "Leaving mat",
+          "Disrespect"
+        ],
+        "safety": [
+          "Helmet/chest guard",
+          "No head contact for school",
+          "Mat safety"
+        ]
+      }
+    },
+    {
+      "id": "JUDO",
+      "name": "Judo",
+      "type": "martial",
+      "category": "combat",
+      "group": "Martial Arts",
+      "requires_subdiscipline_selection": false,
+      "sub_disciplines": [],
+      "info": {
+        "badges": {
+          "players": "Individual",
+          "equipment": "Gi + mats",
+          "surface": "Mat",
+          "format": "Bouts"
+        },
+        "context": "Judo teaches throws, grips and controlled groundwork. Schools use safe mat work and no submissions for juniors.",
+        "setup": "Mat; safety perimeter; referee; breakfall area.",
+        "diy": "Mats; no standing throws for beginners; grip games.",
+        "skills": [
+          "Balance",
+          "Strength",
+          "Technique",
+          "Respect",
+          "Falling safely"
+        ],
+        "diagram": {
+          "svgKey": "judo-mat",
+          "caption": "Mat, safety area and referee position"
+        }
+      },
+      "rules": {
+        "objective": "Score by clean throw, hold or penalty.",
+        "howToPlay": [
+          "Bow and grip.",
+          "Attack with controlled throw.",
+          "Groundwork hold.",
+          "Referee stops.",
+          "Bow and end."
+        ],
+        "schoolMods": [
+          "No chokes/submissions",
+          "Breakfall teaching",
+          "Light randori",
+          "Mat-only"
+        ],
+        "fouls": [
+          "Dangerous throw",
+          "Locking",
+          "Head drop",
+          "Disrespect"
+        ],
+        "safety": [
+          "Breakfalls",
+          "Mat safety",
+          "No submissions"
+        ]
+      }
+    },
+    {
+      "id": "AMATEUR-BOXING",
+      "name": "Amateur Boxing",
+      "type": "martial",
+      "category": "combat",
+      "group": "Martial Arts",
+      "requires_subdiscipline_selection": false,
+      "sub_disciplines": [],
+      "info": {
+        "badges": {
+          "players": "Individual",
+          "equipment": "Gloves + headgear",
+          "surface": "Ring/mat",
+          "format": "Rounds"
+        },
+        "context": "Amateur boxing teaches footwork, defence and controlled punches. Schools must use non-contact or light-contact with supervision.",
+        "setup": "Ring or mat; padded corners; referee; safety perimeter.",
+        "diy": "Shadow boxing; pad work; no sparring for primary.",
+        "skills": [
+          "Footwork",
+          "Defence",
+          "Fitness",
+          "Control",
+          "Discipline"
+        ],
+        "diagram": {
+          "svgKey": "boxing-ring",
+          "caption": "Ring, corners, referee and safety zone"
+        }
+      },
+      "rules": {
+        "objective": "Score with controlled punches or win on points.",
+        "howToPlay": [
+          "Touch gloves.",
+          "Box in rounds.",
+          "Land legal punches.",
+          "Referee counts or stops.",
+          "Touch gloves and end."
+        ],
+        "schoolMods": [
+          "No head contact",
+          "Pads only",
+          "Shadow boxing",
+          "Teacher-supervised"
+        ],
+        "fouls": [
+          "Low blow",
+          "Holding",
+          "Head butt",
+          "Excessive contact"
+        ],
+        "safety": [
+          "Headgear",
+          "Mouthguard",
+          "No sparring without supervision"
+        ]
+      }
+    },
+    {
+      "id": "WRESTLING",
+      "name": "Freestyle & Greco-Roman Wrestling",
+      "type": "martial",
+      "category": "combat",
+      "group": "Martial Arts",
+      "requires_subdiscipline_selection": false,
+      "sub_disciplines": [],
+      "info": {
+        "badges": {
+          "players": "Individual",
+          "equipment": "Mats",
+          "surface": "Mat",
+          "format": "Bouts"
+        },
+        "context": "Wrestling teaches balance, grappling and control. Schools use mat wrestling with strict safety and no dangerous holds.",
+        "setup": "Mat; safety perimeter; referee; weight/age groups.",
+        "diy": "Mats; grip and balance games; no slams.",
+        "skills": [
+          "Strength",
+          "Balance",
+          "Technique",
+          "Control",
+          "Resilience"
+        ],
+        "diagram": {
+          "svgKey": "wrestling-mat",
+          "caption": "Mat, safety area and referee position"
+        }
+      },
+      "rules": {
+        "objective": "Score by takedown, control or pin.",
+        "howToPlay": [
+          "Start standing or par terre.",
+          "Grip and control.",
+          "Score takedown.",
+          "Pin ends bout.",
+          "Referee stops."
+        ],
+        "schoolMods": [
+          "No slams",
+          "No submissions",
+          "Mat-only",
+          "Age/weight matched"
+        ],
+        "fouls": [
+          "Slamming",
+          "Locking",
+          "Striking",
+          "Leaving mat"
+        ],
+        "safety": [
+          "Mat safety",
+          "No dangerous holds",
+          "Supervision"
+        ]
+      }
+    },
+    {
+      "id": "WUSHU-KUNG-FU",
+      "name": "Wushu / Kung Fu (Taolu & Sanda)",
+      "type": "martial",
+      "category": "combat",
+      "group": "Martial Arts",
+      "requires_subdiscipline_selection": false,
+      "sub_disciplines": [],
+      "info": {
+        "badges": {
+          "players": "Individual/pairs",
+          "equipment": "Uniform + pads",
+          "surface": "Mat",
+          "format": "Forms/sparring"
+        },
+        "context": "Wushu builds forms, flexibility and controlled sparring. Schools use taolu forms and light-contact sanda.",
+        "setup": "Mat; judges; pads; safety perimeter.",
+        "diy": "Forms only; foam pads; no-contact.",
+        "skills": [
+          "Flexibility",
+          "Balance",
+          "Discipline",
+          "Coordination",
+          "Control"
+        ],
+        "diagram": {
+          "svgKey": "wushu-mat",
+          "caption": "Mat, judges and form area"
+        }
+      },
+      "rules": {
+        "objective": "Score by form or controlled sanda points.",
+        "howToPlay": [
+          "Bow.",
+          "Taolu: perform form.",
+          "Sanda: score legal strikes.",
+          "Referee stops.",
+          "Bow and end."
+        ],
+        "schoolMods": [
+          "Taolu only",
+          "No head contact",
+          "Foam pads",
+          "Short forms"
+        ],
+        "fouls": [
+          "Excessive contact",
+          "Illegal strike",
+          "Leaving mat",
+          "Disrespect"
+        ],
+        "safety": [
+          "Pads",
+          "No head contact",
+          "Mat safety"
+        ]
+      }
+    },
+    {
+      "id": "CAPOEIRA-AIKIDO-TAICHI",
+      "name": "Capoeira, Aikido & Tai Chi",
+      "type": "martial",
+      "category": "combat",
+      "group": "Martial Arts",
+      "requires_subdiscipline_selection": false,
+      "sub_disciplines": [],
+      "info": {
+        "badges": {
+          "players": "Groups",
+          "equipment": "Mats + music",
+          "surface": "Hall",
+          "format": "Movement sessions"
+        },
+        "context": "Capoeira, Aikido and Tai Chi teach movement, balance and respect. Schools use non-contact and slow partner work.",
+        "setup": "Open mat; circle; music; safety perimeter.",
+        "diy": "Circle on ground; clapping rhythm; slow partner.",
+        "skills": [
+          "Balance",
+          "Flexibility",
+          "Respect",
+          "Coordination",
+          "Calm focus"
+        ],
+        "diagram": {
+          "svgKey": "movement-martial",
+          "caption": "Circle, mat and partner distance"
+        }
+      },
+      "rules": {
+        "objective": "Practise controlled movement and partner respect.",
+        "howToPlay": [
+          "Warm up.",
+          "Learn basic movement.",
+          "Partner drill slowly.",
+          "Reflect on control.",
+          "Cool down."
+        ],
+        "schoolMods": [
+          "No-contact",
+          "Slow partner work",
+          "Music only",
+          "Chair Tai Chi"
+        ],
+        "fouls": [
+          "Rough play",
+          "Ignoring partner boundary",
+          "Disrespect",
+          "Unsafe movement"
+        ],
+        "safety": [
+          "Clear space",
+          "Slow partner work",
+          "No throws for beginners"
+        ]
+      }
+    },
+    {
+      "id": "BJJ-KICKBOXING-MUAY-THAI",
+      "name": "Brazilian Jiu-Jitsu, Kickboxing & Youth Muay Thai",
+      "type": "martial",
+      "category": "combat",
+      "group": "Martial Arts",
+      "requires_subdiscipline_selection": false,
+      "sub_disciplines": [],
+      "info": {
+        "badges": {
+          "players": "Individual/pairs",
+          "equipment": "Mats + pads",
+          "surface": "Mat",
+          "format": "Drills/bouts"
+        },
+        "context": "BJJ, kickboxing and youth Muay Thai teach control and fitness. Schools use no-submission grappling and pad-only striking.",
+        "setup": "Mat; pads; referee; safety perimeter.",
+        "diy": "Pad work; grip games; no sparring for primary.",
+        "skills": [
+          "Control",
+          "Fitness",
+          "Balance",
+          "Discipline",
+          "Technique"
+        ],
+        "diagram": {
+          "svgKey": "combat-drill",
+          "caption": "Mat, pad area and safety zone"
+        }
+      },
+      "rules": {
+        "objective": "Practise controlled techniques and score in supervised drills.",
+        "howToPlay": [
+          "Warm up.",
+          "Drill technique.",
+          "Partner pad work.",
+          "Supervised bout.",
+          "Cool down."
+        ],
+        "schoolMods": [
+          "No submissions",
+          "No head strikes",
+          "Pads only",
+          "Teacher-supervised"
+        ],
+        "fouls": [
+          "Excessive contact",
+          "Joint locks",
+          "Head strike",
+          "Disrespect"
+        ],
+        "safety": [
+          "Pads",
+          "No submissions for school",
+          "Supervision"
+        ]
+      }
+    },
+    {
+      "id": "FENCING",
+      "name": "Fencing (Foil, Épée, Sabre)",
+      "type": "martial",
+      "category": "combat",
+      "group": "Martial Arts",
+      "requires_subdiscipline_selection": false,
+      "sub_disciplines": [],
+      "info": {
+        "badges": {
+          "players": "1v1",
+          "equipment": "Mask + weapon + jacket",
+          "surface": "Piste",
+          "format": "Bouts to 5/15"
+        },
+        "context": "Fencing teaches distance, timing and controlled thrusting. Schools use foam or plastic weapons and masks.",
+        "setup": "Piste 14m x 1.5-2m; mask; jacket; referee.",
+        "diy": "Foam swords; chalk piste; masks.",
+        "skills": [
+          "Agility",
+          "Timing",
+          "Concentration",
+          "Footwork",
+          "Control"
+        ],
+        "diagram": {
+          "svgKey": "fencing-piste",
+          "caption": "Piste, en garde lines and referee"
+        }
+      },
+      "rules": {
+        "objective": "Score touches with legal weapon actions.",
+        "howToPlay": [
+          "Put on mask.",
+          "En garde and start.",
+          "Score legal touch.",
+          "Referee awards point.",
+          "First to target score wins."
+        ],
+        "schoolMods": [
+          "Foam weapons",
+          "No head target for primary",
+          "Short bouts",
+          "Mask mandatory"
+        ],
+        "fouls": [
+          "Target outside area",
+          "Dangerous lunge",
+          "Mask off during bout",
+          "Disrespect"
+        ],
+        "safety": [
+          "Mask mandatory",
+          "Foam weapons",
+          "Clear piste"
+        ]
+      }
+    },
+    {
+      "id": "POOL-STROKES-IM",
+      "name": "Competitive Pool Strokes & Individual Medley",
+      "type": "aquatic",
+      "category": "swim",
+      "group": "Aquatics",
+      "requires_subdiscipline_selection": false,
+      "sub_disciplines": [],
+      "info": {
+        "badges": {
+          "players": "Individual/relay",
+          "equipment": "Pool + lane ropes",
+          "surface": "Pool",
+          "format": "Timed heats"
+        },
+        "context": "Pool strokes and IM develop technique, endurance and water safety. Schools use lane swimming with lifeguards.",
+        "setup": "Lanes; start blocks or wall; touch pads; lifeguard.",
+        "diy": "Pool widths; kickboard; stopwatch.",
+        "skills": [
+          "Swimming",
+          "Endurance",
+          "Technique",
+          "Breathing",
+          "Discipline"
+        ],
+        "diagram": {
+          "svgKey": "pool-lanes",
+          "caption": "Lanes, start wall, turns and finish"
+        }
+      },
+      "rules": {
+        "objective": "Complete the stroke distance fastest with legal technique.",
+        "howToPlay": [
+          "Start on signal.",
+          "Swim assigned stroke.",
+          "Touch wall at turns.",
+          "Finish at wall.",
+          "Record time."
+        ],
+        "schoolMods": [
+          "Width swims",
+          "Kickboard events",
+          "No diving for primary",
+          "Lifeguard mandatory"
+        ],
+        "fouls": [
+          "False start",
+          "Illegal stroke",
+          "Lane violation",
+          "Touching bottom"
+        ],
+        "safety": [
+          "Lifeguard",
+          "Water depth check",
+          "No diving in shallow"
+        ]
+      }
+    },
+    {
+      "id": "POOL-RELAYS-GALA",
+      "name": "Pool Relays & Gala/Developmental Events",
+      "type": "aquatic",
+      "category": "swim",
+      "group": "Aquatics",
+      "requires_subdiscipline_selection": false,
+      "sub_disciplines": [],
+      "info": {
+        "badges": {
+          "players": "Teams",
+          "equipment": "Pool + kickboards",
+          "surface": "Pool",
+          "format": "Relay heats"
+        },
+        "context": "Pool relays and gala events build teamwork and water confidence. Schools use width relays, kickboard races and novelty events.",
+        "setup": "Lanes; relay zones; lifeguard; kickboards.",
+        "diy": "Width relays; kickboard races; shallow water.",
+        "skills": [
+          "Swimming",
+          "Teamwork",
+          "Water confidence",
+          "Timing"
+        ],
+        "diagram": {
+          "svgKey": "pool-relay",
+          "caption": "Relay zones, lanes and finish wall"
+        }
+      },
+      "rules": {
+        "objective": "Complete relay first with legal wall touches.",
+        "howToPlay": [
+          "Start on signal.",
+          "Swim lane.",
+          "Touch wall before next swimmer.",
+          "Finish at wall.",
+          "Record time."
+        ],
+        "schoolMods": [
+          "Width relays",
+          "Kickboard events",
+          "No diving",
+          "Novelty relays"
+        ],
+        "fouls": [
+          "Early start",
+          "Missed wall touch",
+          "Lane violation",
+          "Unsafe entry"
+        ],
+        "safety": [
+          "Lifeguard",
+          "Shallow entry",
+          "Clear poolside"
+        ]
+      }
+    },
+    {
+      "id": "OPEN-WATER-SWIMMING",
+      "name": "Open-Water Distance Swimming",
+      "type": "aquatic",
+      "category": "swim",
+      "group": "Aquatics",
+      "requires_subdiscipline_selection": false,
+      "sub_disciplines": [],
+      "info": {
+        "badges": {
+          "players": "Individual",
+          "equipment": "Cap + buoy + escort",
+          "surface": "Open water",
+          "format": "Distance swim"
+        },
+        "context": "Open-water swimming builds endurance and navigation. Schools should use only supervised, shallow, warm, calm water with escorts.",
+        "setup": "Marked course; escort kayaks; safety boats; headcount.",
+        "diy": "Pool-based equivalent; supervised lake only with permits.",
+        "skills": [
+          "Endurance",
+          "Navigation",
+          "Breathing",
+          "Confidence"
+        ],
+        "diagram": {
+          "svgKey": "open-water",
+          "caption": "Course buoys, escort and safety boat"
+        }
+      },
+      "rules": {
+        "objective": "Complete the marked open-water course safely.",
+        "howToPlay": [
+          "Wear cap and buoy.",
+          "Start in waves.",
+          "Swim around buoys.",
+          "Exit through finish.",
+          "Headcount confirmed."
+        ],
+        "schoolMods": [
+          "Pool-only for primary",
+          "Shallow supervised water",
+          "Short course",
+          "Escort mandatory"
+        ],
+        "fouls": [
+          "Cutting buoys",
+          "No buoy",
+          "Unsafe entry",
+          "Ignoring escort"
+        ],
+        "safety": [
+          "Lifeguards",
+          "Escort boats",
+          "Water quality check"
+        ]
+      }
+    },
+    {
+      "id": "WATER-POLO",
+      "name": "Water Polo (and Aquatic Multisport legs)",
+      "type": "aquatic",
+      "category": "team",
+      "group": "Aquatics",
+      "requires_subdiscipline_selection": false,
+      "sub_disciplines": [],
+      "info": {
+        "badges": {
+          "players": "7v7; 5v5 school",
+          "equipment": "Ball + goals + caps",
+          "surface": "Pool",
+          "format": "4 x 7 min quarters"
+        },
+        "context": "Water Polo is a team aquatic game of passing and shooting. Schools use shallow-water, no-contact versions with lifeguards.",
+        "setup": "Pool; floating goals; caps; lane area; lifeguard.",
+        "diy": "Shallow pool; floating goals; soft ball.",
+        "skills": [
+          "Swimming",
+          "Teamwork",
+          "Throwing",
+          "Water confidence",
+          "Endurance"
+        ],
+        "diagram": {
+          "svgKey": "water-polo",
+          "caption": "Goals, half-way and exclusion areas"
+        }
+      },
+      "rules": {
+        "objective": "Score more goals than the opponent.",
+        "howToPlay": [
+          "Start with swim-off or throw.",
+          "Pass or swim with ball.",
+          "Shoot at goal.",
+          "Defend without contact.",
+          "Restart after goal."
+        ],
+        "schoolMods": [
+          "Shallow water",
+          "No contact",
+          "5v5",
+          "Soft ball"
+        ],
+        "fouls": [
+          "Holding",
+          "Sinking opponent",
+          "Splash distraction",
+          "Dangerous kick"
+        ],
+        "safety": [
+          "Lifeguard",
+          "Depth check",
+          "No head contact"
+        ]
+      }
+    }
   ]
 }

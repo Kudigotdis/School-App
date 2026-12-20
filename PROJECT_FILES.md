@@ -8,10 +8,10 @@ Project file inventory and purpose tracker for this workspace.
 - Keep entries factual (based on file name/path/content checked). Mark uncertain items `TODO: confirm`.
 
 ## Tally
-- Total tracked files: **709** (includes this file; full project inventory at time of update)
-- Root files: **6**
+- Total tracked files: **714** (includes this file; full project inventory at time of update)
+- Root files: **7**
 - Assets/: **528**
-- School Arena/: **7**
+- School Arena/: **11**
 - School Portal/: **52**
 - School Viewer/: **2**
 - data/: **114**
@@ -20,9 +20,10 @@ Project file inventory and purpose tracker for this workspace.
 - `AGENTS.md` — Project agent rules (constraints, style, verification).
 - `Global rules.md` — Short global working rules (duplicate/summary of agent constraints).
 - `PROJECT_FILES.md` — Root inventory of all project files with purposes + tally; must be updated on any file/folder add/rename/move/delete/edit.
-- `index.html` — Launcher page: 3 accordion cards linking to School Portal, School Viewer, School Arena; no arrows/chevrons (hard rule).
+- `index.html` — Launcher page: 3 accordion cards linking to School Portal, School Viewer, School Arena (opens school_arena_main.html, the single Arena page); no arrows/chevrons (hard rule); head has Cache-Control/Pragma no-store metas so the launcher is not served stale.
 - `opencode.jsonc.txt` — Sample OpenCode config text (model/plugin settings); not used by the app runtime.
-- `start.bat` — Windows launcher: starts localhost:8080 static server (py/python/npx) and opens index.html; falls back to file:// with warning.
+- `serve.py` — Local static server (stdlib only) used by start.bat: serves the project folder and sends `Cache-Control: no-store, no-cache, must-revalidate, max-age=0` + `Pragma: no-cache` + `Expires: 0` on every response so edits show on the next navigation without a manual refresh; exits with a message if a server is already listening on the port instead of stacking a duplicate.
+- `start.bat` — Windows launcher: starts localhost:8080 static server via serve.py (py/python) with `npx serve` fallback and opens index.html; pauses on error; falls back to file:// with warning if neither Python nor Node is found.
 
 ## Assets/
 
@@ -577,16 +578,20 @@ Project file inventory and purpose tracker for this workspace.
 - `Assets/logos/favicon.ico` — Favicon/icon asset.
 
 ## School Arena/
-- `School Arena/activities_about.html` — School Arena activities browser (info/rules/trivia etc.); loads and merges ../data/activities/*.json into inline catalog (with ID aliases).
-- `School Arena/activities_info.json` — Activities info/rules data JSON used by School Arena (source/reference data).
-- `School Arena/competition-types.js` — School Arena competition type definitions/logic (JS).
-- `School Arena/school_arena_main.html` — School Arena main/scorecard entry page.
-- `School Arena/scorecard-engine.js` — School Arena scorecard engine logic (JS).
-- `School Arena/scorecard-formats.json` — School Arena scorecard format definitions (JSON).
-- `School Arena/scorecard-sample-data.json` — School Arena sample scorecard data (JSON).
+- `School Arena/activities_info.backup.json` — Backup of activities_info.json taken by normalise-catalogue.js before normalisation; reference only, not loaded.
+- `School Arena/activities_info.json` — Single canonical activity catalogue (schema 1.1, 67 activities); read at boot by school_arena_main.html to overlay the embedded list (same 67 ids, so type letters and scorecard kinds stay stable); normalised by normalise-catalogue.js.
+- `School Arena/competition-types.js` — School Arena competition type definitions/logic (JS); not loaded by any page.
+- `School Arena/extract-schools.js` — One-off generator: rebuilds schools.json from ../data/botswana_all_schools.js plus the SCH-ETHAN test school.
+- `School Arena/normalise-catalogue.js` — One-off tool: backs up and normalises activities_info.json and reports competition/scorecard ID gaps.
+- `School Arena/README-cleanup.md` — Cleanup notes: file roles, ID rules, team record, decisions, limitations and follow-ups.
+- `School Arena/school_arena_main.html` — The single Arena page (no activities_about.html): browse activities/teams/fixtures/schools, create teams (wizard), schedule fixtures, scorecards, result confirmation, standings, roles. Over http(s) it reads activities_info.json, schools.json, ../data/Rooms.json, ../data/activities/<FILE>.json (ACT_FILE maps the 7 filenames that differ from the catalogue id) and seeds learners, teams, clubs and fixtures from ../data/Students.json, Classes.json, Teachers.json, activity_instructors.json, sports_teams.json, Clubs.json, club_schedules.json and sports_fixtures.json (records tagged src:'school'); file:// or failed fetches fall back to the embedded catalogue and built-in rooms. Data files panel shows counts with Reload/Clear school data.
+- `School Arena/schools.json` — School list keyed by schoolId (956 schools generated from the Botswana directory, including the SCH-ETHAN test school).
+- `School Arena/scorecard-engine.js` — Scorecard templates and SchoolArenaScorecards API (renderForm/renderView/collect/syncPanels); not loaded by any page (school_arena_main.html builds its own scorecards).
+- `School Arena/scorecard-sample-data.json` — School Arena sample scorecard data (reference only; not loaded by the app).
+- `School Arena/shared-store.js` — Legacy IndexedDB store (`school_arena_v3` / `kv` / `state`) and `addTeam`; not loaded by any page (school_arena_main.html uses its own `school_arena_v7` store).
 
 ## School Portal/
-- `School Portal/0-School_Portal_Main.html` — Main school portal: hub/launcher, notice board, yearbook, calendar/events and school data loading (IndexedDB) with bundled fallbacks from data/.
+- `School Portal/0-School_Portal_Main.html` — Main school portal: hub/launcher, notice board, yearbook, calendar/events and school data loading (IndexedDB) with bundled fallbacks from data/; School Hub tile "School Arena" opens ../School Arena/school_arena_main.html (School Life & Teams bucket), the single Arena page.
 - `School Portal/1_Dictionary_App.html` — Dictionary app (portal sub-app); syncs/loads English dictionary from portal IDB or bundled English_dictionary.json; back to portal.
 - `School Portal/2_Admin_dashboard_portal.html` — Portal dashboard page (2 Admin dashboard portal).
 - `School Portal/2_Coach_dashboard_portal.html` — Portal dashboard page (2 Coach dashboard portal).
@@ -652,75 +657,75 @@ Project file inventory and purpose tracker for this workspace.
 - `data/academic_year.json` — School data: academic year/term settings.
 
 ### data/activities/
-- `data/activities/ACT-3X3-BASKETBALL.json` — Activity detail JSON (info/rules/trivia/official) merged into activities_about.html catalog by id/alias on load.
-- `data/activities/ACT-BADMINTON.json` — Activity detail JSON (info/rules/trivia/official) merged into activities_about.html catalog by id/alias on load.
-- `data/activities/ACT-BJJ-KICKBOXING-MUAYTHAI.json` — Activity detail JSON (info/rules/trivia/official) merged into activities_about.html catalog by id/alias on load.
-- `data/activities/ACT-BOXING.json` — Activity detail JSON (info/rules/trivia/official) merged into activities_about.html catalog by id/alias on load.
-- `data/activities/ACT-CAPOEIRA-AIKIDO-TAICHI.json` — Activity detail JSON (info/rules/trivia/official) merged into activities_about.html catalog by id/alias on load.
-- `data/activities/ACT-COMBINED-EVENTS.json` — Activity detail JSON (info/rules/trivia/official) merged into activities_about.html catalog by id/alias on load.
-- `data/activities/ACT-CROSS-COUNTRY.json` — Activity detail JSON (info/rules/trivia/official) merged into activities_about.html catalog by id/alias on load.
-- `data/activities/ACT-DODGEBALL.json` — Activity detail JSON (info/rules/trivia/official) merged into activities_about.html catalog by id/alias on load.
-- `data/activities/ACT-DUATHLON.json` — Activity detail JSON (info/rules/trivia/official) merged into activities_about.html catalog by id/alias on load.
-- `data/activities/ACT-FENCING.json` — Activity detail JSON (info/rules/trivia/official) merged into activities_about.html catalog by id/alias on load.
-- `data/activities/ACT-GOLF.json` — Activity detail JSON (info/rules/trivia/official) merged into activities_about.html catalog by id/alias on load.
-- `data/activities/ACT-HORIZONTAL-JUMPS.json` — Activity detail JSON (info/rules/trivia/official) merged into activities_about.html catalog by id/alias on load.
-- `data/activities/ACT-JUDO.json` — Activity detail JSON (info/rules/trivia/official) merged into activities_about.html catalog by id/alias on load.
-- `data/activities/ACT-KARATE.json` — Activity detail JSON (info/rules/trivia/official) merged into activities_about.html catalog by id/alias on load.
-- `data/activities/ACT-KHO-KHO.json` — Activity detail JSON (info/rules/trivia/official) merged into activities_about.html catalog by id/alias on load.
-- `data/activities/ACT-LASER-RUN.json` — Activity detail JSON (info/rules/trivia/official) merged into activities_about.html catalog by id/alias on load.
-- `data/activities/ACT-OBSTACLE-TAG.json` — Activity detail JSON (info/rules/trivia/official) merged into activities_about.html catalog by id/alias on load.
-- `data/activities/ACT-OPEN-WATER.json` — Activity detail JSON (info/rules/trivia/official) merged into activities_about.html catalog by id/alias on load.
-- `data/activities/ACT-PETANQUE-BOCCE.json` — Activity detail JSON (info/rules/trivia/official) merged into activities_about.html catalog by id/alias on load.
-- `data/activities/ACT-PICKLEBALL.json` — Activity detail JSON (info/rules/trivia/official) merged into activities_about.html catalog by id/alias on load.
-- `data/activities/ACT-POOL-RELAYS-GALA.json` — Activity detail JSON (info/rules/trivia/official) merged into activities_about.html catalog by id/alias on load.
-- `data/activities/ACT-POOL-STROKES-IM.json` — Activity detail JSON (info/rules/trivia/official) merged into activities_about.html catalog by id/alias on load.
-- `data/activities/ACT-RACE-WALKING.json` — Activity detail JSON (info/rules/trivia/official) merged into activities_about.html catalog by id/alias on load.
-- `data/activities/ACT-ROAD-RUNNING.json` — Activity detail JSON (info/rules/trivia/official) merged into activities_about.html catalog by id/alias on load.
-- `data/activities/ACT-ROUNDERS-SOFTBALL.json` — Activity detail JSON (info/rules/trivia/official) merged into activities_about.html catalog by id/alias on load.
-- `data/activities/ACT-ROUNDNET.json` — Activity detail JSON (info/rules/trivia/official) merged into activities_about.html catalog by id/alias on load.
-- `data/activities/ACT-TABLE-TENNIS.json` — Activity detail JSON (info/rules/trivia/official) merged into activities_about.html catalog by id/alias on load.
-- `data/activities/ACT-TAEKWONDO.json` — Activity detail JSON (info/rules/trivia/official) merged into activities_about.html catalog by id/alias on load.
-- `data/activities/ACT-TEAM-HANDBALL.json` — Activity detail JSON (info/rules/trivia/official) merged into activities_about.html catalog by id/alias on load.
-- `data/activities/ACT-THROWS.json` — Activity detail JSON (info/rules/trivia/official) merged into activities_about.html catalog by id/alias on load.
-- `data/activities/ACT-TOUCH-RUGBY.json` — Activity detail JSON (info/rules/trivia/official) merged into activities_about.html catalog by id/alias on load.
-- `data/activities/ACT-TRACK-RELAYS.json` — Activity detail JSON (info/rules/trivia/official) merged into activities_about.html catalog by id/alias on load.
-- `data/activities/ACT-TRACK-SPRINT-HURDLES.json` — Activity detail JSON (info/rules/trivia/official) merged into activities_about.html catalog by id/alias on load.
-- `data/activities/ACT-TRAIL-BUSH.json` — Activity detail JSON (info/rules/trivia/official) merged into activities_about.html catalog by id/alias on load.
-- `data/activities/ACT-TRIATHLON-AQUATHLON.json` — Activity detail JSON (info/rules/trivia/official) merged into activities_about.html catalog by id/alias on load.
-- `data/activities/ACT-ULTIMATE.json` — Activity detail JSON (info/rules/trivia/official) merged into activities_about.html catalog by id/alias on load.
-- `data/activities/ACT-VERTICAL-JUMPS.json` — Activity detail JSON (info/rules/trivia/official) merged into activities_about.html catalog by id/alias on load.
-- `data/activities/ACT-WATER-POLO.json` — Activity detail JSON (info/rules/trivia/official) merged into activities_about.html catalog by id/alias on load.
-- `data/activities/ACT-WRESTLING.json` — Activity detail JSON (info/rules/trivia/official) merged into activities_about.html catalog by id/alias on load.
-- `data/activities/ACT-WUSHU.json` — Activity detail JSON (info/rules/trivia/official) merged into activities_about.html catalog by id/alias on load.
-- `data/activities/CLB-ART.json` — Activity detail JSON (info/rules/trivia/official) merged into activities_about.html catalog by id/alias on load.
-- `data/activities/CLB-CHESS.json` — Activity detail JSON (info/rules/trivia/official) merged into activities_about.html catalog by id/alias on load.
-- `data/activities/CLB-DEBATE.json` — Activity detail JSON (info/rules/trivia/official) merged into activities_about.html catalog by id/alias on load.
-- `data/activities/CLB-DRAMA.json` — Activity detail JSON (info/rules/trivia/official) merged into activities_about.html catalog by id/alias on load.
-- `data/activities/CLB-GAMES.json` — Activity detail JSON (info/rules/trivia/official) merged into activities_about.html catalog by id/alias on load.
-- `data/activities/CLB-GARDEN.json` — Activity detail JSON (info/rules/trivia/official) merged into activities_about.html catalog by id/alias on load.
-- `data/activities/CLB-MEDIA.json` — Activity detail JSON (info/rules/trivia/official) merged into activities_about.html catalog by id/alias on load.
-- `data/activities/CLB-MUSIC.json` — Activity detail JSON (info/rules/trivia/official) merged into activities_about.html catalog by id/alias on load.
-- `data/activities/CLB-READING.json` — Activity detail JSON (info/rules/trivia/official) merged into activities_about.html catalog by id/alias on load.
-- `data/activities/CLB-SPELL.json` — Activity detail JSON (info/rules/trivia/official) merged into activities_about.html catalog by id/alias on load.
-- `data/activities/SOC-ECO.json` — Activity detail JSON (info/rules/trivia/official) merged into activities_about.html catalog by id/alias on load.
-- `data/activities/SOC-ENTERPRISE.json` — Activity detail JSON (info/rules/trivia/official) merged into activities_about.html catalog by id/alias on load.
-- `data/activities/SOC-HISTORY.json` — Activity detail JSON (info/rules/trivia/official) merged into activities_about.html catalog by id/alias on load.
-- `data/activities/SOC-MUN.json` — Activity detail JSON (info/rules/trivia/official) merged into activities_about.html catalog by id/alias on load.
-- `data/activities/SOC-SCIENCE.json` — Activity detail JSON (info/rules/trivia/official) merged into activities_about.html catalog by id/alias on load.
-- `data/activities/SOC-SERVICE.json` — Activity detail JSON (info/rules/trivia/official) merged into activities_about.html catalog by id/alias on load.
-- `data/activities/SOC-STEM.json` — Activity detail JSON (info/rules/trivia/official) merged into activities_about.html catalog by id/alias on load.
-- `data/activities/SOC-WELLNESS.json` — Activity detail JSON (info/rules/trivia/official) merged into activities_about.html catalog by id/alias on load.
-- `data/activities/TEAM-ATHLETICS.json` — Activity detail JSON (info/rules/trivia/official) merged into activities_about.html catalog by id/alias on load.
-- `data/activities/TEAM-BASKETBALL.json` — Activity detail JSON (info/rules/trivia/official) merged into activities_about.html catalog by id/alias on load.
-- `data/activities/TEAM-CHESS.json` — Activity detail JSON (chess/team chess). Loaded by activities_about.html as data-only (not shown in UI catalog; chess removed from Sports).
-- `data/activities/TEAM-CRICKET.json` — Activity detail JSON (info/rules/trivia/official) merged into activities_about.html catalog by id/alias on load.
-- `data/activities/TEAM-FOOTBALL.json` — Activity detail JSON (info/rules/trivia/official) merged into activities_about.html catalog by id/alias on load.
-- `data/activities/TEAM-HOCKEY.json` — Activity detail JSON (info/rules/trivia/official) merged into activities_about.html catalog by id/alias on load.
-- `data/activities/TEAM-NETBALL.json` — Activity detail JSON (info/rules/trivia/official) merged into activities_about.html catalog by id/alias on load.
-- `data/activities/TEAM-RACQUET-TARGET.json` — Activity detail JSON (info/rules/trivia/official) merged into activities_about.html catalog by id/alias on load.
-- `data/activities/TEAM-RUGBY.json` — Activity detail JSON (info/rules/trivia/official) merged into activities_about.html catalog by id/alias on load.
-- `data/activities/TEAM-VOLLEYBALL.json` — Activity detail JSON (info/rules/trivia/official) merged into activities_about.html catalog by id/alias on load.
-- `data/activity_instructors.json` — School data: activity/sport instructors.
+- `data/activities/ACT-3X3-BASKETBALL.json` — Activity detail JSON (info/rules/trivia/official) merged into the school_arena_main.html catalogue by id on open (Info/Rules tabs).
+- `data/activities/ACT-BADMINTON.json` — Activity detail JSON (info/rules/trivia/official) merged into the school_arena_main.html catalogue by id on open (Info/Rules tabs).
+- `data/activities/ACT-BJJ-KICKBOXING-MUAYTHAI.json` — Activity detail JSON (info/rules/trivia/official) merged into the school_arena_main.html catalogue by id on open (Info/Rules tabs).
+- `data/activities/ACT-BOXING.json` — Activity detail JSON (info/rules/trivia/official) merged into the school_arena_main.html catalogue by id on open (Info/Rules tabs).
+- `data/activities/ACT-CAPOEIRA-AIKIDO-TAICHI.json` — Activity detail JSON (info/rules/trivia/official) merged into the school_arena_main.html catalogue by id on open (Info/Rules tabs).
+- `data/activities/ACT-COMBINED-EVENTS.json` — Activity detail JSON (info/rules/trivia/official) merged into the school_arena_main.html catalogue by id on open (Info/Rules tabs).
+- `data/activities/ACT-CROSS-COUNTRY.json` — Activity detail JSON (info/rules/trivia/official) merged into the school_arena_main.html catalogue by id on open (Info/Rules tabs).
+- `data/activities/ACT-DODGEBALL.json` — Activity detail JSON (info/rules/trivia/official) merged into the school_arena_main.html catalogue by id on open (Info/Rules tabs).
+- `data/activities/ACT-DUATHLON.json` — Activity detail JSON (info/rules/trivia/official) merged into the school_arena_main.html catalogue by id on open (Info/Rules tabs).
+- `data/activities/ACT-FENCING.json` — Activity detail JSON (info/rules/trivia/official) merged into the school_arena_main.html catalogue by id on open (Info/Rules tabs).
+- `data/activities/ACT-GOLF.json` — Activity detail JSON (info/rules/trivia/official) merged into the school_arena_main.html catalogue by id on open (Info/Rules tabs).
+- `data/activities/ACT-HORIZONTAL-JUMPS.json` — Activity detail JSON (info/rules/trivia/official) merged into the school_arena_main.html catalogue by id on open (Info/Rules tabs).
+- `data/activities/ACT-JUDO.json` — Activity detail JSON (info/rules/trivia/official) merged into the school_arena_main.html catalogue by id on open (Info/Rules tabs).
+- `data/activities/ACT-KARATE.json` — Activity detail JSON (info/rules/trivia/official) merged into the school_arena_main.html catalogue by id on open (Info/Rules tabs).
+- `data/activities/ACT-KHO-KHO.json` — Activity detail JSON (info/rules/trivia/official) merged into the school_arena_main.html catalogue by id on open (Info/Rules tabs).
+- `data/activities/ACT-LASER-RUN.json` — Activity detail JSON (info/rules/trivia/official) merged into the school_arena_main.html catalogue by id on open (Info/Rules tabs).
+- `data/activities/ACT-OBSTACLE-TAG.json` — Activity detail JSON (info/rules/trivia/official) merged into the school_arena_main.html catalogue by id on open (Info/Rules tabs).
+- `data/activities/ACT-OPEN-WATER.json` — Activity detail JSON (info/rules/trivia/official) merged into the school_arena_main.html catalogue by id on open (Info/Rules tabs).
+- `data/activities/ACT-PETANQUE-BOCCE.json` — Activity detail JSON (info/rules/trivia/official) merged into the school_arena_main.html catalogue by id on open (Info/Rules tabs).
+- `data/activities/ACT-PICKLEBALL.json` — Activity detail JSON (info/rules/trivia/official) merged into the school_arena_main.html catalogue by id on open (Info/Rules tabs).
+- `data/activities/ACT-POOL-RELAYS-GALA.json` — Activity detail JSON (info/rules/trivia/official) merged into the school_arena_main.html catalogue by id on open (Info/Rules tabs).
+- `data/activities/ACT-POOL-STROKES-IM.json` — Activity detail JSON (info/rules/trivia/official) merged into the school_arena_main.html catalogue by id on open (Info/Rules tabs).
+- `data/activities/ACT-RACE-WALKING.json` — Activity detail JSON (info/rules/trivia/official) merged into the school_arena_main.html catalogue by id on open (Info/Rules tabs).
+- `data/activities/ACT-ROAD-RUNNING.json` — Activity detail JSON (info/rules/trivia/official) merged into the school_arena_main.html catalogue by id on open (Info/Rules tabs).
+- `data/activities/ACT-ROUNDERS-SOFTBALL.json` — Activity detail JSON (info/rules/trivia/official) merged into the school_arena_main.html catalogue by id on open (Info/Rules tabs).
+- `data/activities/ACT-ROUNDNET.json` — Activity detail JSON (info/rules/trivia/official) merged into the school_arena_main.html catalogue by id on open (Info/Rules tabs).
+- `data/activities/ACT-TABLE-TENNIS.json` — Activity detail JSON (info/rules/trivia/official) merged into the school_arena_main.html catalogue by id on open (Info/Rules tabs).
+- `data/activities/ACT-TAEKWONDO.json` — Activity detail JSON (info/rules/trivia/official) merged into the school_arena_main.html catalogue by id on open (Info/Rules tabs).
+- `data/activities/ACT-TEAM-HANDBALL.json` — Activity detail JSON (info/rules/trivia/official) merged into the school_arena_main.html catalogue by id on open (Info/Rules tabs).
+- `data/activities/ACT-THROWS.json` — Activity detail JSON (info/rules/trivia/official) merged into the school_arena_main.html catalogue by id on open (Info/Rules tabs).
+- `data/activities/ACT-TOUCH-RUGBY.json` — Activity detail JSON (info/rules/trivia/official) merged into the school_arena_main.html catalogue by id on open (Info/Rules tabs).
+- `data/activities/ACT-TRACK-RELAYS.json` — Activity detail JSON (info/rules/trivia/official) merged into the school_arena_main.html catalogue by id on open (Info/Rules tabs).
+- `data/activities/ACT-TRACK-SPRINT-HURDLES.json` — Activity detail JSON (info/rules/trivia/official) merged into the school_arena_main.html catalogue by id on open (Info/Rules tabs).
+- `data/activities/ACT-TRAIL-BUSH.json` — Activity detail JSON (info/rules/trivia/official) merged into the school_arena_main.html catalogue by id on open (Info/Rules tabs).
+- `data/activities/ACT-TRIATHLON-AQUATHLON.json` — Activity detail JSON (info/rules/trivia/official) merged into the school_arena_main.html catalogue by id on open (Info/Rules tabs).
+- `data/activities/ACT-ULTIMATE.json` — Activity detail JSON (info/rules/trivia/official) merged into the school_arena_main.html catalogue by id on open (Info/Rules tabs).
+- `data/activities/ACT-VERTICAL-JUMPS.json` — Activity detail JSON (info/rules/trivia/official) merged into the school_arena_main.html catalogue by id on open (Info/Rules tabs).
+- `data/activities/ACT-WATER-POLO.json` — Activity detail JSON (info/rules/trivia/official) merged into the school_arena_main.html catalogue by id on open (Info/Rules tabs).
+- `data/activities/ACT-WRESTLING.json` — Activity detail JSON (info/rules/trivia/official) merged into the school_arena_main.html catalogue by id on open (Info/Rules tabs).
+- `data/activities/ACT-WUSHU.json` — Activity detail JSON (info/rules/trivia/official) merged into the school_arena_main.html catalogue by id on open (Info/Rules tabs).
+- `data/activities/CLB-ART.json` — Activity detail JSON (info/rules/trivia/official) merged into the school_arena_main.html catalogue by id on open (Info/Rules tabs).
+- `data/activities/CLB-CHESS.json` — Activity detail JSON (info/rules/trivia/official) merged into the school_arena_main.html catalogue by id on open (Info/Rules tabs).
+- `data/activities/CLB-DEBATE.json` — Activity detail JSON (info/rules/trivia/official) merged into the school_arena_main.html catalogue by id on open (Info/Rules tabs).
+- `data/activities/CLB-DRAMA.json` — Activity detail JSON (info/rules/trivia/official) merged into the school_arena_main.html catalogue by id on open (Info/Rules tabs).
+- `data/activities/CLB-GAMES.json` — Activity detail JSON (info/rules/trivia/official) merged into the school_arena_main.html catalogue by id on open (Info/Rules tabs).
+- `data/activities/CLB-GARDEN.json` — Activity detail JSON (info/rules/trivia/official) merged into the school_arena_main.html catalogue by id on open (Info/Rules tabs).
+- `data/activities/CLB-MEDIA.json` — Activity detail JSON (info/rules/trivia/official) merged into the school_arena_main.html catalogue by id on open (Info/Rules tabs).
+- `data/activities/CLB-MUSIC.json` — Activity detail JSON (info/rules/trivia/official) merged into the school_arena_main.html catalogue by id on open (Info/Rules tabs).
+- `data/activities/CLB-READING.json` — Activity detail JSON (info/rules/trivia/official) merged into the school_arena_main.html catalogue by id on open (Info/Rules tabs).
+- `data/activities/CLB-SPELL.json` — Activity detail JSON (info/rules/trivia/official) merged into the school_arena_main.html catalogue by id on open (Info/Rules tabs).
+- `data/activities/SOC-ECO.json` — Activity detail JSON (info/rules/trivia/official) merged into the school_arena_main.html catalogue by id on open (Info/Rules tabs).
+- `data/activities/SOC-ENTERPRISE.json` — Activity detail JSON (info/rules/trivia/official) merged into the school_arena_main.html catalogue by id on open (Info/Rules tabs).
+- `data/activities/SOC-HISTORY.json` — Activity detail JSON (info/rules/trivia/official) merged into the school_arena_main.html catalogue by id on open (Info/Rules tabs).
+- `data/activities/SOC-MUN.json` — Activity detail JSON (info/rules/trivia/official) merged into the school_arena_main.html catalogue by id on open (Info/Rules tabs).
+- `data/activities/SOC-SCIENCE.json` — Activity detail JSON (info/rules/trivia/official) merged into the school_arena_main.html catalogue by id on open (Info/Rules tabs).
+- `data/activities/SOC-SERVICE.json` — Activity detail JSON (info/rules/trivia/official) merged into the school_arena_main.html catalogue by id on open (Info/Rules tabs).
+- `data/activities/SOC-STEM.json` — Activity detail JSON (info/rules/trivia/official) merged into the school_arena_main.html catalogue by id on open (Info/Rules tabs).
+- `data/activities/SOC-WELLNESS.json` — Activity detail JSON (info/rules/trivia/official) merged into the school_arena_main.html catalogue by id on open (Info/Rules tabs).
+- `data/activities/TEAM-ATHLETICS.json` — Activity detail JSON (info/rules/trivia/official) merged into the school_arena_main.html catalogue by id on open (Info/Rules tabs).
+- `data/activities/TEAM-BASKETBALL.json` — Activity detail JSON (info/rules/trivia/official) merged into the school_arena_main.html catalogue by id on open (Info/Rules tabs).
+- `data/activities/TEAM-CHESS.json` — Activity detail JSON (chess/team chess). Not loaded: there is no TEAM-CHESS activity in activities_info.json; school_arena_main.html maps the chess team (TEAM-CHESS) to CLB-CHESS and loads CLB-CHESS.json instead.
+- `data/activities/TEAM-CRICKET.json` — Activity detail JSON (info/rules/trivia/official) merged into the school_arena_main.html catalogue by id on open (Info/Rules tabs).
+- `data/activities/TEAM-FOOTBALL.json` — Activity detail JSON (info/rules/trivia/official) merged into the school_arena_main.html catalogue by id on open (Info/Rules tabs).
+- `data/activities/TEAM-HOCKEY.json` — Activity detail JSON (info/rules/trivia/official) merged into the school_arena_main.html catalogue by id on open (Info/Rules tabs).
+- `data/activities/TEAM-NETBALL.json` — Activity detail JSON (info/rules/trivia/official) merged into the school_arena_main.html catalogue by id on open (Info/Rules tabs).
+- `data/activities/TEAM-RACQUET-TARGET.json` — Activity detail JSON (info/rules/trivia/official) merged into the school_arena_main.html catalogue by id on open (Info/Rules tabs).
+- `data/activities/TEAM-RUGBY.json` — Activity detail JSON (info/rules/trivia/official) merged into the school_arena_main.html catalogue by id on open (Info/Rules tabs).
+- `data/activities/TEAM-VOLLEYBALL.json` — Activity detail JSON (info/rules/trivia/official) merged into the school_arena_main.html catalogue by id on open (Info/Rules tabs).
+- `data/activity_instructors.json` — School data: activity/sport instructors; read by school_arena_main.html for team and club coach names/phones.
 - `data/Administration.json` — School data: administration/staff records used by portal admin/staff views.
 - `data/Assessments.json` — School data: assessments; also consumed by HUB Homework/Prep fallback.
 - `data/Attendants.json` — School data: attendants/staff records.
@@ -728,9 +733,9 @@ Project file inventory and purpose tracker for this workspace.
 - `data/Campuses.json` — School data: campus records.
 - `data/Class_enrollments.json` — School data: class enrollment records linking students to classes.
 - `data/Class_teachers.json` — School data: class-teacher assignments used by portal/yearbook.
-- `data/Classes.json` — School data: class definitions used by portal/yearbook.
-- `data/club_schedules.json` — School data: club schedules.
-- `data/Clubs.json` — School data: clubs list/details.
+- `data/Classes.json` — School data: class definitions used by portal/yearbook; read by school_arena_main.html to set each learner's standard.
+- `data/club_schedules.json` — School data: club schedules; read by school_arena_main.html for club training days, times and venues.
+- `data/Clubs.json` — School data: club memberships; read by school_arena_main.html to build club squads and captains.
 - `data/Departments.json` — School data: departments.
 - `data/duty_roster.json` — School data: duty roster.
 - `data/Events_registration.json` — School data: event registrations.
@@ -744,23 +749,23 @@ Project file inventory and purpose tracker for this workspace.
 - `data/Parent_businesses.json` — School data: parent business listings.
 - `data/report_cards.json` — School data: report card records.
 - `data/room_allocations.json` — School data: room allocations.
-- `data/Rooms.json` — School data: rooms/spaces.
+- `data/Rooms.json` — School data: rooms/spaces; read by school_arena_main.html for venue names.
 - `data/School_calender.json` — School data: school calendar entries.
 - `data/school_events.json` — School data: school events used by portal calendar/events views.
 - `data/school_periods.json` — School data: school period/timetable period definitions.
 - `data/school_settings.json` — School data: school settings/config.
 - `data/School.json` — School data: core school profile/info.
-- `data/sports_fixtures.json` — School data: sports fixtures.
-- `data/sports_teams.json` — School data: sports teams.
+- `data/sports_fixtures.json` — School data: sports fixtures; read by school_arena_main.html to seed the fixture list (times, competition, stage, opponent school ids where they resolve).
+- `data/sports_teams.json` — School data: sports teams; read by school_arena_main.html to seed teams, squads, captains and coaches.
 - `data/Staff_roles.json` — School data: staff role definitions.
 - `data/student_marks.json` — School data: student marks/grades.
-- `data/Students.json` — School data: student records used by portal/yearbook.
+- `data/Students.json` — School data: student records used by portal/yearbook; read by school_arena_main.html to seed learners.
 - `data/Subjects.json` — School data: subjects.
 - `data/substitution_roster.json` — School data: substitution roster.
 - `data/Support_staff.json` — School data: support staff records.
 - `data/teacher_assignments.json` — School data: teacher-subject/class assignments.
 - `data/teacher_qualifications.json` — School data: teacher qualifications.
 - `data/teacher_timetables.json` — School data: teacher timetables.
-- `data/Teachers.json` — School data: teacher records used by portal/yearbook.
+- `data/Teachers.json` — School data: teacher records used by portal/yearbook; read by school_arena_main.html for teacher-coach names and phones.
 - `data/timetables.json` — School data: class timetables.
 - `data/zimbabwe_all_schools.js.json` — Zimbabwe schools dataset (JSON array; Schoolnumber/Name/Province/District/SchoolLevel/Grant_Class) loaded by School Viewer.

@@ -12,14 +12,16 @@ echo.
 where py >nul 2>&1
 if not errorlevel 1 (
     start "" "http://localhost:%PORT%/index.html"
-    py -m http.server %PORT%
+    py "%~dp0serve.py" %PORT%
+    if errorlevel 1 pause
     goto :done
 )
 
 where python >nul 2>&1
 if not errorlevel 1 (
     start "" "http://localhost:%PORT%/index.html"
-    python -m http.server %PORT%
+    python "%~dp0serve.py" %PORT%
+    if errorlevel 1 pause
     goto :done
 )
 
