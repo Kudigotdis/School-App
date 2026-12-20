@@ -66,6 +66,22 @@ body.focus-mode .content-area{padding-bottom:28px}
 .game-screen-head p{font-size:11px;color:#8290a3;margin:5px 0 0}
 .game-frame-shell{background:#182438;border:1px solid #dfe6ed;border-radius:18px;overflow:hidden;box-shadow:0 14px 38px rgba(24,35,55,.12)}
 .game-frame{display:block;width:100%;height:clamp(850px,calc(100dvh - 90px),1100px);min-height:820px;border:0;background:transparent}
+/* Game route: the board page fills the shell like the rest of the app */
+body.game-route{height:100dvh;overflow:hidden}
+body.game-route .season-strip,body.game-route .app-footer{display:none}
+body.focus-mode.game-route .content-area{max-width:none;min-height:0;height:calc(100dvh - var(--appbar-h));padding:0;display:flex;flex-direction:column;overflow:hidden}
+body.game-route .game-screen{width:100%;max-width:none;margin:0;flex:1 1 auto;min-height:0;display:flex;flex-direction:column;gap:0}
+body.game-route .game-context-strip{flex:0 0 auto;margin:0;padding:6px 10px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+body.game-route .game-context-strip::-webkit-scrollbar{display:none}
+body.game-route .game-context-strip .pill{flex:0 0 auto}
+body.game-route .game-frame-shell{flex:1 1 auto;min-height:0;border:0;border-radius:0;box-shadow:none;background:#182438}
+body.game-route .game-frame{height:100%;min-height:0}
+body.game-route .game-review-actions{flex:0 0 auto;margin:0;gap:6px;padding:7px 10px calc(7px + env(safe-area-inset-bottom,0px));background:#fff;border-top:1px solid #e8edf2}
+body.game-route .game-screen-head{display:none}
+@media(max-width:700px){
+  body.game-route .metric-foot{display:none}
+  body.game-route .game-review-actions .btn{flex:1 1 auto;justify-content:center;min-height:36px;padding:0 8px;font-size:10px}
+}
 .game-context-strip{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 12px}
 .game-context-strip .pill{padding:6px 9px}
 .game-review-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}

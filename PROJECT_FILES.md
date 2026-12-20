@@ -610,13 +610,13 @@ Project file inventory and purpose tracker for this workspace.
 
 ### School Portal/HUB/
 ### School Portal/HUB/Chess/
-- `School Portal/HUB/Chess/chess-board.html` - Playable chess board page (local practice/coach modes, move logic/UI, PGN export); used standalone or embedded by Chess app. Added Home link back to portal.
+- `School Portal/HUB/Chess/chess-board.html` - Playable chess board page (local practice/coach modes, move logic/UI, PGN export); used standalone or embedded by Chess app. Self-contained CSS (Tailwind CDN + Google Fonts removed, system font stack); mobile-first layout sized by JS `fitBoard()` (`--board-size`) so the screen fits without page scroll; player cards with rounded-square avatar thumbnails; tap either analog clock to open the in-board Game menu (Chess home, Restart game, Back to School Portal, board-coordinates toggle, Cancel) which pauses the clock while open; old top-left Home link removed; board coordinates hidden by default and toggled from that menu; single scrollable action-bar row; `?embed=1` adds `html.embedded-mode` (full-bleed, max 760px on wide screens).
 - `School Portal/HUB/Chess/index.html` - Chess app shell (hash-routed multi-screen UI: play/learn/compete/profile/admin etc.); added Home link back to portal.
 - `School Portal/HUB/Chess/README.md` - Chess platform README/setup notes (updated expected `chess-*.json` data filenames).
 - `School Portal/HUB/Chess/PLATFORM-BLUEPRINT.txt` - Chess platform blueprint/design notes (reference doc).
 
 #### School Portal/HUB/Chess/css/
-- `School Portal/HUB/Chess/css/styles.css` - Chess app stylesheet.
+- `School Portal/HUB/Chess/css/styles.css` - Chess app stylesheet; `body.game-route` rules turn the game screen into a full-viewport column (hidden season strip/footer/page head, flex `.game-frame-shell`, iframe `height:100%`, compact review-action row) so the embedded board fits without page scrolling.
 
 #### School Portal/HUB/Chess/data/
 - `School Portal/HUB/Chess/data/chess-achievements.json` - Chess content data: achievements.
@@ -633,7 +633,7 @@ Project file inventory and purpose tracker for this workspace.
 - `School Portal/HUB/Chess/data/README.txt` - Chess data folder note (updated expected `chess-*.json` filenames).
 
 #### School Portal/HUB/Chess/js/
-- `School Portal/HUB/Chess/js/app.js` - Chess app logic/router/UI rendering and data loading; `DATA_FILES` mapped to bundled `chess-*.json` names so content loads.
+- `School Portal/HUB/Chess/js/app.js` - Chess app logic/router/UI rendering and data loading; `DATA_FILES` mapped to bundled `chess-*.json` names so content loads; `renderRoute()` toggles `body.game-route` when the active-game screen (`.game-screen`) is rendered so the board iframe fills the viewport and normal scrolling returns on other routes.
 
 #### School Portal/HUB/Chess/scripts/
 - `School Portal/HUB/Chess/scripts/validate-data.mjs` - Node script to validate Chess JSON data files (updated to bundled `chess-*.json` names).

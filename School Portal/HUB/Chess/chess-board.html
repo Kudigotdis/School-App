@@ -4,53 +4,53 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Checkmate — Local Practice Board</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
-    * {
-      box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
-      user-select: none;
+    :root {
+      --app-font: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      --board-size: min(100%, 62dvh);
     }
-
-    html, body {
-      margin: 0;
-      padding: 0;
-      width: 100%;
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body { margin: 0; padding: 0; width: 100%; }
+    html { height: 100%; height: 100dvh; }
+    body {
       height: 100dvh;
       overflow: hidden;
-      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-family: var(--app-font);
+      color: #f8fafc;
       background:
         radial-gradient(circle at 12% 8%, #6d6157 0%, transparent 48%),
         radial-gradient(circle at 86% 10%, #5b6970 0%, transparent 44%),
         radial-gradient(circle at 82% 88%, #5f8690 0%, transparent 52%),
         radial-gradient(circle at 15% 86%, #7d868c 0%, transparent 50%),
         linear-gradient(155deg, #5d554f 0%, #616d74 42%, #7a8d96 74%, #678891 100%);
-      color: #f8fafc;
-      display: flex;
-      align-items: center;
-      justify-content: center;
     }
+    [hidden] { display: none !important; }
+    .hidden { display: none !important; }
+    :focus-visible { outline: 2.5px solid #7dd3fc; outline-offset: 2px; }
 
-    /* App shell: edge-to-edge on mobile, subtle phone frame on desktop */
+    /* App shell: fluid full-viewport column on phones and inside the app iframe */
     .app-shell {
       width: 100%;
-      max-width: 406px;
       height: 100dvh;
-      max-height: 874px;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-      padding: 14px 12px 12px 12px;
+      gap: 6px;
+      padding:
+        max(8px, env(safe-area-inset-top))
+        max(10px, env(safe-area-inset-right))
+        max(8px, env(safe-area-inset-bottom))
+        max(10px, env(safe-area-inset-left));
       position: relative;
       overflow: hidden;
     }
-
-    @media (min-width: 440px) and (min-height: 700px) {
-      .app-shell {
-        border-radius: 34px;
+    /* Standalone desktop keeps the rounded phone-card look */
+    @media (min-width: 560px) and (min-height: 640px) {
+      html:not(.embedded-mode) body { display: flex; align-items: center; justify-content: center; }
+      html:not(.embedded-mode) .app-shell {
+        max-width: 520px;
+        height: min(100dvh, 880px);
+        padding: 16px 14px 14px;
+        border-radius: 30px;
         box-shadow:
           0 28px 64px rgba(0, 0, 0, 0.42),
           inset 0 1px 0 rgba(255, 255, 255, 0.28),
@@ -63,277 +63,132 @@
       }
     }
 
-    /* Frosted Turn Pill */
-    .glass-pill {
-      background: rgba(255, 255, 255, 0.12);
-      border: 1px solid rgba(255, 255, 255, 0.36);
-      backdrop-filter: blur(12px);
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.22);
-    }
+    /* 1. Header: players, clocks, turn pill */
+    .board-header { width: 100%; flex: 0 0 auto; display: flex; flex-direction: column; gap: 6px; }
+    .top-players { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 6px; }
+    .player { display: flex; align-items: center; gap: 7px; min-width: 0; }
+    .player-black { flex-direction: row-reverse; text-align: right; }
+    .player-copy { min-width: 0; display: flex; flex-direction: column; line-height: 1.15; }
+    .player-name { font-size: 13px; font-weight: 700; letter-spacing: -0.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .player-caption { display: block; margin-top: 1px; color: rgba(255, 255, 255, 0.62); font-size: 9px; font-weight: 600; }
 
-    /* Board Outer Frosted Frame */
+    /* Square, rounded-corner avatar thumbnails */
+    .avatar-thumb {
+      width: clamp(36px, 10.5vw, 46px);
+      height: clamp(36px, 10.5vw, 46px);
+      flex: 0 0 auto;
+      overflow: hidden;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.1);
+      transition: box-shadow 0.2s ease, opacity 0.2s ease;
+    }
+    .avatar-thumb svg { display: block; width: 100%; height: 100%; }
+    .avatar-thumb.is-active { box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.85), 0 4px 14px rgba(0, 0, 0, 0.26); opacity: 1; }
+    .avatar-thumb.is-idle { box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.22), 0 4px 12px rgba(0, 0, 0, 0.2); opacity: 0.78; }
+
+    .clock-row { display: flex; align-items: center; gap: 2px; }
+    .clock-btn { display: flex; flex-direction: column; align-items: center; gap: 1px; padding: 2px 4px; border: 0; border-radius: 12px; background: transparent; color: inherit; font-family: inherit; cursor: pointer; }
+    .clock-btn:active { background: rgba(255, 255, 255, 0.12); }
+    .clock-face { display: block; width: clamp(40px, 11vw, 50px); height: clamp(40px, 11vw, 50px); transition: opacity 0.2s ease; }
+    .clock-time { font-size: 9.5px; font-weight: 600; color: rgba(255, 255, 255, 0.78); font-variant-numeric: tabular-nums; }
+
+    .glass-pill { background: rgba(255, 255, 255, 0.12); border: 1px solid rgba(255, 255, 255, 0.36); backdrop-filter: blur(12px); box-shadow: 0 4px 14px rgba(0, 0, 0, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.22); }
+    .turn-row { display: flex; align-items: center; justify-content: center; gap: 6px; }
+    .turn-pill { max-width: min(70vw, 320px); padding: 5px 14px; border-radius: 999px; font-size: 12px; font-weight: 600; letter-spacing: 0.02em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .icon-pill { flex: 0 0 auto; width: 34px; height: 34px; border-radius: 999px; display: inline-flex; align-items: center; justify-content: center; font-size: 13px; color: rgba(255, 255, 255, 0.88); cursor: pointer; }
+    .icon-pill:active { background: rgba(255, 255, 255, 0.22); }
+    .board-context { text-align: center; color: rgba(255, 255, 255, 0.78); font-size: 10px; line-height: 1.3; min-height: 14px; }
+    .coach-feedback { width: 100%; max-width: 520px; margin: 0 auto; padding: 7px 10px; border: 1px solid rgba(255, 255, 255, 0.18); border-radius: 10px; color: #f5f0e4; background: rgba(255, 255, 255, 0.08); text-align: center; font-size: 10px; line-height: 1.35; }
+    /* 2. Board: sized by --board-size (fitBoard() in JS), fluid fallback */
+    .board-area { width: 100%; flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; }
+    .board-wrap { width: 100%; flex: 1 1 auto; min-height: 0; display: grid; place-items: center; }
     .board-frame {
       position: relative;
-      width: 100%;
-      aspect-ratio: 1 / 1;
-      padding: 18px;
+      width: var(--board-size);
+      height: var(--board-size);
+      padding: 6px;
       border-radius: 16px;
       background: linear-gradient(180deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.08) 100%);
       border: 1px solid rgba(255, 255, 255, 0.28);
-      box-shadow:
-        0 18px 36px rgba(0, 0, 0, 0.26),
-        inset 0 1px 0 rgba(255, 255, 255, 0.35);
+      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.26), inset 0 1px 0 rgba(255, 255, 255, 0.35);
       backdrop-filter: blur(14px);
     }
+    html.show-coords .board-frame { padding: 16px; }
+    .board-inner { position: relative; width: 100%; height: 100%; border-radius: 8px; overflow: hidden; box-shadow: 0 4px 18px rgba(0, 0, 0, 0.24); }
+    .chess-grid { display: grid; grid-template-columns: repeat(8, 1fr); grid-template-rows: repeat(8, 1fr); width: 100%; height: 100%; position: relative; z-index: 2; }
+    .sq { position: relative; display: flex; align-items: center; justify-content: center; cursor: pointer; }
+    .sq-light { background-color: #f4f6f8; }
+    .sq-dark { background-color: #b2adaa; }
+    .sq-selected::after { content: ''; position: absolute; inset: 0; border: 2.5px solid #2cb5ff; box-shadow: inset 0 0 10px rgba(44, 181, 255, 0.35), 0 0 10px rgba(44, 181, 255, 0.45); pointer-events: none; z-index: 5; }
+    .sq-last::before { content: ''; position: absolute; inset: 0; background: rgba(44, 181, 255, 0.14); pointer-events: none; z-index: 1; }
+    .sq-check::before { content: ''; position: absolute; inset: 0; background: radial-gradient(circle, rgba(239, 68, 68, 0.72) 0%, rgba(239, 68, 68, 0.15) 70%, transparent 100%); pointer-events: none; z-index: 1; }
+    #guide-layer { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 4; }
+    .piece-wrap { width: 90%; height: 90%; display: flex; align-items: center; justify-content: center; position: relative; z-index: 3; transition: transform 0.12s ease; }
+    .sq:active .piece-wrap { transform: scale(0.94); }
+    .piece-svg { width: 100%; height: 100%; filter: drop-shadow(0 3px 2.5px rgba(0, 0, 0, 0.32)); }
 
-    .board-inner {
-      position: relative;
-      width: 100%;
-      height: 100%;
-      border-radius: 8px;
-      overflow: hidden;
-      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.24);
-    }
+    /* Outer coordinate labels: hidden by default so the board gets bigger; toggled from the clock menu */
+    .coord-row, .coord-col { display: none; }
+    .coord-row { position: absolute; left: 16px; right: 16px; grid-template-columns: repeat(8, 1fr); font-size: 9px; font-weight: 600; letter-spacing: 0.04em; color: rgba(255, 255, 255, 0.72); text-align: center; pointer-events: none; }
+    .coord-row.top { top: 3px; }
+    .coord-row.bottom { bottom: 3px; }
+    .coord-col { position: absolute; top: 16px; bottom: 16px; grid-template-rows: repeat(8, 1fr); font-size: 9px; font-weight: 600; color: rgba(255, 255, 255, 0.72); align-items: center; justify-items: center; width: 14px; pointer-events: none; }
+    .coord-col.left { left: 1px; }
+    .coord-col.right { right: 1px; }
+    html.show-coords .coord-row { display: grid; }
+    html.show-coords .coord-col { display: grid; }
 
-    .chess-grid {
-      display: grid;
-      grid-template-columns: repeat(8, 1fr);
-      grid-template-rows: repeat(8, 1fr);
-      width: 100%;
-      height: 100%;
-      position: relative;
-      z-index: 2;
-    }
+    /* 3. Captured pieces tray */
+    .captured-tray { display: flex; align-items: center; justify-content: space-between; gap: 6px; width: var(--board-size); min-height: 24px; padding: 0 2px; }
+    .captured-group { display: flex; align-items: center; flex-wrap: wrap; gap: 0; max-width: 48%; }
+    .captured-group-right { justify-content: flex-end; }
+    .captured-piece { width: 20px; height: 20px; margin-right: -5px; filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.34)); }
 
-    .sq {
-      position: relative;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-    }
+    /* 4. Bottom scrollable move history bar */
+    .board-footer { width: 100%; flex: 0 0 auto; }
+    .history-bar { display: flex; align-items: center; gap: 6px; overflow-x: auto; scrollbar-width: none; padding: 2px; min-height: 26px; -webkit-overflow-scrolling: touch; }
+    .history-bar::-webkit-scrollbar { display: none; }
+    .history-empty { font-size: 11px; font-style: italic; color: rgba(255, 255, 255, 0.55); padding-left: 4px; }
+    .move-num { font-size: 11px; font-weight: 600; color: rgba(255, 255, 255, 0.62); flex-shrink: 0; margin-left: 4px; }
+    .move-pill { font-size: 11.5px; font-weight: 500; color: rgba(255, 255, 255, 0.9); background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.24); border-radius: 9999px; padding: 3px 10px; flex-shrink: 0; white-space: nowrap; backdrop-filter: blur(8px); }
+    .move-pill.latest { background: rgba(44, 181, 255, 0.24); border-color: rgba(44, 181, 255, 0.68); color: #fff; }
 
-    .sq-light {
-      background-color: #f4f6f8;
-    }
-
-    /* Subtle vertical warmth-to-cool grading on dark squares matching screenshot */
-    .sq-dark {
-      background-color: #b2adaa;
-    }
-
-    /* Selected square crisp cyan border + glow */
-    .sq-selected::after {
-      content: '';
-      position: absolute;
-      inset: 0;
-      border: 2.5px solid #2cb5ff;
-      box-shadow:
-        inset 0 0 10px rgba(44, 181, 255, 0.35),
-        0 0 10px rgba(44, 181, 255, 0.45);
-      pointer-events: none;
-      z-index: 5;
-    }
-
-    /* Last move subtle highlight */
-    .sq-last::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: rgba(44, 181, 255, 0.14);
-      pointer-events: none;
-      z-index: 1;
-    }
-
-    /* King in check soft crimson halo */
-    .sq-check::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: radial-gradient(circle, rgba(239, 68, 68, 0.72) 0%, rgba(239, 68, 68, 0.15) 70%, transparent 100%);
-      pointer-events: none;
-      z-index: 1;
-    }
-
-    /* SVG guide layer for dashed cyan lines and dots */
-    #guide-layer {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
-      z-index: 4;
-    }
-
-    .piece-wrap {
-      width: 90%;
-      height: 90%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      position: relative;
-      z-index: 3;
-      transition: transform 0.12s ease;
-    }
-
-    .sq:active .piece-wrap {
-      transform: scale(0.94);
-    }
-
-    .piece-svg {
-      width: 100%;
-      height: 100%;
-      filter: drop-shadow(0 3px 2.5px rgba(0, 0, 0, 0.32));
-    }
-
-    /* Outer board coordinate labels */
-    .coord-row {
-      position: absolute;
-      left: 18px;
-      right: 18px;
-      display: grid;
-      grid-template-columns: repeat(8, 1fr);
-      font-size: 9px;
-      font-weight: 600;
-      letter-spacing: 0.04em;
-      color: rgba(255, 255, 255, 0.68);
-      text-align: center;
-      pointer-events: none;
-    }
-    .coord-row.top { top: 4px; }
-    .coord-row.bottom { bottom: 4px; }
-
-    .coord-col {
-      position: absolute;
-      top: 18px;
-      bottom: 18px;
-      display: grid;
-      grid-template-rows: repeat(8, 1fr);
-      font-size: 9px;
-      font-weight: 600;
-      color: rgba(255, 255, 255, 0.68);
-      align-items: center;
-      justify-items: center;
-      width: 18px;
-      pointer-events: none;
-    }
-    .coord-col.left { left: 0; }
-    .coord-col.right { right: 0; }
-
-    /* Captured pieces tray */
-    .captured-tray {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      min-height: 36px;
-      padding: 0 4px;
-    }
-    .captured-group {
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 0px;
-      max-width: 48%;
-    }
-    .captured-piece {
-      width: 24px;
-      height: 24px;
-      margin-right: -6px;
-      filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.34));
-    }
-
-    /* Bottom horizontal scrollable move history */
-    .history-bar {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      overflow-x: auto;
-      scrollbar-width: none;
-      padding: 4px 2px;
-      -webkit-overflow-scrolling: touch;
-    }
-    .history-bar::-webkit-scrollbar {
-      display: none;
-    }
-    .move-num {
-      font-size: 11px;
-      font-weight: 600;
-      color: rgba(255, 255, 255, 0.62);
-      flex-shrink: 0;
-      margin-left: 4px;
-    }
-    .move-pill {
-      font-size: 11.5px;
-      font-weight: 500;
-      color: rgba(255, 255, 255, 0.9);
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.24);
-      border-radius: 9999px;
-      padding: 3px 10px;
-      flex-shrink: 0;
-      white-space: nowrap;
-      backdrop-filter: blur(8px);
-    }
-    .move-pill.latest {
-      background: rgba(44, 181, 255, 0.24);
-      border-color: rgba(44, 181, 255, 0.68);
-      color: #fff;
-    }
-
+    /* 5. Game action bar: one horizontally scrollable row */
+    .game-action-bar { width: 100%; flex: 0 0 auto; display: flex; align-items: center; gap: 6px; overflow-x: auto; scrollbar-width: none; padding: 0 2px 2px; -webkit-overflow-scrolling: touch; scroll-snap-type: x proximity; }
+    .game-action-bar::-webkit-scrollbar { display: none; }
+    .game-action-bar button { flex: 0 0 auto; min-height: 38px; padding: 0 12px; border: 1px solid rgba(255, 255, 255, 0.26); border-radius: 999px; background: rgba(255, 255, 255, 0.12); color: #fff; font: 600 11px/1 var(--app-font); backdrop-filter: blur(10px); cursor: pointer; scroll-snap-align: start; }
+    .game-action-bar button:disabled { opacity: 0.35; cursor: not-allowed; }
+    .game-action-bar button.danger { background: rgba(170, 45, 55, 0.26); border-color: rgba(255, 160, 160, 0.38); }
     /* Modals */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      z-index: 60;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: rgba(15, 23, 42, 0.45);
-      backdrop-filter: blur(8px);
-      padding: 20px;
-    }
-    .modal-card {
-      width: 100%;
-      max-width: 310px;
-      background: linear-gradient(160deg, rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0.1));
-      border: 1px solid rgba(255, 255, 255, 0.36);
-      border-radius: 22px;
-      padding: 22px 20px;
-      text-align: center;
-      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.35);
-      backdrop-filter: blur(22px);
-    }
+    .modal-backdrop { position: fixed; inset: 0; z-index: 60; display: flex; align-items: center; justify-content: center; padding: 20px; background: rgba(15, 23, 42, 0.45); backdrop-filter: blur(8px); }
+    .modal-card { width: 100%; max-width: 310px; max-height: calc(100dvh - 32px); overflow: auto; padding: 22px 20px; border-radius: 22px; border: 1px solid rgba(255, 255, 255, 0.36); background: linear-gradient(160deg, rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0.1)); box-shadow: 0 24px 48px rgba(0, 0, 0, 0.35); backdrop-filter: blur(22px); text-align: center; }
+    .modal-title { margin: 0 0 12px; font-size: 17px; font-weight: 700; }
+    .modal-icon { margin-bottom: 8px; font-size: 34px; }
+    .modal-sub { margin: 0 0 18px; font-size: 12px; color: rgba(255, 255, 255, 0.78); }
+    .modal-btn { width: 100%; min-height: 42px; padding: 0 14px; border-radius: 999px; font: 600 13px var(--app-font); color: #fff; cursor: pointer; }
+    .promo-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+    .promo-choice { aspect-ratio: 1 / 1; padding: 6px; border-radius: 14px; display: flex; align-items: center; justify-content: center; cursor: pointer; }
+    .promo-choice svg { width: 86%; height: 86%; }
 
-    html.embedded-mode, html.embedded-mode body { height:auto; min-height:100%; overflow:auto; }
-    html.embedded-mode body { display:block; background:transparent; align-items:initial; justify-content:initial; }
-    html.embedded-mode .app-shell { width:100%; max-width:1000px; height:auto; min-height:780px; max-height:none; margin:0 auto; padding:14px; border-radius:0; box-shadow:none; background:transparent; backdrop-filter:none; overflow:visible; justify-content:flex-start; gap:12px; }
-    html.embedded-mode .app-shell > header { width:100%; }
-    html.embedded-mode .app-shell main { width:100%; max-width:900px; margin:0 auto; padding:0; }
-    html.embedded-mode .board-frame { width:min(100%, 690px); margin:0 auto; }
-    html.embedded-mode .captured-tray { width:min(100%,690px); margin:12px auto 0; }
-    html.embedded-mode .app-shell footer { width:min(100%,900px); margin:0 auto; }
-    html.embedded-mode .game-action-bar { width:min(100%,900px); margin:0 auto; }
-    html.embedded-mode .coord-row, html.embedded-mode .coord-col { color:rgba(255,255,255,.88); }
-    html.embedded-mode .modal-backdrop { position:fixed; }
-    .game-action-bar { display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:7px; padding:8px 2px; }
-    .game-action-bar button { border:1px solid rgba(255,255,255,.26); background:rgba(255,255,255,.12); color:#fff; border-radius:999px; padding:8px 13px; font:600 11px Inter, sans-serif; backdrop-filter:blur(10px); }
-    .game-action-bar button:disabled { opacity:.35; cursor:not-allowed; }
-    .game-action-bar button.danger { background:rgba(170,45,55,.26); border-color:rgba(255,160,160,.38); }
-    .board-context { text-align:center; margin-top:8px; color:rgba(255,255,255,.78); font-size:10px; min-height:16px; }
-    .player-caption { display:block; margin-top:1px; color:rgba(255,255,255,.62); font-size:9px; }
-    .game-type-pill { display:inline-flex; align-items:center; gap:5px; margin:8px auto 0; padding:5px 10px; border:1px solid rgba(255,255,255,.2); border-radius:999px; color:rgba(255,255,255,.78); background:rgba(255,255,255,.08); font-size:9px; }
-    .coach-feedback { margin:8px auto 0; max-width:620px; padding:8px 12px; border:1px solid rgba(255,255,255,.18); border-radius:10px; color:#f5f0e4; background:rgba(255,255,255,.08); text-align:center; font-size:10px; }
-    @media(max-width:600px){
-      html.embedded-mode .app-shell { min-height:0; padding:10px 8px 16px; gap:10px; }
-      html.embedded-mode .board-frame { padding:12px; border-radius:13px; }
-      html.embedded-mode .coord-row { left:12px; right:12px; }
-      html.embedded-mode .coord-col { top:12px; bottom:12px; width:12px; }
-      html.embedded-mode .piece-wrap { width:94%; height:94%; }
-      html.embedded-mode .app-shell main { padding:0; }
-      .game-action-bar { gap:5px; }
-      .game-action-bar button { padding:8px 10px; font-size:10px; }
-    }
+    /* Clock menu sheet */
+    .menu-card { max-width: 330px; text-align: left; }
+    .menu-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
+    .menu-title { margin: 0; font-size: 15px; font-weight: 700; }
+    .menu-info { margin: 4px 0 0; font-size: 9px; font-weight: 600; letter-spacing: 0.04em; color: rgba(255, 255, 255, 0.72); }
+    .menu-x { flex: 0 0 auto; width: 32px; height: 32px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.28); background: rgba(255, 255, 255, 0.1); color: #fff; font-size: 13px; cursor: pointer; }
+    .menu-list { display: flex; flex-direction: column; gap: 7px; }
+    .menu-item { display: flex; align-items: center; gap: 9px; width: 100%; min-height: 44px; padding: 0 13px; border-radius: 14px; border: 1px solid rgba(255, 255, 255, 0.26); background: rgba(255, 255, 255, 0.1); color: #fff; font: 600 12.5px var(--app-font); text-align: left; cursor: pointer; }
+    .menu-item:active { background: rgba(255, 255, 255, 0.2); }
+    .menu-item[aria-pressed="true"] { border-color: rgba(44, 181, 255, 0.7); background: rgba(44, 181, 255, 0.2); }
+    .menu-glyph { font-size: 15px; line-height: 1; }
+    .menu-item.menu-subtle { justify-content: center; border-color: rgba(255, 255, 255, 0.18); background: transparent; color: rgba(255, 255, 255, 0.82); }
 
+    /* Embedded in the Checkmate app iframe: stay full-bleed at every width */
+    html.embedded-mode body { display: block; }
+    html.embedded-mode .app-shell { max-width: none; height: 100dvh; border-radius: 0; }
+    @media (min-width: 820px) { html.embedded-mode .app-shell { max-width: 760px; margin: 0 auto; } }
+
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } }
   </style>
 </head>
 <body>
@@ -366,15 +221,14 @@
   </svg>
 
   <div class="app-shell">
-    <a href="../../0-School_Portal_Main.html" aria-label="Home" title="Home" style="position:absolute;top:10px;left:10px;z-index:20;text-decoration:none;font-size:12px;font-weight:700;padding:7px 12px;border-radius:999px;background:rgba(255,255,255,0.16);border:1px solid rgba(255,255,255,0.35);color:#f8fafc;backdrop-filter:blur(8px);">Home</a>
     <!-- ==================== 1. TOP HEADER (PLAYERS, CLOCKS, TURN PILL) ==================== -->
-    <header class="w-full pt-1">
-      <div class="flex items-start justify-between px-1">
+    <header class="board-header">
+      <div class="top-players">
         <!-- Left Player: Tomasz (White) -->
-        <div class="flex flex-col items-center w-[76px]">
-          <div id="avatar-w" class="w-[54px] h-[54px] rounded-full overflow-hidden ring-2 ring-white/40 shadow-lg transition-all duration-200">
+        <div class="player player-white">
+          <div id="avatar-w" class="avatar-thumb is-idle">
             <!-- Stylized warm/orange geometric avatar SVG -->
-            <svg viewBox="0 0 100 100" class="w-full h-full">
+            <svg viewBox="0 0 100 100" aria-hidden="true">
               <rect width="100" height="100" fill="#ff7a18"/>
               <circle cx="80" cy="18" r="24" fill="#ffb347" opacity="0.45"/>
               <path d="M18 100 C20 74, 80 74, 82 100 Z" fill="#e65100"/>
@@ -385,15 +239,16 @@
               <path d="M43 54 Q50 60 57 54" stroke="#ffffff" stroke-width="2.6" fill="none" stroke-linecap="round"/>
             </svg>
           </div>
-          <span id="player-name-w" class="mt-1.5 text-[14px] font-semibold tracking-tight leading-tight text-white">Player 1</span>
-          <span id="player-role-w" class="player-caption">White</span>
+          <div class="player-copy">
+            <span id="player-name-w" class="player-name">Player 1</span>
+            <span id="player-role-w" class="player-caption">White</span>
+          </div>
         </div>
 
-        <!-- Center Dual Analog Clocks -->
-        <div class="flex items-center gap-3 pt-1">
-          <!-- White Clock -->
-          <div class="flex flex-col items-center">
-            <svg id="clock-w" viewBox="0 0 80 80" class="w-[54px] h-[54px] transition-opacity duration-200">
+        <!-- Center Dual Analog Clocks (tap either clock for the game menu) -->
+        <div class="clock-row">
+          <button id="clock-w-btn" class="clock-btn" type="button" aria-label="Open game menu" title="Game menu">
+            <svg id="clock-w" viewBox="0 0 80 80" class="clock-face" aria-hidden="true">
               <circle cx="40" cy="40" r="35" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.85)" stroke-width="1.6"/>
               <!-- Red pie-slice countdown sector -->
               <path id="clock-w-pie" d="" fill="rgba(220, 62, 68, 0.78)"/>
@@ -404,12 +259,10 @@
               <line id="clock-w-sec" x1="40" y1="40" x2="40" y2="14" stroke="rgba(255,255,255,0.92)" stroke-width="1.4" stroke-linecap="round"/>
               <circle cx="40" cy="40" r="2.2" fill="#fff"/>
             </svg>
-            <span id="time-w-text" class="text-[9.5px] font-medium text-white/75 mt-0.5 tabular-nums">10:00</span>
-          </div>
-
-          <!-- Black Clock -->
-          <div class="flex flex-col items-center">
-            <svg id="clock-b" viewBox="0 0 80 80" class="w-[54px] h-[54px] opacity-40 transition-opacity duration-200">
+            <span id="time-w-text" class="clock-time">10:00</span>
+          </button>
+          <button id="clock-b-btn" class="clock-btn" type="button" aria-label="Open game menu" title="Game menu">
+            <svg id="clock-b" viewBox="0 0 80 80" class="clock-face" aria-hidden="true">
               <circle cx="40" cy="40" r="35" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.72)" stroke-width="1.5"/>
               <path id="clock-b-pie" d="" fill="rgba(220, 62, 68, 0.78)"/>
               <g id="clock-b-ticks"></g>
@@ -417,15 +270,15 @@
               <line id="clock-b-sec" x1="40" y1="40" x2="40" y2="14" stroke="rgba(255,255,255,0.85)" stroke-width="1.4" stroke-linecap="round"/>
               <circle cx="40" cy="40" r="2.2" fill="#fff"/>
             </svg>
-            <span id="time-b-text" class="text-[9.5px] font-medium text-white/55 mt-0.5 tabular-nums">10:00</span>
-          </div>
+            <span id="time-b-text" class="clock-time">10:00</span>
+          </button>
         </div>
 
         <!-- Right Player: Jessica (Black) -->
-        <div class="flex flex-col items-center w-[76px]">
-          <div id="avatar-b" class="w-[54px] h-[54px] rounded-full overflow-hidden ring-2 ring-white/20 shadow-lg opacity-85 transition-all duration-200">
+        <div class="player player-black">
+          <div id="avatar-b" class="avatar-thumb is-idle">
             <!-- Stylized cool/teal geometric avatar SVG -->
-            <svg viewBox="0 0 100 100" class="w-full h-full">
+            <svg viewBox="0 0 100 100" aria-hidden="true">
               <rect width="100" height="100" fill="#2a9d8f"/>
               <circle cx="22" cy="20" r="26" fill="#7bd3c7" opacity="0.4"/>
               <path d="M18 100 C22 72, 78 72, 82 100 Z" fill="#1d3557"/>
@@ -437,59 +290,62 @@
               <path d="M44 54 Q50 58 56 54" stroke="#b91c1c" stroke-width="2.2" fill="none" stroke-linecap="round"/>
             </svg>
           </div>
-          <span id="player-name-b" class="mt-1.5 text-[14px] font-semibold tracking-tight leading-tight text-white">Player 2</span>
-          <span id="player-role-b" class="player-caption">Black</span>
+          <div class="player-copy">
+            <span id="player-name-b" class="player-name">Player 2</span>
+            <span id="player-role-b" class="player-caption">Black</span>
+          </div>
         </div>
       </div>
 
       <!-- Turn Indicator Pill + Subtle Reset & Sound Controls -->
-      <div class="flex items-center justify-center gap-2 mt-2.5">
-        <button id="btn-sound" class="glass-pill rounded-full w-7 h-7 flex items-center justify-center text-[11px] text-white/85 hover:bg-white/20 transition" title="Toggle sound">🔊</button>
-        <div id="turn-pill" class="glass-pill rounded-full px-5 py-1 text-[12.5px] font-medium text-white tracking-wide">
+      <div class="turn-row">
+        <button id="btn-sound" class="glass-pill icon-pill" type="button" aria-label="Toggle sound" title="Toggle sound">🔊</button>
+        <div id="turn-pill" class="glass-pill turn-pill" role="status">
           White to move
         </div>
-        <button id="btn-new-top" class="glass-pill rounded-full w-7 h-7 flex items-center justify-center text-[12px] text-white/85 hover:bg-white/20 transition" title="New Game">↻</button>
+        <button id="btn-new-top" class="glass-pill icon-pill" type="button" aria-label="New game" title="New game">↻</button>
       </div>
-      <div id="game-type-pill" class="game-type-pill">LOCAL PRACTICE · UNRATED</div>
       <div id="board-context" class="board-context" aria-live="polite">Select a piece, then choose a highlighted square.</div>
       <div id="coach-feedback" class="coach-feedback" hidden></div>
     </header>
 
     <!-- ==================== 2. FROSTED 8x8 CHESS BOARD ==================== -->
-    <main class="w-full flex flex-col justify-center my-auto py-2">
-      <div class="board-frame">
-        <!-- Outer Coordinate Labels -->
-        <div class="coord-row top">
-          <span>A</span><span>B</span><span>C</span><span>D</span><span>E</span><span>F</span><span>G</span><span>H</span>
-        </div>
-        <div class="coord-row bottom">
-          <span>A</span><span>B</span><span>C</span><span>D</span><span>E</span><span>F</span><span>G</span><span>H</span>
-        </div>
-        <div class="coord-col left">
-          <span>8</span><span>7</span><span>6</span><span>5</span><span>4</span><span>3</span><span>2</span><span>1</span>
-        </div>
-        <div class="coord-col right">
-          <span>8</span><span>7</span><span>6</span><span>5</span><span>4</span><span>3</span><span>2</span><span>1</span>
-        </div>
+    <main class="board-area">
+      <div class="board-wrap" id="board-wrap">
+        <div class="board-frame">
+          <!-- Outer Coordinate Labels (hidden by default; toggled from the clock menu) -->
+          <div class="coord-row top">
+            <span>A</span><span>B</span><span>C</span><span>D</span><span>E</span><span>F</span><span>G</span><span>H</span>
+          </div>
+          <div class="coord-row bottom">
+            <span>A</span><span>B</span><span>C</span><span>D</span><span>E</span><span>F</span><span>G</span><span>H</span>
+          </div>
+          <div class="coord-col left">
+            <span>8</span><span>7</span><span>6</span><span>5</span><span>4</span><span>3</span><span>2</span><span>1</span>
+          </div>
+          <div class="coord-col right">
+            <span>8</span><span>7</span><span>6</span><span>5</span><span>4</span><span>3</span><span>2</span><span>1</span>
+          </div>
 
-        <div class="board-inner">
-          <div id="chess-grid" class="chess-grid"></div>
-          <!-- Dashed Cyan Lines & Dots SVG Overlay -->
-          <svg id="guide-layer" viewBox="0 0 800 800" preserveAspectRatio="none"></svg>
+          <div class="board-inner">
+            <div id="chess-grid" class="chess-grid"></div>
+            <!-- Dashed Cyan Lines & Dots SVG Overlay -->
+            <svg id="guide-layer" viewBox="0 0 800 800" preserveAspectRatio="none"></svg>
+          </div>
         </div>
       </div>
 
       <!-- ==================== 3. CAPTURED PIECES TRAY ==================== -->
-      <div class="captured-tray mt-4">
+      <div class="captured-tray">
         <div id="captured-w" class="captured-group" title="Captured White pieces"></div>
-        <div id="captured-b" class="captured-group justify-end" title="Captured Black pieces"></div>
+        <div id="captured-b" class="captured-group captured-group-right" title="Captured Black pieces"></div>
       </div>
     </main>
 
     <!-- ==================== 4. BOTTOM SCROLLABLE MOVE HISTORY BAR ==================== -->
-    <footer class="w-full pt-1">
+    <footer class="board-footer">
       <div id="history-bar" class="history-bar">
-        <span class="text-[11px] text-white/50 italic pl-1">New game — tap a White piece to move</span>
+        <span class="history-empty">New game — tap a White piece to move</span>
       </div>
     </footer>
     <div class="game-action-bar" id="game-action-bar" aria-label="Game controls">
@@ -505,21 +361,41 @@
     </div>
   </div>
 
+  <!-- ==================== CLOCK MENU (opened by tapping a clock) ==================== -->
+  <div id="clock-menu" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="clock-menu-title">
+    <div class="modal-card menu-card">
+      <div class="menu-head">
+        <div>
+          <h2 id="clock-menu-title" class="menu-title">Game menu</h2>
+          <p id="clock-menu-info" class="menu-info">LOCAL PRACTICE · UNRATED</p>
+        </div>
+        <button id="menu-close" class="menu-x" type="button" aria-label="Close menu">✕</button>
+      </div>
+      <div class="menu-list">
+        <button id="menu-chess-home" class="menu-item" type="button"><span class="menu-glyph" aria-hidden="true">♞</span> Chess home</button>
+        <button id="menu-restart" class="menu-item" type="button"><span class="menu-glyph" aria-hidden="true">↻</span> Restart game</button>
+        <button id="menu-school-hub" class="menu-item" type="button"><span class="menu-glyph" aria-hidden="true">🏫</span> Back to School Portal</button>
+        <button id="menu-toggle-coords" class="menu-item" type="button" aria-pressed="false"><span class="menu-glyph" aria-hidden="true">#</span><span id="menu-toggle-coords-label">Show board coordinates</span></button>
+        <button id="menu-cancel" class="menu-item menu-subtle" type="button">Cancel</button>
+      </div>
+    </div>
+  </div>
+
   <!-- ==================== PAWN PROMOTION MODAL ==================== -->
   <div id="promo-modal" class="modal-backdrop hidden">
     <div class="modal-card">
-      <h3 class="text-base font-semibold text-white mb-3">Promote Pawn</h3>
-      <div id="promo-choices" class="grid grid-cols-4 gap-2"></div>
+      <h3 class="modal-title">Promote Pawn</h3>
+      <div id="promo-choices" class="promo-grid"></div>
     </div>
   </div>
 
   <!-- ==================== GAME OVER MODAL ==================== -->
   <div id="gameover-modal" class="modal-backdrop hidden">
     <div class="modal-card">
-      <div id="gameover-icon" class="text-4xl mb-2">♛</div>
-      <h2 id="gameover-title" class="text-xl font-bold text-white">Checkmate!</h2>
-      <p id="gameover-sub" class="text-xs text-white/75 mt-1 mb-5">Tomasz wins the match</p>
-      <button id="btn-play-again" class="w-full py-2.5 rounded-full glass-pill text-sm font-semibold text-white hover:bg-white/25 transition">
+      <div id="gameover-icon" class="modal-icon">♛</div>
+      <h2 id="gameover-title" class="modal-title">Checkmate!</h2>
+      <p id="gameover-sub" class="modal-sub">Tomasz wins the match</p>
+      <button id="btn-play-again" class="modal-btn glass-pill" type="button">
         New Game
       </button>
     </div>
@@ -621,6 +497,9 @@
      *************************************************************************/
     const FILES = ['a','b','c','d','e','f','g','h'];
     const PARAMS = new URLSearchParams(location.search);
+    const IS_EMBEDDED = PARAMS.get('embed') === '1';
+    if (IS_EMBEDDED) document.documentElement.classList.add('embedded-mode');
+    const COORDS_KEY = 'schoolChessBoardCoords';
     const TIME_SETTING = (PARAMS.get('time') || '10+0').trim().toLowerCase();
     const TIME_ENABLED = TIME_SETTING !== 'untimed';
     const TIME_PARTS = TIME_SETTING.split('+').map(x => Number(x));
@@ -713,7 +592,8 @@
       document.getElementById('player-name-b').textContent=GAME_CONFIG.blackName;
       document.getElementById('player-role-w').textContent=COACH_GAME?(HUMAN_COLOR==='w'?'You':'Coach'):'White';
       document.getElementById('player-role-b').textContent=COACH_GAME?(HUMAN_COLOR==='b'?'You':'Coach'):'Black';
-      document.getElementById('game-type-pill').textContent=(COACH_GAME?'COACH PRACTICE':GAME_CONFIG.mode==='casual'?'LOCAL PRACTICE':`${GAME_CONFIG.mode.toUpperCase()} · LOCAL PREVIEW`)+(TIME_ENABLED?` · ${TIME_SETTING}`:' · UNTIMED')+' · UNRATED';
+      const infoEl=document.getElementById('clock-menu-info');
+      if(infoEl)infoEl.textContent=(COACH_GAME?'COACH PRACTICE':GAME_CONFIG.mode==='casual'?'LOCAL PRACTICE':`${GAME_CONFIG.mode.toUpperCase()} · LOCAL PREVIEW`)+(TIME_ENABLED?` · ${TIME_SETTING}`:' · UNTIMED')+' · UNRATED';
       document.getElementById('btn-undo').style.display=COACH_GAME&&!GAME_CONFIG.takebackEnabled?'none':'';
       const hintPolicy=GAME_CONFIG.hintPolicy;
       const hintsDisabled=hintPolicy===false||(hintPolicy&&typeof hintPolicy==='object'&&(hintPolicy.enabled===false||hintPolicy.allowed===false||hintPolicy.mode==='disabled'));
@@ -1218,13 +1098,8 @@
       document.getElementById('turn-pill').textContent = `${sideName} to move${COACH_GAME && !humanTurn() ? ' · Coach thinking' : ''}`;
       const avW = document.getElementById('avatar-w');
       const avB = document.getElementById('avatar-b');
-      if (turn === 'w') {
-        avW.className = 'w-[54px] h-[54px] rounded-full overflow-hidden ring-2 ring-white/80 shadow-lg opacity-100 transition-all duration-200';
-        avB.className = 'w-[54px] h-[54px] rounded-full overflow-hidden ring-2 ring-white/20 shadow-lg opacity-75 transition-all duration-200';
-      } else {
-        avB.className = 'w-[54px] h-[54px] rounded-full overflow-hidden ring-2 ring-white/80 shadow-lg opacity-100 transition-all duration-200';
-        avW.className = 'w-[54px] h-[54px] rounded-full overflow-hidden ring-2 ring-white/20 shadow-lg opacity-75 transition-all duration-200';
-      }
+      avW.className = 'avatar-thumb ' + (turn === 'w' ? 'is-active' : 'is-idle');
+      avB.className = 'avatar-thumb ' + (turn === 'b' ? 'is-active' : 'is-idle');
 
       // Captured tray
       const cw = document.getElementById('captured-w');
@@ -1235,7 +1110,7 @@
       // History bar
       const hBar = document.getElementById('history-bar');
       if (history.length === 0) {
-        hBar.innerHTML = `<span class="text-[11px] text-white/55 italic pl-1">New game — tap a White piece to move</span>`;
+        hBar.innerHTML = '<span class="history-empty">New game — tap a White piece to move</span>';
       } else {
         let html = '';
         for (let i = 0; i < history.length; i += 2) {
@@ -1299,7 +1174,7 @@
       choices.innerHTML = '';
       ['q', 'r', 'b', 'n'].forEach(type => {
         const btn = document.createElement('button');
-        btn.className = 'glass-pill rounded-xl p-2 hover:bg-white/25 transition flex items-center justify-center aspect-square';
+        btn.className = 'glass-pill promo-choice';
         btn.innerHTML = getPieceSVG(type, turn);
         btn.onclick = () => {
           move.promoType = type;
@@ -1429,6 +1304,40 @@
       if(!restoreSavedGame())newGame();
     }
 
+    // Responsive board sizing, embed mode and the clock menu
+    function fitBoard(){
+      const wrap=document.getElementById('board-wrap');
+      if(!wrap)return;
+      const size=Math.floor(Math.min(wrap.clientWidth,wrap.clientHeight));
+      if(size>0)document.documentElement.style.setProperty('--board-size',size+'px');
+    }
+    function coordsPrefOn(){try{return localStorage.getItem(COORDS_KEY)==='1';}catch{return false;}}
+    function applyCoordsPref(){
+      const on=coordsPrefOn();
+      document.documentElement.classList.toggle('show-coords',on);
+      const btn=document.getElementById('menu-toggle-coords');
+      const label=document.getElementById('menu-toggle-coords-label');
+      if(btn)btn.setAttribute('aria-pressed',on?'true':'false');
+      if(label)label.textContent=on?'Hide board coordinates':'Show board coordinates';
+    }
+    let menuPausedClock=false;
+    function openClockMenu(){
+      const menu=document.getElementById('clock-menu');if(!menu)return;
+      applyCoordsPref();
+      menu.classList.remove('hidden');
+      if(TIME_ENABLED&&!gameOver&&!clockPaused){menuPausedClock=true;clearInterval(clockInterval);}
+      const first=document.getElementById('menu-chess-home');if(first)first.focus({preventScroll:true});
+    }
+    function closeClockMenu(){
+      const menu=document.getElementById('clock-menu');if(!menu)return;
+      menu.classList.add('hidden');
+      if(menuPausedClock){menuPausedClock=false;if(!clockPaused&&!gameOver)startClock();}
+    }
+    function goToAppPage(relativePath){
+      const url=new URL(relativePath,location.href).href;
+      try{if(window.parent&&window.parent!==window){window.parent.location.href=url;return;}}catch{}
+      location.href=url;
+    }
     // Controls
     document.getElementById('btn-new-top').addEventListener('click', () => { AudioFX.init(); if(history.length&&!gameOver&&!confirm('Start a new game? The current local game will be left unfinished.'))return; newGame(); });
     document.getElementById('btn-play-again').addEventListener('click', () => { AudioFX.init(); newGame(); });
@@ -1442,6 +1351,21 @@
     document.getElementById('btn-claim-draw').addEventListener('click',claimDraw);
     document.getElementById('btn-resign').addEventListener('click',()=>{if(confirm('Resign this game?'))resignGame()});
     document.getElementById('btn-export').addEventListener('click',exportPGN);
+    // Clock menu + viewport fitting
+    document.querySelectorAll('.clock-btn').forEach(btn=>btn.addEventListener('click',openClockMenu));
+    document.getElementById('menu-close').addEventListener('click',closeClockMenu);
+    document.getElementById('menu-cancel').addEventListener('click',closeClockMenu);
+    document.getElementById('clock-menu').addEventListener('click',e=>{if(e.target.id==='clock-menu')closeClockMenu();});
+    document.getElementById('menu-chess-home').addEventListener('click',()=>goToAppPage('index.html'));
+    document.getElementById('menu-school-hub').addEventListener('click',()=>goToAppPage('../../0-School_Portal_Main.html'));
+    document.getElementById('menu-restart').addEventListener('click',()=>{closeClockMenu();if(history.length&&!gameOver&&!confirm('Start a new game? The current local game will be left unfinished.'))return;AudioFX.init();newGame();});
+    document.getElementById('menu-toggle-coords').addEventListener('click',()=>{let next=false;try{next=localStorage.getItem(COORDS_KEY)!=='1';localStorage.setItem(COORDS_KEY,next?'1':'0');}catch{}applyCoordsPref();updateCoordinates();fitBoard();});
+    document.addEventListener('keydown',e=>{if(e.key==='Escape')closeClockMenu();});
+    applyCoordsPref();
+    fitBoard();
+    if(window.ResizeObserver){new ResizeObserver(fitBoard).observe(document.getElementById('board-wrap'));}
+    window.addEventListener('resize',fitBoard);
+    window.addEventListener('orientationchange',()=>setTimeout(fitBoard,220));
     // Init
     buildClockTicks('clock-w-ticks');
     buildClockTicks('clock-b-ticks');
