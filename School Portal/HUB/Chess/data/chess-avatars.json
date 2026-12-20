@@ -1,0 +1,47 @@
+{
+  "schemaVersion": "1.0.0",
+  "avatars": [
+    {"id": "av_default_student", "path": "avatars/default_student.png", "category": "school", "unlockLevel": 0, "label": "Student"},
+    {"id": "av_red_house", "path": "avatars/red_house.png", "category": "school", "unlockLevel": 0, "label": "Red House"},
+    {"id": "av_blue_house", "path": "avatars/blue_house.png", "category": "school", "unlockLevel": 0, "label": "Blue House"},
+    {"id": "av_green_house", "path": "avatars/green_house.png", "category": "school", "unlockLevel": 0, "label": "Green House"},
+    {"id": "av_yellow_house", "path": "avatars/yellow_house.png", "category": "school", "unlockLevel": 0, "label": "Yellow House"},
+    {"id": "av_backpack", "path": "avatars/backpack.png", "category": "school", "unlockLevel": 0, "label": "Backpack"},
+    {"id": "av_notebook", "path": "avatars/notebook.png", "category": "school", "unlockLevel": 0, "label": "Notebook"},
+
+    {"id": "av_soccer", "path": "avatars/soccer.png", "category": "sports", "unlockLevel": 5, "label": "Soccer Ball"},
+    {"id": "av_basketball", "path": "avatars/basketball.png", "category": "sports", "unlockLevel": 5, "label": "Basketball"},
+    {"id": "av_tennis", "path": "avatars/tennis.png", "category": "sports", "unlockLevel": 10, "label": "Tennis Racket"},
+    {"id": "av_swimmer", "path": "avatars/swimmer.png", "category": "sports", "unlockLevel": 10, "label": "Swimmer"},
+    {"id": "av_runner", "path": "avatars/runner.png", "category": "sports", "unlockLevel": 15, "label": "Runner"},
+
+    {"id": "av_lion", "path": "avatars/lion.png", "category": "animals", "unlockLevel": 0, "label": "Lion"},
+    {"id": "av_tiger", "path": "avatars/tiger.png", "category": "animals", "unlockLevel": 5, "label": "Tiger"},
+    {"id": "av_elephant", "path": "avatars/elephant.png", "category": "animals", "unlockLevel": 10, "label": "Elephant"},
+    {"id": "av_eagle", "path": "avatars/eagle.png", "category": "animals", "unlockLevel": 15, "label": "Eagle"},
+    {"id": "av_owl", "path": "avatars/owl.png", "category": "animals", "unlockLevel": 20, "label": "Owl"},
+    {"id": "av_fox", "path": "avatars/fox.png", "category": "animals", "unlockLevel": 20, "label": "Fox"},
+    {"id": "av_dolphin", "path": "avatars/dolphin.png", "category": "animals", "unlockLevel": 25, "label": "Dolphin"},
+
+    {"id": "av_white_king", "path": "avatars/white_king.png", "category": "chess_pieces", "unlockLevel": 0, "label": "White King"},
+    {"id": "av_black_knight", "path": "avatars/black_knight.png", "category": "chess_pieces", "unlockLevel": 5, "label": "Black Knight"},
+    {"id": "av_white_queen", "path": "avatars/white_queen.png", "category": "chess_pieces", "unlockLevel": 10, "label": "White Queen"},
+    {"id": "av_black_bishop", "path": "avatars/black_bishop.png", "category": "chess_pieces", "unlockLevel": 15, "label": "Black Bishop"},
+    {"id": "av_white_rook", "path": "avatars/white_rook.png", "category": "chess_pieces", "unlockLevel": 20, "label": "White Rook"},
+    {"id": "av_black_pawn", "path": "avatars/black_pawn.png", "category": "chess_pieces", "unlockLevel": 25, "label": "Black Pawn"},
+
+    {"id": "av_robot_blue", "path": "avatars/robot_blue.png", "category": "robots", "unlockLevel": 10, "label": "Blue Robot"},
+    {"id": "av_robot_green", "path": "avatars/robot_green.png", "category": "robots", "unlockLevel": 15, "label": "Green Robot"},
+    {"id": "av_robot_orange", "path": "avatars/robot_orange.png", "category": "robots", "unlockLevel": 20, "label": "Orange Robot"},
+    {"id": "av_robot_purple", "path": "avatars/robot_purple.png", "category": "robots", "unlockLevel": 25, "label": "Purple Robot"},
+
+    {"id": "av_star", "path": "avatars/star.png", "category": "abstract", "unlockLevel": 0, "label": "Star"},
+    {"id": "av_rainbow", "path": "avatars/rainbow.png", "category": "abstract", "unlockLevel": 10, "label": "Rainbow"},
+    {"id": "av_lightning", "path": "avatars/lightning.png", "category": "abstract", "unlockLevel": 15, "label": "Lightning"},
+    {"id": "av_shield", "path": "avatars/shield.png", "category": "abstract", "unlockLevel": 20, "label": "Shield"},
+
+    {"id": "av_wizard", "path": "avatars/wizard.png", "category": "fantasy", "unlockLevel": 30, "label": "Wizard"},
+    {"id": "av_dragon", "path": "avatars/dragon.png", "category": "fantasy", "unlockLevel": 40, "label": "Dragon"},
+    {"id": "av_unicorn", "path": "avatars/unicorn.png", "category": "fantasy", "unlockLevel": 50, "label": "Unicorn"}
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "transport_routes": [
+    {
+      "route_id": "B8-N",
+      "routeName": "Route B8-North",
+      "areas": "Block 8, Block 9",
+      "driver": "Mr. Kabelo Tshepo",
+      "phone": "+267 71 555 001",
+      "vehicle": "Bus B 201 EEM (Toyota Coaster, 22 seats)",
+      "morningTime": "06:50",
+      "afternoonTime": "14:20",
+      "status": "On time",
+      "stops": [ { "name": "Block 8 Spar Circle", "morningTime": "06:50", "afternoonTime": "14:35" } ],
+      "description": "Collects learners from Block 8 and Block 9. Morning pickup starts 06:50 at Block 8 Spar Circle; afternoon drop-off from 14:35."
+    },
+    {
+      "route_id": "BR-S",
+      "routeName": "Route BR-South",
+      "areas": "Broadhurst, Tsholofelo",
+      "driver": "Mr. Mpho Sesinyi",
+      "phone": "+267 71 555 002",
+      "vehicle": "Bus B 202 EEM (Toyota Coaster, 24 seats)",
+      "morningTime": "07:00",
+      "afternoonTime": "14:15",
+      "status": "On time",
+      "stops": [ { "name": "Broadhurst Bus Bay", "morningTime": "07:00", "afternoonTime": "14:30" } ],
+      "description": "Collects learners from Broadhurst and Tsholofelo. Morning pickup starts 07:00 at the Broadhurst Bus Bay; afternoon drop-off from 14:30."
+    },
+    {
+      "route_id": "PH-E",
+      "routeName": "Route PH-Express",
+      "areas": "Phakalane Phase 1 & 2",
+      "driver": "Mr. Tumelo Rantao",
+      "phone": "+267 71 555 003",
+      "vehicle": "Combi B 203 EEM (Toyota Hiace Quantum, 15 seats)",
+      "morningTime": "06:40",
+      "afternoonTime": "15:15",
+      "status": "Delayed",
+      "delayReason": "Heavy roadworks congestion on Airport Road",
+      "delayEstimate": "15:28",
+      "stops": [ { "name": "Phakalane Acacia Mall Bay", "morningTime": "06:40", "afternoonTime": "15:35" } ],
+      "description": "Collects learners from Phakalane Phase 1 & 2. Morning pickup starts 06:40 at the Phakalane Acacia Mall Bay; afternoon drop-off from 15:35."
+    }
+  ],
+  "totals": { "routes": 3, "vehicles": 3, "drivers": 3 },
+  "note": "Route codes, drivers, vehicles, times and stops match School Portal/2_Transport_dashboard_portal.html (routes B8-N, BR-S, PH-E)."
+}

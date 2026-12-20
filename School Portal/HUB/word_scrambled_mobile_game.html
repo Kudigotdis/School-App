@@ -1,0 +1,1662 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Word Scrambled — School Word Puzzle</title>
+  <style>
+    /* =========================================================================
+       1. DESIGN TOKENS & PASTEL GRID-PAPER PORTRAIT RESET (360x800 & 393x852)
+       ========================================================================= */
+    :root {
+      --bg-paper: #fff9fb;
+      --grid-line: #fceef3;
+      --surface-white: #ffffff;
+
+      /* Neo-brutalist pastel palette matching reference screens */
+      --pink-badge: #f5b6cf;
+      --pink-text: #f38ab4;
+      --pink-accent: #f27aa8;
+      --purple-shadow: #8d68b8;
+      --periwinkle-text: #6e63b5;
+
+      --tile-sky: #85cce9;
+      --tile-sky-border: #7b6fb8;
+      --tile-sky-shadow: #eff3c5;
+      --tile-num-teal: #0b8ba3;
+
+      --bank-bg: #d9eff8;
+      --bank-shadow: #22b6d6;
+      --banner-sky: #8fd3ee;
+      --banner-text: #0495ad;
+
+      --slot-gold: #f6c417;
+      --slot-gold-line: #d49b00;
+      --slot-pink: #f4b7cf;
+      --slot-pink-line: #eb7aa7;
+
+      --tray-cream: #f4f6c8;
+      --tray-shadow: #f6c4d4;
+      --key-apricot: #f5b98f;
+      --key-apricot-shadow: #df9e72;
+      --key-ink: #6e292b;
+
+      --ink-dark: #191528;
+      --ink-muted: #5c5475;
+
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      min-height: 100dvh;
+      background-color: var(--bg-paper);
+      background-image:
+        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+      background-size: 32px 32px;
+      color: var(--ink-dark);
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      font-size: 16px;
+      overflow: hidden;
+      touch-action: manipulation;
+    }
+
+    /* Portrait mobile frame centered cleanly on desktop, full width on phones */
+    .portrait-shell {
+      position: relative;
+      width: 100%;
+      max-width: 430px;
+      height: 100dvh;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      padding-top: calc(8px + var(--safe-top));
+      padding-bottom: calc(8px + var(--safe-bottom));
+      padding-left: 12px;
+      padding-right: 12px;
+      overflow: hidden;
+    }
+
+    .screen {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 0;
+    }
+
+    .screen.hidden {
+      display: none;
+    }
+
+    /* =========================================================================
+       2. ANIMATIONS (GENTLE SHAKE, POP, CELEBRATION PULSE)
+       ========================================================================= */
+    @keyframes gentle-shake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-5px); }
+      40% { transform: translateX(5px); }
+      60% { transform: translateX(-4px); }
+      80% { transform: translateX(4px); }
+    }
+
+    @keyframes slot-pop {
+      0% { transform: scale(0.9); }
+      60% { transform: scale(1.06); }
+      100% { transform: scale(1); }
+    }
+
+    .anim-shake {
+      animation: gentle-shake 0.34s ease-in-out;
+    }
+
+    .anim-pop {
+      animation: slot-pop 0.13s ease-out;
+    }
+
+    /* =========================================================================
+       3. LEVEL SELECT SCREEN STYLES (REFERENCE 1)
+       ========================================================================= */
+    .level-header-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      padding-top: 6px;
+      padding-bottom: 4px;
+      flex-shrink: 0;
+    }
+
+    .level-title-badge {
+      position: relative;
+      background: var(--pink-badge);
+      color: var(--pink-text);
+      font-size: clamp(28px, 7.6vw, 36px);
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 8px 34px;
+      line-height: 1.05;
+      box-shadow: 7px 7px 0 var(--purple-shadow);
+    }
+
+    .level-top-utility {
+      position: absolute;
+      right: 0;
+      top: 8px;
+      display: flex;
+      gap: 6px;
+    }
+
+    .mini-util-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      border: 1.5px solid #d5c7eb;
+      background: #ffffff;
+      color: var(--periwinkle-text);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 2px 2px 0 #e6dcf5;
+      transition: transform 0.08s ease;
+    }
+
+    .mini-util-btn:active {
+      transform: translate(1px, 1px);
+    }
+
+    .level-grid-stage {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px 4px;
+    }
+
+    .level-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-rows: repeat(4, minmax(0, 1fr));
+      gap: 12px 14px;
+      width: 100%;
+      max-width: 366px;
+      height: 100%;
+      max-height: 450px;
+    }
+
+    .level-tile {
+      position: relative;
+      background: var(--tile-sky);
+      border: 1.5px solid var(--tile-sky-border);
+      border-radius: 18px;
+      box-shadow: 5px 6px 0 var(--tile-sky-shadow);
+      color: var(--tile-num-teal);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 6px 4px;
+      cursor: pointer;
+      transition: transform 0.09s ease, background-color 0.15s ease;
+    }
+
+    .level-tile:active {
+      transform: translate(2px, 2px);
+      box-shadow: 3px 4px 0 var(--tile-sky-shadow);
+    }
+
+    .level-tile.completed {
+      background: #76c8d8;
+      border-color: #2699ad;
+    }
+
+    .level-num {
+      font-size: clamp(28px, 7.5vw, 38px);
+      font-weight: 900;
+      line-height: 1;
+      color: var(--tile-num-teal);
+    }
+
+    .level-score-sub {
+      margin-top: 3px;
+      font-size: 16px;
+      font-weight: 800;
+      line-height: 1.05;
+      color: #ffffff;
+      text-align: center;
+      letter-spacing: 0.02em;
+    }
+
+    .level-score-val {
+      display: block;
+      font-size: 16px;
+      font-weight: 900;
+    }
+
+    .level-footer {
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding-bottom: 4px;
+    }
+
+    .page-nav-row {
+      width: 100%;
+      max-width: 366px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 4px;
+    }
+
+    .arrow-square-btn {
+      width: 44px;
+      height: 44px;
+      background: #f5f7c8;
+      border: none;
+      color: var(--pink-accent);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.08s ease;
+    }
+
+    .arrow-square-btn:active {
+      transform: scale(0.93);
+    }
+
+    .dots-row {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .page-dot {
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+      border: 1.5px solid var(--tile-sky-border);
+      background: #f5f7c8;
+      padding: 0;
+      cursor: pointer;
+      transition: background-color 0.15s ease, transform 0.12s ease;
+    }
+
+    .page-dot.active {
+      background: var(--tile-sky);
+      transform: scale(1.12);
+    }
+
+    .total-score-label {
+      font-size: 16px;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--pink-accent);
+      line-height: 1.15;
+    }
+
+    .total-score-number {
+      font-size: 28px;
+      font-weight: 900;
+      color: var(--pink-accent);
+      line-height: 1.05;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* =========================================================================
+       4. GAMEPLAY SCREEN STYLES (REFERENCE 2)
+       ========================================================================= */
+    .play-top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-shrink: 0;
+      padding-top: 2px;
+      padding-bottom: 4px;
+    }
+
+    .play-left-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .back-levels-btn {
+      min-height: 36px;
+      padding: 0 11px;
+      border-radius: 10px;
+      border: 1.5px solid #d5c7eb;
+      background: #ffffff;
+      color: var(--periwinkle-text);
+      font-size: 16px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      cursor: pointer;
+      box-shadow: 2px 2px 0 #e6dcf5;
+    }
+
+    .back-levels-btn:active {
+      transform: translate(1px, 1px);
+    }
+
+    .level-pill-header {
+      background: var(--pink-badge);
+      color: var(--periwinkle-text);
+      font-size: clamp(22px, 6.2vw, 28px);
+      font-weight: 900;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      padding: 4px 20px;
+      line-height: 1.1;
+      box-shadow: 5px 5px 0 #f49dc0;
+    }
+
+    .play-right-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .score-chip {
+      background: #ffffff;
+      border: 1.5px solid #e6cfe0;
+      border-radius: 10px;
+      padding: 3px 8px;
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--pink-accent);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    /* Word Bank Card (12 words in 3 cols x 4 rows with bright cyan offset shadow) */
+    .word-bank-card {
+      background: var(--bank-bg);
+      box-shadow: 7px 7px 0 var(--bank-shadow);
+      padding: 10px 8px;
+      margin-right: 7px;
+      flex-shrink: 0;
+    }
+
+    .word-bank-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px 4px;
+      align-items: center;
+    }
+
+    .bank-word-btn {
+      background: transparent;
+      border: none;
+      border-radius: 6px;
+      padding: 3px 2px;
+      min-height: 28px;
+      color: var(--ink-dark);
+      font-size: 16px;
+      font-weight: 600;
+      line-height: 1.15;
+      text-align: center;
+      cursor: pointer;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      transition: background-color 0.14s ease, color 0.14s ease, transform 0.08s ease;
+    }
+
+    .bank-word-btn:active {
+      transform: scale(0.96);
+    }
+
+    .bank-word-btn.solved-word {
+      background: rgba(255, 255, 255, 0.72);
+      color: #09758a;
+      font-weight: 800;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    .bank-word-btn.hinted-word {
+      background: rgba(246, 196, 23, 0.35);
+      color: #191528;
+      font-weight: 700;
+    }
+
+    /* Scrambled Word Banner */
+    .scrambled-banner {
+      background: var(--banner-sky);
+      color: var(--banner-text);
+      font-size: clamp(24px, 7.2vw, 34px);
+      font-weight: 900;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      text-align: center;
+      padding: 7px 10px;
+      line-height: 1.1;
+      flex-shrink: 0;
+      overflow-wrap: anywhere;
+    }
+
+    /* Status line between banner and answer slots */
+    .play-status-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      min-height: 24px;
+      flex-shrink: 0;
+      padding: 0 2px;
+    }
+
+    .play-status-text {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--ink-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .play-status-text.good {
+      color: #0b7d91;
+    }
+
+    .play-status-text.retry {
+      color: #c73c68;
+    }
+
+    .round-progress-text {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--periwinkle-text);
+      flex-shrink: 0;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Answer Slots Row */
+    .answer-slots-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      width: 100%;
+      flex-shrink: 0;
+      padding: 2px 0;
+    }
+
+    .answer-slot {
+      position: relative;
+      flex: 1 1 0;
+      max-width: 44px;
+      height: 46px;
+      background: var(--slot-pink);
+      color: var(--ink-dark);
+      border: none;
+      border-radius: 2px;
+      font-size: 22px;
+      font-weight: 900;
+      text-transform: uppercase;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      padding: 0 0 6px 0;
+      transition: background-color 0.12s ease, transform 0.1s ease;
+    }
+
+    .answer-slot::after {
+      content: '';
+      position: absolute;
+      left: 7px;
+      right: 7px;
+      bottom: 6px;
+      height: 3px;
+      border-radius: 2px;
+      background: var(--slot-pink-line);
+    }
+
+    .answer-slot.active-slot {
+      background: var(--slot-gold);
+    }
+
+    .answer-slot.active-slot::after {
+      background: var(--slot-gold-line);
+    }
+
+    .answer-slot.filled-slot {
+      background: #fce4ee;
+    }
+
+    /* On-Screen QWERTY Keyboard inside Pale Yellow Tray */
+    .keyboard-tray {
+      background: var(--tray-cream);
+      box-shadow: 4px 5px 0 var(--tray-shadow);
+      border-radius: 18px;
+      padding: 8px 6px;
+      margin-right: 4px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .kb-row {
+      display: flex;
+      justify-content: center;
+      gap: 4px;
+      width: 100%;
+    }
+
+    .kb-key {
+      flex: 1 1 0;
+      min-width: 0;
+      height: 42px;
+      border: none;
+      border-radius: 6px;
+      background: var(--key-apricot);
+      box-shadow: 0 2px 0 var(--key-apricot-shadow);
+      color: var(--key-ink);
+      font-size: 17px;
+      font-weight: 900;
+      text-transform: uppercase;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      padding: 0;
+      transition: transform 0.06s ease, filter 0.12s ease;
+    }
+
+    .kb-key:active {
+      transform: translateY(2px);
+      box-shadow: none;
+      filter: brightness(0.96);
+    }
+
+    .kb-key.action-key {
+      flex: 1.55 1 0;
+      font-size: 16px;
+      font-weight: 800;
+      text-transform: none;
+    }
+
+    /* =========================================================================
+       5. LEVEL COMPLETE & INFO MODALS
+       ========================================================================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: rgba(25, 21, 40, 0.52);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+    }
+
+    .modal-backdrop.hidden {
+      display: none;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 356px;
+      background: var(--bg-paper);
+      border: 2px solid var(--tile-sky-border);
+      border-radius: 20px;
+      box-shadow: 7px 7px 0 var(--purple-shadow);
+      padding: 18px 16px;
+      text-align: center;
+    }
+
+    .modal-title {
+      margin: 0;
+      font-size: 24px;
+      font-weight: 900;
+      color: var(--ink-dark);
+    }
+
+    .modal-desc {
+      margin: 8px 0 14px 0;
+      font-size: 16px;
+      line-height: 1.38;
+      color: var(--ink-muted);
+    }
+
+    .modal-btn-primary {
+      width: 100%;
+      min-height: 44px;
+      border: 1.5px solid var(--tile-sky-border);
+      border-radius: 14px;
+      background: var(--tile-sky);
+      box-shadow: 4px 4px 0 var(--tile-sky-shadow);
+      color: var(--ink-dark);
+      font-size: 16px;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    .modal-btn-primary:active {
+      transform: translate(2px, 2px);
+      box-shadow: 2px 2px 0 var(--tile-sky-shadow);
+    }
+
+    .modal-btn-secondary {
+      width: 100%;
+      min-height: 42px;
+      margin-top: 9px;
+      border: 1.5px solid #d5c7eb;
+      border-radius: 14px;
+      background: #ffffff;
+      color: var(--periwinkle-text);
+      font-size: 16px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div id="appShell" class="portrait-shell">
+    <!-- =====================================================================
+         SCREEN 1: LEVEL SELECT (24 Levels across 2 Pages, 3x4 Grid)
+         ===================================================================== -->
+    <section id="levelSelectScreen" class="screen" aria-label="Level Selection">
+      <div class="level-header-wrap">
+        <h1 class="level-title-badge">LEVEL</h1>
+        <div class="level-top-utility">
+          <button id="selectMuteBtn" type="button" class="mini-util-btn" aria-label="Toggle Sound">
+            <svg class="sound-icon-svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+              <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            </svg>
+          </button>
+          <button id="howToPlayBtn" type="button" class="mini-util-btn" aria-label="How to Play" style="font-weight:900;font-size:17px;">?</button>
+        </div>
+      </div>
+
+      <div class="level-grid-stage">
+        <div id="levelGrid" class="level-grid" role="grid" aria-label="Level tiles"></div>
+      </div>
+
+      <div class="level-footer">
+        <div class="page-nav-row">
+          <button id="prevPageBtn" type="button" class="arrow-square-btn" aria-label="Previous level page">
+            <svg width="20" height="22" viewBox="0 0 20 22" fill="currentColor" aria-hidden="true">
+              <polygon points="18,1 2,11 18,21"></polygon>
+            </svg>
+          </button>
+
+          <div id="pageDots" class="dots-row" role="tablist" aria-label="Level pages"></div>
+
+          <button id="nextPageBtn" type="button" class="arrow-square-btn" aria-label="Next level page">
+            <svg width="20" height="22" viewBox="0 0 20 22" fill="currentColor" aria-hidden="true">
+              <polygon points="2,1 18,11 2,21"></polygon>
+            </svg>
+          </button>
+        </div>
+
+        <div class="total-score-label">TOTAL SCORE</div>
+        <div id="totalScoreDisplay" class="total-score-number">0</div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SCREEN 2: ACTIVE GAMEPLAY (LEVEL X, 12-Word Bank, Banner, Slots, QWERTY)
+         ===================================================================== -->
+    <section id="gameplayScreen" class="screen hidden" aria-label="Word Scrambled Gameplay">
+      <div class="play-top-bar">
+        <div class="play-left-controls">
+          <button id="backToLevelsBtn" type="button" class="back-levels-btn" aria-label="Back to Levels">
+            <span>&#8592;</span>
+            <span>Levels</span>
+          </button>
+        </div>
+
+        <div id="activeLevelBadge" class="level-pill-header">LEVEL 1</div>
+
+        <div class="play-right-controls">
+          <div id="levelScoreChip" class="score-chip">PTS 0</div>
+          <button id="playMuteBtn" type="button" class="mini-util-btn" aria-label="Toggle Sound">
+            <svg class="sound-icon-svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+              <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- 12 Candidate Words Card (3 columns x 4 rows) -->
+      <div class="word-bank-card" aria-label="12 Candidate Words">
+        <div id="wordBankGrid" class="word-bank-grid"></div>
+      </div>
+
+      <!-- Scrambled Word Banner -->
+      <div id="scrambledBanner" class="scrambled-banner" aria-live="polite">TOLLAYY</div>
+
+      <!-- Status & Round Progress -->
+      <div class="play-status-strip">
+        <div id="playStatusText" class="play-status-text">Unscramble the word!</div>
+        <div id="roundProgressText" class="round-progress-text">1/2</div>
+      </div>
+
+      <!-- Answer Slots Row -->
+      <div id="answerSlotsRow" class="answer-slots-row" role="group" aria-label="Answer letter slots"></div>
+
+      <!-- 3-Row On-Screen QWERTY Keyboard -->
+      <div id="keyboardTray" class="keyboard-tray" aria-label="Letter Keyboard"></div>
+    </section>
+  </div>
+
+  <!-- =====================================================================
+       LEVEL COMPLETE / HOW-TO-PLAY MODAL
+       ===================================================================== -->
+  <div id="infoModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <h2 id="modalTitle" class="modal-title">Level Complete!</h2>
+      <p id="modalDesc" class="modal-desc">
+        Unscramble the highlighted word using the letters below. Tap a word in the bank for a gentle hint!
+      </p>
+      <button id="modalPrimaryBtn" type="button" class="modal-btn-primary">Next Level</button>
+      <button id="modalSecondaryBtn" type="button" class="modal-btn-secondary">Level Select</button>
+    </div>
+  </div>
+
+  <script>
+    /* =========================================================================
+       1. SCHOOL-KID LEVEL DATA (24 Levels, each with a 12-word bank)
+       ========================================================================= */
+    const LEVELS_PER_PAGE = 12;
+    const TOTAL_PAGES = 2; // 24 levels across 2 pages
+
+    // Level 1 matches the reference word bank and features LOYALTY ("TOLLAYY") as its first target
+    const LEVELS = [
+      {
+        level: 1,
+        words: [
+          'teamwork', 'boldness', 'loyalty',
+          'mindful', 'trust', 'unique',
+          'hierarchy', 'information', 'creative',
+          'compliance', 'persevere', 'ethical'
+        ],
+        targets: ['loyalty', 'mindful']
+      },
+      {
+        level: 2,
+        words: [
+          'planet', 'orbit', 'galaxy',
+          'comet', 'meteor', 'eclipse',
+          'gravity', 'nebula', 'lunar',
+          'solar', 'asteroid', 'horizon'
+        ],
+        targets: ['planet', 'galaxy']
+      },
+      {
+        level: 3,
+        words: [
+          'fraction', 'decimal', 'triangle',
+          'polygon', 'multiply', 'divide',
+          'perimeter', 'symmetry', 'average',
+          'quotient', 'radius', 'angle'
+        ],
+        targets: ['triangle', 'fraction']
+      },
+      {
+        level: 4,
+        words: [
+          'meadow', 'forest', 'glacier',
+          'canyon', 'volcano', 'island',
+          'valley', 'prairie', 'waterfall',
+          'breeze', 'summit', 'timber'
+        ],
+        targets: ['meadow', 'glacier']
+      },
+      {
+        level: 5,
+        words: [
+          'violin', 'trumpet', 'rhythm',
+          'melody', 'harmony', 'chorus',
+          'acoustic', 'percussion', 'sonata',
+          'symphony', 'tempo', 'chord'
+        ],
+        targets: ['rhythm', 'melody']
+      },
+      {
+        level: 6,
+        words: [
+          'library', 'chapter', 'fiction',
+          'mystery', 'stanza', 'proverb',
+          'author', 'glossary', 'paragraph',
+          'fable', 'novel', 'poetic'
+        ],
+        targets: ['library', 'chapter']
+      },
+      {
+        level: 7,
+        words: [
+          'compass', 'voyage', 'harbor',
+          'anchor', 'captain', 'current',
+          'maritime', 'equator', 'latitude',
+          'island', 'beacon', 'shoreline'
+        ],
+        targets: ['compass', 'voyage']
+      },
+      {
+        level: 8,
+        words: [
+          'sprout', 'harvest', 'orchard',
+          'blossom', 'pollen', 'canopy',
+          'fertile', 'seedling', 'nutrient',
+          'meadow', 'foliage', 'botany'
+        ],
+        targets: ['sprout', 'orchard']
+      },
+      {
+        level: 9,
+        words: [
+          'invention', 'circuit', 'battery',
+          'magnet', 'prism', 'pendulum',
+          'friction', 'velocity', 'catalyst',
+          'sensor', 'filament', 'turbine'
+        ],
+        targets: ['magnet', 'circuit']
+      },
+      {
+        level: 10,
+        words: [
+          'marathon', 'sprint', 'relay',
+          'hurdle', 'stadium', 'trophy',
+          'captain', 'victory', 'fitness',
+          'balance', 'athlete', 'podium'
+        ],
+        targets: ['marathon', 'trophy']
+      },
+      {
+        level: 11,
+        words: [
+          'portrait', 'canvas', 'mosaic',
+          'sculpture', 'palette', 'pastel',
+          'sketch', 'acrylic', 'gallery',
+          'ceramic', 'murals', 'craft'
+        ],
+        targets: ['portrait', 'mosaic']
+      },
+      {
+        level: 12,
+        words: [
+          'habitat', 'migrate', 'burrow',
+          'predator', 'species', 'coral',
+          'amphibian', 'feather', 'forage',
+          'wilderness', 'flock', 'herd'
+        ],
+        targets: ['habitat', 'migrate']
+      },
+      // Page 2 (Levels 13 - 24)
+      {
+        level: 13,
+        words: [
+          'monsoon', 'rainbow', 'thunder',
+          'breeze', 'frost', 'humid',
+          'tempest', 'drizzle', 'barometer',
+          'cloudburst', 'sunbeam', 'mist'
+        ],
+        targets: ['rainbow', 'thunder']
+      },
+      {
+        level: 14,
+        words: [
+          'fossil', 'quartz', 'granite',
+          'mineral', 'crystal', 'plateau',
+          'bedrock', 'limestone', 'geology',
+          'pebble', 'obsidian', 'strata'
+        ],
+        targets: ['crystal', 'granite']
+      },
+      {
+        level: 15,
+        words: [
+          'festival', 'lantern', 'parade',
+          'tradition', 'banquet', 'costume',
+          'carnival', 'celebrate', 'folklore',
+          'emblem', 'heritage', 'banner'
+        ],
+        targets: ['lantern', 'parade']
+      },
+      {
+        level: 16,
+        words: [
+          'notebook', 'pencil', 'eraser',
+          'backpack', 'ruler', 'marker',
+          'binder', 'scissors', 'crayon',
+          'folder', 'locker', 'chalk'
+        ],
+        targets: ['notebook', 'backpack']
+      },
+      {
+        level: 17,
+        words: [
+          'puzzle', 'riddle', 'pattern',
+          'sequence', 'cipher', 'logic',
+          'clue', 'strategy', 'discover',
+          'solution', 'maze', 'wonder'
+        ],
+        targets: ['riddle', 'pattern']
+      },
+      {
+        level: 18,
+        words: [
+          'bakery', 'recipe', 'cinnamon',
+          'vanilla', 'oatmeal', 'pancake',
+          'muffin', 'whisk', 'simmer',
+          'orchard', 'nectar', 'honey'
+        ],
+        targets: ['cinnamon', 'pancake']
+      },
+      {
+        level: 19,
+        words: [
+          'lantern', 'campground', 'trail',
+          'backpack', 'skillet', 'pinecone',
+          'starlight', 'canteen', 'summit',
+          'hammock', 'forest', 'compass'
+        ],
+        targets: ['starlight', 'pinecone']
+      },
+      {
+        level: 20,
+        words: [
+          'castle', 'knight', 'shield',
+          'kingdom', 'banner', 'crown',
+          'fortress', 'tower', 'legend',
+          'quest', 'armor', 'throne'
+        ],
+        targets: ['fortress', 'kingdom']
+      },
+      {
+        level: 21,
+        words: [
+          'garden', 'sunflower', 'clover',
+          'tulip', 'gardenia', 'watercan',
+          'pebble', 'ladybug', 'butterfly',
+          'sprout', 'clover', 'ivy'
+        ],
+        targets: ['sunflower', 'butterfly']
+      },
+      {
+        level: 22,
+        words: [
+          'passport', 'suitcase', 'ticket',
+          'journey', 'souvenir', 'terminal',
+          'atlas', 'backpack', 'voyage',
+          'station', 'arrival', 'depart'
+        ],
+        targets: ['passport', 'souvenir']
+      },
+      {
+        level: 23,
+        words: [
+          'alphabet', 'syllable', 'vowel',
+          'consonant', 'rhyming', 'grammar',
+          'sentence', 'spelling', 'noun',
+          'verb', 'phrase', 'accent'
+        ],
+        targets: ['syllable', 'spelling']
+      },
+      {
+        level: 24,
+        words: [
+          'sunrise', 'twilight', 'midnight',
+          'daybreak', 'noon', 'lantern',
+          'shadow', 'moonbeam', 'starlit',
+          'aurora', 'horizon', 'dawn'
+        ],
+        targets: ['twilight', 'moonbeam']
+      }
+    ];
+
+    /* =========================================================================
+       2. SCRAMBLE HELPER (Ensures Scrambled Word Differs From Original)
+       ========================================================================= */
+    function scrambleWord(word) {
+      const upper = word.toUpperCase();
+      if (upper.length <= 1) return upper;
+      const chars = upper.split('');
+      let attempts = 0;
+
+      do {
+        for (let i = chars.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [chars[i], chars[j]] = [chars[j], chars[i]];
+        }
+        attempts += 1;
+      } while (chars.join('') === upper && attempts < 12);
+
+      // Guaranteed fallback swap if repeated letters ever produce the same word
+      if (chars.join('') === upper) {
+        [chars[0], chars[chars.length - 1]] = [chars[chars.length - 1], chars[0]];
+      }
+
+      return chars.join('');
+    }
+
+    /* =========================================================================
+       3. WEB AUDIO API SOUND EFFECTS (Zero External Audio Files)
+       ========================================================================= */
+    const AudioFX = (() => {
+      let ctx = null;
+      let muted = false;
+
+      try {
+        muted = localStorage.getItem('word_scrambled_muted') === 'true';
+      } catch (_) {}
+
+      function ensureCtx() {
+        if (muted) return null;
+        if (!ctx) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (AudioCtx) ctx = new AudioCtx();
+        }
+        if (ctx && ctx.state === 'suspended') {
+          ctx.resume().catch(() => {});
+        }
+        return ctx;
+      }
+
+      function play(freq, dur, type = 'triangle', vol = 0.07, delay = 0) {
+        const audioCtx = ensureCtx();
+        if (!audioCtx) return;
+
+        const t0 = audioCtx.currentTime + delay;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, t0);
+
+        gain.gain.setValueAtTime(0.0001, t0);
+        gain.gain.exponentialRampToValueAtTime(vol, t0 + 0.012);
+        gain.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(t0);
+        osc.stop(t0 + dur + 0.02);
+      }
+
+      return {
+        isMuted: () => muted,
+        toggleMute() {
+          muted = !muted;
+          try {
+            localStorage.setItem('word_scrambled_muted', String(muted));
+          } catch (_) {}
+          if (!muted) play(580, 0.07, 'sine', 0.06);
+          return muted;
+        },
+        tap() { play(500, 0.05, 'triangle', 0.06); },
+        erase() { play(330, 0.055, 'triangle', 0.055); },
+        hint() { play(660, 0.09, 'sine', 0.06); },
+        wrong() {
+          play(220, 0.12, 'sawtooth', 0.04, 0);
+          play(180, 0.14, 'sawtooth', 0.04, 0.08);
+        },
+        correctWord() {
+          play(523.25, 0.11, 'triangle', 0.075, 0);
+          play(659.25, 0.11, 'triangle', 0.075, 0.08);
+          play(783.99, 0.16, 'triangle', 0.085, 0.16);
+        },
+        levelWin() {
+          [523.25, 659.25, 783.99, 1046.5].forEach((n, i) => {
+            play(n, 0.15, 'triangle', 0.08, i * 0.09);
+          });
+        }
+      };
+    })();
+
+    /* =========================================================================
+       4. PERSISTENT PROGRESS & GAME STATE
+       ========================================================================= */
+    const STORAGE_KEY = 'word_scrambled_progress_v1';
+
+    function loadSavedProgress() {
+      const defaults = {
+        levelScores: {},     // levelNumber -> best score earned in that level
+        completedLevels: []  // array of completed level numbers
+      };
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return defaults;
+        const parsed = JSON.parse(raw);
+        return {
+          levelScores: parsed.levelScores && typeof parsed.levelScores === 'object' ? parsed.levelScores : {},
+          completedLevels: Array.isArray(parsed.completedLevels) ? parsed.completedLevels : []
+        };
+      } catch (_) {
+        return defaults;
+      }
+    }
+
+    function saveProgress() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          levelScores: state.levelScores,
+          completedLevels: [...state.completedSet]
+        }));
+      } catch (_) {}
+    }
+
+    const saved = loadSavedProgress();
+
+    const state = {
+      screen: 'select', // 'select' | 'play'
+      pageIndex: 0,     // 0 = Levels 1..12, 1 = Levels 13..24
+      currentLevelIndex: 0,
+      roundIndex: 0,
+      currentLevelScore: 0,
+      scrambledText: '',
+      targetWord: '',
+      slots: [],
+      activeSlot: 0,
+      solvedWordsInLevel: new Set(),
+      hintedWord: '',
+      levelScores: saved.levelScores,
+      completedSet: new Set(saved.completedLevels),
+      modalMode: null // 'level-complete' | 'how-to-play' | null
+    };
+
+    function getTotalScore() {
+      return Object.values(state.levelScores).reduce((sum, val) => sum + (Number(val) || 0), 0);
+    }
+
+    /* =========================================================================
+       5. DOM REFERENCES
+       ========================================================================= */
+    const dom = {
+      levelSelectScreen: document.getElementById('levelSelectScreen'),
+      gameplayScreen: document.getElementById('gameplayScreen'),
+      levelGrid: document.getElementById('levelGrid'),
+      pageDots: document.getElementById('pageDots'),
+      prevPageBtn: document.getElementById('prevPageBtn'),
+      nextPageBtn: document.getElementById('nextPageBtn'),
+      totalScoreDisplay: document.getElementById('totalScoreDisplay'),
+      selectMuteBtn: document.getElementById('selectMuteBtn'),
+      howToPlayBtn: document.getElementById('howToPlayBtn'),
+
+      backToLevelsBtn: document.getElementById('backToLevelsBtn'),
+      activeLevelBadge: document.getElementById('activeLevelBadge'),
+      levelScoreChip: document.getElementById('levelScoreChip'),
+      playMuteBtn: document.getElementById('playMuteBtn'),
+      wordBankGrid: document.getElementById('wordBankGrid'),
+      scrambledBanner: document.getElementById('scrambledBanner'),
+      playStatusText: document.getElementById('playStatusText'),
+      roundProgressText: document.getElementById('roundProgressText'),
+      answerSlotsRow: document.getElementById('answerSlotsRow'),
+      keyboardTray: document.getElementById('keyboardTray'),
+
+      infoModal: document.getElementById('infoModal'),
+      modalTitle: document.getElementById('modalTitle'),
+      modalDesc: document.getElementById('modalDesc'),
+      modalPrimaryBtn: document.getElementById('modalPrimaryBtn'),
+      modalSecondaryBtn: document.getElementById('modalSecondaryBtn')
+    };
+
+    function updateMuteButtons() {
+      const muted = AudioFX.isMuted();
+      const svgs = document.querySelectorAll('.sound-icon-svg');
+      svgs.forEach(svg => {
+        svg.innerHTML = muted
+          ? `<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+             <line x1="23" y1="9" x2="17" y2="15"></line>
+             <line x1="17" y1="9" x2="23" y2="15"></line>`
+          : `<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+             <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>`;
+      });
+    }
+
+    /* =========================================================================
+       6. LEVEL SELECT RENDERING & PAGINATION
+       ========================================================================= */
+    function renderLevelSelect() {
+      dom.totalScoreDisplay.textContent = String(getTotalScore());
+
+      const startIdx = state.pageIndex * LEVELS_PER_PAGE;
+      const pageLevels = LEVELS.slice(startIdx, startIdx + LEVELS_PER_PAGE);
+
+      dom.levelGrid.innerHTML = '';
+      pageLevels.forEach((lvlObj, offset) => {
+        const globalIdx = startIdx + offset;
+        const scoreVal = Number(state.levelScores[lvlObj.level] || 0);
+        const isCompleted = state.completedSet.has(lvlObj.level);
+
+        const tile = document.createElement('button');
+        tile.type = 'button';
+        tile.className = `level-tile ${isCompleted ? 'completed' : ''}`;
+        tile.setAttribute('aria-label', `Level ${lvlObj.level}, Score ${scoreVal}`);
+
+        // Match reference screenshot: Level 1 explicitly shows "1" and "SCORE" / "0",
+        // and any earned score shows on completed/scored tiles cleanly.
+        const showScoreLabel = lvlObj.level === 1 || scoreVal > 0;
+        tile.innerHTML = `
+          <span class="level-num">${lvlObj.level}</span>
+          ${showScoreLabel
+            ? `<span class="level-score-sub">SCORE<span class="level-score-val">${scoreVal}</span></span>`
+            : ''}
+        `;
+
+        tile.addEventListener('click', () => {
+          AudioFX.tap();
+          startLevel(globalIdx);
+        });
+
+        dom.levelGrid.appendChild(tile);
+      });
+
+      // Render pagination dots
+      dom.pageDots.innerHTML = '';
+      for (let p = 0; p < TOTAL_PAGES; p++) {
+        const dot = document.createElement('button');
+        dot.type = 'button';
+        dot.className = `page-dot ${p === state.pageIndex ? 'active' : ''}`;
+        dot.setAttribute('aria-label', `Page ${p + 1}`);
+        dot.addEventListener('click', () => {
+          state.pageIndex = p;
+          AudioFX.tap();
+          renderLevelSelect();
+        });
+        dom.pageDots.appendChild(dot);
+      }
+    }
+
+    function changePage(delta) {
+      state.pageIndex = (state.pageIndex + delta + TOTAL_PAGES) % TOTAL_PAGES;
+      AudioFX.tap();
+      renderLevelSelect();
+    }
+
+    /* =========================================================================
+       7. GAMEPLAY RENDERING (WORD BANK, BANNER, SLOTS, QWERTY KEYBOARD)
+       ========================================================================= */
+    function renderWordBank(lvlObj) {
+      dom.wordBankGrid.innerHTML = '';
+      lvlObj.words.forEach(word => {
+        const lower = word.toLowerCase();
+        const isSolved = state.solvedWordsInLevel.has(lower);
+        const isHinted = state.hintedWord === lower && !isSolved;
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `bank-word-btn ${isSolved ? 'solved-word' : ''} ${isHinted ? 'hinted-word' : ''}`;
+        btn.textContent = word;
+        btn.title = isSolved ? `Solved: ${word}` : `Tap for hint on ${word}`;
+
+        btn.addEventListener('click', () => {
+          handleBankWordTap(lower, word);
+        });
+
+        dom.wordBankGrid.appendChild(btn);
+      });
+    }
+
+    function handleBankWordTap(lowerWord, displayWord) {
+      AudioFX.hint();
+      state.hintedWord = lowerWord;
+      const lvlObj = LEVELS[state.currentLevelIndex];
+      renderWordBank(lvlObj);
+
+      if (lowerWord === state.targetWord) {
+        setPlayStatus(`Hint: "${displayWord}" matches this scrambled word!`, 'good');
+      } else if (state.solvedWordsInLevel.has(lowerWord)) {
+        setPlayStatus(`"${displayWord}" is already solved!`, 'good');
+      } else {
+        setPlayStatus(`Check "${displayWord}" (${displayWord.length} letters) — look for "${state.targetWord}"`, 'neutral');
+      }
+    }
+
+    function setPlayStatus(message, tone = 'neutral') {
+      dom.playStatusText.textContent = message;
+      dom.playStatusText.className = 'play-status-text';
+      if (tone === 'good') dom.playStatusText.classList.add('good');
+      if (tone === 'retry') dom.playStatusText.classList.add('retry');
+    }
+
+    function renderSlots() {
+      dom.answerSlotsRow.innerHTML = '';
+      const len = state.targetWord.length;
+
+      for (let i = 0; i < len; i++) {
+        const letter = state.slots[i] || '';
+        const isActive = i === state.activeSlot;
+        const slotBtn = document.createElement('button');
+        slotBtn.type = 'button';
+        slotBtn.className = `answer-slot ${isActive ? 'active-slot' : ''} ${letter ? 'filled-slot' : ''}`;
+        slotBtn.textContent = letter;
+        slotBtn.setAttribute('aria-label', `Letter ${i + 1}${letter ? `, ${letter}` : ', empty'}`);
+
+        slotBtn.addEventListener('click', () => {
+          if (state.slots[i]) {
+            state.slots[i] = '';
+            state.activeSlot = i;
+            AudioFX.erase();
+          } else {
+            state.activeSlot = i;
+            AudioFX.tap();
+          }
+          renderSlots();
+        });
+
+        dom.answerSlotsRow.appendChild(slotBtn);
+      }
+    }
+
+    function buildKeyboard() {
+      const rows = [
+        ['Q', 'W', 'E', 'R', 'T', 'Y', 'U', 'I', 'O', 'P'],
+        ['A', 'S', 'D', 'F', 'G', 'H', 'J', 'K', 'L'],
+        ['BACKSPACE', 'Z', 'X', 'C', 'V', 'B', 'N', 'M', 'ENTER']
+      ];
+
+      dom.keyboardTray.innerHTML = '';
+      rows.forEach(rowKeys => {
+        const rowDiv = document.createElement('div');
+        rowDiv.className = 'kb-row';
+
+        rowKeys.forEach(keyCode => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.dataset.key = keyCode;
+
+          if (keyCode === 'BACKSPACE') {
+            btn.className = 'kb-key action-key';
+            btn.setAttribute('aria-label', 'Backspace');
+            btn.innerHTML = `
+              <svg width="24" height="18" viewBox="0 0 26 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true">
+                <path d="M9 2L2 10L9 18H23C23.55 18 24 17.55 24 17V3C24 2.45 23.55 2 23 2H9Z"></path>
+                <line x1="13" y1="7" x2="19" y2="13"></line>
+                <line x1="19" y1="7" x2="13" y2="13"></line>
+              </svg>
+            `;
+            btn.addEventListener('click', () => handleBackspace());
+          } else if (keyCode === 'ENTER') {
+            btn.className = 'kb-key action-key';
+            btn.textContent = 'Enter';
+            btn.setAttribute('aria-label', 'Enter');
+            btn.addEventListener('click', () => handleSubmitGuess());
+          } else {
+            btn.className = 'kb-key';
+            btn.textContent = keyCode;
+            btn.setAttribute('aria-label', keyCode);
+            btn.addEventListener('click', () => handleLetterPress(keyCode));
+          }
+
+          rowDiv.appendChild(btn);
+        });
+
+        dom.keyboardTray.appendChild(rowDiv);
+      });
+    }
+
+    function setupRound() {
+      const lvlObj = LEVELS[state.currentLevelIndex];
+      const target = lvlObj.targets[state.roundIndex];
+      state.targetWord = target.toLowerCase();
+      state.scrambledText = scrambleWord(target);
+      state.slots = Array(state.targetWord.length).fill('');
+      state.activeSlot = 0;
+      state.hintedWord = '';
+
+      dom.activeLevelBadge.textContent = `LEVEL ${lvlObj.level}`;
+      dom.levelScoreChip.textContent = `PTS ${state.currentLevelScore}`;
+      dom.scrambledBanner.textContent = state.scrambledText;
+      dom.roundProgressText.textContent = `${state.roundIndex + 1}/${lvlObj.targets.length}`;
+      setPlayStatus('Unscramble the letters & press Enter!', 'neutral');
+
+      renderWordBank(lvlObj);
+      renderSlots();
+    }
+
+    function startLevel(levelIdx) {
+      state.currentLevelIndex = ((levelIdx % LEVELS.length) + LEVELS.length) % LEVELS.length;
+      state.roundIndex = 0;
+      state.currentLevelScore = 0;
+      state.solvedWordsInLevel = new Set();
+      state.screen = 'play';
+
+      dom.levelSelectScreen.classList.add('hidden');
+      dom.gameplayScreen.classList.remove('hidden');
+      setupRound();
+    }
+
+    function showLevelSelect() {
+      state.screen = 'select';
+      dom.gameplayScreen.classList.add('hidden');
+      dom.levelSelectScreen.classList.remove('hidden');
+      renderLevelSelect();
+    }
+
+    /* =========================================================================
+       8. LETTER ENTRY, BACKSPACE & GUESS SUBMISSION
+       ========================================================================= */
+    function handleLetterPress(upperChar) {
+      if (state.screen !== 'play' || state.modalMode) return;
+      const ch = upperChar.toUpperCase();
+      const len = state.targetWord.length;
+
+      // Place at activeSlot if empty, otherwise first empty slot
+      let targetIdx = state.activeSlot;
+      if (targetIdx < 0 || targetIdx >= len || state.slots[targetIdx]) {
+        targetIdx = state.slots.findIndex(s => !s);
+      }
+      if (targetIdx === -1) return;
+
+      state.slots[targetIdx] = ch;
+      const nextEmpty = state.slots.findIndex((s, idx) => idx > targetIdx && !s);
+      if (nextEmpty !== -1) {
+        state.activeSlot = nextEmpty;
+      } else {
+        const anyEmpty = state.slots.findIndex(s => !s);
+        state.activeSlot = anyEmpty !== -1 ? anyEmpty : Math.min(targetIdx + 1, len - 1);
+      }
+
+      AudioFX.tap();
+      renderSlots();
+
+      const placedBtn = dom.answerSlotsRow.children[targetIdx];
+      if (placedBtn) {
+        placedBtn.classList.remove('anim-pop');
+        void placedBtn.offsetWidth;
+        placedBtn.classList.add('anim-pop');
+      }
+    }
+
+    function handleBackspace() {
+      if (state.screen !== 'play' || state.modalMode) return;
+      const len = state.targetWord.length;
+
+      // If active slot has a letter, clear it; otherwise clear nearest filled slot before activeSlot
+      if (state.slots[state.activeSlot]) {
+        state.slots[state.activeSlot] = '';
+        AudioFX.erase();
+        renderSlots();
+        return;
+      }
+
+      for (let i = Math.min(state.activeSlot - 1, len - 1); i >= 0; i--) {
+        if (state.slots[i]) {
+          state.slots[i] = '';
+          state.activeSlot = i;
+          AudioFX.erase();
+          renderSlots();
+          return;
+        }
+      }
+    }
+
+    function shakeSlotsRow() {
+      dom.answerSlotsRow.classList.remove('anim-shake');
+      void dom.answerSlotsRow.offsetWidth;
+      dom.answerSlotsRow.classList.add('anim-shake');
+    }
+
+    function handleSubmitGuess() {
+      if (state.screen !== 'play' || state.modalMode) return;
+      const guess = state.slots.join('').toLowerCase();
+
+      if (guess.length < state.targetWord.length) {
+        shakeSlotsRow();
+        AudioFX.wrong();
+        setPlayStatus(`Fill all ${state.targetWord.length} letter boxes first!`, 'retry');
+        return;
+      }
+
+      if (guess === state.targetWord) {
+        const pointsEarned = 100;
+        state.currentLevelScore += pointsEarned;
+        state.solvedWordsInLevel.add(state.targetWord);
+
+        const lvlObj = LEVELS[state.currentLevelIndex];
+        const prevBest = Number(state.levelScores[lvlObj.level] || 0);
+        if (state.currentLevelScore > prevBest) {
+          state.levelScores[lvlObj.level] = state.currentLevelScore;
+        }
+
+        dom.levelScoreChip.textContent = `PTS ${state.currentLevelScore}`;
+        renderWordBank(lvlObj);
+
+        if (state.roundIndex + 1 < lvlObj.targets.length) {
+          AudioFX.correctWord();
+          setPlayStatus(`Awesome! "${state.targetWord.toUpperCase()}" (+${pointsEarned})`, 'good');
+          state.roundIndex += 1;
+          setTimeout(() => {
+            if (state.screen === 'play' && !state.modalMode) {
+              setupRound();
+            }
+          }, 650);
+        } else {
+          state.completedSet.add(lvlObj.level);
+          saveProgress();
+          AudioFX.levelWin();
+          openLevelCompleteModal(lvlObj);
+        }
+      } else {
+        shakeSlotsRow();
+        AudioFX.wrong();
+        setPlayStatus('Not quite — tap a slot or Backspace to try again!', 'retry');
+      }
+    }
+
+    /* =========================================================================
+       9. MODALS & KEYBOARD / EVENT LISTENERS
+       ========================================================================= */
+    function openLevelCompleteModal(lvlObj) {
+      state.modalMode = 'level-complete';
+      const hasNext = state.currentLevelIndex + 1 < LEVELS.length;
+
+      dom.modalTitle.textContent = `Level ${lvlObj.level} Clear!`;
+      dom.modalDesc.textContent = `You earned ${state.currentLevelScore} points! Total Score is now ${getTotalScore()}.`;
+      dom.modalPrimaryBtn.textContent = hasNext ? 'Next Level' : 'Play Level 1';
+      dom.modalSecondaryBtn.textContent = 'Level Select';
+      dom.infoModal.classList.remove('hidden');
+    }
+
+    function openHowToPlayModal() {
+      state.modalMode = 'how-to-play';
+      dom.modalTitle.textContent = 'How to Play';
+      dom.modalDesc.textContent =
+        'Pick any level, look at the 12-word bank, unscramble the letters in the blue banner, and press Enter. Tap any word in the bank for a clue!';
+      dom.modalPrimaryBtn.textContent = 'Got It!';
+      dom.modalSecondaryBtn.textContent = 'Close';
+      dom.infoModal.classList.remove('hidden');
+    }
+
+    function closeModal() {
+      state.modalMode = null;
+      dom.infoModal.classList.add('hidden');
+    }
+
+    dom.modalPrimaryBtn.addEventListener('click', () => {
+      const mode = state.modalMode;
+      closeModal();
+      AudioFX.tap();
+
+      if (mode === 'level-complete') {
+        const nextIdx = (state.currentLevelIndex + 1) % LEVELS.length;
+        state.pageIndex = Math.floor(nextIdx / LEVELS_PER_PAGE);
+        startLevel(nextIdx);
+      }
+    });
+
+    dom.modalSecondaryBtn.addEventListener('click', () => {
+      const mode = state.modalMode;
+      closeModal();
+      AudioFX.tap();
+      if (mode === 'level-complete') {
+        state.pageIndex = Math.floor(state.currentLevelIndex / LEVELS_PER_PAGE);
+        showLevelSelect();
+      }
+    });
+
+    dom.prevPageBtn.addEventListener('click', () => changePage(-1));
+    dom.nextPageBtn.addEventListener('click', () => changePage(1));
+    dom.howToPlayBtn.addEventListener('click', openHowToPlayModal);
+
+    dom.selectMuteBtn.addEventListener('click', () => {
+      AudioFX.toggleMute();
+      updateMuteButtons();
+    });
+
+    dom.playMuteBtn.addEventListener('click', () => {
+      AudioFX.toggleMute();
+      updateMuteButtons();
+    });
+
+    dom.backToLevelsBtn.addEventListener('click', () => {
+      AudioFX.tap();
+      state.pageIndex = Math.floor(state.currentLevelIndex / LEVELS_PER_PAGE);
+      showLevelSelect();
+    });
+
+    window.addEventListener('keydown', (e) => {
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      if (state.modalMode) {
+        if (e.key === 'Escape') closeModal();
+        return;
+      }
+      if (state.screen !== 'play') return;
+
+      if (/^[a-zA-Z]$/.test(e.key)) {
+        e.preventDefault();
+        handleLetterPress(e.key.toUpperCase());
+      } else if (e.key === 'Backspace') {
+        e.preventDefault();
+        handleBackspace();
+      } else if (e.key === 'Enter') {
+        e.preventDefault();
+        handleSubmitGuess();
+      }
+    });
+
+    // Bootstrap app
+    buildKeyboard();
+    updateMuteButtons();
+    renderLevelSelect();
+  </script>
+</body>
+</html>

@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#ffffff">
+<link rel="icon" href="../Assets/logos/ethan_logo_favicon.ico" sizes="any">
 <title>Ethan English Medium</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
@@ -20,9 +21,9 @@ img{display:block;max-width:100%}
 .back{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--brown-d)}
 .back:active{background:#f1ece7}
 .back svg{width:24px;height:24px}
-.badge{width:44px;height:44px;border-radius:50%;overflow:hidden;display:flex;align-items:center;justify-content:center;background:var(--brown);color:var(--tan);font-weight:700;font-size:20px;flex-shrink:0}
+.badge{width:44px;height:44px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
 .badge img{width:100%;height:100%;object-fit:contain}
-.badge.big{width:84px;height:84px;font-size:32px}
+.badge.big{width:84px;height:84px}
 .hdr-name{margin-left:auto;font-weight:700;font-size:15px;color:var(--brown-d);text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
 
 /* ---------- Layout & bottom nav (brown, white icons only) ---------- */
@@ -174,7 +175,7 @@ pre{background:#1f130d;color:#f1e6da;padding:12px;border-radius:10px;font-size:1
 <header class="hdr">
   <div class="hdr-l">
     <button class="back" id="backBtn" data-a="back" aria-label="Back" hidden></button>
-    <div class="badge" id="badge">E</div>
+    <div class="badge" id="badge"><img src="../Assets/logos/Ethan_School_Logo.webp" alt="Ethan logo"></div>
   </div>
   <div class="hdr-name">Ethan English Medium</div>
 </header>
@@ -225,7 +226,6 @@ const APP_DIR = '';
 
 const APPS = [
   ['1_Dictionary_App.html',                 '📖', 'Dictionary',        'Words, meanings, synonyms, grammar'],
-  ['HUB/2_Game_Wordplay.html',              '🔤', 'Wordplay',          'Word match, spelling and odd-one-out'],
   ['HUB/3_Game_Mathsplay.html',             '🔢', 'Mathsplay',         'Math sprint, target and compare'],
   ['HUB/4_Game_Fact_Trivia.html',           '❓', 'Fact Trivia',       'General knowledge quiz'],
   ['HUB/5_Study_Notes_And_Sheets.html',     '📝', 'Study Notes',       'Revision sheets and formulas'],
@@ -233,14 +233,20 @@ const APPS = [
   ['HUB/7_Study_Timer.html',                '⏱️', 'Study Timer',       'Focused study sessions'],
   ['HUB/8_Kit_Checklist.html',              '🎒', 'Kit Checklist',     'Pack your school bag'],
   ['HUB/9_Exam_Countdown.html',             '⏳', 'Exam Countdown',    'Days left before tests and exams'],
-  ['HUB/10_Word_Scramble.html',             '🔀', 'Word Scramble',     'Unscramble letters from clues'],
-  ['HUB/11_Spelling_Bee.html',              '🐝', 'Spelling Bee',      'Spell words correctly'],
-  ['HUB/12_Synonym_Antonym_Challenge.html', '↔️', 'Synonym & Antonym', 'Word relationship challenge'],
-  ['HUB/13_Word_Builder.html',              '🧱', 'Word Builder',      'Build words from letters'],
   ['HUB/14_Times_Tables_Arena.html',        '✖️', 'Times Tables',      'Multiplication practice'],
-  ['HUB/15_Fraction_Workshop.html',         '➗', 'Fraction Workshop', 'Fractions practice'],
+  ['HUB/15_Fraction_Workshop.html',         '½',  'Fraction Workshop', 'Fractions practice'],
   ['HUB/16_Number_Sequences.html',          '🔢', 'Number Sequences',  'Find the next number'],
   ['HUB/17_Equation_Quest.html',            '🧮', 'Equation Quest',    'Solve equations'],
+  ['HUB/21_Game_Of_Sums.html',              '➕', 'Game of Sums',      'Pick two numbers that add to the target'],
+  ['HUB/22_Set_Sizes_Shapes.html',          '🔷', 'Set Sizes',         'Count shapes before the timer runs out'],
+  ['HUB/23_Arithmetic_0_18_Add_Subtract.html','🧠','Arithmetic 0-18',  'Timed addition and subtraction within 18'],
+  ['HUB/24_Place_Value_Builders.html',      '🏗️', 'Place-Value Builders','Find the hundreds, tens or ones digit'],
+  ['HUB/25_Fraction_Bridge.html',           '🌉', 'Fraction Bridge',   'Compare fractions and pick the bigger one'],
+  ['HUB/26_Clockwork_Critters.html',        '⏰', 'Clockwork Critters','Read the clock and choose the time'],
+  ['HUB/27_Math_Meteor_Patrol.html',        '☄️', 'Math Meteor Patrol','Timed addition and multiplication'],
+  ['HUB/28_Triple_Number_Memory.html',      '🃏', 'Triple Number Memory','Match digit, word and dots'],
+  ['HUB/29_Memory_Match_Letters_Numbers_Animals.html','🧩','Memory Match','Match pairs: letters, numbers or animals'],
+  ['HUB/Chess/index.html',                  '♟️', 'Chess',             'Play, learn and practise chess'],
   ['../School Arena/school_arena_main.html', '🏟️', 'School Arena',      'Sports, clubs and societies']
 ];
 
@@ -385,13 +391,14 @@ function setLogo(rec) {
   updateHeader();
 }
 function updateHeader() {
-  $('badge').innerHTML = S.logoUrl ? `<img src="${esc(S.logoUrl)}" alt="School logo">` : 'E';
+  const src = S.logoUrl || '../Assets/logos/Ethan_School_Logo.webp';
+  $('badge').innerHTML = `<img src="${esc(src)}" alt="Ethan logo">`;
   $('backBtn').innerHTML = ICON.back;
 }
 async function removeLogo() {
   await tx('readwrite', s => s.delete('logo'));
   if (S.logoUrl) URL.revokeObjectURL(S.logoUrl);
-  S.logoUrl = null;
+  S.logoUrl = null; // falls back to bundled default logo
   updateHeader();
   render();
   toast('Logo removed');
@@ -428,8 +435,11 @@ function findImage(name) {
   return hit ? S.urls[hit.id] : null;
 }
 
-const BUNDLED_FLYERS_DIR = '../Assets/images/School Students/ethan_school_notice_board_flyers/';
+const BUNDLED_FLYERS_DIR = './waterfalls_school-noticeboard_flyers/';
 const BUNDLED_FLYERS_JSON = BUNDLED_FLYERS_DIR + 'ethan_school_notice_board_flyers.json';
+// Repo images live in ../Assets/images/<folder>/ — the folder names used by data/*.json "photo" values
+const ASSET_IMG_DIR = '../Assets/images/';
+const ASSET_IMG_RE = /^(Staff|School Students|Standard\d+[AB]?)\/[\w .,&()'-]+\.(?:jpe?g|png|gif|webp|bmp)$/i;
 function bundledFlyerUrl(ref) {
   const name = basename(ref || '');
   if (!name || !/.(jpe?g|png|gif|webp|bmp)$/i.test(name)) return null;
@@ -440,9 +450,16 @@ function imgUrl(p) {
   const ref = p.imageRef;
   if (!ref) return null;
   if (/^(https?:|data:|blob:)/i.test(ref)) return ref;
+  // Photos stored as "<folder>/<file>" (e.g. "Staff/row-1-column-1.jpg", "Standard4/row-1-column-3.jpg")
+  // resolve against ../Assets/images/<folder>/. Checked before the blob name lookup because
+  // every class folder reuses the same file names.
+  if (ASSET_IMG_RE.test(ref)) return ASSET_IMG_DIR + String(ref).split('/').map(encodeURIComponent).join('/');
   const want = basename(ref).toLowerCase();
   const id = Object.keys(S.blobs).find(k => S.blobs[k].name.toLowerCase() === want);
   if (id) return S.urls[id];
+  // Only fall back to bundled notice-board flyers for bare filenames (no path).
+  // Refs with path separators must not be remapped to the flyers folder.
+  if (/[\\/]/.test(String(ref))) return null;
   return bundledFlyerUrl(ref);
 }
 
@@ -961,7 +978,17 @@ function viewYearbook() {
     }).join('')}</div>`;
 }
 
-function renderYGrid(sec) {
+function renderYGrid(sec, refresh) {
+  // render() and the Yearbook search box call this with no argument, on every tab.
+  // Without a section, only refresh the open Yearbook accordion body; return '' on all
+  // other tabs (Notice Board, Events, ...) so they never throw.
+  if (!sec || !Array.isArray(sec.items)) {
+    const root = S.stack[0] ? S.stack[0].v : '';
+    if (root !== 'yearbook' || !S.yOpen) return '';
+    sec = yearbookSections().find(x => x.key === S.yOpen);
+    if (!sec) return '';
+    refresh = true;
+  }
   const q = norm(S.yQ);
   const list = sec.items.filter(s => !q || norm(s.name).includes(q) || norm(s.sub).includes(q));
   const limit = Math.max(24, S.yLimit || 24);
@@ -971,14 +998,18 @@ function renderYGrid(sec) {
     const url = s.photo;
     if (url) {
       gallery.push({ src: url, name: s.name, sub: s.sub || sec.label });
-      return `<button class="tile" data-a="lb" data-v="${gallery.length - 1}"><img src="${esc(url)}" alt="${esc(s.name)}" loading="lazy"><span>${esc(s.name)}</span></button>`;
+      return `<button class="tile" data-a="lb" data-v="${gallery.length - 1}" aria-label="${esc(s.name)}"><img src="${esc(url)}" alt="${esc(s.name)}" loading="lazy"></button>`;
     }
-    return `<button class="tile" data-a="nophoto" data-v="${esc(s.name)}">${esc(initials(s.name))}<span>${esc(s.name)}</span></button>`;
+    return `<button class="tile" data-a="nophoto" data-v="${esc(s.name)}" aria-label="${esc(s.name)}"></button>`;
   });
   S.gallery = gallery;
-  if (!list.length) return '<div class="empty">No people found.</div>';
   const more = list.length > shown.length ? `<div id="yMoreSentinel" class="ystat" style="text-align:center;padding:10px 0">Showing ${shown.length} of ${list.length}...</div>` : '';
-  return `<div class="grid">${cells.join('')}</div>${more}`;
+  const html = !list.length ? '<div class="empty">No people found.</div>' : `<div class="grid">${cells.join('')}</div>${more}`;
+  if (refresh) {
+    const body = document.querySelector('.y-acc-b:not([hidden])');
+    if (body) { body.innerHTML = html; setupYearbookInfinite(); }
+  }
+  return html;
 }
 
 function achievementsHTML() {
@@ -1292,7 +1323,8 @@ const EXPECTED_JSON = [
  'Administration.json','Teachers.json','Rooms.json','Classes.json','Subjects.json','Departments.json',
  'school_settings.json','School_calender.json','academic_year.json','Campuses.json',
  'word_match.json','math_drills.json','math_games.json','trivia_questions.json','study_notes.json','word_games.json',
- 'student_homework.json','assessments.json','kit_checklist.json','English_dictionary.json'
+ 'student_homework.json','assessments.json','kit_checklist.json','English_dictionary.json',
+ 'Houses.json','transport_routes.json'
 ];
 function isFileLoaded(file){const wanted=norm(file);return Object.keys(S.files).some(k=>norm(k+'.json')===wanted);}
 
@@ -1309,7 +1341,7 @@ function viewSettings() {
     <h2>School logo</h2>
     <p class="hint">Shown as the badge in the top header on every page.</p>
     <div class="row2" style="border:none;align-items:center;gap:14px">
-      <div class="badge big">${S.logoUrl ? `<img src="${esc(S.logoUrl)}" alt="">` : 'E'}</div>
+      <div class="badge big"><img src="${esc(S.logoUrl || '../Assets/logos/Ethan_School_Logo.webp')}" alt="Ethan logo"></div>
       <div class="btn-row">
         <button class="btn small" data-a="logo">${S.logoUrl ? 'Change logo' : 'Upload logo'}</button>
         ${S.logoUrl ? `<button class="btn small ghost" data-a="logo-remove">Remove</button>` : ''}
@@ -1340,7 +1372,7 @@ function viewSettings() {
         <div class="stat"><b>${EXPECTED_JSON.length}</b><span>Expected</span></div>
       </div>
       ${EXPECTED_JSON.map(f=>`<div class="list-row"><div class="grow"><b>${esc(f)}</b></div><span class="tag" style="${isFileLoaded(f)?'background:#e1f0df;color:#285d30':''}">${isFileLoaded(f)?'Loaded':'Not loaded'}</span></div>`).join('')}
-      <div class="hint" style="margin-top:12px">Recommended additions not in your supplied list: <b>Houses.json</b> for inter-house standings and <b>transport_routes.json</b> for transport routes, stops and schedules.</div>
+      <div class="hint" style="margin-top:12px"><b>Houses.json</b> powers inter-house standings and <b>transport_routes.json</b> powers transport routes, stops and schedules.</div>
     </div>
     ${S.errors.length ? `<div class="errs">${S.errors.map(e => `<div>⚠️ ${esc(e)}</div>`).join('')}</div>` : ''}
     ${files.length ? files.map(f => {
@@ -1510,7 +1542,7 @@ async function clearAll() {
   Object.keys(S.urls).forEach(id => URL.revokeObjectURL(S.urls[id]));
   if (S.logoUrl) URL.revokeObjectURL(S.logoUrl);
   S.files = {}; S.blobs = {}; S.urls = {}; S.localPosts = [];
-  S.pending = []; S.errors = []; S.logoUrl = null; S.user = null;
+  S.pending = []; S.errors = []; S.logoUrl = null; S.user = null; // logo falls back to bundled default
   updateHeader();
   S.stack = [{ v: 'board' }];
   render();
@@ -1605,16 +1637,19 @@ $('noticeImgInput').addEventListener('change', e => {
    START — opens on the notice board
    ============================================================ */
 async function loadBundledNoticeBoard() {
-  const hasFlyers = Object.keys(S.files).some(k => /ethan_school_notice_board_flyers|notice[_-]?board/i.test(k));
-  if (hasFlyers) return;
+  // Skip only when other notice-board data is already present; allow the bundled
+  // flyers key to reload so stale IndexedDB entries don't block the bundled fallback.
+  const hasOtherNoticeData = Object.keys(S.files).some(k => k !== 'ethan_school_notice_board_flyers' && /ethan_school_notice_board_flyers|notice[_-]?(board|posts?)/i.test(k));
+  if (hasOtherNoticeData) return;
   try {
-    const r = await fetch(encodeURI(BUNDLED_FLYERS_JSON), { cache: 'no-store' });
-    if (!r.ok) return;
+    const fetchOpt = (typeof AbortSignal !== 'undefined' && typeof AbortSignal.timeout === 'function') ? { signal: AbortSignal.timeout(15000) } : {};
+    const r = await fetch(encodeURI(BUNDLED_FLYERS_JSON), fetchOpt);
+    if (!r.ok) { console.warn('Notice board flyers not loaded:', BUNDLED_FLYERS_JSON, r.status); return; }
     const data = await r.json();
     const items = listOf(data);
-    if (!items.length) return;
+    if (!items.length) { console.warn('Notice board flyers JSON had no items:', BUNDLED_FLYERS_JSON); return; }
     S.files['ethan_school_notice_board_flyers'] = data;
-  } catch (_) { /* bundled fallback unavailable (e.g. file:// or missing) */ }
+  } catch (err) { console.warn('Notice board flyers fetch failed:', BUNDLED_FLYERS_JSON, err); }
 }
 
 async function loadBundledSchoolData() {
@@ -1630,19 +1665,20 @@ async function loadBundledSchoolData() {
     'activity_instructors.json','sports_fixtures.json','sports_teams.json','club_schedules.json','Clubs.json',
     'Events_registration.json','Parent_businesses.json','Lost_and_found.json',
     'Notice_comments.json','Notice_attachments.json','Notice_posts.json','Notice_authors.json','Notice_categories.json',
-    'Attendants.json'
+    'Attendants.json','Houses.json','transport_routes.json'
   ];
-  for (const name of needed) {
+  await Promise.allSettled(needed.map(async (name) => {
     const key = name.replace(/\.json$/i, '');
     const has = Object.keys(S.files).some(k => k.toLowerCase() === key.toLowerCase());
-    if (has) continue;
+    if (has) return;
     try {
-      const r = await fetch(encodeURI(base + name), { cache: 'no-store' });
-      if (!r.ok) continue;
+      const fetchOpt = (typeof AbortSignal !== 'undefined' && typeof AbortSignal.timeout === 'function') ? { signal: AbortSignal.timeout(15000) } : {};
+      const r = await fetch(encodeURI(base + name), fetchOpt);
+      if (!r.ok) return;
       const data = await r.json();
       if (data && typeof data === 'object') S.files[key] = data;
     } catch (_) { /* optional bundled fallback */ }
-  }
+  }));
 }
 
 (async function init() {
@@ -1651,10 +1687,14 @@ async function loadBundledSchoolData() {
   } catch (err) {
     toast('Local storage is unavailable. Changes will last for this session only.', 'error');
   }
-  await loadBundledNoticeBoard();
-  await loadBundledSchoolData();
   updateHeader();
   render();
+  (async () => {
+    await loadBundledSchoolData();
+    await loadBundledNoticeBoard();
+    updateHeader();
+    render();
+  })().catch(() => { /* bundled data is optional */ });
 })();
 </script>
 </body>

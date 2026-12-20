@@ -1,12 +1,12 @@
 {
   "attachments": [
-    {"attachment_id":"ATT-0001","post_id":"POST-2027-0001","type":"image","url":"assets/notices/post-0001-cake-samples.jpg","caption":"Sample birthday cakes — chocolate drip and pastel buttercream","file_size_kb":184,"uploaded_at":"2027-05-08"},
-    {"attachment_id":"ATT-0002","post_id":"POST-2027-0001","type":"image","url":"assets/notices/post-0001-price-list.jpg","caption":"Cake and cupcake price list","file_size_kb":92,"uploaded_at":"2027-05-08"},
-    {"attachment_id":"ATT-0003","post_id":"POST-2027-0003","type":"image","url":"assets/notices/post-0003-chess-poster.jpg","caption":"Chess Club poster — Term 2 intake","file_size_kb":218,"uploaded_at":"2027-05-12"},
-    {"attachment_id":"ATT-0004","post_id":"POST-2027-0004","type":"image","url":"assets/notices/post-0004-uniform-sample.jpg","caption":"Sample uniform items for second-hand swap","file_size_kb":245,"uploaded_at":"2027-05-14"},
-    {"attachment_id":"ATT-0005","post_id":"POST-2027-0009","type":"image","url":"assets/notices/post-0009-workshop-flier.jpg","caption":"Term 3 Music/Art/Drama workshop flier","file_size_kb":198,"uploaded_at":"2027-05-22"},
-    {"attachment_id":"ATT-0006","post_id":"POST-2027-0010","type":"image","url":"assets/notices/post-0010-lost-and-found-grid.jpg","caption":"Lost & Found photo grid (17 items)","file_size_kb":312,"uploaded_at":"2027-05-24"},
-    {"attachment_id":"ATT-0007","post_id":"POST-2027-0006","type":"image","url":"assets/notices/post-0006-clinic-flier.jpg","caption":"Term 3 holiday clinic flier","file_size_kb":176,"uploaded_at":"2027-05-18"},
+    {"attachment_id":"ATT-0001","post_id":"POST-2027-0001","type":"image","url":"Custom Birthday Cakes & Party Treats.jpg","caption":"Sample birthday cakes — chocolate drip and pastel buttercream","file_size_kb":184,"uploaded_at":"2027-05-08"},
+    {"attachment_id":"ATT-0002","post_id":"POST-2027-0001","type":"image","url":"Custom Birthday Cakes & Party Treats.jpg","caption":"Cake and cupcake price list","file_size_kb":184,"uploaded_at":"2027-05-08"},
+    {"attachment_id":"ATT-0003","post_id":"POST-2027-0003","type":"image","url":"After-School Chess Club.jpg","caption":"Chess Club poster — Term 2 intake","file_size_kb":176,"uploaded_at":"2027-05-12"},
+    {"attachment_id":"ATT-0004","post_id":"POST-2027-0004","type":"image","url":"School Uniforms, Shoes & Second-Hand Swap.jpg","caption":"Sample uniform items for second-hand swap","file_size_kb":191,"uploaded_at":"2027-05-14"},
+    {"attachment_id":"ATT-0005","post_id":"POST-2027-0009","type":"image","url":"Music, Art & Drama Workshops.jpg","caption":"Term 3 Music/Art/Drama workshop flier","file_size_kb":208,"uploaded_at":"2027-05-22"},
+    {"attachment_id":"ATT-0006","post_id":"POST-2027-0010","type":"image","url":"Lost & Found Photo Roundup.jpg","caption":"Lost & Found photo grid (17 items)","file_size_kb":139,"uploaded_at":"2027-05-24"},
+    {"attachment_id":"ATT-0007","post_id":"POST-2027-0006","type":"image","url":"Holiday Camps & Sports Clinics.jpg","caption":"Term 3 holiday clinic flier","file_size_kb":223,"uploaded_at":"2027-05-18"},
     {"attachment_id":"ATT-0008","post_id":"POST-2027-0007","type":"document","url":"assets/notices/post-0007-term-dates-2027.pdf","caption":"Official 2027 Term Dates & Exam Schedule","file_size_kb":412,"mime_type":"application/pdf","uploaded_at":"2027-05-05"}
   ],
   "totals": {"attachments": 8, "images": 7, "documents": 1}

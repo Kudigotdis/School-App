@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Triple Number Memory</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#0f172a;color:#e2e8f0;user-select:none;touch-action:manipulation}
+#app{height:100vh;height:100dvh;display:flex;flex-direction:column;padding:10px;padding-top:max(10px,env(safe-area-inset-top));padding-bottom:max(10px,env(safe-area-inset-bottom));gap:8px}
+.topbar{display:flex;justify-content:space-between;align-items:center;flex-shrink:0}
+h1{font-size:clamp(15px,4.5vw,19px);color:#a78bfa;font-weight:800}
+#turn{font-size:clamp(12px,3.5vw,14px);color:#94a3b8}
+#turn b{color:#a78bfa}
+#boardWrap{flex:1;min-height:0;display:flex;align-items:center;justify-content:center}
+#board{
+  --gap:clamp(6px,2vw,10px);
+  width:min(calc(100vw - 20px), calc(100dvh - 200px));
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  grid-template-rows:repeat(3,1fr);
+  gap:var(--gap);
+}
+.card{aspect-ratio:1;perspective:800px;cursor:pointer}
+.card-inner{position:relative;width:100%;height:100%;transition:transform .4s;transform-style:preserve-3d;border-radius:12px}
+.card.flipped .card-inner{transform:rotateY(180deg)}
+.card-front,.card-back{position:absolute;inset:0;border-radius:12px;display:flex;align-items:center;justify-content:center;backface-visibility:hidden;-webkit-backface-visibility:hidden;font-weight:800}
+.card-front{background:linear-gradient(135deg,#1e293b,#334155);box-shadow:0 3px 0 #0b1220,inset 0 0 0 2px #475569;color:#64748b;font-size:clamp(18px,6vw,28px)}
+.card-front::after{content:'?'}
+.card-back{background:linear-gradient(135deg,#334155,#1e293b);transform:rotateY(180deg);box-shadow:inset 0 0 0 2px #a78bfa;font-size:clamp(14px,5vw,22px);padding:4px;text-align:center;line-height:1.1}
+.card.matched .card-back{background:linear-gradient(135deg,#052e16,#064e3b);box-shadow:inset 0 0 0 2px #22c55e}
+.card.matched{cursor:default}
+#msg{text-align:center;font-weight:700;color:#a78bfa;font-size:clamp(12px,3.8vw,15px);min-height:1.4em;flex-shrink:0}
+.home-btn{align-self:flex-start;display:inline-flex;align-items:center;justify-content:center;min-height:36px;padding:6px 14px;border-radius:999px;background:#1e293b;color:#e2e8f0;text-decoration:none;font-size:13px;font-weight:700;border:1px solid #475569;flex-shrink:0}
+</style>
+</head>
+<body>
+<div id="app">
+  <a class="home-btn" href="../0-School_Portal_Main.html">Home</a>
+  <div class="topbar"><h1>Triple Memory</h1><div id="turn">Turn: <b id="t">1</b></div></div>
+  <div id="boardWrap"><div id="board"></div></div>
+  <div id="msg"></div>
+</div>
+<script>
+(function(){
+  const board=document.getElementById('board'),msg=document.getElementById('msg'),tEl=document.getElementById('t');
+  const WORDS=['one','two','three','four','five','six','seven','eight'];
+  const DIGITS=['1','2','3','4','5','6','7','8'];
+  function dots(n){
+    let s='';
+    for(let i=0;i<n;i++) s+='●';
+    return s;
+  }
+  const rnd=(a,b)=>Math.floor(Math.random()*(b-a+1))+a;
+  let first=null,second=null,lock=false,turn=1,matched=0;
+
+  function shuffle(a){const r=a.slice();for(let i=r.length-1;i>0;i--){const j=rnd(0,i);[r[i],r[j]]=[r[j],r[i]];}return r;}
+
+  function newGame(){
+    turn=1;matched=0;first=null;second=null;lock=false;tEl.textContent='1';
+    const indices=shuffle([0,1,2,3]).slice(0,4);
+    const deck=[];
+    indices.forEach(i=>{
+      deck.push({val:i,display:DIGITS[i]});
+      deck.push({val:i,display:dots(i+1)});
+      deck.push({val:i,display:WORDS[i]});
+    });
+    const shuffled=shuffle(deck);
+    board.innerHTML='';
+    shuffled.forEach(card=>{
+      const c=document.createElement('div');c.className='card';
+      c.innerHTML='<div class="card-inner"><div class="card-front"></div><div class="card-back">'+card.display+'</div></div>';
+      c.dataset.val=card.val;
+      c.addEventListener('click',()=>flip(c));
+      board.appendChild(c);
+    });
+    msg.textContent='Find matching triplets';
+  }
+
+  function flip(card){
+    if(lock||card.classList.contains('flipped')||card.classList.contains('matched'))return;
+    card.classList.add('flipped');
+    if(!first){first=card;return;}
+    if(!second){second=card;
+      if(first.dataset.val===second.dataset.val){
+        first.classList.add('matched');second.classList.add('matched');
+        first=null;second=null;matched++;
+        if(matched===4){msg.textContent='All triplets found! 🎉';setTimeout(newGame,1500);}
+        else msg.textContent='Match! ✅';
+      } else {
+        lock=true;
+        const a=first,b=second;
+        setTimeout(()=>{a.classList.remove('flipped');b.classList.remove('flipped');first=null;second=null;lock=false;},700);
+        turn++; tEl.textContent=turn;
+      }
+      return;
+    }
+  }
+  newGame();
+})();
+</script>
+</body>
+</html>

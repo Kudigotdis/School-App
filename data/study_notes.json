@@ -1,0 +1,149 @@
+{
+  "title": "Ethan School Revision Sheets",
+  "notes": [
+    {
+      "title": "Area & Perimeter of a Rectangle",
+      "subject": "Mathematics",
+      "level": "Primary",
+      "summary": "Area measures the surface inside a shape. Perimeter measures the distance around its boundary.",
+      "answer": "Area = length × width (A = l × w). Perimeter = 2 × (length + width). Example: length 8 cm and width 5 cm gives area 40 cm² and perimeter 26 cm.",
+      "tags": [
+        "Formula",
+        "Geometry"
+      ],
+      "test": "A rectangle is 9 cm long and 4 cm wide. Find its area and perimeter."
+    },
+    {
+      "title": "Fractions: Equivalent Fractions",
+      "subject": "Mathematics",
+      "level": "Primary",
+      "summary": "Equivalent fractions have the same value even when their numerators and denominators differ.",
+      "answer": "Multiply or divide the numerator and denominator by the same non-zero number. For example, 1/2 = 2/4 = 3/6.",
+      "tags": [
+        "Fractions",
+        "Number"
+      ],
+      "test": "Write two fractions equivalent to 3/4."
+    },
+    {
+      "title": "Order of Operations",
+      "subject": "Mathematics",
+      "level": "Secondary",
+      "summary": "Use the agreed order when an expression contains several operations.",
+      "answer": "Brackets first, then powers and roots, then multiplication and division from left to right, then addition and subtraction from left to right.",
+      "tags": [
+        "Algebra",
+        "Method"
+      ],
+      "test": "Evaluate 8 + 3 × 4 − 2."
+    },
+    {
+      "title": "Percentages",
+      "subject": "Mathematics",
+      "level": "Secondary",
+      "summary": "A percentage is a number expressed as a fraction of 100.",
+      "answer": "To find p% of an amount, calculate p/100 × amount. Example: 20% of 150 = 0.20 × 150 = 30.",
+      "tags": [
+        "Formula",
+        "Number"
+      ],
+      "test": "Find 15% of 240."
+    },
+    {
+      "title": "Parts of Speech",
+      "subject": "English",
+      "level": "Primary",
+      "summary": "Words have different jobs in a sentence.",
+      "answer": "Nouns name people, places, things or ideas. Verbs express actions or states. Adjectives describe nouns. Adverbs often describe verbs, adjectives or other adverbs.",
+      "tags": [
+        "Grammar",
+        "Writing"
+      ],
+      "test": "Identify the noun, verb and adjective in: “The small bird sings.”"
+    },
+    {
+      "title": "Subject–Verb Agreement",
+      "subject": "English",
+      "level": "Secondary",
+      "summary": "The verb must agree with its subject in number and person.",
+      "answer": "A singular subject generally takes a singular verb (“She writes”). A plural subject generally takes a plural verb (“They write”). Pay attention to the true subject of the sentence.",
+      "tags": [
+        "Grammar",
+        "Sentences"
+      ],
+      "test": "Choose the correct verb: “The learners (is/are) ready.”"
+    },
+    {
+      "title": "Punctuation: Full Stops & Commas",
+      "subject": "English",
+      "level": "Primary",
+      "summary": "Punctuation helps readers understand sentence structure.",
+      "answer": "Use a full stop to end a statement. Use commas to separate items in a list and to mark pauses where appropriate.",
+      "tags": [
+        "Writing",
+        "Punctuation"
+      ],
+      "test": "Which punctuation mark normally ends a statement?"
+    },
+    {
+      "title": "Photosynthesis",
+      "subject": "Science",
+      "level": "Primary",
+      "summary": "Green plants use light energy to make glucose from water and carbon dioxide.",
+      "answer": "In simplified form: carbon dioxide + water —(light and chlorophyll)→ glucose + oxygen. Chlorophyll absorbs light energy.",
+      "tags": [
+        "Biology",
+        "Plants"
+      ],
+      "test": "Name the gas released by plants during photosynthesis."
+    },
+    {
+      "title": "The Scientific Method",
+      "subject": "Science",
+      "level": "Secondary",
+      "summary": "A structured way to investigate questions using evidence.",
+      "answer": "A typical investigation identifies a question, develops a hypothesis, plans a fair test, collects and analyses data, draws a conclusion and communicates results.",
+      "tags": [
+        "Investigation",
+        "Method"
+      ],
+      "test": "What is a hypothesis, and how can it be tested?"
+    },
+    {
+      "title": "Water Cycle",
+      "subject": "Science",
+      "level": "Primary",
+      "summary": "Water moves continuously between Earth's surface and the atmosphere.",
+      "answer": "Evaporation: liquid water becomes vapour. Condensation: vapour cools into droplets. Precipitation: water falls as rain, snow or hail. Collection: water gathers in rivers, lakes and oceans.",
+      "tags": [
+        "Earth Science",
+        "Water"
+      ],
+      "test": "What is the process called when water vapour cools into droplets?"
+    },
+    {
+      "title": "Setswana Greetings",
+      "subject": "Setswana",
+      "level": "Primary",
+      "summary": "Greetings show respect and acknowledge other people.",
+      "answer": "Dumela is a common greeting to one person. Dumelang is commonly used for more than one person or as a respectful plural greeting. Usage can vary by context.",
+      "tags": [
+        "Puo",
+        "Culture"
+      ],
+      "test": "Which greeting is commonly used when addressing a group?"
+    },
+    {
+      "title": "Speed, Distance & Time",
+      "subject": "Mathematics",
+      "level": "Secondary",
+      "summary": "These quantities are linked in motion problems.",
+      "answer": "Speed = distance ÷ time. Distance = speed × time. Time = distance ÷ speed. Keep units consistent.",
+      "tags": [
+        "Formula",
+        "Physics"
+      ],
+      "test": "A learner travels 120 km in 2 hours. What is the average speed?"
+    }
+  ]
+}

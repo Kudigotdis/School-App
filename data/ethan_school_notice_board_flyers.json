@@ -1,0 +1,19 @@
+{
+  "notice_board_flyers": [],
+  "school_meta": {
+    "school_name": "Ethan English Medium School",
+    "city": "Gaborone",
+    "country": "Botswana",
+    "campuses": [
+      "Broadhurst Industrial Campus (Plot 5627, Lejara Road)",
+      "Block 6 High School Campus (Universal Estate)"
+    ],
+    "official_contacts": {
+      "telephone": "+267 396 0550",
+      "whatsapp": "+267 72 971 769"
+    },
+    "currency": "BWP"
+  },
+  "flyer_images_folder": "School Portal/waterfalls_school-noticeboard_flyers/",
+  "note": "The 10 notice-board flyers are stored as images in School Portal/waterfalls_school-noticeboard_flyers/ and each notice in Notice_posts.json names its flyer in its \"image\" field. This file deliberately carries no flyer records: any array of flyer objects here would be rendered as an extra set of duplicate tiles on the notice board."
+}

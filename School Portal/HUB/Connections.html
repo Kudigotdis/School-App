@@ -1,0 +1,86 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>Connections</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#0f172a;color:#e2e8f0;user-select:none;touch-action:manipulation}
+#app{height:100vh;height:100dvh;display:flex;flex-direction:column;padding:12px;padding-top:max(12px,env(safe-area-inset-top));padding-bottom:max(12px,env(safe-area-inset-bottom));gap:10px}
+.top{display:flex;justify-content:space-between;align-items:center;flex-shrink:0}
+h1{font-size:clamp(15px,4.5vw,19px);font-weight:800}
+.lives{font-size:clamp(13px,3.8vw,16px);color:#94a3b8}
+#solved{display:flex;flex-direction:column;gap:6px;flex-shrink:0}
+.group{border-radius:12px;padding:10px;font-weight:800;text-align:center;font-size:clamp(12px,3.6vw,15px)}
+#grid{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:8px;align-content:center;min-height:0}
+.word{border:none;border-radius:12px;background:#1e293b;color:#e2e8f0;font-weight:800;font-size:clamp(13px,4vw,17px);min-height:56px;cursor:pointer;box-shadow:0 3px 0 #0b1220;padding:6px}
+.word.sel{background:#a78bfa;color:#0f172a}
+.word.done{opacity:0;pointer-events:none}
+#btnRow{display:flex;gap:8px;flex-shrink:0}
+.btn{flex:1;border:none;border-radius:14px;background:#334155;color:#e2e8f0;font-weight:800;padding:12px;font-size:clamp(13px,3.8vw,16px);cursor:pointer;box-shadow:0 3px 0 #0b1220}
+.btn:active{transform:translateY(2px)}
+.btn.pri{background:#fbbf24;color:#0f172a}
+.msg{text-align:center;font-weight:700;color:#fbbf24;font-size:clamp(12px,3.8vw,15px);min-height:1.4em;flex-shrink:0}
+</style></head>
+<body><div id="app">
+<div class="top"><h1>Connections</h1><div class="lives">Lives: <b id="l">4</b></div></div>
+<div id="solved"></div>
+<div id="grid"></div>
+<div id="btnRow"><button class="btn" id="shuffle">Shuffle</button><button class="btn pri" id="check">Check</button></div>
+<div class="msg" id="msg"></div>
+</div><script>
+(function(){
+const PUZZLES=[
+ {groups:[
+  {name:'FRUITS',color:'#22c55e',words:['APPLE','BANANA','CHERRY','GRAPE']},
+  {name:'ANIMALS',color:'#38bdf8',words:['TIGER','ELEPHANT','DOLPHIN','EAGLE']},
+  {name:'COLORS',color:'#f472b6',words:['RED','BLUE','GREEN','YELLOW']},
+  {name:'PLANETS',color:'#fbbf24',words:['MARS','VENUS','SATURN','JUPITER']}
+ ]}
+];
+const grid=document.getElementById('grid'),solvedEl=document.getElementById('solved'),msg=document.getElementById('msg'),lEl=document.getElementById('l');
+let puzzle,selected=[],lives=4,done=0,lock=false;
+const shuffle=a=>a.slice().sort(()=>Math.random()-.5);
+function newGame(){
+ puzzle=PUZZLES[0];selected=[];lives=4;done=0;lock=false;lEl.textContent=4;
+ solvedEl.innerHTML='';
+ const words=shuffle(puzzle.groups.flatMap(g=>g.words));
+ grid.innerHTML='';
+ words.forEach(w=>{
+  const b=document.createElement('button');b.className='word';b.textContent=w;
+  b.onclick=()=>toggle(b,w);grid.appendChild(b);
+ });
+ msg.textContent='Find 4 groups of 4';
+}
+function toggle(btn,w){
+ if(lock||btn.classList.contains('done'))return;
+ if(selected.includes(w)){selected=selected.filter(x=>x!==w);btn.classList.remove('sel')}
+ else{ if(selected.length>=4)return; selected.push(w);btn.classList.add('sel') }
+}
+document.getElementById('check').onclick=()=>{
+ if(lock||selected.length!==4)return;
+ const g=puzzle.groups.find(g=>g.words.every(w=>selected.includes(w))&&selected.every(w=>g.words.includes(w)));
+ if(g){
+  g.words.forEach(w=>{
+   const b=[...grid.children].find(x=>x.textContent===w);
+   b.classList.add('done');b.classList.remove('sel');
+  });
+  const d=document.createElement('div');d.className='group';d.style.background=g.color;d.style.color='#0f172a';
+  d.textContent=g.name+': '+g.words.join(', ');
+  solvedEl.appendChild(d);selected=[];done++;
+  msg.textContent='✓ Group found!';
+  if(done===4){msg.textContent='🎉 All groups solved!';lock=true}
+ } else {
+  lives--;lEl.textContent=lives;
+  [...grid.children].forEach(b=>{if(b.classList.contains('sel')){b.classList.remove('sel');b.style.background='#ef4444';setTimeout(()=>b.style.background='',400)}});
+  selected=[];msg.textContent='Not a group — try again';
+  if(lives<=0){msg.textContent='Out of lives!';lock=true}
+ }
+};
+document.getElementById('shuffle').onclick=()=>{
+ if(lock)return;
+ const words=shuffle([...grid.children].filter(b=>!b.classList.contains('done')).map(b=>b.textContent));
+ grid.innerHTML='';
+ words.forEach(w=>{const b=document.createElement('button');b.className='word';b.textContent=w;b.onclick=()=>toggle(b,w);grid.appendChild(b)});
+ selected=[];
+};
+newGame();
+})();
+</script></body></html>

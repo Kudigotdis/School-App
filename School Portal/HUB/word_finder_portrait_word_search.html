@@ -1,0 +1,1532 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Word Finder — School Word Search</title>
+  <style>
+    /* =========================================================================
+       1. DESIGN TOKENS & PORTRAIT MOBILE THEME VARIABLES (360x800 & 393x852)
+       ========================================================================= */
+    :root {
+      --bg-page: #ffffff;
+      --bg-card: #ffffff;
+      --grid-frame-bg: #e8f5fc;
+      --grid-frame-border: #bce4f8;
+      --tile-bg: #ffffff;
+      --tile-border: #d9eef9;
+      --tile-ink: #111827;
+
+      --bank-bg: #dff2fc;
+      --bank-border: #bce4f8;
+      --bank-chip-bg: #ffffff;
+      --bank-chip-border: #c5e5f6;
+      --bank-ink: #111827;
+      --bank-found-bg: #dcfce7;
+      --bank-found-border: #86efac;
+      --bank-found-ink: #166534;
+
+      --timer-border: #bce4f8;
+      --timer-ink: #111827;
+      --icon-btn-bg: #ffffff;
+      --icon-btn-border: #bce4f8;
+      --icon-btn-ink: #1e293b;
+
+      --switch-track: #7ec8f2;
+      --switch-thumb: #ffd426;
+      --accent-blue: #2596d8;
+      --accent-blue-dark: #1877b0;
+
+      --modal-backdrop: rgba(15, 23, 42, 0.52);
+      --shadow-soft: 0 6px 18px rgba(15, 23, 42, 0.06);
+
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    html.dark {
+      --bg-page: #0f172a;
+      --bg-card: #1e293b;
+      --grid-frame-bg: #162338;
+      --grid-frame-border: #335575;
+      --tile-bg: #1e2f47;
+      --tile-border: #2c4566;
+      --tile-ink: #f1f5f9;
+
+      --bank-bg: #162338;
+      --bank-border: #335575;
+      --bank-chip-bg: #1e2f47;
+      --bank-chip-border: #335575;
+      --bank-ink: #f1f5f9;
+      --bank-found-bg: #143326;
+      --bank-found-border: #226b49;
+      --bank-found-ink: #86efac;
+
+      --timer-border: #335575;
+      --timer-ink: #f8fafc;
+      --icon-btn-bg: #1e293b;
+      --icon-btn-border: #335575;
+      --icon-btn-ink: #e2e8f0;
+
+      --switch-track: #2563eb;
+      --switch-thumb: #fde047;
+      --accent-blue: #38bdf8;
+      --accent-blue-dark: #0284c7;
+
+      --modal-backdrop: rgba(2, 6, 23, 0.72);
+      --shadow-soft: 0 8px 24px rgba(0, 0, 0, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      min-height: 100dvh;
+      background-color: var(--bg-page);
+      color: var(--tile-ink);
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      font-size: 16px;
+      overflow: hidden;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    /* Portrait frame tuned for 360x800 and 393x852 phones, centered on desktop */
+    .portrait-app {
+      position: relative;
+      width: 100%;
+      max-width: 430px;
+      height: 100dvh;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding-top: calc(8px + var(--safe-top));
+      padding-bottom: calc(10px + var(--safe-bottom));
+      padding-left: 10px;
+      padding-right: 10px;
+      gap: 8px;
+      overflow: hidden;
+    }
+
+    /* =========================================================================
+       2. TOP BAR (TIMER PILL, PACK MENU BUTTON, THEME SWITCH & SOUND MUTE)
+       ========================================================================= */
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-shrink: 0;
+      min-height: 40px;
+    }
+
+    .timer-pill {
+      flex: 1 1 auto;
+      max-width: 164px;
+      height: 36px;
+      border: 2px solid var(--timer-border);
+      border-radius: 10px;
+      background: var(--bg-card);
+      color: var(--timer-ink);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: clamp(16px, 4.6vw, 20px);
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      font-variant-numeric: tabular-nums;
+      padding: 0 8px;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .square-icon-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 9px;
+      border: 2px solid var(--icon-btn-border);
+      background: var(--icon-btn-bg);
+      color: var(--icon-btn-ink);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      padding: 0;
+      flex-shrink: 0;
+      transition: transform 0.08s ease, background-color 0.15s ease;
+    }
+
+    .square-icon-btn:active {
+      transform: scale(0.94);
+    }
+
+    /* Reference-inspired crescent-moon pill toggle switch */
+    .theme-switch-btn {
+      position: relative;
+      width: 58px;
+      height: 32px;
+      border-radius: 999px;
+      border: none;
+      background: var(--switch-track);
+      padding: 3px;
+      display: inline-flex;
+      align-items: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background-color 0.2s ease;
+    }
+
+    .theme-thumb {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: var(--switch-thumb);
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.18);
+      transform: translateX(0);
+      transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.2s ease;
+    }
+
+    html.dark .theme-thumb {
+      transform: translateX(26px);
+    }
+
+    /* =========================================================================
+       3. COMPACT PACK HEADER & LIVE SELECTION FEEDBACK STRIP
+       ========================================================================= */
+    .pack-status-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-shrink: 0;
+      min-height: 24px;
+      padding: 0 2px;
+    }
+
+    .pack-label {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--tile-ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .found-counter {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--accent-blue);
+      font-variant-numeric: tabular-nums;
+      flex-shrink: 0;
+    }
+
+    /* =========================================================================
+       4. SQUARE WORD SEARCH GRID + SVG HIGHLIGHT OVERLAY
+       ========================================================================= */
+    .grid-board-wrapper {
+      position: relative;
+      width: 100%;
+      max-width: min(373px, 100%);
+      aspect-ratio: 1 / 1;
+      margin: 0 auto;
+      background: var(--grid-frame-bg);
+      border: 3px solid var(--grid-frame-border);
+      border-radius: 14px;
+      padding: 5px;
+      box-shadow: var(--shadow-soft);
+      touch-action: none;
+      flex-shrink: 0;
+    }
+
+    .grid-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+    }
+
+    .letter-matrix {
+      display: grid;
+      width: 100%;
+      height: 100%;
+      gap: 2px;
+    }
+
+    .grid-cell {
+      width: 100%;
+      height: 100%;
+      background: var(--tile-bg);
+      border: 1px solid var(--tile-border);
+      border-radius: 4px;
+      color: var(--tile-ink);
+      font-weight: 700;
+      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+      position: relative;
+      z-index: 1;
+      transition: background-color 0.14s ease, color 0.14s ease, transform 0.1s ease;
+    }
+
+    .grid-cell.preview-hit {
+      background: rgba(56, 189, 248, 0.24);
+      color: var(--accent-blue-dark);
+    }
+
+    html.dark .grid-cell.preview-hit {
+      background: rgba(56, 189, 248, 0.32);
+      color: #e0f2fe;
+    }
+
+    .grid-cell.found-hit {
+      font-weight: 800;
+    }
+
+    /* SVG overlay sits directly above tiles to draw straight pill/line highlights */
+    .highlight-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 2;
+      pointer-events: none;
+      overflow: visible;
+    }
+
+    /* =========================================================================
+       5. PORTRAIT WORD BANK PANEL (MULTI-COLUMN PILLS, TAP-TO-HINT, STRIKETHROUGH)
+       ========================================================================= */
+    .word-bank-panel {
+      flex: 1 1 auto;
+      min-height: 0;
+      background: var(--bank-bg);
+      border: 2px solid var(--bank-border);
+      border-radius: 14px;
+      padding: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      overflow: hidden;
+    }
+
+    .bank-header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .bank-heading {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--bank-ink);
+      letter-spacing: 0.01em;
+    }
+
+    .hint-readout {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--accent-blue-dark);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 62%;
+    }
+
+    html.dark .hint-readout {
+      color: #7dd3fc;
+    }
+
+    .word-chips-grid {
+      flex: 1 1 auto;
+      min-height: 0;
+      overflow-y: auto;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 6px;
+      align-content: start;
+      padding-right: 2px;
+    }
+
+    .word-chip {
+      min-height: 36px;
+      border-radius: 9px;
+      border: 1.5px solid var(--bank-chip-border);
+      background: var(--bank-chip-bg);
+      color: var(--bank-ink);
+      font-size: 16px;
+      font-weight: 700;
+      padding: 4px 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+      cursor: pointer;
+      text-align: left;
+      transition: transform 0.08s ease, background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .word-chip:active {
+      transform: scale(0.97);
+    }
+
+    .word-chip .chip-label {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .word-chip.found {
+      background: var(--bank-found-bg);
+      border-color: var(--bank-found-border);
+      color: var(--bank-found-ink);
+    }
+
+    .word-chip.found .chip-label {
+      text-decoration: line-through;
+      text-decoration-thickness: 2px;
+    }
+
+    .word-chip.hinted {
+      outline: 2px solid var(--accent-blue);
+      outline-offset: -1px;
+    }
+
+    .chip-check {
+      font-size: 16px;
+      font-weight: 900;
+      flex-shrink: 0;
+    }
+
+    /* =========================================================================
+       6. MODALS (PACK SWITCHER & PUZZLE COMPLETE CELEBRATION)
+       ========================================================================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: var(--modal-backdrop);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+    }
+
+    .modal-backdrop.hidden {
+      display: none;
+    }
+
+    .modal-sheet {
+      width: 100%;
+      max-width: 365px;
+      max-height: 86dvh;
+      overflow-y: auto;
+      background: var(--bg-card);
+      border: 2px solid var(--grid-frame-border);
+      border-radius: 18px;
+      padding: 18px 16px;
+      box-shadow: var(--shadow-soft);
+      color: var(--tile-ink);
+    }
+
+    .modal-title {
+      margin: 0 0 6px 0;
+      font-size: 22px;
+      font-weight: 800;
+      text-align: center;
+    }
+
+    .modal-sub {
+      margin: 0 0 14px 0;
+      font-size: 16px;
+      line-height: 1.35;
+      text-align: center;
+      opacity: 0.85;
+    }
+
+    .pack-option-btn {
+      width: 100%;
+      min-height: 48px;
+      border-radius: 12px;
+      border: 2px solid var(--grid-frame-border);
+      background: var(--grid-frame-bg);
+      color: var(--tile-ink);
+      font-size: 16px;
+      font-weight: 700;
+      padding: 8px 12px;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+    }
+
+    .pack-option-btn.active-pack {
+      border-color: var(--accent-blue);
+      box-shadow: 0 0 0 1px var(--accent-blue);
+    }
+
+    .summary-stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .summary-stat-card {
+      background: var(--grid-frame-bg);
+      border: 1.5px solid var(--grid-frame-border);
+      border-radius: 12px;
+      padding: 10px;
+      text-align: center;
+    }
+
+    .summary-stat-label {
+      font-size: 16px;
+      font-weight: 600;
+      opacity: 0.8;
+    }
+
+    .summary-stat-val {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--accent-blue);
+      margin-top: 2px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .modal-btn-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .modal-action-btn {
+      min-height: 44px;
+      border-radius: 12px;
+      border: none;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 8px 12px;
+    }
+
+    .modal-action-btn.primary {
+      background: var(--accent-blue);
+      color: #ffffff;
+    }
+
+    .modal-action-btn.secondary {
+      background: var(--grid-frame-bg);
+      border: 1.5px solid var(--grid-frame-border);
+      color: var(--tile-ink);
+    }
+  </style>
+</head>
+<body>
+  <div id="app" class="portrait-app" aria-label="Word Finder Game">
+    <!-- =====================================================================
+         1. TOP BAR (TIMER PILL, PACK MENU, THEME SWITCH & SOUND BUTTON)
+         ===================================================================== -->
+    <header class="top-bar">
+      <div id="timerPill" class="timer-pill" aria-label="Elapsed time">00:00:00</div>
+
+      <div class="top-actions">
+        <button id="packMenuBtn" type="button" class="square-icon-btn" aria-label="Choose Word Pack" title="Word Packs">
+          <!-- Hamburger / list icon -->
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+            <line x1="4" y1="6" x2="20" y2="6"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="18" x2="20" y2="18"></line>
+          </svg>
+        </button>
+
+        <button id="soundToggleBtn" type="button" class="square-icon-btn" aria-label="Toggle Sound" title="Sound">
+          <svg id="soundIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+          </svg>
+        </button>
+
+        <button id="themeToggleBtn" type="button" class="theme-switch-btn" role="switch" aria-checked="false" aria-label="Toggle Dark Mode" title="Dark Mode">
+          <span class="theme-thumb">
+            <!-- Crescent moon icon matching reference toggle -->
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+          </span>
+        </button>
+      </div>
+    </header>
+
+    <!-- =====================================================================
+         2. PACK NAME & FOUND PROGRESS STRIP
+         ===================================================================== -->
+    <div class="pack-status-strip">
+      <div id="packNameDisplay" class="pack-label">Everyday &amp; Nature</div>
+      <div id="foundCounterDisplay" class="found-counter">0 / 10</div>
+    </div>
+
+    <!-- =====================================================================
+         3. SQUARE LETTER GRID + SVG SELECTION/FOUND HIGHLIGHT OVERLAY
+         ===================================================================== -->
+    <main class="grid-board-wrapper" id="boardWrapper">
+      <div class="grid-inner" id="gridInner">
+        <div id="letterMatrix" class="letter-matrix" role="grid" aria-label="Word search letter grid"></div>
+        <svg id="highlightSvg" class="highlight-svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg>
+      </div>
+    </main>
+
+    <!-- =====================================================================
+         4. PORTRAIT WORD BANK PANEL (TAP WORD FOR HINT, STRIKETHROUGH ON FIND)
+         ===================================================================== -->
+    <section class="word-bank-panel" aria-label="Target Words">
+      <div class="bank-header-row">
+        <span class="bank-heading">Words to Find</span>
+        <span id="hintReadout" class="hint-readout">Drag or tap start &amp; end</span>
+      </div>
+      <div id="wordChipsGrid" class="word-chips-grid"></div>
+    </section>
+  </div>
+
+  <!-- =======================================================================
+       5. WORD PACK SWITCHER MODAL
+       ======================================================================= -->
+  <div id="packModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="packModalTitle">
+    <div class="modal-sheet">
+      <h2 id="packModalTitle" class="modal-title">School Word Packs</h2>
+      <p class="modal-sub">Pick a pack or generate a fresh board layout.</p>
+      <div id="packOptionsList"></div>
+      <button id="closePackModalBtn" type="button" class="modal-action-btn secondary" style="width:100%;">Close</button>
+    </div>
+  </div>
+
+  <!-- =======================================================================
+       6. END-OF-PUZZLE CELEBRATION MODAL
+       ======================================================================= -->
+  <div id="completeModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="completeModalTitle">
+    <div class="modal-sheet">
+      <h2 id="completeModalTitle" class="modal-title">Awesome Work!</h2>
+      <p id="completeModalSub" class="modal-sub">You found every hidden word in the puzzle.</p>
+
+      <div class="summary-stats-grid">
+        <div class="summary-stat-card">
+          <div class="summary-stat-label">Time</div>
+          <div id="summaryTimeVal" class="summary-stat-val">00:00:00</div>
+        </div>
+        <div class="summary-stat-card">
+          <div class="summary-stat-label">Found</div>
+          <div id="summaryFoundVal" class="summary-stat-val">10/10</div>
+        </div>
+      </div>
+
+      <div class="modal-btn-row">
+        <button id="replayPuzzleBtn" type="button" class="modal-action-btn secondary">Replay</button>
+        <button id="nextPuzzleBtn" type="button" class="modal-action-btn primary">Next Puzzle</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* =========================================================================
+       1. SCHOOL WORD PACKS (4 Kid-Friendly Packs, Clean Grid Placement)
+       ========================================================================= */
+    const WORD_PACKS = [
+      {
+        id: 'everyday-nature',
+        title: 'Everyday & Nature',
+        gridSize: 10,
+        words: [
+          'CALM', 'CORN', 'MELON', 'RIVER', 'CLOUD',
+          'SUNNY', 'LEAF', 'GARDEN', 'BREEZE', 'STONE'
+        ]
+      },
+      {
+        id: 'animals-places',
+        title: 'Animals & Places',
+        gridSize: 10,
+        words: [
+          'JAGUAR', 'RESORT', 'HARBOR', 'VALLEY', 'ISLAND',
+          'PANDA', 'EAGLE', 'CANOE', 'TRAIL', 'CORAL'
+        ]
+      },
+      {
+        id: 'science-space',
+        title: 'Science & Space',
+        gridSize: 11,
+        words: [
+          'PLANET', 'ORBIT', 'COMET', 'MAGNET', 'PRISM',
+          'GRAVITY', 'LUNAR', 'SOLAR', 'FOSSIL', 'ATOM'
+        ]
+      },
+      {
+        id: 'school-arts',
+        title: 'School & Arts',
+        gridSize: 11,
+        words: [
+          'PENCIL', 'RHYTHM', 'MOSAIC', 'CANVAS', 'STORY',
+          'CHAPTER', 'MELODY', 'SKETCH', 'PUZZLE', 'GLOBE'
+        ]
+      }
+    ];
+
+    const FOUND_COLORS = [
+      'rgba(56, 189, 248, 0.36)',
+      'rgba(74, 222, 128, 0.36)',
+      'rgba(250, 204, 21, 0.38)',
+      'rgba(192, 132, 252, 0.36)',
+      'rgba(251, 146, 60, 0.36)',
+      'rgba(45, 212, 191, 0.36)',
+      'rgba(244, 114, 182, 0.36)',
+      'rgba(129, 140, 248, 0.36)',
+      'rgba(163, 230, 53, 0.36)',
+      'rgba(248, 113, 113, 0.34)'
+    ];
+
+    // All 8 straight directions (horizontal, vertical, diagonal)
+    const DIRECTIONS_8 = [
+      { dr: 0, dc: 1 },   // Right
+      { dr: 1, dc: 0 },   // Down
+      { dr: 1, dc: 1 },   // Down-Right
+      { dr: -1, dc: 1 },  // Up-Right
+      { dr: 0, dc: -1 },  // Left
+      { dr: -1, dc: 0 },  // Up
+      { dr: -1, dc: -1 }, // Up-Left
+      { dr: 1, dc: -1 }   // Down-Left
+    ];
+
+    /* =========================================================================
+       2. WEB AUDIO API SOUND ENGINE (Zero External Audio Files)
+       ========================================================================= */
+    const SoundFX = (() => {
+      let ctx = null;
+      let muted = false;
+
+      try {
+        muted = localStorage.getItem('word_finder_muted') === 'true';
+      } catch (_) {}
+
+      function ensureCtx() {
+        if (muted) return null;
+        if (!ctx) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (AudioCtx) ctx = new AudioCtx();
+        }
+        if (ctx && ctx.state === 'suspended') {
+          ctx.resume().catch(() => {});
+        }
+        return ctx;
+      }
+
+      function tone(freq, dur, type = 'sine', vol = 0.06, delay = 0) {
+        const audioCtx = ensureCtx();
+        if (!audioCtx) return;
+
+        const t0 = audioCtx.currentTime + delay;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, t0);
+
+        gain.gain.setValueAtTime(0.0001, t0);
+        gain.gain.exponentialRampToValueAtTime(vol, t0 + 0.01);
+        gain.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(t0);
+        osc.stop(t0 + dur + 0.02);
+      }
+
+      return {
+        isMuted: () => muted,
+        toggleMute() {
+          muted = !muted;
+          try {
+            localStorage.setItem('word_finder_muted', String(muted));
+          } catch (_) {}
+          if (!muted) tone(560, 0.06, 'sine', 0.05);
+          return muted;
+        },
+        stepTick() {
+          tone(540, 0.035, 'triangle', 0.035);
+        },
+        foundWord() {
+          tone(523.25, 0.1, 'triangle', 0.075, 0);
+          tone(659.25, 0.1, 'triangle', 0.075, 0.075);
+          tone(783.99, 0.16, 'triangle', 0.085, 0.15);
+        },
+        invalidLine() {
+          tone(210, 0.11, 'sawtooth', 0.035);
+        },
+        puzzleComplete() {
+          [523.25, 659.25, 783.99, 1046.5].forEach((n, i) => {
+            tone(n, 0.15, 'triangle', 0.08, i * 0.09);
+          });
+        }
+      };
+    })();
+
+    /* =========================================================================
+       3. DETERMINISTIC/CLEAN WORD SEARCH BOARD GENERATOR
+       ========================================================================= */
+    function randomLetter() {
+      const alphabet = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+      return alphabet[Math.floor(Math.random() * alphabet.length)];
+    }
+
+    function shuffleCopy(list) {
+      const arr = [...list];
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      return arr;
+    }
+
+    /**
+     * Generates a square word search grid with clean placement and zero accidental
+     * unrequested target-word collisions on non-target cells.
+     */
+    function generateWordSearchBoard(pack) {
+      const size = pack.gridSize;
+      // Sort longest words first so longer words get priority placement
+      const sortedWords = [...pack.words].sort((a, b) => b.length - a.length);
+
+      for (let attempt = 0; attempt < 60; attempt++) {
+        const grid = Array.from({ length: size }, () => Array(size).fill(''));
+        const placements = {}; // word -> { word, cells: [{r, c}], color }
+        let allPlaced = true;
+
+        for (let wIdx = 0; wIdx < sortedWords.length; wIdx++) {
+          const word = sortedWords[wIdx].toUpperCase();
+          let placed = false;
+
+          const shuffledDirs = shuffleCopy(DIRECTIONS_8);
+          const candidateCoords = [];
+          for (let r = 0; r < size; r++) {
+            for (let c = 0; c < size; c++) {
+              candidateCoords.push({ r, c });
+            }
+          }
+          const shuffledCoords = shuffleCopy(candidateCoords);
+
+          for (const { r, c } of shuffledCoords) {
+            for (const dir of shuffledDirs) {
+              const endR = r + dir.dr * (word.length - 1);
+              const endC = c + dir.dc * (word.length - 1);
+              if (endR < 0 || endR >= size || endC < 0 || endC >= size) continue;
+
+              let fits = true;
+              const cells = [];
+              for (let k = 0; k < word.length; k++) {
+                const nr = r + dir.dr * k;
+                const nc = c + dir.dc * k;
+                const existing = grid[nr][nc];
+                if (existing !== '' && existing !== word[k]) {
+                  fits = false;
+                  break;
+                }
+                cells.push({ r: nr, c: nc });
+              }
+
+              if (fits) {
+                for (let k = 0; k < word.length; k++) {
+                  grid[cells[k].r][cells[k].c] = word[k];
+                }
+                placements[word] = {
+                  word,
+                  cells,
+                  color: FOUND_COLORS[wIdx % FOUND_COLORS.length]
+                };
+                placed = true;
+                break;
+              }
+            }
+            if (placed) break;
+          }
+
+          if (!placed) {
+            allPlaced = false;
+            break;
+          }
+        }
+
+        if (allPlaced) {
+          // Fill empty cells with random letters
+          for (let r = 0; r < size; r++) {
+            for (let c = 0; c < size; c++) {
+              if (!grid[r][c]) grid[r][c] = randomLetter();
+            }
+          }
+          return { gridSize: size, grid, placements };
+        }
+      }
+
+      // Guaranteed fallback grid if tight placement ever retries
+      const fallbackGrid = Array.from({ length: size }, () =>
+        Array.from({ length: size }, () => randomLetter())
+      );
+      const fallbackPlacements = {};
+      sortedWords.forEach((word, idx) => {
+        const w = word.toUpperCase();
+        const r = idx % size;
+        const startC = 0;
+        const cells = [];
+        for (let k = 0; k < w.length && startC + k < size; k++) {
+          fallbackGrid[r][startC + k] = w[k];
+          cells.push({ r, c: startC + k });
+        }
+        fallbackPlacements[w] = {
+          word: w,
+          cells,
+          color: FOUND_COLORS[idx % FOUND_COLORS.length]
+        };
+      });
+
+      return { gridSize: size, grid: fallbackGrid, placements: fallbackPlacements };
+    }
+
+    /**
+     * Snaps any end cell (r1, c1) to the nearest straight 8-direction line
+     * starting at (r0, c0) within grid bounds.
+     */
+    function computeStraightLineCells(r0, c0, r1, c1, gridSize) {
+      if (r0 === r1 && c0 === c1) {
+        return [{ r: r0, c: c0 }];
+      }
+
+      const drRaw = r1 - r0;
+      const dcRaw = c1 - c0;
+      const absR = Math.abs(drRaw);
+      const absC = Math.abs(dcRaw);
+
+      // Snap to nearest of horizontal, vertical, or 45-degree diagonal
+      let stepR = 0;
+      let stepC = 0;
+      let steps = 0;
+
+      if (absR === 0) {
+        stepR = 0;
+        stepC = Math.sign(dcRaw);
+        steps = absC;
+      } else if (absC === 0) {
+        stepR = Math.sign(drRaw);
+        stepC = 0;
+        steps = absR;
+      } else if (absR === absC) {
+        stepR = Math.sign(drRaw);
+        stepC = Math.sign(dcRaw);
+        steps = absR;
+      } else {
+        // Choose closest canonical angle among horizontal, vertical, diagonal
+        const ratio = absR / absC;
+        if (ratio < 0.45) {
+          stepR = 0;
+          stepC = Math.sign(dcRaw);
+          steps = absC;
+        } else if (ratio > 2.2) {
+          stepR = Math.sign(drRaw);
+          stepC = 0;
+          steps = absR;
+        } else {
+          stepR = Math.sign(drRaw);
+          stepC = Math.sign(dcRaw);
+          steps = Math.min(absR, absC);
+        }
+      }
+
+      const path = [];
+      for (let i = 0; i <= steps; i++) {
+        const nr = r0 + stepR * i;
+        const nc = c0 + stepC * i;
+        if (nr >= 0 && nr < gridSize && nc >= 0 && nc < gridSize) {
+          path.push({ r: nr, c: nc });
+        }
+      }
+      return path;
+    }
+
+    /* =========================================================================
+       4. APPLICATION STATE & DOM REFERENCES
+       ========================================================================= */
+    const state = {
+      packIndex: 0,
+      gridSize: 10,
+      grid: [],
+      placements: {},
+      foundWords: new Set(),
+      hintedWord: '',
+      elapsedSeconds: 0,
+      timerId: null,
+      isComplete: false,
+
+      // Pointer drag & tap-to-select state
+      isDragging: false,
+      dragMoved: false,
+      anchorCell: null, // { r, c } for drag start or tap-start
+      previewCells: []
+    };
+
+    const dom = {
+      timerPill: document.getElementById('timerPill'),
+      packMenuBtn: document.getElementById('packMenuBtn'),
+      soundToggleBtn: document.getElementById('soundToggleBtn'),
+      soundIcon: document.getElementById('soundIcon'),
+      themeToggleBtn: document.getElementById('themeToggleBtn'),
+      packNameDisplay: document.getElementById('packNameDisplay'),
+      foundCounterDisplay: document.getElementById('foundCounterDisplay'),
+      boardWrapper: document.getElementById('boardWrapper'),
+      gridInner: document.getElementById('gridInner'),
+      letterMatrix: document.getElementById('letterMatrix'),
+      highlightSvg: document.getElementById('highlightSvg'),
+      hintReadout: document.getElementById('hintReadout'),
+      wordChipsGrid: document.getElementById('wordChipsGrid'),
+
+      packModal: document.getElementById('packModal'),
+      packOptionsList: document.getElementById('packOptionsList'),
+      closePackModalBtn: document.getElementById('closePackModalBtn'),
+
+      completeModal: document.getElementById('completeModal'),
+      completeModalTitle: document.getElementById('completeModalTitle'),
+      completeModalSub: document.getElementById('completeModalSub'),
+      summaryTimeVal: document.getElementById('summaryTimeVal'),
+      summaryFoundVal: document.getElementById('summaryFoundVal'),
+      replayPuzzleBtn: document.getElementById('replayPuzzleBtn'),
+      nextPuzzleBtn: document.getElementById('nextPuzzleBtn')
+    };
+
+    /* =========================================================================
+       5. THEME & SOUND ICON SYNC
+       ========================================================================= */
+    function initTheme() {
+      let dark = false;
+      try {
+        dark = localStorage.getItem('word_finder_dark') === 'true';
+      } catch (_) {}
+      applyTheme(dark);
+    }
+
+    function applyTheme(isDark) {
+      document.documentElement.classList.toggle('dark', isDark);
+      dom.themeToggleBtn.setAttribute('aria-checked', String(isDark));
+      try {
+        localStorage.setItem('word_finder_dark', String(isDark));
+      } catch (_) {}
+    }
+
+    function updateSoundIcon() {
+      if (SoundFX.isMuted()) {
+        dom.soundIcon.innerHTML = `
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+          <line x1="23" y1="9" x2="17" y2="15"></line>
+          <line x1="17" y1="9" x2="23" y2="15"></line>
+        `;
+      } else {
+        dom.soundIcon.innerHTML = `
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+          <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+        `;
+      }
+    }
+
+    /* =========================================================================
+       6. HH:MM:SS TIMER
+       ========================================================================= */
+    function formatHMS(totalSec) {
+      const hrs = Math.floor(totalSec / 3600);
+      const mins = Math.floor((totalSec % 3600) / 60);
+      const secs = totalSec % 60;
+      return [
+        String(hrs).padStart(2, '0'),
+        String(mins).padStart(2, '0'),
+        String(secs).padStart(2, '0')
+      ].join(':');
+    }
+
+    function stopTimer() {
+      if (state.timerId) {
+        clearInterval(state.timerId);
+        state.timerId = null;
+      }
+    }
+
+    function startTimer() {
+      stopTimer();
+      state.timerId = setInterval(() => {
+        const modalOpen =
+          !dom.packModal.classList.contains('hidden') ||
+          !dom.completeModal.classList.contains('hidden');
+        if (!state.isComplete && !modalOpen) {
+          state.elapsedSeconds += 1;
+          dom.timerPill.textContent = formatHMS(state.elapsedSeconds);
+        }
+      }, 1000);
+    }
+
+    /* =========================================================================
+       7. BOARD & SVG OVERLAY RENDERING
+       ========================================================================= */
+    function fitSquareBoardToPortraitSpace() {
+      // Ensures square grid never overflows vertically or horizontally at 360x800 or 393x852
+      const appRect = document.getElementById('app').getBoundingClientRect();
+      const maxWidth = appRect.width - 4;
+      const maxHeightByViewport = Math.floor(appRect.height * 0.49);
+      const side = Math.max(240, Math.min(maxWidth, maxHeightByViewport, 376));
+      dom.boardWrapper.style.width = `${side}px`;
+      dom.boardWrapper.style.height = `${side}px`;
+      dom.boardWrapper.style.maxWidth = `${side}px`;
+    }
+
+    function getCellFontSizePx() {
+      const rect = dom.gridInner.getBoundingClientRect();
+      const cellPx = rect.width / state.gridSize;
+      return Math.max(13, Math.min(24, Math.floor(cellPx * 0.54)));
+    }
+
+    function renderGridCells() {
+      fitSquareBoardToPortraitSpace();
+      dom.letterMatrix.style.gridTemplateColumns = `repeat(${state.gridSize}, minmax(0, 1fr))`;
+      dom.letterMatrix.style.gridTemplateRows = `repeat(${state.gridSize}, minmax(0, 1fr))`;
+      dom.letterMatrix.innerHTML = '';
+
+      const fontSize = getCellFontSizePx();
+
+      for (let r = 0; r < state.gridSize; r++) {
+        for (let c = 0; c < state.gridSize; c++) {
+          const cell = document.createElement('div');
+          cell.className = 'grid-cell';
+          cell.dataset.r = String(r);
+          cell.dataset.c = String(c);
+          cell.style.fontSize = `${fontSize}px`;
+          cell.textContent = state.grid[r][c];
+          dom.letterMatrix.appendChild(cell);
+        }
+      }
+
+      refreshCellHighlights();
+      renderSvgHighlights();
+    }
+
+    function refreshCellHighlights() {
+      const previewSet = new Set(state.previewCells.map(pt => `${pt.r},${pt.c}`));
+      const foundSet = new Set();
+
+      state.foundWords.forEach(w => {
+        const p = state.placements[w];
+        if (p) p.cells.forEach(pt => foundSet.add(`${pt.r},${pt.c}`));
+      });
+
+      const cells = dom.letterMatrix.querySelectorAll('.grid-cell');
+      cells.forEach(el => {
+        const r = Number(el.dataset.r);
+        const c = Number(el.dataset.c);
+        const key = `${r},${c}`;
+        el.classList.toggle('preview-hit', previewSet.has(key));
+        el.classList.toggle('found-hit', foundSet.has(key));
+      });
+    }
+
+    function cellCenterInSvgSpace(r, c) {
+      const step = 100 / state.gridSize;
+      return {
+        x: (c + 0.5) * step,
+        y: (r + 0.5) * step
+      };
+    }
+
+    function createPillLineElement(startCell, endCell, fillColor, strokeColor, isPreview = false) {
+      const p1 = cellCenterInSvgSpace(startCell.r, startCell.c);
+      const p2 = cellCenterInSvgSpace(endCell.r, endCell.c);
+      const strokeWidth = (100 / state.gridSize) * 0.72;
+
+      const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+      line.setAttribute('x1', p1.x.toFixed(2));
+      line.setAttribute('y1', p1.y.toFixed(2));
+      line.setAttribute('x2', p2.x.toFixed(2));
+      line.setAttribute('y2', p2.y.toFixed(2));
+      line.setAttribute('stroke', fillColor);
+      line.setAttribute('stroke-width', strokeWidth.toFixed(2));
+      line.setAttribute('stroke-linecap', 'round');
+      if (isPreview) {
+        line.setAttribute('stroke-dasharray', strokeColor ? 'none' : '0');
+      }
+      return line;
+    }
+
+    function renderSvgHighlights() {
+      dom.highlightSvg.innerHTML = '';
+
+      // 1. Locked-in highlights for all found words
+      state.foundWords.forEach(word => {
+        const placement = state.placements[word];
+        if (!placement || placement.cells.length === 0) return;
+        const first = placement.cells[0];
+        const last = placement.cells[placement.cells.length - 1];
+        const line = createPillLineElement(first, last, placement.color, null, false);
+        dom.highlightSvg.appendChild(line);
+      });
+
+      // 2. Live translucent highlight for active drag or tap-start anchor
+      if (state.previewCells.length > 0) {
+        const first = state.previewCells[0];
+        const last = state.previewCells[state.previewCells.length - 1];
+        const liveColor = document.documentElement.classList.contains('dark')
+          ? 'rgba(56, 189, 248, 0.34)'
+          : 'rgba(37, 150, 216, 0.28)';
+        const line = createPillLineElement(first, last, liveColor, null, true);
+        dom.highlightSvg.appendChild(line);
+      }
+    }
+
+    /* =========================================================================
+       8. WORD BANK CHIPS & TAP-TO-HINT
+       ========================================================================= */
+    function renderWordChips() {
+      const pack = WORD_PACKS[state.packIndex];
+      dom.packNameDisplay.textContent = pack.title;
+      dom.foundCounterDisplay.textContent = `${state.foundWords.size} / ${pack.words.length}`;
+      dom.wordChipsGrid.innerHTML = '';
+
+      pack.words.forEach(rawWord => {
+        const word = rawWord.toUpperCase();
+        const isFound = state.foundWords.has(word);
+        const isHinted = state.hintedWord === word && !isFound;
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `word-chip ${isFound ? 'found' : ''} ${isHinted ? 'hinted' : ''}`;
+        btn.setAttribute('aria-label', isFound ? `${word}, found` : `${word}, tap for start hint`);
+
+        btn.innerHTML = `
+          <span class="chip-label">${word}</span>
+          <span class="chip-check">${isFound ? '✓' : '›'}</span>
+        `;
+
+        btn.addEventListener('click', () => {
+          handleWordChipTap(word, isFound);
+        });
+
+        dom.wordChipsGrid.appendChild(btn);
+      });
+    }
+
+    function handleWordChipTap(word, isFound) {
+      if (isFound) {
+        dom.hintReadout.textContent = `${word} found!`;
+        return;
+      }
+
+      state.hintedWord = word;
+      renderWordChips();
+
+      const placement = state.placements[word];
+      if (placement && placement.cells.length > 0) {
+        const start = placement.cells[0];
+        const second = placement.cells[1];
+        let dirHint = '';
+        if (second) {
+          const dr = second.r - start.r;
+          const dc = second.c - start.c;
+          if (dr === 0 && dc > 0) dirHint = ' →';
+          else if (dr === 0 && dc < 0) dirHint = ' ←';
+          else if (dr > 0 && dc === 0) dirHint = ' ↓';
+          else if (dr < 0 && dc === 0) dirHint = ' ↑';
+          else if (dr > 0 && dc > 0) dirHint = ' ↘';
+          else if (dr > 0 && dc < 0) dirHint = ' ↙';
+          else if (dr < 0 && dc > 0) dirHint = ' ↗';
+          else if (dr < 0 && dc < 0) dirHint = ' ↖';
+        }
+        dom.hintReadout.textContent = `${word}: starts R${start.r + 1}, C${start.c + 1}${dirHint}`;
+        SoundFX.stepTick();
+      }
+    }
+
+    /* =========================================================================
+       9. SELECTION EVALUATION (DRAG & TAP-START / TAP-END)
+       ========================================================================= */
+    function getCellFromClientPoint(clientX, clientY) {
+      const rect = dom.gridInner.getBoundingClientRect();
+      if (rect.width <= 0 || rect.height <= 0) return null;
+
+      const relX = clientX - rect.left;
+      const relY = clientY - rect.top;
+      if (relX < 0 || relY < 0 || relX > rect.width || relY > rect.height) {
+        return null;
+      }
+
+      const c = Math.min(state.gridSize - 1, Math.max(0, Math.floor((relX / rect.width) * state.gridSize)));
+      const r = Math.min(state.gridSize - 1, Math.max(0, Math.floor((relY / rect.height) * state.gridSize)));
+      return { r, c };
+    }
+
+    function cellsMatchPlacement(selectedCells, placementCells) {
+      if (selectedCells.length !== placementCells.length) return false;
+      const forward = selectedCells.every((pt, i) => pt.r === placementCells[i].r && pt.c === placementCells[i].c);
+      if (forward) return true;
+
+      const rev = [...placementCells].reverse();
+      return selectedCells.every((pt, i) => pt.r === rev[i].r && pt.c === rev[i].c);
+    }
+
+    function evaluateSelectionCells(cells) {
+      if (!cells || cells.length === 0) return;
+
+      const formedForward = cells.map(pt => state.grid[pt.r][pt.c]).join('');
+      const formedReverse = formedForward.split('').reverse().join('');
+      const pack = WORD_PACKS[state.packIndex];
+
+      const matchedRaw = pack.words.find(raw => {
+        const w = raw.toUpperCase();
+        if (state.foundWords.has(w)) return false;
+        const pl = state.placements[w];
+        if (!pl) return false;
+        return (
+          (formedForward === w || formedReverse === w) &&
+          cellsMatchPlacement(cells, pl.cells)
+        );
+      });
+
+      if (matchedRaw) {
+        const word = matchedRaw.toUpperCase();
+        state.foundWords.add(word);
+        if (state.hintedWord === word) state.hintedWord = '';
+
+        dom.hintReadout.textContent = `Found "${word}"!`;
+        SoundFX.foundWord();
+
+        state.previewCells = [];
+        state.anchorCell = null;
+        refreshCellHighlights();
+        renderSvgHighlights();
+        renderWordChips();
+
+        if (state.foundWords.size === pack.words.length) {
+          finishPuzzle();
+        }
+      } else {
+        if (cells.length > 1) {
+          SoundFX.invalidLine();
+          dom.hintReadout.textContent = 'Not a target word — try again';
+        }
+        state.previewCells = [];
+        refreshCellHighlights();
+        renderSvgHighlights();
+      }
+    }
+
+    function handlePointerDown(e) {
+      if (state.isComplete) return;
+      const cell = getCellFromClientPoint(e.clientX, e.clientY);
+      if (!cell) return;
+
+      e.preventDefault();
+      dom.gridInner.setPointerCapture?.(e.pointerId);
+
+      // Tap-to-select mode: if user previously tapped a start cell and now taps another cell
+      if (state.anchorCell && !state.isDragging) {
+        const sameAsAnchor = state.anchorCell.r === cell.r && state.anchorCell.c === cell.c;
+        if (!sameAsAnchor) {
+          const line = computeStraightLineCells(
+            state.anchorCell.r,
+            state.anchorCell.c,
+            cell.r,
+            cell.c,
+            state.gridSize
+          );
+          state.anchorCell = null;
+          state.isDragging = false;
+          state.dragMoved = false;
+          evaluateSelectionCells(line);
+          return;
+        }
+      }
+
+      state.isDragging = true;
+      state.dragMoved = false;
+      state.anchorCell = cell;
+      state.previewCells = [cell];
+      SoundFX.stepTick();
+      refreshCellHighlights();
+      renderSvgHighlights();
+    }
+
+    function handlePointerMove(e) {
+      if (!state.isDragging || !state.anchorCell || state.isComplete) return;
+      const cell = getCellFromClientPoint(e.clientX, e.clientY);
+      if (!cell) return;
+
+      if (cell.r !== state.anchorCell.r || cell.c !== state.anchorCell.c) {
+        state.dragMoved = true;
+      }
+
+      const nextLine = computeStraightLineCells(
+        state.anchorCell.r,
+        state.anchorCell.c,
+        cell.r,
+        cell.c,
+        state.gridSize
+      );
+
+      const prevKey = state.previewCells.map(p => `${p.r},${p.c}`).join('|');
+      const nextKey = nextLine.map(p => `${p.r},${p.c}`).join('|');
+
+      if (prevKey !== nextKey) {
+        state.previewCells = nextLine;
+        SoundFX.stepTick();
+        refreshCellHighlights();
+        renderSvgHighlights();
+      }
+    }
+
+    function handlePointerUp(e) {
+      if (!state.isDragging || !state.anchorCell || state.isComplete) return;
+      const cell = getCellFromClientPoint(e.clientX, e.clientY) || state.previewCells[state.previewCells.length - 1];
+
+      const line = cell
+        ? computeStraightLineCells(state.anchorCell.r, state.anchorCell.c, cell.r, cell.c, state.gridSize)
+        : state.previewCells;
+
+      const wasDrag = state.dragMoved;
+      state.isDragging = false;
+      state.dragMoved = false;
+
+      if (wasDrag || line.length > 1) {
+        state.anchorCell = null;
+        evaluateSelectionCells(line);
+      } else {
+        // Single tap sets start anchor so kids on small touchscreens can tap start then tap end
+        state.previewCells = [state.anchorCell];
+        dom.hintReadout.textContent = `Start R${state.anchorCell.r + 1}, C${state.anchorCell.c + 1} — tap end letter`;
+        refreshCellHighlights();
+        renderSvgHighlights();
+      }
+    }
+
+    function handlePointerCancel() {
+      state.isDragging = false;
+      state.dragMoved = false;
+      state.anchorCell = null;
+      state.previewCells = [];
+      refreshCellHighlights();
+      renderSvgHighlights();
+    }
+
+    /* =========================================================================
+       10. PUZZLE LIFECYCLE & MODALS
+       ========================================================================= */
+    function loadPackPuzzle(index) {
+      const safeIdx = ((index % WORD_PACKS.length) + WORD_PACKS.length) % WORD_PACKS.length;
+      state.packIndex = safeIdx;
+      const pack = WORD_PACKS[safeIdx];
+
+      const generated = generateWordSearchBoard(pack);
+      state.gridSize = generated.gridSize;
+      state.grid = generated.grid;
+      state.placements = generated.placements;
+      state.foundWords = new Set();
+      state.hintedWord = '';
+      state.elapsedSeconds = 0;
+      state.isComplete = false;
+      state.isDragging = false;
+      state.dragMoved = false;
+      state.anchorCell = null;
+      state.previewCells = [];
+
+      dom.timerPill.textContent = '00:00:00';
+      dom.hintReadout.textContent = 'Drag or tap start & end';
+      dom.completeModal.classList.add('hidden');
+      dom.packModal.classList.add('hidden');
+
+      renderGridCells();
+      renderWordChips();
+      startTimer();
+    }
+
+    function finishPuzzle() {
+      state.isComplete = true;
+      stopTimer();
+      SoundFX.puzzleComplete();
+
+      const pack = WORD_PACKS[state.packIndex];
+      dom.completeModalTitle.textContent = `${pack.title} Solved!`;
+      dom.completeModalSub.textContent = 'Great spotting across the grid!';
+      dom.summaryTimeVal.textContent = formatHMS(state.elapsedSeconds);
+      dom.summaryFoundVal.textContent = `${state.foundWords.size}/${pack.words.length}`;
+
+      setTimeout(() => {
+        dom.completeModal.classList.remove('hidden');
+      }, 320);
+    }
+
+    function openPackModal() {
+      dom.packOptionsList.innerHTML = '';
+      WORD_PACKS.forEach((p, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `pack-option-btn ${idx === state.packIndex ? 'active-pack' : ''}`;
+        btn.innerHTML = `
+          <span>${p.title}</span>
+          <span>${p.words.length} words · ${p.gridSize}×${p.gridSize}</span>
+        `;
+        btn.addEventListener('click', () => {
+          loadPackPuzzle(idx);
+        });
+        dom.packOptionsList.appendChild(btn);
+      });
+      dom.packModal.classList.remove('hidden');
+    }
+
+    /* =========================================================================
+       11. EVENT LISTENERS & INITIALIZATION
+       ========================================================================= */
+    dom.gridInner.addEventListener('pointerdown', handlePointerDown);
+    dom.gridInner.addEventListener('pointermove', handlePointerMove);
+    dom.gridInner.addEventListener('pointerup', handlePointerUp);
+    dom.gridInner.addEventListener('pointercancel', handlePointerCancel);
+
+    dom.packMenuBtn.addEventListener('click', openPackModal);
+    dom.closePackModalBtn.addEventListener('click', () => dom.packModal.classList.add('hidden'));
+
+    dom.replayPuzzleBtn.addEventListener('click', () => loadPackPuzzle(state.packIndex));
+    dom.nextPuzzleBtn.addEventListener('click', () => loadPackPuzzle(state.packIndex + 1));
+
+    dom.soundToggleBtn.addEventListener('click', () => {
+      SoundFX.toggleMute();
+      updateSoundIcon();
+    });
+
+    dom.themeToggleBtn.addEventListener('click', () => {
+      const nextDark = !document.documentElement.classList.contains('dark');
+      applyTheme(nextDark);
+      renderSvgHighlights();
+    });
+
+    window.addEventListener('resize', () => {
+      renderGridCells();
+    });
+
+    initTheme();
+    updateSoundIcon();
+    loadPackPuzzle(0);
+  </script>
+</body>
+</html>

@@ -1,0 +1,105 @@
+{
+  "schemaVersion": "1.0.0",
+  "articles": [
+    {
+      "id": "article_001",
+      "type": "news",
+      "title": "Welcome to the School Chess Platform",
+      "authorId": "coach_kudi",
+      "body": "Welcome, students! This platform lets you learn, practice, compete with your house, and play friendly games against your friends. Start with the Foundations lessons, then try puzzles and games against Kudi. Have fun — chess is a game, not a test.",
+      "publishedAt": "2026-03-01T08:00:00Z",
+      "tags": ["welcome", "getting-started"],
+      "visibility": "all"
+    },
+    {
+      "id": "article_002",
+      "type": "news",
+      "title": "Spring House League Begins Next Week",
+      "authorId": "coach_maya",
+      "body": "The Spring House Championship kicks off on Monday. Each house plays a five-round Swiss. Register through your club page. Matches are rated for the house pool — bring your best game!",
+      "publishedAt": "2026-03-02T09:30:00Z",
+      "tags": ["house-league", "spring", "tournament"],
+      "visibility": "all"
+    },
+    {
+      "id": "article_003",
+      "type": "article",
+      "title": "Five Opening Principles Every Student Should Know",
+      "authorId": "coach_lina",
+      "body": "1) Control the center with a pawn. 2) Develop knights before bishops. 3) Do not move the same piece twice. 4) Castle early to keep your king safe. 5) Connect your rooks. Follow these and you will avoid most opening disasters.",
+      "publishedAt": "2026-03-03T10:00:00Z",
+      "tags": ["openings", "principles", "beginner"],
+      "visibility": "all"
+    },
+    {
+      "id": "article_004",
+      "type": "article",
+      "title": "How to Spot a Fork Before It Happens",
+      "authorId": "coach_rex",
+      "body": "Forks attack two pieces at once. Before every move, ask: does my opponent have a knight that could jump to a square attacking my king and queen? If yes, move one of the pieces or cover the square. Spot forks early and you save games.",
+      "publishedAt": "2026-03-04T10:15:00Z",
+      "tags": ["tactics", "fork", "intermediate"],
+      "visibility": "all"
+    },
+    {
+      "id": "article_005",
+      "type": "article",
+      "title": "Why Endgames Decide School Matches",
+      "authorId": "coach_endgame",
+      "body": "Most school games reach an endgame. If you know how to win King+Queen vs King or King+Rook vs King, you will convert winning positions. Practice the endgame trainer weekly — technique wins games.",
+      "publishedAt": "2026-03-05T10:00:00Z",
+      "tags": ["endgames", "technique", "intermediate"],
+      "visibility": "all"
+    },
+    {
+      "id": "article_006",
+      "type": "blog",
+      "title": "My First Tournament: A Student Diary",
+      "authorId": "coach_kofi",
+      "body": "Today I played my first rated game. I was nervous. I forgot to castle early and lost a pawn. But I stayed calm, traded pieces, and won in the endgame. Next time I will castle sooner. Lesson learned: keep playing!",
+      "publishedAt": "2026-03-06T14:00:00Z",
+      "tags": ["student", "diary", "tournament"],
+      "visibility": "school"
+    },
+    {
+      "id": "article_007",
+      "type": "news",
+      "title": "Inter-School League Standings Update",
+      "authorId": "coach_nadia",
+      "body": "After three rounds, Green Valley leads on tie-break. Riverside is close behind. The final round is next Saturday — check the League tab for pairings and results.",
+      "publishedAt": "2026-03-07T08:00:00Z",
+      "tags": ["inter-school", "league", "standings"],
+      "visibility": "all"
+    },
+    {
+      "id": "article_008",
+      "type": "article",
+      "title": "Using Takebacks Wisely in Training",
+      "authorId": "coach_elena",
+      "body": "Takebacks are a learning tool, not a crutch. If you take back a move, try to see why it was bad. Ask yourself what changed. Then re-try the position with the new idea. That is how improvement happens.",
+      "publishedAt": "2026-03-08T09:00:00Z",
+      "tags": ["training", "coaches", "tips"],
+      "visibility": "all"
+    },
+    {
+      "id": "article_009",
+      "type": "article",
+      "title": "Fair Play and Good Sportsmanship",
+      "authorId": "coach_priya",
+      "body": "Winning is fun, but playing fair is what makes chess a great game. Never use an engine during a rated game. Never distract your opponent. Shake hands before and after. Report suspicious behaviour to a teacher.",
+      "publishedAt": "2026-03-09T09:00:00Z",
+      "tags": ["fair-play", "sportsmanship", "school"],
+      "visibility": "all"
+    },
+    {
+      "id": "article_010",
+      "type": "blog",
+      "title": "House Red Trains Together: A Weekly Report",
+      "authorId": "coach_omar",
+      "body": "This week House Red focused on defensive technique. We studied the Caro-Kann and practiced pin defense. Next week: king safety. Every student gained at least 20 puzzle rating points.",
+      "publishedAt": "2026-03-10T15:00:00Z",
+      "tags": ["house", "training", "report"],
+      "visibility": "school"
+    }
+  ]
+}

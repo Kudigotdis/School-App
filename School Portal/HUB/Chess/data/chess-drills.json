@@ -1,0 +1,85 @@
+{
+  "schemaVersion": "1.0.0",
+  "drills": [
+    {
+      "id": "drill_fork",
+      "motif": "fork",
+      "title": "Fork Finder",
+      "description": "Train spotting forks that attack two or more pieces at once. Focus on knight forks because they are the hardest to see.",
+      "puzzleIds": ["P003", "P009"],
+      "recommendedRatings": [600, 1200],
+      "targetAccuracy": 0.8,
+      "linkedLessonId": "lesson_004"
+    },
+    {
+      "id": "drill_pin_skewer",
+      "motif": "pin_skewer",
+      "title": "Pin and Skewer Sharpshooter",
+      "description": "Recognize when a piece is pinned to the king or queen, and when a skewer wins material by forcing a valuable piece to move.",
+      "puzzleIds": ["P004", "P006", "P012"],
+      "recommendedRatings": [700, 1300],
+      "targetAccuracy": 0.8,
+      "linkedLessonId": "lesson_005"
+    },
+    {
+      "id": "drill_back_rank",
+      "motif": "back_rank",
+      "title": "Back-Rank Bandit",
+      "description": "Learn to spot and deliver back-rank mates. Also practice creating luft to prevent them.",
+      "puzzleIds": ["P002", "P007", "P015"],
+      "recommendedRatings": [600, 1200],
+      "targetAccuracy": 0.85,
+      "linkedLessonId": "lesson_006"
+    },
+    {
+      "id": "drill_smothered",
+      "motif": "smothered_mate",
+      "title": "Smothered Mate Specialist",
+      "description": "The king is trapped by its own pieces and a knight finishes the job.",
+      "puzzleIds": ["P008"],
+      "recommendedRatings": [900, 1500],
+      "targetAccuracy": 0.75,
+      "linkedLessonId": "lesson_006"
+    },
+    {
+      "id": "drill_promotion",
+      "motif": "promotion",
+      "title": "Pawn Promotion Power",
+      "description": "Convert pawn endgames by promoting safely. Watch for stalemate traps.",
+      "puzzleIds": ["P005", "P011"],
+      "recommendedRatings": [400, 1000],
+      "targetAccuracy": 0.9,
+      "linkedLessonId": "lesson_015"
+    },
+    {
+      "id": "drill_mate_in_1",
+      "motif": "mate_in_1",
+      "title": "Mate in One Marathon",
+      "description": "Speed drill on mate-in-one positions. Aim to solve each in under 10 seconds.",
+      "puzzleIds": ["P001", "P013", "P014", "P010"],
+      "recommendedRatings": [400, 1100],
+      "targetAccuracy": 0.9,
+      "linkedLessonId": "lesson_003"
+    },
+    {
+      "id": "drill_rook_ladder",
+      "motif": "ladder_mate",
+      "title": "Rook Ladder Mate",
+      "description": "Use two rooks (or a rook and queen) together to force the enemy king to the edge.",
+      "puzzleIds": ["P010"],
+      "recommendedRatings": [600, 1200],
+      "targetAccuracy": 0.85,
+      "linkedLessonId": "lesson_014"
+    },
+    {
+      "id": "drill_mixed_tactics",
+      "motif": "mixed",
+      "title": "Mixed Tactics Challenge",
+      "description": "A shuffle drill of all tactical motifs — forks, pins, skewers, mates, and promotions.",
+      "puzzleIds": ["P001", "P003", "P004", "P005", "P008", "P012"],
+      "recommendedRatings": [600, 1400],
+      "targetAccuracy": 0.75,
+      "linkedLessonId": "lesson_018"
+    }
+  ]
+}

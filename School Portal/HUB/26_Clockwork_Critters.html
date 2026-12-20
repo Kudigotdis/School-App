@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Clockwork Critters</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#0f172a;color:#e2e8f0;user-select:none}
+#app{height:100dvh;display:flex;flex-direction:column;padding:12px;gap:8px}
+h1{font-size:clamp(18px,5.5vw,26px);margin:0;text-align:center;color:#f472b6}
+.sub{text-align:center;font-size:clamp(12px,3.6vw,15px);color:#94a3b8}
+#score{text-align:center;font-size:clamp(14px,4vw,18px);color:#a5b4fc}
+#score b{color:#f472b6}
+#clockWrap{flex:1;display:flex;align-items:center;justify-content:center;min-height:0}
+svg{width:min(78vw,78vh,340px);height:auto}
+#options{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.opt{font-size:clamp(20px,7vw,32px);font-weight:800;border:none;border-radius:16px;background:#1e293b;color:#e2e8f0;min-height:66px;cursor:pointer;box-shadow:0 4px 0 #0b1220}
+.opt:active{transform:translateY(2px)}
+.opt.good{background:#22c55e;color:#052e16}
+.opt.bad{background:#ef4444}
+#msg{text-align:center;font-weight:700;color:#f472b6;min-height:1.3em;font-size:clamp(14px,4.2vw,18px)}
+.home-btn{align-self:flex-start;display:inline-flex;align-items:center;justify-content:center;min-height:36px;padding:6px 14px;border-radius:999px;background:#1e293b;color:#e2e8f0;text-decoration:none;font-size:13px;font-weight:700;border:1px solid #475569;flex-shrink:0}
+</style>
+</head>
+<body>
+<div id="app">
+  <a class="home-btn" href="../0-School_Portal_Main.html">Home</a>
+  <h1>Clockwork Critters</h1>
+  <div class="sub">Tap the matching digital time</div>
+  <div id="score">Score: <b id="s">0</b></div>
+  <div id="clockWrap">
+    <svg viewBox="0 0 200 200">
+      <circle cx="100" cy="100" r="94" fill="#1e293b" stroke="#f472b6" stroke-width="6"/>
+      <g id="ticks"></g>
+      <line id="hour" x1="100" y1="100" x2="100" y2="52" stroke="#e2e8f0" stroke-width="8" stroke-linecap="round"/>
+      <line id="min" x1="100" y1="100" x2="100" y2="28" stroke="#f472b6" stroke-width="5" stroke-linecap="round"/>
+      <circle cx="100" cy="100" r="7" fill="#f472b6"/>
+    </svg>
+  </div>
+  <div id="options"></div>
+  <div id="msg"></div>
+</div>
+<script>
+(function(){
+  const ticks=document.getElementById('ticks');
+  const hourHand=document.getElementById('hour');
+  const minHand=document.getElementById('min');
+  const optionsEl=document.getElementById('options');
+  const msg=document.getElementById('msg');
+  const sEl=document.getElementById('s');
+  let score=0;
+  for(let i=0;i<12;i++){
+    const a=i*30*Math.PI/180;
+    const x1=100+Math.sin(a)*84, y1=100-Math.cos(a)*84;
+    const x2=100+Math.sin(a)*74, y2=100-Math.cos(a)*74;
+    const l=document.createElementNS('http://www.w3.org/2000/svg','line');
+    l.setAttribute('x1',x1);l.setAttribute('y1',y1);
+    l.setAttribute('x2',x2);l.setAttribute('y2',y2);
+    l.setAttribute('stroke','#64748b');l.setAttribute('stroke-width','3');
+    ticks.appendChild(l);
+  }
+  const rnd=(a,b)=>Math.floor(Math.random()*(b-a+1))+a;
+  const mins=[0,15,30,45];
+  function fmt(h,m){return h+':'+(m<10?'0':'')+m;}
+  function newRound(){
+    const h=rnd(1,12);
+    const m=mins[Math.floor(Math.random()*4)];
+    hourHand.setAttribute('transform',`rotate(${(h%12)*30+m*0.5} 100 100)`);
+    minHand.setAttribute('transform',`rotate(${m*6} 100 100)`);
+    const correct=fmt(h,m);
+    const opts=new Set([correct]);
+    let guard=0;
+    while(opts.size<4 && guard++<100){
+      const nh=rnd(1,12), nm=mins[Math.floor(Math.random()*4)];
+      const t=fmt(nh,nm);
+      if(t!==correct) opts.add(t);
+    }
+    const arr=[...opts].sort(()=>Math.random()-.5);
+    optionsEl.innerHTML='';
+    arr.forEach(t=>{
+      const b=document.createElement('button');
+      b.className='opt'; b.textContent=t;
+      b.addEventListener('click',()=>pick(b,t,correct));
+      optionsEl.appendChild(b);
+    });
+    msg.textContent='What time is it?';
+  }
+  function pick(btn,t,correct){
+    if(btn.classList.contains('good')||btn.classList.contains('bad'))return;
+    if(t===correct){
+      btn.classList.add('good'); score++; sEl.textContent=score;
+      msg.textContent='Tick tock! ⏰';
+      setTimeout(newRound,850);
+    } else {
+      btn.classList.add('bad');
+      setTimeout(()=>btn.classList.remove('bad'),400);
+      msg.textContent='Try again';
+    }
+  }
+  newRound();
+})();
+</script>
+</body>
+</html>

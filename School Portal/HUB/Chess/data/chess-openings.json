@@ -1,0 +1,897 @@
+{
+  "schemaVersion": "1.0.0",
+  "openings": [
+    {
+      "id": "italian_game",
+      "name": "Italian Game",
+      "eco": "C50",
+      "side": "white",
+      "moves": ["e2e4","e7e5","g1f3","b8c6","f1c4"],
+      "description": "White develops the bishop to c4, aiming at Black's weak f7 square while fighting for the center.",
+      "plans": [
+        "Castle kingside quickly",
+        "Play d3 and Nbd2 for a solid setup",
+        "Attack f7 with Ng5 if Black allows"
+      ],
+      "traps": [
+        "Fried Liver Attack after 3...Nf6 4.Ng5 d5 5.exd5 Nxd5 6.Nxf7!",
+        "Beware the Blackburne Shilling Gambit (3...Nd4?!)"
+      ],
+      "winRatesByBand": {
+        "600-900":  {"w": 0.53, "d": 0.06, "b": 0.41},
+        "900-1200": {"w": 0.52, "d": 0.09, "b": 0.39},
+        "1200-1600":{"w": 0.51, "d": 0.12, "b": 0.37},
+        "1600-2000":{"w": 0.50, "d": 0.15, "b": 0.35}
+      },
+      "trainerLines": [
+        {"line": ["e2e4","e7e5","g1f3","b8c6","f1c4","g8f6"], "note": "Main line, Two Knights setup."},
+        {"line": ["e2e4","e7e5","g1f3","b8c6","f1c4","f8c5"], "note": "Giuoco Piano."}
+      ],
+      "aliases": ["Giuoco Piano"]
+    },
+    {
+      "id": "london_system",
+      "name": "London System",
+      "eco": "D02",
+      "side": "white",
+      "moves": ["d2d4","d7d5","c1f4"],
+      "description": "A solid, low-theory system with Bf4, e3, Bd3, Nf3, Nbd2 and castling.",
+      "plans": [
+        "Build the pyramid: d4, e3, Bd3, Nf3, Nbd2, c3",
+        "Castle short and play Ne5",
+        "Attack on the kingside with pieces"
+      ],
+      "traps": [
+        "Watch for early ...Qb6 hitting b2 and d4 simultaneously",
+        "Beware ...Nh5 attacking the bishop on f4"
+      ],
+      "winRatesByBand": {
+        "600-900":  {"w": 0.51, "d": 0.07, "b": 0.42},
+        "900-1200": {"w": 0.50, "d": 0.10, "b": 0.40},
+        "1200-1600":{"w": 0.49, "d": 0.14, "b": 0.37},
+        "1600-2000":{"w": 0.48, "d": 0.18, "b": 0.34}
+      },
+      "trainerLines": [
+        {"line": ["d2d4","d7d5","c1f4","g8f6","e2e3","e7e6","g1f3","f8e7","f1d3","e8g8","b1d2"], "note": "Standard London pyramid."}
+      ],
+      "aliases": []
+    },
+    {
+      "id": "queens_gambit",
+      "name": "Queen's Gambit",
+      "eco": "D06",
+      "side": "white",
+      "moves": ["d2d4","d7d5","c2c4"],
+      "description": "White offers the c-pawn to deflect Black's d-pawn and gain center control.",
+      "plans": [
+        "Develop Nc3 and Nf3",
+        "Support the c-pawn with e3 or Bg5",
+        "Pressure d5 and use the open c-file"
+      ],
+      "traps": [
+        "Do not blindly take on d5 — Black gets easy development",
+        "Watch for ...dxc4 followed by ...b5 grabbing the bishop"
+      ],
+      "winRatesByBand": {
+        "600-900":  {"w": 0.52, "d": 0.07, "b": 0.41},
+        "900-1200": {"w": 0.51, "d": 0.10, "b": 0.39},
+        "1200-1600":{"w": 0.50, "d": 0.14, "b": 0.36},
+        "1600-2000":{"w": 0.49, "d": 0.18, "b": 0.33}
+      },
+      "trainerLines": [
+        {"line": ["d2d4","d7d5","c2c4","e7e6"], "note": "Queen's Gambit Declined."},
+        {"line": ["d2d4","d7d5","c2c4","d5c4"], "note": "Queen's Gambit Accepted."}
+      ],
+      "aliases": []
+    },
+    {
+      "id": "queens_gambit_declined",
+      "name": "Queen's Gambit Declined",
+      "eco": "D30",
+      "side": "black",
+      "moves": ["d2d4","d7d5","c2c4","e7e6"],
+      "description": "Black declines the gambit and maintains a solid central pawn.",
+      "plans": [
+        "Develop Nf6 and Be7",
+        "Castle short",
+        "Counter with ...c5 or ...dxc4 at the right time"
+      ],
+      "traps": [
+        "Do not allow the bishop to be trapped with Bg5 and Bxf6",
+        "Watch for the Elephant Trap: 4.Bg5 Nbd7 5.cxd5 exd5 6.Nxd5?? Nxd5 7.Bxd8 Bb4+!"
+      ],
+      "winRatesByBand": {
+        "600-900":  {"w": 0.51, "d": 0.07, "b": 0.42},
+        "900-1200": {"w": 0.50, "d": 0.11, "b": 0.39},
+        "1200-1600":{"w": 0.49, "d": 0.15, "b": 0.36},
+        "1600-2000":{"w": 0.48, "d": 0.19, "b": 0.33}
+      },
+      "trainerLines": [
+        {"line": ["d2d4","d7d5","c2c4","e7e6","b1c3","g8f6","c1g5","f8e7"], "note": "Classical QGD."}
+      ],
+      "aliases": []
+    },
+    {
+      "id": "catalan",
+      "name": "Catalan",
+      "eco": "E00",
+      "side": "white",
+      "moves": ["d2d4","g8f6","c2c4","e7e6","g1f3","d7d5","g2g3"],
+      "description": "White fianchettoes the bishop to g2, creating long-term pressure on the long diagonal.",
+      "plans": [
+        "Castle short",
+        "Pressure d5 and the long diagonal",
+        "Convert the bishop's power into an attack or endgame edge"
+      ],
+      "traps": [
+        "Do not let Black equalize with ...dxc4 followed by ...b5",
+        "Avoid slow play that lets Black play ...c5 and free the position"
+      ],
+      "winRatesByBand": {
+        "600-900":  {"w": 0.52, "d": 0.08, "b": 0.40},
+        "900-1200": {"w": 0.51, "d": 0.12, "b": 0.37},
+        "1200-1600":{"w": 0.50, "d": 0.16, "b": 0.34},
+        "1600-2000":{"w": 0.49, "d": 0.20, "b": 0.31}
+      },
+      "trainerLines": [
+        {"line": ["d2d4","g8f6","c2c4","e7e6","g1f3","d7d5","g2g3","f8e7","f1g2","e8g8","e1g1"], "note": "Closed Catalan setup."}
+      ],
+      "aliases": []
+    },
+    {
+      "id": "kings_gambit",
+      "name": "King's Gambit",
+      "eco": "C30",
+      "side": "white",
+      "moves": ["e2e4","e7e5","f2f4"],
+      "description": "A romantic gambit: White offers the f-pawn for rapid development and attacking chances.",
+      "plans": [
+        "Capture on e5 or build with Nf3 and Bc4",
+        "Target the f-file after castling",
+        "Attack quickly — the king is a target"
+      ],
+      "traps": [
+        "The Falkbeer Counter-Gambit (2...d5) can seize the initiative",
+        "Overextending too early leaves the white king exposed"
+      ],
+      "winRatesByBand": {
+        "600-900":  {"w": 0.50, "d": 0.05, "b": 0.45},
+        "900-1200": {"w": 0.49, "d": 0.07, "b": 0.44},
+        "1200-1600":{"w": 0.48, "d": 0.10, "b": 0.42},
+        "1600-2000":{"w": 0.46, "d": 0.14, "b": 0.40}
+      },
+      "trainerLines": [
+        {"line": ["e2e4","e7e5","f2f4","e5f4","g1f3","g7g5","h2h4"], "note": "Kieseritzky Gambit line."}
+      ],
+      "aliases": []
+    },
+    {
+      "id": "scotch_game",
+      "name": "Scotch Game",
+      "eco": "C45",
+      "side": "white",
+      "moves": ["e2e4","e7e5","g1f3","b8c6","d2d4"],
+      "description": "White opens the center immediately with d4, seeking active piece play.",
+      "plans": [
+        "Recapture on d4 with the knight",
+        "Develop and castle quickly",
+        "Use the open d-file"
+      ],
+      "traps": [
+        "The Mieses Variation can create dangerous complications",
+        "Do not fall for 4...Qh4, but know the replies"
+      ],
+      "winRatesByBand": {
+        "600-900":  {"w": 0.52, "d": 0.06, "b": 0.42},
+        "900-1200": {"w": 0.51, "d": 0.09, "b": 0.40},
+        "1200-1600":{"w": 0.50, "d": 0.12, "b": 0.38},
+        "1600-2000":{"w": 0.49, "d": 0.16, "b": 0.35}
+      },
+      "trainerLines": [
+        {"line": ["e2e4","e7e5","g1f3","b8c6","d2d4","e5d4","f3d4","g8f6","b1c3","f8b4"], "note": "Mieses Variation."}
+      ],
+      "aliases": []
+    },
+    {
+      "id": "vienna_game",
+      "name": "Vienna Game",
+      "eco": "C25",
+      "side": "white",
+      "moves": ["e2e4","e7e5","b1c3"],
+      "description": "White develops a knight to c3 first, keeping the f-pawn free for a later f4.",
+      "plans": [
+        "Play f4 at the right time",
+        "Develop Bc4 and Nf3",
+        "Castle short"
+      ],
+      "traps": [
+        "1...Nf6 2.Bc4 Nxe4!? — know the tactical lines",
+        "Do not leave the knight on c3 undefended against ...d5"
+      ],
+      "winRatesByBand": {
+        "600-900":  {"w": 0.51, "d": 0.07, "b": 0.42},
+        "900-1200": {"w": 0.50, "d": 0.10, "b": 0.40},
+        "1200-1600":{"w": 0.49, "d": 0.13, "b": 0.38},
+        "1600-2000":{"w": 0.48, "d": 0.17, "b": 0.35}
+      },
+      "trainerLines": [
+        {"line": ["e2e4","e7e5","b1c3","g8f6","f2f4","d7d5"], "note": "Vienna Gambit line."}
+      ],
+      "aliases": []
+    },
+    {
+      "id": "caro_kann",
+      "name": "Caro-Kann",
+      "eco": "B10",
+      "side": "black",
+      "moves": ["e2e4","c7c6"],
+      "description": "Black prepares ...d5 with a solid pawn chain, avoiding the weaknesses of the French.",
+      "plans": [
+        "Play ...d5 next",
+        "Develop Nf6 and Bf5",
+        "Castle short and trade into a safe endgame"
+      ],
+      "traps": [
+        "The Advance Variation (3.e5) can cramp Black",
+        "Do not push ...b5 too early"
+      ],
+      "winRatesByBand": {
+        "600-900":  {"w": 0.51, "d": 0.08, "b": 0.41},
+        "900-1200": {"w": 0.50, "d": 0.12, "b": 0.38},
+        "1200-1600":{"w": 0.49, "d": 0.16, "b": 0.35},
+        "1600-2000":{"w": 0.48, "d": 0.20, "b": 0.32}
+      },
+      "trainerLines": [
+        {"line": ["e2e4","c7c6","d2d4","d7d5","b1c3","d5e4","c3e4","c8f5"], "note": "Classical Caro-Kann."}
+      ],
+      "aliases": []
+    },
+    {
+      "id": "slav_defense",
+      "name": "Slav Defense",
+      "eco": "D10",
+      "side": "black",
+      "moves": ["d2d4","d7d5","c2c4","c7c6"],
+      "description": "Black defends d5 with c6, keeping the bishop's diagonal open.",
+      "plans": [
+        "Develop Nf6 and Bf5",
+        "Castle short",
+        "Trade into a solid endgame"
+      ],
+      "traps": [
+        "The ...dxc4 / ...b5 grab can leave the bishop trapped",
+        "Beware the Exchange Slav — usually drawish but playable"
+      ],
+      "winRatesByBand": {
+        "600-900":  {"w": 0.51, "d": 0.08, "b": 0.41},
+        "900-1200": {"w": 0.50, "d": 0.12, "b": 0.38},
+        "1200-1600":{"w": 0.49, "d": 0.16, "b": 0.35},
+        "1600-2000":{"w": 0.48, "d": 0.20, "b": 0.32}
+      },
+      "trainerLines": [
+        {"line": ["d2d4","d7d5","c2c4","c7c6","g1f3","g8f6","b1c3","d5c4"], "note": "Main Slav line."}
+      ],
+      "aliases": []
+    },
+    {
+      "id": "french_defense",
+      "name": "French Defense",
+      "eco": "C00",
+      "side": "black",
+      "moves": ["e2e4","e7e6"],
+      "description": "Black builds a solid pawn chain and prepares ...d5, accepting a passive bishop.",
+      "plans": [
+        "Play ...d5 and ...c5",
+        "Develop pieces behind the wall",
+        "Target the white center with ...f6 or ...c5 breaks"
+      ],
+      "traps": [
+        "The Winawer leads to sharp complications",
+        "Beware the light-squared bishop being trapped"
+      ],
+      "winRatesByBand": {
+        "600-900":  {"w": 0.51, "d": 0.07, "b": 0.42},
+        "900-1200": {"w": 0.50, "d": 0.10, "b": 0.40},
+        "1200-1600":{"w": 0.49, "d": 0.14, "b": 0.37},
+        "1600-2000":{"w": 0.48, "d": 0.18, "b": 0.34}
+      },
+      "trainerLines": [
+        {"line": ["e2e4","e7e6","d2d4","d7d5","b1c3","f8b4"], "note": "Winawer Variation."}
+      ],
+      "aliases": []
+    },
+    {
+      "id": "exchange_variations",
+      "name": "Exchange variations",
+      "eco": "D35",
+      "side": "white",
+      "moves": ["d2d4","d7d5","c2c4","e7e6","b1c3","g8f6","c4d5","e6d5"],
+      "description": "White trades on d5 to reach a symmetric structure — a straightforward, low-theory choice ideal for endgame practice.",
+      "plans": [
+        "Develop Nf3 and Bf4",
+        "Castle short",
+        "Trade toward a favorable endgame"
+      ],
+      "traps": [
+        "Symmetry does not mean a draw — avoid simplification when you need a win",
+        "Watch for ...Qb6 and ...Ne4"
+      ],
+      "winRatesByBand": {
+        "600-900":  {"w": 0.52, "d": 0.09, "b": 0.39},
+        "900-1200": {"w": 0.51, "d": 0.14, "b": 0.35},
+        "1200-1600":{"w": 0.50, "d": 0.19, "b": 0.31},
+        "1600-2000":{"w": 0.48, "d": 0.24, "b": 0.28}
+      },
+      "trainerLines": [
+        {"line": ["d2d4","d7d5","c2c4","e7e6","b1c3","g8f6","c4d5","e6d5","c1f4","c8f5"], "note": "Exchange QGD."}
+      ],
+      "aliases": []
+    },
+    {
+      "id": "endgame_friendly_openings",
+      "name": "Endgame-friendly openings",
+      "eco": "C68",
+      "side": "white",
+      "moves": ["e2e4","e7e5","g1f3","b8c6","f1b5","a7a6","b5c6","d7c6"],
+      "description": "The Ruy Lopez Exchange Variation is a classic endgame-friendly line — White trades on c6 and reaches a long, manageable structure.",
+      "plans": [
+        "Trade pieces and simplify",
+        "Use the open d-file",
+        "Grind small advantages in the endgame"
+      ],
+      "traps": [
+        "Do not trade blindly — black may equalize fully",
+        "The structure favors the side with a plan"
+      ],
+      "winRatesByBand": {
+        "600-900":  {"w": 0.51, "d": 0.10, "b": 0.39},
+        "900-1200": {"w": 0.50, "d": 0.15, "b": 0.35},
+        "1200-1600":{"w": 0.49, "d": 0.20, "b": 0.31},
+        "1600-2000":{"w": 0.48, "d": 0.25, "b": 0.27}
+      },
+      "trainerLines": [
+        {"line": ["e2e4","e7e5","g1f3","b8c6","f1b5","a7a6","b5c6","d7c6","e1g1","f8d6"], "note": "Ruy Lopez Exchange."}
+      ],
+      "aliases": ["Ruy Lopez Exchange"]
+    },
+    {
+      "id": "sicilian_defense",
+      "name": "Sicilian Defense",
+      "eco": "B20",
+      "side": "black",
+      "moves": ["e2e4","c7c5"],
+      "description": "The most popular and combative reply to 1.e4 — asymmetric play with chances for both sides.",
+      "plans": [
+        "Play ...d6 or ...e6 to develop",
+        "Create counterplay on the queenside",
+        "Trade the c-pawn for White's d-pawn"
+      ],
+      "traps": [
+        "Do not fall for the Smith-Morra Gambit (2.d4 cxd4 3.c3)",
+        "Watch the d5 square for knights and bishops"
+      ],
+      "winRatesByBand": {
+        "600-900":  {"w": 0.51, "d": 0.07, "b": 0.42},
+        "900-1200": {"w": 0.50, "d": 0.10, "b": 0.40},
+        "1200-1600":{"w": 0.49, "d": 0.14, "b": 0.37},
+        "1600-2000":{"w": 0.48, "d": 0.18, "b": 0.34}
+      },
+      "trainerLines": [
+        {"line": ["e2e4","c7c5","g1f3","d7d6","d2d4","c5d4","f3d4","g8f6"], "note": "Open Sicilian."}
+      ],
+      "aliases": []
+    },
+    {
+      "id": "sicilian_najdorf",
+      "name": "Sicilian Najdorf",
+      "eco": "B90",
+      "side": "black",
+      "moves": ["e2e4","c7c5","g1f3","d7d6","d2d4","c5d4","f3d4","g8f6","b1c3","a7a6"],
+      "description": "The most analyzed Sicilian — flexible, dynamic, and full of complications.",
+      "plans": [
+        "Prepare ...e5 or ...b5 breaks",
+        "Develop bishop to e7 or g7",
+        "Attack White's center after castling"
+      ],
+      "traps": [
+        "English Attack (Be3, f3, Qd2, O-O-O) is very sharp",
+        "Beware the Poisoned Pawn Variation"
+      ],
+      "winRatesByBand": {
+        "600-900":  {"w": 0.52, "d": 0.06, "b": 0.42},
+        "900-1200": {"w": 0.51, "d": 0.09, "b": 0.40},
+        "1200-1600":{"w": 0.50, "d": 0.13, "b": 0.37},
+        "1600-2000":{"w": 0.49, "d": 0.18, "b": 0.33}
+      },
+      "trainerLines": [
+        {"line": ["e2e4","c7c5","g1f3","d7d6","d2d4","c5d4","f3d4","g8f6","b1c3","a7a6","c1e3","e7e5"], "note": "English Attack."}
+      ],
+      "aliases": []
+    },
+    {
+      "id": "sicilian_dragon",
+      "name": "Sicilian Dragon",
+      "eco": "B70",
+      "side": "black",
+      "moves": ["e2e4","c7c5","g1f3","d7d6","d2d4","c5d4","f3d4","g8f6","b1c3","g7g6"],
+      "description": "Black fianchettoes the bishop to g7 and castles short, aiming at the long diagonal.",
+      "plans": [
+        "Play ...d5 or ...Rc8 for queenside counterplay",
+        "Pressure the d4 knight",
+        "Attack the white king if it castles long"
+      ],
+      "traps": [
+        "Yugoslav Attack (Be3, f3, Qd2, O-O-O) — sharp theoretical battleground",
+        "The ...a5/...b5 queenside attack needs precise timing"
+      ],
+      "winRatesByBand": {
+        "600-900":  {"w": 0.52, "d": 0.06, "b": 0.42},
+        "900-1200": {"w": 0.51, "d": 0.09, "b": 0.40},
+        "1200-1600":{"w": 0.50, "d": 0.13, "b": 0.37},
+        "1600-2000":{"w": 0.49, "d": 0.17, "b": 0.34}
+      },
+      "trainerLines": [
+        {"line": ["e2e4","c7c5","g1f3","d7d6","d2d4","c5d4","f3d4","g8f6","b1c3","g7g6","c1e3","f8g7"], "note": "Dragon setup."}
+      ],
+      "aliases": []
+    },
+    {
+      "id": "kings_indian_defense",
+      "name": "King's Indian Defense",
+      "eco": "E60",
+      "side": "black",
+      "moves": ["d2d4","g8f6","c2c4","g7g6"],
+      "description": "Black allows White to build a big center, then attacks it with pieces and pawn breaks.",
+      "plans": [
+        "Castle short and play ...e5 or ...c5",
+        "Attack the center with ...f5 or ...b5",
+        "Counterattack on the kingside"
+      ],
+      "traps": [
+        "Do not delay the counterplay — White can build a crushing center",
+        "Beware the Sämisch Variation (5.f3)"
+      ],
+      "winRatesByBand": {
+        "600-900":  {"w": 0.51, "d": 0.07, "b": 0.42},
+        "900-1200": {"w": 0.50, "d": 0.10, "b": 0.40},
+        "1200-1600":{"w": 0.49, "d": 0.14, "b": 0.37},
+        "1600-2000":{"w": 0.48, "d": 0.18, "b": 0.34}
+      },
+      "trainerLines": [
+        {"line": ["d2d4","g8f6","c2c4","g7g6","b1c3","f8g7","e2e4","d7d6","g1f3","e8g8"], "note": "Classical KID."}
+      ],
+      "aliases": []
+    },
+    {
+      "id": "kings_indian",
+      "name": "King's Indian",
+      "eco": "E60",
+      "side": "black",
+      "moves": ["d2d4","g8f6","c2c4","g7g6"],
+      "description": "Short name for the King's Indian Defense — see the main entry for full detail.",
+      "plans": [
+        "Fianchetto the bishop to g7",
+        "Strike the center with ...e5 or ...c5",
+        "Counterattack on the kingside"
+      ],
+      "traps": [
+        "Lack of counterplay lets White dominate"
+      ],
+      "winRatesByBand": {
+        "600-900":  {"w": 0.51, "d": 0.07, "b": 0.42},
+        "900-1200": {"w": 0.50, "d": 0.10, "b": 0.40},
+        "1200-1600":{"w": 0.49, "d": 0.14, "b": 0.37},
+        "1600-2000":{"w": 0.48, "d": 0.18, "b": 0.34}
+      },
+      "trainerLines": [
+        {"line": ["d2d4","g8f6","c2c4","g7g6"], "note": "KID setup."}
+      ],
+      "aliases": ["King's Indian Defense"]
+    },
+    {
+      "id": "kings_indian_attack",
+      "name": "King's Indian Attack",
+      "eco": "A07",
+      "side": "white",
+      "moves": ["g1f3","d7d5","g2g3"],
+      "description": "White uses a King's Indian setup with reversed colors — flexible and safe.",
+      "plans": [
+        "Play d3, Bg2, Nbd2 and castle",
+        "Push e4 at the right moment",
+        "Attack on the kingside with pieces"
+      ],
+      "traps": [
+        "Do not play e4 too early against strong ...c5 pressure",
+        "Watch the c-pawn — it may need protection"
+      ],
+      "winRatesByBand": {
+        "600-900":  {"w": 0.51, "d": 0.08, "b": 0.41},
+        "900-1200": {"w": 0.50, "d": 0.11, "b": 0.39},
+        "1200-1600":{"w": 0.49, "d": 0.15, "b": 0.36},
+        "1600-2000":{"w": 0.48, "d": 0.19, "b": 0.33}
+      },
+      "trainerLines": [
+        {"line": ["g1f3","d7d5","g2g3","g8f6","f1g2","c7c5","e1g1","b8c6","d2d3","e7e6","b1d2"], "note": "KIA setup."}
+      ],
+      "aliases": []
+    },
+    {
+      "id": "pirc_defense",
+      "name": "Pirc Defense",
+      "eco": "B07",
+      "side": "black",
+      "moves": ["e2e4","d7d6","d2d4","g8f6","b1c3"],
+      "description": "Black lets White build a big center, then strikes it with ...c5 or ...e5.",
+      "plans": [
+        "Play ...g6 and ...Bg7",
+        "Castle short",
+        "Hit the center with ...c5 or ...e5"
+      ],
+      "traps": [
+        "White's Austrian Attack (f4) is dangerous",
+        "Beware the 150 Attack (Be3, Qd2)"
+      ],
+      "winRatesByBand": {
+        "600-900":  {"w": 0.51, "d": 0.07, "b": 0.42},
+        "900-1200": {"w": 0.50, "d": 0.10, "b": 0.40},
+        "1200-1600":{"w": 0.49, "d": 0.14, "b": 0.37},
+        "1600-2000":{"w": 0.48, "d": 0.18, "b": 0.34}
+      },
+      "trainerLines": [
+        {"line": ["e2e4","d7d6","d2d4","g8f6","b1c3","g7g6","g1f3","f8g7"], "note": "Pirc setup."}
+      ],
+      "aliases": []
+    },
+    {
+      "id": "petroff_defense",
+      "name": "Petroff Defense",
+      "eco": "C42",
+      "side": "black",
+      "moves": ["e2e4","e7e5","g1f3","g8f6"],
+      "description": "Black mirrors White's knight move, leading to very solid, often drawish positions.",
+      "plans": [
+        "Trade on e4 and develop",
+        "Castle short",
+        "Aim for a safe, balanced position"
+      ],
+      "traps": [
+        "The Cochrane Gambit (3.Nxe5 d6 4.Nxf7) is tricky",
+        "Avoid passive play that lets White gain a small edge"
+      ],
+      "winRatesByBand": {
+        "600-900":  {"w": 0.51, "d": 0.09, "b": 0.40},
+        "900-1200": {"w": 0.50, "d": 0.13, "b": 0.37},
+        "1200-1600":{"w": 0.49, "d": 0.18, "b": 0.33},
+        "1600-2000":{"w": 0.48, "d": 0.23, "b": 0.29}
+      },
+      "trainerLines": [
+        {"line": ["e2e4","e7e5","g1f3","g8f6","f3e5","d7d6","e5f3","f6e4","d2d4","d6d5"], "note": "Classical Petroff."}
+      ],
+      "aliases": []
+    },
+    {
+      "id": "evans_gambit",
+      "name": "Evans Gambit",
+      "eco": "C51",
+      "side": "white",
+      "moves": ["e2e4","e7e5","g1f3","b8c6","f1c4","f8c5","b2b4"],
+      "description": "White sacrifices the b-pawn to build a huge center and attack quickly.",
+      "plans": [
+        "Play c3 and d4 to build the center",
+        "Castle short and attack the f7 square",
+        "Use the open b-file and diagonals"
+      ],
+      "traps": [
+        "Do not overextend — Black can return the pawn for equality",
+        "The Declined (5...Bb6) is solid — know how to continue"
+      ],
+      "winRatesByBand": {
+        "600-900":  {"w": 0.52, "d": 0.06, "b": 0.42},
+        "900-1200": {"w": 0.51, "d": 0.08, "b": 0.41},
+        "1200-1600":{"w": 0.50, "d": 0.11, "b": 0.39},
+        "1600-2000":{"w": 0.49, "d": 0.15, "b": 0.36}
+      },
+      "trainerLines": [
+        {"line": ["e2e4","e7e5","g1f3","b8c6","f1c4","f8c5","b2b4","c5b6","b4b5","c6a5","f3e5"], "note": "Main line Evans."}
+      ],
+      "aliases": []
+    },
+    {
+      "id": "danish_gambit",
+      "name": "Danish Gambit",
+      "eco": "C21",
+      "side": "white",
+      "moves": ["e2e4","e7e5","d2d4","e5d4","c2c3"],
+      "description": "White sacrifices one or two pawns to get rapid development and open lines.",
+      "plans": [
+        "Play cxd4 or Bc4 and Bb2",
+        "Castle short and attack f7",
+        "Attack quickly before Black consolidates"
+      ],
+      "traps": [
+        "Black can decline with 3...d5 or 3...Qe7",
+        "Over-sacrificing can leave White down material with no attack"
+      ],
+      "winRatesByBand": {
+        "600-900":  {"w": 0.50, "d": 0.05, "b": 0.45},
+        "900-1200": {"w": 0.49, "d": 0.07, "b": 0.44},
+        "1200-1600":{"w": 0.48, "d": 0.10, "b": 0.42},
+        "1600-2000":{"w": 0.47, "d": 0.14, "b": 0.39}
+      },
+      "trainerLines": [
+        {"line": ["e2e4","e7e5","d2d4","e5d4","c2c3","d4c3","f1c4","c3b2","c1b2"], "note": "Accepted Danish."}
+      ],
+      "aliases": []
+    },
+    {
+      "id": "nimzo_indian_defense",
+      "name": "Nimzo-Indian Defense",
+      "eco": "E20",
+      "side": "black",
+      "moves": ["d2d4","g8f6","c2c4","e7e6","b1c3","f8b4"],
+      "description": "Black pins the knight and fights for the center with pieces rather than pawns.",
+      "plans": [
+        "Play ...d5 and ...c5",
+        "Castle short and develop the bishop to f5 or e6",
+        "Attack the pinned knight"
+      ],
+      "traps": [
+        "Beware the Sämisch Variation with a3",
+        "Do not allow White to build a crushing center"
+      ],
+      "winRatesByBand": {
+        "600-900":  {"w": 0.51, "d": 0.07, "b": 0.42},
+        "900-1200": {"w": 0.50, "d": 0.11, "b": 0.39},
+        "1200-1600":{"w": 0.49, "d": 0.15, "b": 0.36},
+        "1600-2000":{"w": 0.48, "d": 0.20, "b": 0.32}
+      },
+      "trainerLines": [
+        {"line": ["d2d4","g8f6","c2c4","e7e6","b1c3","f8b4","e2e3","e8g8"], "note": "Classical Nimzo."}
+      ],
+      "aliases": []
+    },
+    {
+      "id": "spanish_game",
+      "name": "Spanish Game",
+      "eco": "C60",
+      "side": "white",
+      "moves": ["e2e4","e7e5","g1f3","b8c6","f1b5"],
+      "description": "Also called the Ruy Lopez — White pressures the knight on c6 to fight for the center.",
+      "plans": [
+        "Play Re1, c3 and d4",
+        "Castle short",
+        "Attack the weak e5 pawn"
+      ],
+      "traps": [
+        "The Berlin Defense (3...Nf6) is extremely solid and drawish",
+        "Beware the Marshall Attack after castling"
+      ],
+      "winRatesByBand": {
+        "600-900":  {"w": 0.52, "d": 0.08, "b": 0.40},
+        "900-1200": {"w": 0.51, "d": 0.12, "b": 0.37},
+        "1200-1600":{"w": 0.50, "d": 0.16, "b": 0.34},
+        "1600-2000":{"w": 0.49, "d": 0.21, "b": 0.30}
+      },
+      "trainerLines": [
+        {"line": ["e2e4","e7e5","g1f3","b8c6","f1b5","a7a6","b5a4","g8f6","e1g1"], "note": "Closed Spanish."}
+      ],
+      "aliases": ["Ruy Lopez"]
+    },
+    {
+      "id": "ruy_lopez",
+      "name": "Ruy Lopez",
+      "eco": "C60",
+      "side": "white",
+      "moves": ["e2e4","e7e5","g1f3","b8c6","f1b5"],
+      "description": "The classical Spanish Game — a deep opening with rich strategic and tactical play.",
+      "plans": [
+        "Play c3 and d4 to build the center",
+        "Use the a2-a3 retreat square",
+        "Pressure e5 and the queenside"
+      ],
+      "traps": [
+        "The Marshall Attack after castling",
+        "Do not over-press and leave the bishop trapped"
+      ],
+      "winRatesByBand": {
+        "600-900":  {"w": 0.52, "d": 0.08, "b": 0.40},
+        "900-1200": {"w": 0.51, "d": 0.12, "b": 0.37},
+        "1200-1600":{"w": 0.50, "d": 0.16, "b": 0.34},
+        "1600-2000":{"w": 0.49, "d": 0.21, "b": 0.30}
+      },
+      "trainerLines": [
+        {"line": ["e2e4","e7e5","g1f3","b8c6","f1b5","g8f6","e1g1","f6e4"], "note": "Open Spanish."}
+      ],
+      "aliases": ["Spanish Game"]
+    },
+    {
+      "id": "four_knights_game",
+      "name": "Four Knights Game",
+      "eco": "C47",
+      "side": "white",
+      "moves": ["e2e4","e7e5","g1f3","b8c6","b1c3","g8f6"],
+      "description": "Both sides develop knights symmetrically — a safe, classical setup.",
+      "plans": [
+        "Play Bb5 or Bc4",
+        "Castle short",
+        "Aim for a balanced middlegame"
+      ],
+      "traps": [
+        "The Halloween Gambit (4.Nxe5) is an unsound but tricky try",
+        "Beware the fork tricks around d5"
+      ],
+      "winRatesByBand": {
+        "600-900":  {"w": 0.51, "d": 0.09, "b": 0.40},
+        "900-1200": {"w": 0.50, "d": 0.13, "b": 0.37},
+        "1200-1600":{"w": 0.49, "d": 0.17, "b": 0.34},
+        "1600-2000":{"w": 0.48, "d": 0.22, "b": 0.30}
+      },
+      "trainerLines": [
+        {"line": ["e2e4","e7e5","g1f3","b8c6","b1c3","g8f6","f1b5","f8b4"], "note": "Symmetrical Four Knights."}
+      ],
+      "aliases": []
+    },
+    {
+      "id": "grunfeld_defense",
+      "name": "Grunfeld Defense",
+      "eco": "D80",
+      "side": "black",
+      "moves": ["d2d4","g8f6","c2c4","g7g6","b1c3","d7d5"],
+      "description": "Black strikes the center with ...d5 while fianchettoing the bishop, accepting a big white center.",
+      "plans": [
+        "Attack White's center with pieces and ...c5",
+        "Fianchetto the bishop to g7",
+        "Castle short and counterattack"
+      ],
+      "traps": [
+        "The Exchange Variation (7.dxc5) is a known drawish line",
+        "The Russian System (7.Bc4) is very sharp"
+      ],
+      "winRatesByBand": {
+        "600-900":  {"w": 0.51, "d": 0.07, "b": 0.42},
+        "900-1200": {"w": 0.50, "d": 0.10, "b": 0.40},
+        "1200-1600":{"w": 0.49, "d": 0.14, "b": 0.37},
+        "1600-2000":{"w": 0.48, "d": 0.18, "b": 0.34}
+      },
+      "trainerLines": [
+        {"line": ["d2d4","g8f6","c2c4","g7g6","b1c3","d7d5","c4d5","f6d5","e2e4","d5c3","b2c3","f8g7"], "note": "Exchange Grunfeld."}
+      ],
+      "aliases": []
+    },
+    {
+      "id": "english_opening",
+      "name": "English Opening",
+      "eco": "A10",
+      "side": "white",
+      "moves": ["c2c4"],
+      "description": "A flexible flank opening — White controls d5 and can transpose to many systems.",
+      "plans": [
+        "Play Nc3, g3, Bg2",
+        "Control d5",
+        "Attack on the queenside or center"
+      ],
+      "traps": [
+        "Do not allow Black to take the center with ...d5 and ...e5",
+        "Beware the reversed Sicilian setups"
+      ],
+      "winRatesByBand": {
+        "600-900":  {"w": 0.51, "d": 0.08, "b": 0.41},
+        "900-1200": {"w": 0.50, "d": 0.12, "b": 0.38},
+        "1200-1600":{"w": 0.49, "d": 0.16, "b": 0.35},
+        "1600-2000":{"w": 0.48, "d": 0.21, "b": 0.31}
+      },
+      "trainerLines": [
+        {"line": ["c2c4","e7e5","b1c3","g8f6","g2g3","d7d5"], "note": "Reversed Sicilian line."}
+      ],
+      "aliases": []
+    },
+    {
+      "id": "symmetrical_english",
+      "name": "Symmetrical English",
+      "eco": "A30",
+      "side": "black",
+      "moves": ["c2c4","c7c5"],
+      "description": "Black mirrors White's English move, leading to balanced positions.",
+      "plans": [
+        "Fianchetto the bishop to g7",
+        "Play ...Nc6 and ...Nf6",
+        "Aim for equality"
+      ],
+      "traps": [
+        "Overextending with ...b5 or ...d5 too early",
+        "Watch for White's space-grabbing d4"
+      ],
+      "winRatesByBand": {
+        "600-900":  {"w": 0.51, "d": 0.09, "b": 0.40},
+        "900-1200": {"w": 0.50, "d": 0.13, "b": 0.37},
+        "1200-1600":{"w": 0.49, "d": 0.17, "b": 0.34},
+        "1600-2000":{"w": 0.48, "d": 0.22, "b": 0.30}
+      },
+      "trainerLines": [
+        {"line": ["c2c4","c7c5","g1f3","g8f6","b1c3","b8c6","g2g3","g7g6","f1g2","f8g7"], "note": "Symmetrical English."}
+      ],
+      "aliases": []
+    },
+    {
+      "id": "reti_opening",
+      "name": "Reti Opening",
+      "eco": "A04",
+      "side": "white",
+      "moves": ["g1f3","d7d5","c2c4"],
+      "description": "White controls the center from a distance with c4, seeking flexible play.",
+      "plans": [
+        "Play b3 and Bb2",
+        "Control e4 and d5",
+        "Attack in the center with e4 at the right time"
+      ],
+      "traps": [
+        "Over-passive play lets Black seize the center",
+        "Beware ...dxc4 followed by ...b5"
+      ],
+      "winRatesByBand": {
+        "600-900":  {"w": 0.51, "d": 0.08, "b": 0.41},
+        "900-1200": {"w": 0.50, "d": 0.12, "b": 0.38},
+        "1200-1600":{"w": 0.49, "d": 0.16, "b": 0.35},
+        "1600-2000":{"w": 0.48, "d": 0.21, "b": 0.31}
+      },
+      "trainerLines": [
+        {"line": ["g1f3","d7d5","c2c4","e7e6","b2b3","g8f6","c1b2","f8e7"], "note": "Classical Reti."}
+      ],
+      "aliases": []
+    },
+    {
+      "id": "scholars_mate_defenses",
+      "name": "Scholar's Mate defenses",
+      "eco": "C20",
+      "side": "black",
+      "moves": ["e2e4","e7e5","d1h5","b8c6"],
+      "description": "How to defend against the beginner 4-move checkmate (Qh5/Qxf7) — play ...Nc6 and cover f7.",
+      "plans": [
+        "Play ...Nc6 or ...Nf6 to threaten the queen",
+        "Do not leave f7 and f2 weak",
+        "Develop and punish early queen sorties"
+      ],
+      "traps": [
+        "Do NOT play ...g6?? allowing Qxe5+ fork",
+        "Do NOT play ...Qe7?? allowing Qxe5"
+      ],
+      "winRatesByBand": {
+        "600-900":  {"w": 0.48, "d": 0.04, "b": 0.48},
+        "900-1200": {"w": 0.47, "d": 0.06, "b": 0.47},
+        "1200-1600":{"w": 0.46, "d": 0.09, "b": 0.45},
+        "1600-2000":{"w": 0.45, "d": 0.13, "b": 0.42}
+      },
+      "trainerLines": [
+        {"line": ["e2e4","e7e5","d1h5","b8c6","f1c4","g7g6","h5f3","g8f6"], "note": "White retreats the queen; Black is fine."}
+      ],
+      "aliases": []
+    },
+    {
+      "id": "bird_opening",
+      "name": "Bird Opening",
+      "eco": "A02",
+      "side": "white",
+      "moves": ["f2f4"],
+      "description": "A creative flank opening — White aims for a kingside attack with the f-pawn.",
+      "plans": [
+        "Play Nf3, e3, Bd3 and castle",
+        "Attack on the kingside",
+        "Use the f-pawn to pressure e5"
+      ],
+      "traps": [
+        "Black can counter with ...d5 and ...e4",
+        "Watch the weakened diagonal around the king"
+      ],
+      "winRatesByBand": {
+        "600-900":  {"w": 0.50, "d": 0.06, "b": 0.44},
+        "900-1200": {"w": 0.49, "d": 0.08, "b": 0.43},
+        "1200-1600":{"w": 0.48, "d": 0.11, "b": 0.41},
+        "1600-2000":{"w": 0.47, "d": 0.15, "b": 0.38}
+      },
+      "trainerLines": [
+        {"line": ["f2f4","d7d5","g1f3","g8f6","e2e3","g7g6","f1e2","f8g7"], "note": "Classical Bird."}
+      ],
+      "aliases": []
+    }
+  ]
+}

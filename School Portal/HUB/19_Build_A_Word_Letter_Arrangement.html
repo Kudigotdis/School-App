@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Build a Word — Edukiz</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#0f172a;color:#e2e8f0;user-select:none;touch-action:none}
+#app{height:100dvh;display:flex;flex-direction:column;padding:12px;gap:10px}
+h1{font-size:clamp(17px,5vw,24px);margin:0;text-align:center;color:#a78bfa}
+#hint{text-align:center;font-size:clamp(36px,12vw,64px);line-height:1}
+#slots{flex:1;display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;min-height:0}
+.slot{width:clamp(50px,15vw,68px);height:clamp(50px,15vw,68px);border-radius:14px;background:#1e293b;border:3px dashed #475569;display:flex;align-items:center;justify-content:center;font-size:clamp(28px,9vw,44px);font-weight:900;color:#e2e8f0}
+.slot.filled{border-style:solid;border-color:#a78bfa;background:#2e1065}
+#pool{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;padding:8px;background:#1e293b;border-radius:20px;min-height:84px;align-items:center}
+.letter{font-size:clamp(28px,9vw,44px);font-weight:900;width:clamp(54px,16vw,72px);height:clamp(54px,16vw,72px);border-radius:14px;background:#a78bfa;color:#0f172a;display:flex;align-items:center;justify-content:center;cursor:grab;touch-action:none;box-shadow:0 3px 0 #7c3aed;transition:transform .1s}
+.letter:active{transform:scale(1.08)}
+.letter.used{opacity:.25;pointer-events:none;box-shadow:none}
+#msg{text-align:center;font-weight:700;color:#a78bfa;min-height:1.3em;font-size:clamp(13px,4vw,17px)}
+.home-btn{align-self:flex-start;display:inline-flex;align-items:center;justify-content:center;min-height:36px;padding:6px 14px;border-radius:999px;background:#1e293b;color:#e2e8f0;text-decoration:none;font-size:13px;font-weight:700;border:1px solid #475569;flex-shrink:0}
+</style>
+</head>
+<body>
+<div id="app">
+  <a class="home-btn" href="../0-School_Portal_Main.html">Home</a>
+  <h1>Build a Word</h1>
+  <div id="hint">🐱</div>
+  <div id="slots"></div>
+  <div id="pool"></div>
+  <div id="msg"></div>
+</div>
+<script>
+(function(){
+  const slotsEl=document.getElementById('slots'),poolEl=document.getElementById('pool'),hintEl=document.getElementById('hint'),msg=document.getElementById('msg');
+  const WORDS=[
+    {word:'CAT',emoji:'🐱'},{word:'DOG',emoji:'🐶'},{word:'FISH',emoji:'🐟'},
+    {word:'BIRD',emoji:'🐦'},{word:'FROG',emoji:'🐸'},{word:'BEAR',emoji:'🐻'}
+  ];
+  let idx=0,placed=0;
+  function newRound(){
+    placed=0;
+    const w=WORDS[idx%WORDS.length];
+    hintEl.textContent=w.emoji;
+    slotsEl.innerHTML='';poolEl.innerHTML='';
+    const letters=w.word.split('');
+    const shuffled=letters.slice().sort(()=>Math.random()-.5);
+    shuffled.forEach(ch=>{
+      const d=document.createElement('div');d.className='letter';d.textContent=ch;
+      d.addEventListener('pointerdown',startDrag);
+      poolEl.appendChild(d);
+    });
+    letters.forEach(()=>{
+      const s=document.createElement('div');s.className='slot';
+      s.addEventListener('pointerdown',startDrag);
+      slotsEl.appendChild(s);
+    });
+    msg.textContent='Drag letters to spell the word';
+  }
+  function startDrag(e){
+    e.preventDefault();
+    const el=e.currentTarget;
+    if(el.classList.contains('used')||el.classList.contains('filled'))return;
+    const rect=el.getBoundingClientRect();
+    const ghost=document.createElement('div');
+    ghost.textContent=el.textContent;
+    ghost.style.cssText=`position:fixed;left:${rect.left}px;top:${rect.top}px;width:${rect.width}px;height:${rect.height}px;pointer-events:none;z-index:999;font-size:clamp(28px,9vw,44px);font-weight:900;border-radius:14px;background:#a78bfa;color:#0f172a;display:flex;align-items:center;justify-content:center;transform:scale(1.12);box-shadow:0 8px 24px rgba(0,0,0,.4)`;
+    document.body.appendChild(ghost);
+    const offX=e.clientX-rect.left,offY=e.clientY-rect.top;
+    function move(ev){
+      ghost.style.left=(ev.clientX-offX)+'px';
+      ghost.style.top=(ev.clientY-offY)+'px';
+      const t=document.elementFromPoint(ev.clientX,ev.clientY);
+      document.querySelectorAll('.slot').forEach(s=>s.style.borderColor='#475569');
+      if(t&&t.closest('.slot')&&!t.closest('.slot').classList.contains('filled'))
+        t.closest('.slot').style.borderColor='#a78bfa';
+    }
+    function up(ev){
+      document.removeEventListener('pointermove',move);
+      document.removeEventListener('pointerup',up);
+      ghost.remove();
+      const t=document.elementFromPoint(ev.clientX,ev.clientY);
+      const slot=t&&t.closest('.slot');
+      if(slot&&!slot.classList.contains('filled')){
+        slot.textContent=el.textContent;
+        slot.classList.add('filled');
+        el.classList.add('used');
+        placed++;
+        const w=WORDS[idx%WORDS.length].word;
+        if(placed===w.length){
+          msg.textContent='🎉 You spelled it!';
+          setTimeout(()=>{idx++;newRound();},1100);
+        } else msg.textContent='Keep going…';
+      }
+    }
+    document.addEventListener('pointermove',move);
+    document.addEventListener('pointerup',up);
+  }
+  newRound();
+})();
+</script>
+</body>
+</html>

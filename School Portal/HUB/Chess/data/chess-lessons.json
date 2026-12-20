@@ -1,0 +1,303 @@
+{
+  "schemaVersion": "1.0.0",
+  "curriculum": [
+    {
+      "id": "module_foundations",
+      "title": "Foundations",
+      "level": "Beginner",
+      "description": "Board basics, piece movement, check, checkmate, and stalemate.",
+      "lessons": [
+        {
+          "id": "lesson_001",
+          "title": "The Board, Pieces, and Starting Position",
+          "level": "Beginner",
+          "estimatedMinutes": 12,
+          "prerequisites": [],
+          "objectives": ["Name all pieces", "Set up the board correctly", "Understand files, ranks, diagonals"],
+          "blocks": [
+            { "type": "text", "title": "Why setup matters", "body": "A correct setup prevents confusion. White pieces start on ranks 1 and 2; Black on ranks 7 and 8. Queens sit on their own color." },
+            { "type": "board", "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1", "orientation": "white", "moves": [], "caption": "Standard starting position." },
+            { "type": "quiz", "question": "Which square does the white queen start on?", "options": ["d1", "e1", "c1", "f1"], "answerIndex": 0, "explanation": "The white queen starts on d1, on her own color." }
+          ],
+          "practicePuzzleIds": []
+        },
+        {
+          "id": "lesson_002",
+          "title": "Pawn Movement and Promotion",
+          "level": "Beginner",
+          "estimatedMinutes": 10,
+          "prerequisites": ["lesson_001"],
+          "objectives": ["Move pawns correctly", "Understand promotion", "Recognize pawn chains"],
+          "blocks": [
+            { "type": "text", "title": "Pawns move forward", "body": "Pawns move one square forward, or two from their starting square. They capture diagonally. Reaching the last rank promotes the pawn." },
+            { "type": "board", "fen": "8/P7/8/8/8/8/8/4K2k w - - 0 1", "orientation": "white", "moves": ["a7a8q"], "caption": "The a-pawn promotes to a queen." },
+            { "type": "quiz", "question": "How does a pawn capture?", "options": ["Forward one square", "Diagonally one square", "Like a knight", "Two squares sideways"], "answerIndex": 1, "explanation": "Pawns capture one square diagonally forward." }
+          ],
+          "practicePuzzleIds": ["P005"]
+        },
+        {
+          "id": "lesson_003",
+          "title": "Check, Checkmate, and Stalemate",
+          "level": "Beginner",
+          "estimatedMinutes": 14,
+          "prerequisites": ["lesson_002"],
+          "objectives": ["Recognize check", "Deliver basic mate", "Avoid stalemate"],
+          "blocks": [
+            { "type": "text", "title": "Three key words", "body": "Check means the king is attacked. Checkmate means the king is attacked and cannot escape. Stalemate means the player to move is not in check but has no legal move." },
+            { "type": "board", "fen": "7k/8/5K2/8/8/8/6Q1/8 w - - 0 1", "orientation": "white", "moves": ["g2g7"], "caption": "Qg7 is checkmate." },
+            { "type": "quiz", "question": "What is stalemate?", "options": ["The king is in check", "No legal moves and not in check", "A draw by agreement", "A promoted pawn"], "answerIndex": 1, "explanation": "Stalemate is no legal move while not in check." }
+          ],
+          "practicePuzzleIds": ["P001", "P002"]
+        }
+      ]
+    },
+    {
+      "id": "module_tactics",
+      "title": "Basic Tactics",
+      "level": "Beginner to Intermediate",
+      "description": "Forks, pins, skewers, back-rank mates, and smothered mate.",
+      "lessons": [
+        {
+          "id": "lesson_004",
+          "title": "Forks",
+          "level": "Beginner",
+          "estimatedMinutes": 12,
+          "prerequisites": ["lesson_003"],
+          "objectives": ["Define a fork", "Find knight forks", "Use forks to win material"],
+          "blocks": [
+            { "type": "text", "title": "One piece, two targets", "body": "A fork attacks two or more pieces at once. Knights are especially good at forks because their attack pattern is hard to see." },
+            { "type": "board", "fen": "2q1k3/8/8/5N2/8/8/8/4K3 w - - 0 1", "orientation": "white", "moves": ["f5d6"], "caption": "Nd6 forks the king and queen." },
+            { "type": "quiz", "question": "Which piece is famous for unexpected forks?", "options": ["Rook", "Knight", "Pawn", "King"], "answerIndex": 1, "explanation": "Knights fork often because their moves are easy to miss." }
+          ],
+          "practicePuzzleIds": ["P003", "P009"]
+        },
+        {
+          "id": "lesson_005",
+          "title": "Pins and Skewers",
+          "level": "Intermediate",
+          "estimatedMinutes": 14,
+          "prerequisites": ["lesson_004"],
+          "objectives": ["Tell pin and skewer apart", "Exploit pinned pieces", "Use skewers against kings and queens"],
+          "blocks": [
+            { "type": "text", "title": "Pin versus skewer", "body": "A pin freezes a piece because moving it exposes something behind. A skewer attacks a valuable piece so it must move, exposing a less valuable piece behind it." },
+            { "type": "board", "fen": "4k3/4q3/5K2/8/8/8/8/4R3 w - - 0 1", "orientation": "white", "moves": ["e1e7"], "caption": "Rxe7 wins the pinned queen." },
+            { "type": "quiz", "question": "In a skewer, which piece is usually attacked first?", "options": ["The less valuable piece", "The more valuable piece", "A pawn", "The king only"], "answerIndex": 1, "explanation": "The valuable piece must move, exposing the piece behind." }
+          ],
+          "practicePuzzleIds": ["P004", "P006", "P012"]
+        },
+        {
+          "id": "lesson_006",
+          "title": "Back-Rank and Smothered Mate",
+          "level": "Intermediate",
+          "estimatedMinutes": 14,
+          "prerequisites": ["lesson_005"],
+          "objectives": ["Recognize back-rank weakness", "Use luft", "Spot smothered mate patterns"],
+          "blocks": [
+            { "type": "text", "title": "King safety is not only castling", "body": "A castled king with no escape squares can be mated on the back rank. Smothered mate happens when the king is trapped by its own pieces and a knight delivers mate." },
+            { "type": "board", "fen": "6k1/5ppp/8/8/8/8/8/R5K1 w - - 0 1", "orientation": "white", "moves": ["a1a8"], "caption": "Ra8 is back-rank mate." },
+            { "type": "quiz", "question": "What move prevents many back-rank mates?", "options": ["Move the rook", "Create luft", "Trade queens", "Push a central pawn"], "answerIndex": 1, "explanation": "Creating luft gives the king an escape square." }
+          ],
+          "practicePuzzleIds": ["P002", "P008", "P010"]
+        }
+      ]
+    },
+    {
+      "id": "module_strategy",
+      "title": "Strategy",
+      "level": "Intermediate",
+      "description": "Development, king safety, piece activity, and pawn structure.",
+      "lessons": [
+        {
+          "id": "lesson_007",
+          "title": "Development and Center Control",
+          "level": "Beginner",
+          "estimatedMinutes": 12,
+          "prerequisites": ["lesson_003"],
+          "objectives": ["Develop pieces quickly", "Control central squares", "Avoid moving the same piece twice"],
+          "blocks": [
+            { "type": "text", "title": "Three opening rules", "body": "Fight for the center, develop knights and bishops, and castle early. Do not bring the queen out too soon." },
+            { "type": "board", "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1", "orientation": "white", "moves": ["e4", "e5", "Nf3", "Nc6"], "caption": "Both sides develop and fight for the center." },
+            { "type": "quiz", "question": "Which is usually a good opening move?", "options": ["Qh5", "Nf3", "a3", "h4"], "answerIndex": 1, "explanation": "Nf3 develops a piece and controls the center." }
+          ],
+          "practicePuzzleIds": []
+        },
+        {
+          "id": "lesson_008",
+          "title": "King Safety and Castling",
+          "level": "Beginner",
+          "estimatedMinutes": 10,
+          "prerequisites": ["lesson_007"],
+          "objectives": ["Know castling rules", "Castle early", "Avoid exposing the king"],
+          "blocks": [
+            { "type": "text", "title": "Castling rules", "body": "Castle only if the king and rook have not moved, no pieces are between them, the king is not in check, and the king does not pass through check." },
+            { "type": "board", "fen": "rnbqk2r/pppp1ppp/5n2/2b1p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 0 1", "orientation": "white", "moves": ["O-O"], "caption": "White castles to safety." },
+            { "type": "quiz", "question": "Can you castle out of check?", "options": ["Yes", "No", "Only kingside", "Only queenside"], "answerIndex": 1, "explanation": "You cannot castle while in check." }
+          ],
+          "practicePuzzleIds": []
+        },
+        {
+          "id": "lesson_009",
+          "title": "Piece Activity and Pawn Structure",
+          "level": "Intermediate",
+          "estimatedMinutes": 15,
+          "prerequisites": ["lesson_008"],
+          "objectives": ["Improve the worst piece", "Recognize doubled and isolated pawns", "Use open files"],
+          "blocks": [
+            { "type": "text", "title": "Ask: what is my worst piece?", "body": "Strategy often begins by improving the piece doing the least. Pawn structure tells you where open files and weak squares are." },
+            { "type": "board", "fen": "r1bqk2r/pppp1ppp/2n2n2/2b1p3/2B1P3/2N2N2/PPPP1PPP/R1BQK2R w KQkq - 0 1", "orientation": "white", "moves": [], "caption": "Both sides have developed; next comes planning." },
+            { "type": "quiz", "question": "What should you usually do with a badly placed piece?", "options": ["Trade it immediately", "Improve its square", "Ignore it", "Push pawns around it"], "answerIndex": 1, "explanation": "Improve the worst piece before starting an attack." }
+          ],
+          "practicePuzzleIds": []
+        }
+      ]
+    },
+    {
+      "id": "module_openings",
+      "title": "Openings",
+      "level": "Beginner to Intermediate",
+      "description": "Opening principles, Italian Game, and London System.",
+      "lessons": [
+        {
+          "id": "lesson_010",
+          "title": "Opening Principles",
+          "level": "Beginner",
+          "estimatedMinutes": 12,
+          "prerequisites": ["lesson_007"],
+          "objectives": ["Control the center", "Develop with purpose", "Castle early"],
+          "blocks": [
+            { "type": "text", "title": "Do not memorize first", "body": "Understand why moves are played. Center control, development, and king safety matter more than memorized lines." },
+            { "type": "board", "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1", "orientation": "white", "moves": ["e4", "e5", "Nf3", "Nc6", "Bb5"], "caption": "The Spanish Game follows sound principles." },
+            { "type": "quiz", "question": "Which is an opening principle?", "options": ["Move the queen early", "Develop pieces and castle", "Move only pawns", "Trade queens immediately"], "answerIndex": 1, "explanation": "Development and king safety come first." }
+          ],
+          "practicePuzzleIds": []
+        },
+        {
+          "id": "lesson_011",
+          "title": "Italian Game Basics",
+          "level": "Beginner",
+          "estimatedMinutes": 14,
+          "prerequisites": ["lesson_010"],
+          "objectives": ["Play the Italian setup", "Understand Bc4 and Nf3", "Know typical plans"],
+          "blocks": [
+            { "type": "text", "title": "Italian setup", "body": "White plays e4, Nf3, Bc4, and castles. The bishop aims at f7, a weak square in many beginner games." },
+            { "type": "board", "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 0 1", "orientation": "white", "moves": ["O-O"], "caption": "Italian Game: develop and castle." },
+            { "type": "quiz", "question": "Which square does the Italian bishop aim at?", "options": ["f7", "d5", "h7", "a6"], "answerIndex": 0, "explanation": "The bishop on c4 attacks f7." }
+          ],
+          "practicePuzzleIds": []
+        },
+        {
+          "id": "lesson_012",
+          "title": "London System Basics",
+          "level": "Beginner",
+          "estimatedMinutes": 14,
+          "prerequisites": ["lesson_010"],
+          "objectives": ["Set up the London", "Understand Bf4 and e3", "Develop safely"],
+          "blocks": [
+            { "type": "text", "title": "A reliable system", "body": "The London System uses d4, Nf3, Bf4, e3, Bd3, Nbd2, and castling. It is easy to learn and solid." },
+            { "type": "board", "fen": "rnbqkbnr/pppppppp/8/8/3P4/8/PPP1PPPP/RNBQKBNR w KQkq - 0 1", "orientation": "white", "moves": ["d4", "d5", "Nf3", "Nf6", "Bf4"], "caption": "London System setup begins." },
+            { "type": "quiz", "question": "Which bishop usually develops first in the London?", "options": ["Bc4", "Bf4", "Bb5", "Bg5"], "answerIndex": 1, "explanation": "Bf4 develops the bishop outside the pawn chain." }
+          ],
+          "practicePuzzleIds": []
+        }
+      ]
+    },
+    {
+      "id": "module_endgames",
+      "title": "Endgames",
+      "level": "Intermediate",
+      "description": "Basic mates, rook endings, and pawn endgames.",
+      "lessons": [
+        {
+          "id": "lesson_013",
+          "title": "King and Queen vs King",
+          "level": "Beginner",
+          "estimatedMinutes": 12,
+          "prerequisites": ["lesson_003"],
+          "objectives": ["Use the queen to restrict the king", "Deliver mate with king support", "Avoid stalemate"],
+          "blocks": [
+            { "type": "text", "title": "Box the king", "body": "Use the queen to shrink the enemy king's box, bring your king close, then deliver mate. Watch for stalemate." },
+            { "type": "board", "fen": "7k/8/6K1/8/8/8/8/7Q w - - 0 1", "orientation": "white", "moves": ["h1h7"], "caption": "Qh7 is mate with king support." },
+            { "type": "quiz", "question": "What must you avoid in K+Q vs K?", "options": ["Checkmate", "Stalemate", "Promotion", "Castling"], "answerIndex": 1, "explanation": "Stalemate throws away the win." }
+          ],
+          "practicePuzzleIds": ["P001", "P013", "P014"]
+        },
+        {
+          "id": "lesson_014",
+          "title": "King and Rook vs King",
+          "level": "Intermediate",
+          "estimatedMinutes": 14,
+          "prerequisites": ["lesson_013"],
+          "objectives": ["Use the rook to cut off the king", "Bring the king close", "Deliver rook mate"],
+          "blocks": [
+            { "type": "text", "title": "Cut, then close", "body": "Use the rook to cut the enemy king off, then walk your king toward it. Mate appears on the edge." },
+            { "type": "board", "fen": "7k/8/6K1/8/8/8/8/7R w - - 0 1", "orientation": "white", "moves": [], "caption": "King and rook versus lone king." },
+            { "type": "quiz", "question": "What is the rook's first job in K+R vs K?", "options": ["Give checks", "Cut off the king", "Trade itself", "Protect pawns"], "answerIndex": 1, "explanation": "Cut off the king, then bring your king." }
+          ],
+          "practicePuzzleIds": ["P010"]
+        },
+        {
+          "id": "lesson_015",
+          "title": "Pawn Endgames and Promotion",
+          "level": "Intermediate",
+          "estimatedMinutes": 15,
+          "prerequisites": ["lesson_014"],
+          "objectives": ["Use the king in pawn endgames", "Understand opposition", "Promote safely"],
+          "blocks": [
+            { "type": "text", "title": "King first", "body": "In pawn endgames, the king is a fighting piece. Opposition means placing kings so the opponent must move first." },
+            { "type": "board", "fen": "8/P7/8/8/8/8/8/4K2k w - - 0 1", "orientation": "white", "moves": ["a7a8q"], "caption": "Promotion wins if the pawn is safe." },
+            { "type": "quiz", "question": "What is opposition?", "options": ["A type of check", "Kings facing each other with one square between", "A pawn formation", "A rating system"], "answerIndex": 1, "explanation": "Opposition forces the opponent to give way." }
+          ],
+          "practicePuzzleIds": ["P005", "P011"]
+        }
+      ]
+    },
+    {
+      "id": "module_competition",
+      "title": "Competition and Review",
+      "level": "All levels",
+      "description": "Ratings, fair play, tournament routine, and game review.",
+      "lessons": [
+        {
+          "id": "lesson_016",
+          "title": "Ratings, Fair Play, and School League Rules",
+          "level": "Beginner",
+          "estimatedMinutes": 10,
+          "prerequisites": [],
+          "objectives": ["Understand ratings", "Know fair-play rules", "Respect opponents"],
+          "blocks": [
+            { "type": "text", "title": "Ratings are estimates", "body": "A rating is an estimate of current playing strength, not a measure of intelligence. Ratings change after rated games." },
+            { "type": "quiz", "question": "What should you do if you suspect cheating in a league game?", "options": ["Accuse in chat", "Report to teacher", "Quit", "Ignore"], "answerIndex": 1, "explanation": "Use the school reporting system; teachers review fair-play flags." }
+          ],
+          "practicePuzzleIds": []
+        },
+        {
+          "id": "lesson_017",
+          "title": "Tournament Routine",
+          "level": "Beginner",
+          "estimatedMinutes": 12,
+          "prerequisites": ["lesson_016"],
+          "objectives": ["Prepare before a round", "Manage time", "Record results"],
+          "blocks": [
+            { "type": "text", "title": "Before the round", "body": "Check pairings, confirm color, arrive early, and have a simple warm-up puzzle. During the game, check threats before moving." },
+            { "type": "quiz", "question": "What should you check before every move?", "options": ["Your rating", "Opponent threats and checks", "The leaderboard", "Opening name"], "answerIndex": 1, "explanation": "Check threats, captures, and checks before moving." }
+          ],
+          "practicePuzzleIds": ["P003"]
+        },
+        {
+          "id": "lesson_018",
+          "title": "How to Review Your Games",
+          "level": "Beginner",
+          "estimatedMinutes": 12,
+          "prerequisites": ["lesson_017"],
+          "objectives": ["Find mistakes", "Use game review", "Convert blunders into puzzles"],
+          "blocks": [
+            { "type": "text", "title": "Review, do not just click", "body": "After each game, identify the first mistake and the reason. Then do puzzles on the same theme." },
+            { "type": "board", "fen": "7k/8/5K2/8/8/8/6Q1/8 w - - 0 1", "orientation": "white", "moves": ["g2g7"], "caption": "Review key moments like missed mates." },
+            { "type": "quiz", "question": "What is the best way to use a blunder?", "options": ["Forget it", "Turn it into a puzzle theme", "Blame the opponent", "Change openings immediately"], "answerIndex": 1, "explanation": "Turn recurring mistakes into targeted puzzle practice." }
+          ],
+          "practicePuzzleIds": ["P001", "P003", "P008"]
+        }
+      ]
+    }
+  ]
+}

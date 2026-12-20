@@ -1,0 +1,344 @@
+The following planning blueprint translates your vision—a school-focused chess platform that marries **Chess.com's structural clarity** with **educational rigor and league competition**—into a concrete, page-by-page UI architecture.
+
+---
+
+## 1. Overall Architecture & Design Principles
+
+The reference image shows Chess.com's signature left-rail navigation with colorful 2D icons and clear section grouping. For a school platform, this pattern is ideal: persistent, scannable, and easy for students to learn once.
+
+**Core design rules to enforce across every page:**
+
+- **Left rail = global navigation.** Sections expand to the right (sub-navs), so a student is never more than two clicks from any major feature.
+- **The chessboard is the hero.** Every play, puzzle, lesson, and coaching screen centers the board, with context panels flanking it.
+- **Color coding by domain.** Use consistent icon families: blue for social/clubs, green for learning, gold for competition, red for ratings/leaderboards.
+- **Student safety by default.** No open chat between students; all communication flows through school-managed clubs or teacher-moderated classrooms.
+- **Rating transparency.** Every player has a visible rating, but the system uses **Glicko-2** (like Chess.com and Lichess) because it accounts for rating deviation—crucial when students play infrequently.
+
+---
+
+## 2. Navigation & Information Architecture (Global Rail)
+
+Mirror the structure in your image, adapted for schools:
+
+| Rail Section | Sub-items (expand to the right) | Primary User |
+|---|---|---|
+| **Friends / Social** | Friends List, Add Friend (school-code only), Requests | Student |
+| **Clubs** | My School Club, House Teams, Inter-School Leagues, Club Chat (moderated) | Student, Teacher |
+| **Local Chess** | Over-the-board score entry, Club Night pairings, Venue calendar | Teacher, Organizer |
+| **Members** | School directory, House rosters, Online students | Teacher, Admin |
+| **Coaches** | AI Coach Library, Human Coach booking (school-approved), Coach messages | Student, Teacher |
+| **Top Players** | School leaderboard, House leaderboard, Inter-school leaderboard, Global (age-banded) | All |
+| **Chess Ratings** | My rating history, Rating explainer, Provisional ratings | Student, Parent |
+| **Leaderboards** | Custom leaderboard builder (filter by house, year group, time control) | Teacher, Admin |
+| **Chess Today** | Daily puzzle, School chess news, Upcoming fixtures | All |
+| **News / Articles / Blogs** | School chess blog, Coach articles, Student write-ups (moderated) | All |
+
+**Teacher/Admin-only rail items** (appear with a shield icon):
+
+- **Classroom** — manage classes, assign lessons/puzzles, view progress.
+- **Tournaments** — create and run events, manage pairings.
+- **School Admin** — register students via CSV, manage houses, set fair-play thresholds.
+
+---
+
+## 3. Page-by-Page UI Plan
+
+### 3.1 Home / Dashboard (`/home`)
+
+**Purpose:** The landing page after login. Surfaces the student's immediate next actions and school context.
+
+**Layout:**
+
+- **Top strip:** School name + house badge, current rating chip (Glicko-2 with RD indicator), notification bell.
+- **Primary action cards** (mirroring Chess.com's "Play / Puzzles / Learn" top-of-home layout):
+  - **Play** → opens Play Hub (quick match vs. AI, friend, or house opponent).
+  - **Puzzles** → daily puzzle + themed puzzle sets.
+  - **Learn** → "Next Lesson" card with progress bar.
+  - **Play Coach** → direct entry to AI coaching session.
+- **"Upcoming for you" feed:** scheduled house fixtures, assigned classroom homework, coach recommendations.
+- **Recent games strip:** last 3 games with quick "Review" buttons.
+
+**Leads to:** Play Hub, Puzzle Hub, Lesson Path, Coach Library, Classroom (if assigned).
+
+---
+
+### 3.2 Play Hub (`/play`)
+
+**Purpose:** Central matchmaking and game creation. Students choose *how* they want to play.
+
+**Layout:**
+
+- **Mode tabs:** vs. AI Coach · vs. Friend · House Match · Inter-School League · Tournament Game · Casual.
+- **AI Coach selector** (detailed in 3.5): grid of coach cards with avatar, difficulty range, and playstyle tag.
+- **Time control chips:** Bullet / Blitz / Rapid / Daily, with school-default presets.
+- **"Set Position" training mode:** allows teachers or students to load specific endgames (e.g., K+P vs. K) for focused practice.
+
+**During-game UI (the board screen):**
+
+- **Board center**, with evaluation bar toggle.
+- **Right panel:** move list, clock, **Hint button**, **Takeback button** (in Coach mode), coach feedback feed.
+- **Bottom bar:** "Ask Coach" input (in Coach mode), "Offer Draw" (disabled in rated league games), "Resign".
+- **Post-game:** automatic **Game Review** with accuracy score, move classifications (brilliant / mistake / blunder), and stage-by-stage performance.
+
+**Leads to:** Coach session, Game Review, Puzzle Hub (recommended puzzles based on blunders).
+
+---
+
+### 3.3 Profile & Stats (`/profile/:username`)
+
+**Purpose:** A student's identity and progress record. Mirrors Chess.com's sidebar-driven profile structure.
+
+**Layout:**
+
+- **Header:** avatar (school-safe emoji/illustration), display name, house badge, school, member since.
+- **Rating tiles:** Blitz, Rapid, Daily, Puzzle rating — each with a sparkline and Glicko RD confidence badge.
+- **Sidebar tabs** (vertical on desktop, horizontal on mobile):
+  - **Overview** — rating snapshot, recent games, achievements.
+  - **Games** — filterable archive (by mode, result, date, opponent).
+  - **Stats** — win/draw/loss by color, opening performance, accuracy trend.
+  - **Clubs** — house membership, school club roles.
+  - **Awards** — badges (e.g., "Puzzle Streak 10", "House Champion").
+- **Privacy controls:** what peers, teachers, and parents can see (teacher-configurable).
+
+**Leads to:** Game Review, Leaderboards, Club page.
+
+---
+
+### 3.4 Clubs & Leagues (`/clubs`, `/league`)
+
+**Purpose:** The social and competitive backbone for houses and inter-school play.
+
+**Club page layout:**
+
+- **Club header:** school/house name, member count, current league standing.
+- **Sidebar:** Overview · Members · Matches · Chat (moderated) · Events · Leaderboard.
+- **Matches tab:** upcoming house fixtures, past results, board-by-board scores.
+- **Inter-School League tab:** season standings table with tie-break explainers (Buchholz, Sonneborn-Berger), promotion/relegation zones.
+
+**League season structure** (inspired by school league models):
+
+1. **Join** — school/club registers for fall or spring season.
+2. **Regular season** — weekly pairings against similarly-rated peer schools.
+3. **Playoffs** — winner-take-all tournament crowns the champion.
+
+**Leads to:** Match lobby, Leaderboards, Tournament pages.
+
+---
+
+### 3.5 Coaches & AI Training (`/coaches`)
+
+**Purpose:** The educational heart of the platform. Combines **AI coach characters** with optional **human coach oversight**.
+
+**AI Coach Library** (grid of cards):
+
+Each coach card shows:
+
+- **Avatar + name** (e.g., "Coach Maya — Positional Guide", "Coach Rex — Tactical Storm").
+- **Difficulty band** (e.g., 800–1200, 1200–1600).
+- **Playstyle tag:** Aggressive Attacker · Defensive Wall · Endgame Specialist · Opening Explorer.
+- **"Play" button** → starts a coaching game.
+
+**In-game coaching features** (mirroring Chess.com's Play Coach):
+
+- **Real-time feedback** on good moves and critical moments.
+- **Hint button** — coach describes what to achieve or highlights pieces.
+- **Takeback button** — retry a move and see coach's alternative guidance.
+- **Threat display toggle** — coach shows what the opponent is threatening.
+- **Customizable support level** — from "guide me fully" to "challenge mode: no assistance".
+
+**Human coach integration:**
+
+- **Coach directory** — school-approved coaches with availability.
+- **Session booking** — 1:1 or group classroom sessions on a shared board.
+- **Coach notes** — written feedback stored on the student's profile (visible to teacher/parent).
+
+**Leads to:** Game Review, Classroom assignments, Student progress dashboard (teacher view).
+
+---
+
+### 3.6 Puzzles (`/puzzles`)
+
+**Purpose:** Tactical training with school-assigned and self-directed practice.
+
+**Layout:**
+
+- **Daily Puzzle** card at top.
+- **Puzzle Rush / Puzzle Battle** mode cards (timed, streak-based).
+- **Themed sets:** Forks · Pins · Mates in 1–3 · Endgame technique · Opening traps.
+- **Assigned puzzles banner** — if a teacher has assigned homework, it appears first.
+- **Puzzle board screen:** board center, "Hint" button, "Retry" button, explanation panel that appears after solving.
+
+**Leads to:** Puzzle stats on profile, Classroom assignment completion.
+
+---
+
+### 3.7 Learn (`/learn`)
+
+**Purpose:** Structured curriculum from beginner to advanced.
+
+**Layout:**
+
+- **Learning path** — vertical or horizontal progression (Basics → Tactics → Strategy → Endgames → Openings).
+- **Lesson cards** — each shows title, estimated time, completion status.
+- **Lesson screen:** interactive board + written explanation + practice positions embedded.
+- **"Next Lesson" button** on Home links directly here.
+
+**Leads to:** Practice positions (puzzles), Coach recommendations.
+
+---
+
+### 3.8 Openings (`/openings`)
+
+**Purpose:** Opening explorer and trainer.
+
+**Layout:**
+
+- **Opening explorer** — browse by name (Italian, Sicilian, etc.), see win rates by rating band.
+- **Opening trainer** — spaced-repetition drilling of lines.
+- **"Play from this position"** — jump into a game vs. AI from a chosen opening.
+- **School opening book** — teacher-curated lines for house teams.
+
+**Leads to:** Play Hub (from position), Game Review (opening accuracy).
+
+---
+
+### 3.9 Train (`/train`)
+
+**Purpose:** A consolidated training dashboard beyond puzzles and lessons.
+
+**Layout:**
+
+- **Training plan** — personalized recommendations based on recent game analysis.
+- **Weakness radar** — radar chart showing accuracy across motifs (forks, pins, endgames, etc.).
+- **Custom drills** — teacher-created or self-created position sets.
+- **Endgame trainer** — K+Q vs K, K+R vs K, pawn endgames.
+
+**Leads to:** Puzzles, Openings, Coach sessions.
+
+---
+
+### 3.10 Classroom (`/classroom`) — Teacher/Student View
+
+**Purpose:** The school-management layer. Only visible to teachers and enrolled students.
+
+**Teacher view:**
+
+- **Class list** — class name, student count, average rating, skill level.
+- **Class dashboard** — wins, games played, puzzle completion, rating trend.
+- **Assignments** — create puzzle sets, lessons, or practice games; set deadlines.
+- **Student progress table** — sortable by rating, puzzle accuracy, lesson completion.
+- **Live session** — open a shared board for group instruction.
+
+**Student view:**
+
+- **Assigned work** — clear list of pending/completed tasks.
+- **Class leaderboard** — friendly competition within the class.
+- **Shared board** — join teacher's live session.
+
+**Leads to:** Puzzle Hub, Lesson Path, Play Hub (assigned games).
+
+---
+
+### 3.11 Tournaments (`/tournaments`)
+
+**Purpose:** Creation and management of house, inter-school, and friendly events.
+
+**Tournament organizer view:**
+
+- **Create tournament wizard:** format (Swiss, Round Robin, Team Swiss, Arena), time control, eligibility (house/year group/school), rounds, tie-breaks.
+- **Pairings engine** — Swiss pairings with FIDE Dutch system support, forbidden pairings (siblings/same house), manual adjustments.
+- **Live standings** — updates as results are entered, with tie-break explainers.
+- **Player check-in** — self check-in via phone or tablet kiosk.
+
+**Player view:**
+
+- **My tournaments** — upcoming, in-progress, completed.
+- **Pairings & standings** — live view on phone.
+- **Board view** — for live games, with spectator mode (parent/teacher link).
+
+**Leads to:** Game play screen, Leaderboards, Rating updates.
+
+---
+
+### 3.12 Leaderboards (`/leaderboards`)
+
+**Purpose:** Rankings across multiple dimensions.
+
+**Layout:**
+
+- **Filter bar:** School · House · Year group · Time control · Time period (season/all-time).
+- **Leaderboard table:** rank, player, rating, games played, win rate, trend arrow.
+- **Custom builder** (teacher/admin): choose which leaderboards to display on the school page, reorder, and feature specific players.
+
+**Leads to:** Player profiles, Club pages.
+
+---
+
+### 3.13 Chess Today / News / Articles / Blogs (`/today`, `/news`)
+
+**Purpose:** Content and engagement layer.
+
+- **Chess Today:** daily puzzle, "this day in chess history," upcoming school fixtures.
+- **News:** school chess announcements, inter-school results.
+- **Articles:** coach-written strategy pieces, student write-ups (teacher-moderated).
+- **Blogs:** student chess journals (privacy-controlled).
+
+---
+
+## 4. Supporting Systems & Backend Logic
+
+### 4.1 Rating System
+
+Use **Glicko-2** for all rated play. It is the modern standard used by Chess.com and Lichess and handles infrequent play well because it tracks **rating deviation (RD)** — a confidence measure.
+
+**Rating pools:**
+
+- **School rating** — all games within the school.
+- **House rating** — house-only games.
+- **Inter-school rating** — league games only.
+- **Puzzle rating** — separate from game rating.
+
+**Provisional ratings:** new students start with a wide RD; after ~10 rated games, RD narrows and rating stabilizes.
+
+### 4.2 Fair Play & Safety
+
+- **No open chat** between students.
+- **Fair-play risk score** per game; flagged games go to a teacher review queue.
+- **Engine-assistance detection** in rated league games.
+- **Teacher controls** over what appears on public profiles.
+
+### 4.3 Tournament Engine Requirements
+
+- Swiss pairing (FIDE Dutch system), Round Robin, Team Swiss, Arena.
+- Tie-breaks: Buchholz, Sonneborn-Berger, progressive score, head-to-head.
+- Forbidden pairings: siblings, same house, same class.
+- Live standings with mobile-friendly spectator view.
+
+### 4.4 AI Coach Personalities
+
+Each coach should have a **defined personality, opening repertoire, and difficulty band**. Chess.com's bots demonstrate that players engage more when opponents feel like characters rather than difficulty sliders. Suggested roster:
+
+| Coach | Playstyle | Difficulty | Teaching focus |
+|---|---|---|---|
+| **Coach Maya** | Positional | 800–1200 | Piece activity, pawn structure |
+| **Coach Rex** | Aggressive attacker | 1000–1400 | Tactical patterns, king safety |
+| **Coach Silva** | Defensive wall | 1200–1600 | Prophylaxis, defense |
+| **Coach Endgame** | Endgame specialist | 1000–1500 | Pawn endgames, technique |
+
+---
+
+## 5. Quick Reference: Page-to-Page Flow
+
+```
+Home
+ ├─ Play Hub ──► Coach session ──► Game Review ──► Puzzles (recommended)
+ ├─ Puzzles ──► Puzzle stats
+ ├─ Learn ──► Lesson ──► Practice positions
+ ├─ Coaches ──► AI Coach game / Human Coach booking
+ ├─ Clubs ──► House page ──► League ──► Tournament ──► Live board
+ ├─ Leaderboards ──► Profile
+ ├─ Tournaments ──► Pairings ──► Standings ──► Rating update
+ └─ Classroom (teacher) ──► Assignments ──► Student progress
+```
+
+This architecture gives you a **Chess.com-grade navigation skeleton** while layering in the school-specific systems—houses, inter-school leagues, classroom management, Glicko-2 ratings, and AI coaching—that make the platform genuinely educational rather than just another chess site.

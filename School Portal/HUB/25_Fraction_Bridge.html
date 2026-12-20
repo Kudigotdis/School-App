@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Fraction Bridge</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#0f172a;color:#e2e8f0;user-select:none}
+#app{height:100dvh;display:flex;flex-direction:column;padding:14px;gap:10px}
+h1{font-size:clamp(18px,5.5vw,26px);margin:0;text-align:center;color:#38bdf8}
+.sub{text-align:center;font-size:clamp(12px,3.6vw,15px);color:#94a3b8}
+#score{text-align:center;font-size:clamp(14px,4vw,18px);color:#a5b4fc}
+#score b{color:#38bdf8}
+#cards{flex:1;display:flex;flex-direction:column;gap:12px;justify-content:center;min-height:0}
+.card{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;border:2px solid #334155;border-radius:20px;background:#1e293b;cursor:pointer;padding:10px;transition:transform .1s}
+.card:active{transform:scale(.98)}
+.card.good{border-color:#22c55e;background:#052e16}
+.card.bad{border-color:#ef4444;background:#450a0a}
+.frac{font-size:clamp(34px,12vw,56px);font-weight:900;display:flex;flex-direction:column;line-height:1;align-items:center}
+.frac .n{border-bottom:3px solid currentColor;padding:0 10px 4px}
+.frac .d{padding-top:4px}
+.bar{width:78%;height:20px;border-radius:8px;background:#0b1220;overflow:hidden}
+.bar>div{height:100%;background:linear-gradient(90deg,#38bdf8,#818cf8)}
+#msg{text-align:center;font-weight:700;color:#38bdf8;min-height:1.3em;font-size:clamp(14px,4.2vw,18px)}
+.home-btn{align-self:flex-start;display:inline-flex;align-items:center;justify-content:center;min-height:36px;padding:6px 14px;border-radius:999px;background:#1e293b;color:#e2e8f0;text-decoration:none;font-size:13px;font-weight:700;border:1px solid #475569;flex-shrink:0}
+</style>
+</head>
+<body>
+<div id="app">
+  <a class="home-btn" href="../0-School_Portal_Main.html">Home</a>
+  <h1>Fraction Bridge</h1>
+  <div class="sub">Tap the bigger fraction</div>
+  <div id="score">Score: <b id="s">0</b></div>
+  <div id="cards"></div>
+  <div id="msg"></div>
+</div>
+<script>
+(function(){
+  const cardsEl=document.getElementById('cards');
+  const msg=document.getElementById('msg');
+  const sEl=document.getElementById('s');
+  let score=0;
+  const rnd=(a,b)=>Math.floor(Math.random()*(b-a+1))+a;
+  function makeFrac(){const d=rnd(2,8);return {n:rnd(1,d-1),d};}
+  function newRound(){
+    let a,b;
+    do{a=makeFrac();b=makeFrac();}while(a.n*b.d===b.n*a.d);
+    const bigger=(a.n*b.d>b.n*a.d)?a:b;
+    cardsEl.innerHTML='';
+    [a,b].sort(()=>Math.random()-.5).forEach(f=>{
+      const c=document.createElement('div');
+      c.className='card';
+      c.innerHTML=`<div class="frac"><span class="n">${f.n}</span><span class="d">${f.d}</span></div>
+        <div class="bar"><div style="width:${(f.n/f.d*100).toFixed(1)}%"></div></div>`;
+      c.addEventListener('click',()=>pick(c,f,bigger));
+      cardsEl.appendChild(c);
+    });
+    msg.textContent='Which is bigger?';
+  }
+  function pick(el,f,bigger){
+    if(el.classList.contains('good')||el.classList.contains('bad'))return;
+    if(f.n===bigger.n&&f.d===bigger.d){
+      el.classList.add('good'); score++; sEl.textContent=score;
+      msg.textContent='Correct! 🌉';
+      setTimeout(newRound,850);
+    } else {
+      el.classList.add('bad');
+      setTimeout(()=>el.classList.remove('bad'),400);
+      msg.textContent='Try again';
+    }
+  }
+  newRound();
+})();
+</script>
+</body>
+</html>

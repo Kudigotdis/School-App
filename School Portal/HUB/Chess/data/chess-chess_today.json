@@ -1,0 +1,68 @@
+{
+  "schemaVersion": "1.0.0",
+  "days": [
+    {
+      "date": "2026-03-01",
+      "dailyPuzzleId": "P001",
+      "fact": "The word 'checkmate' comes from the Persian 'shah mat' — meaning 'the king is dead'.",
+      "featuredGame": {
+        "title": "Opera Game (Morphy, 1858)",
+        "description": "Paul Morphy's famous casual game against the Duke of Brunswick and Count Isouard, played in an opera box."
+      }
+    },
+    {
+      "date": "2026-03-02",
+      "dailyPuzzleId": "P002",
+      "fact": "The longest possible chess game under the fifty-move rule is 5,949 moves.",
+      "featuredGame": {
+        "title": "Immortal Game (Anderssen vs Kieseritzky, 1851)",
+        "description": "Adolf Anderssen sacrificed both rooks, a bishop, and a queen to mate."
+      }
+    },
+    {
+      "date": "2026-03-03",
+      "dailyPuzzleId": "P003",
+      "fact": "There are more possible chess games than atoms in the observable universe.",
+      "featuredGame": {
+        "title": "Evergreen Game (Anderssen vs Dufresne, 1852)",
+        "description": "Another brilliant Anderssen attacking masterpiece ending in a queen sacrifice."
+      }
+    },
+    {
+      "date": "2026-03-04",
+      "dailyPuzzleId": "P004",
+      "fact": "The queen was historically the weakest piece — its modern power was introduced in 15th-century Spain.",
+      "featuredGame": {
+        "title": "Game of the Century (Byrne vs Fischer, 1956)",
+        "description": "13-year-old Bobby Fischer sacrificed his queen for a stunning positional attack."
+      }
+    },
+    {
+      "date": "2026-03-05",
+      "dailyPuzzleId": "P005",
+      "fact": "The number of legal positions in chess is estimated at around 4.8 × 10^44.",
+      "featuredGame": {
+        "title": "Deep Blue vs Kasparov, Game 6 (1997)",
+        "description": "The first time a reigning world champion lost a match to a computer."
+      }
+    },
+    {
+      "date": "2026-03-06",
+      "dailyPuzzleId": "P008",
+      "fact": "The knight is the only piece that can jump over other pieces.",
+      "featuredGame": {
+        "title": "Kasparov vs Topalov, Wijk aan Zee 1999",
+        "description": "Kasparov's 'Kasparov's Immortal' — a stunning rook sacrifice and king walk."
+      }
+    },
+    {
+      "date": "2026-03-07",
+      "dailyPuzzleId": "P010",
+      "fact": "Chess originated in India around the 6th century as 'chaturanga'.",
+      "featuredGame": {
+        "title": "Carlsen vs Nepomniachtchi, World Championship 2021, Game 6",
+        "description": "A 136-move endgame grind that broke the match wide open."
+      }
+    }
+  ]
+}

@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en" class="app-document">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#101a2d">
+  <meta name="description" content="A school-first chess learning, practice and competition platform.">
+  <title>Checkmate — School Chess</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="app-shell" id="app-shell">
+    <header class="app-bar" id="app-bar" role="banner">
+      <button class="icon-btn" id="menu-toggle" type="button" aria-label="Open navigation" aria-controls="drawer" aria-expanded="false">☰</button>
+      <button class="app-back" id="app-back" type="button" aria-label="Go back" hidden>←</button>
+      <div class="app-bar-title"><strong id="page-crumb" aria-live="polite">Overview</strong><small id="app-bar-subtitle">School Chess</small></div>
+      <div class="app-bar-actions">
+        <a class="icon-btn" href="../../0-School_Portal_Main.html" aria-label="Home" title="Home" style="text-decoration:none;font-size:13px;font-weight:700;width:auto;padding:0 10px">Home</a>
+        <button class="icon-btn" id="search-open" type="button" aria-label="Search">⌕</button>
+        <button class="icon-btn notification-btn" id="notifications" type="button" aria-label="Notifications">♧<i class="badge-dot" aria-hidden="true"></i></button>
+        <button class="avatar-btn" id="top-profile" type="button" aria-label="Open my profile"><span class="avatar avatar-sm" id="top-avatar">AM</span></button>
+      </div>
+    </header>
+
+    <div class="season-strip" id="season-strip">
+      <span class="live-dot" aria-hidden="true"></span>
+      <span>2026 / 27 Season</span><span class="dot-sep">·</span>
+      <span id="strip-house">Blue House</span>
+      <span class="season-school" id="strip-school">Harare Academy</span>
+    </div>
+
+    <main id="app-content" class="content-area" tabindex="-1" aria-live="polite">
+      <div class="loading-shell"><div class="loading-mark">♞</div><strong>Preparing your chess space</strong><span>Loading learning content and school sections…</span><small>This screen should disappear when the app loads. In VS Code, open this project with Live Server; do not open index.html as a file:// URL. Alternatively run <code>python -m http.server 5500</code> in the project folder and visit <code>http://localhost:5500</code>.</small></div>
+    </main>
+
+    <footer class="app-footer"><span>CHECKMATE · SCHOOL CHESS</span><span>Play fair. Learn together. Think ahead.</span><a href="#/about">About this platform</a></footer>
+
+    <nav class="tab-bar" id="tab-bar" aria-label="Primary navigation">
+      <a class="tab active" id="tab-home" href="#/home" data-route="home"><span class="tab-icon" aria-hidden="true">⌂</span><span class="tab-label">Home</span></a>
+      <a class="tab" id="tab-play" href="#/play" data-route="play"><span class="tab-icon" aria-hidden="true">♟</span><span class="tab-label">Play</span></a>
+      <a class="tab" id="tab-learn" href="#/learn" data-route="learn"><span class="tab-icon" aria-hidden="true">▤</span><span class="tab-label">Learn</span></a>
+      <a class="tab" id="tab-compete" href="#/compete" data-route="compete"><span class="tab-icon" aria-hidden="true">♜</span><span class="tab-label">Compete</span></a>
+      <a class="tab" id="tab-me" href="#/profile" data-route="profile"><span class="tab-icon" aria-hidden="true">◉</span><span class="tab-label">Me</span></a>
+    </nav>
+  </div>
+
+  <aside class="drawer" id="drawer" aria-hidden="true" aria-label="Full navigation">
+    <div class="drawer-head">
+      <a class="brand" href="#/home" aria-label="Checkmate home"><span class="brand-mark">♞</span><span><strong>checkmate</strong><small>SCHOOL CHESS</small></span></a>
+      <button class="icon-btn" id="drawer-close" type="button" aria-label="Close navigation">✕</button>
+    </div>
+    <div class="school-switcher">
+      <div class="school-avatar">H</div>
+      <div class="school-meta"><strong id="sidebar-school">Harare Academy</strong><small id="sidebar-house">Blue House · Student</small></div>
+      <span class="chevron" aria-hidden="true">⌄</span>
+    </div>
+    <nav class="drawer-nav" aria-label="Full site navigation">
+      <div class="nav-label">YOUR SPACE</div>
+      <a class="nav-link" data-route="home" href="#/home"><span class="nav-icon">⌂</span>Overview</a>
+      <a class="nav-link" data-route="play" href="#/play"><span class="nav-icon">♟</span>Play chess</a>
+      <a class="nav-link" data-route="profile" href="#/profile"><span class="nav-icon">◉</span>My profile</a>
+      <a class="nav-link" data-route="friends" href="#/friends"><span class="nav-icon">♧</span>Friends &amp; classmates</a>
+      <a class="nav-link" data-route="stats" href="#/stats"><span class="nav-icon">▥</span>Stats &amp; ratings</a>
+      <a class="nav-link" data-route="review" href="#/review"><span class="nav-icon">⌕</span>Game review</a>
+      <div class="nav-label">LEARN &amp; TRAIN</div>
+      <a class="nav-link" data-route="learn" href="#/learn"><span class="nav-icon">▤</span>Learn hub</a>
+      <a class="nav-link" data-route="lessons" href="#/lessons"><span class="nav-icon">▥</span>Learning path</a>
+      <a class="nav-link" data-route="glossary" href="#/glossary"><span class="nav-icon">ⓘ</span>Chess glossary</a>
+      <a class="nav-link" data-route="puzzles" href="#/puzzles"><span class="nav-icon">✧</span>Puzzles</a>
+      <a class="nav-link" data-route="coaches" href="#/coaches"><span class="nav-icon">♔</span>Coaches</a>
+      <a class="nav-link" data-route="openings" href="#/openings"><span class="nav-icon">⌁</span>Opening explorer</a>
+      <a class="nav-link" data-route="train" href="#/train"><span class="nav-icon">◈</span>Training studio</a>
+      <div class="nav-label">COMPETE</div>
+      <a class="nav-link" data-route="compete" href="#/compete"><span class="nav-icon">♜</span>Compete hub</a>
+      <a class="nav-link" data-route="leaderboards" href="#/leaderboards"><span class="nav-icon">▤</span>Leaderboards</a>
+      <a class="nav-link" data-route="clubs" href="#/clubs"><span class="nav-icon">♧</span>Clubs &amp; houses</a>
+      <a class="nav-link" data-route="local-chess" href="#/local-chess"><span class="nav-icon">⌖</span>Over-the-board chess</a>
+      <a class="nav-link" data-route="tournaments" href="#/tournaments"><span class="nav-icon">♜</span>Tournaments</a>
+      <div class="nav-label">SCHOOL</div>
+      <a class="nav-link" data-route="classroom" href="#/classroom"><span class="nav-icon">▦</span>Classroom</a>
+      <a class="nav-link" data-route="members" href="#/members"><span class="nav-icon">♙</span>School members</a>
+      <a class="nav-link" data-route="today" href="#/today"><span class="nav-icon">☼</span>Chess today</a>
+      <a class="nav-link" data-route="news" href="#/news"><span class="nav-icon">▧</span>News &amp; articles</a>
+      <a class="nav-link" data-route="admin" href="#/admin"><span class="nav-icon">⚙</span>School admin</a>
+    </nav>
+    <div class="drawer-bottom">
+      <div class="safety-note"><span aria-hidden="true">✦</span><div><strong>A safe place to play</strong><small>School-moderated community</small></div></div>
+      <button class="user-mini" id="sidebar-profile" type="button"><span class="avatar avatar-sm" id="sidebar-avatar">AM</span><span class="user-mini-copy"><strong id="sidebar-name">Alex Morgan</strong><small id="sidebar-role">Student account</small></span><span class="more">···</span></button>
+      <a class="nav-link drawer-about" href="#/about"><span class="nav-icon">ⓘ</span>About this platform</a>
+    </div>
+  </aside>
+  <div class="drawer-scrim" id="drawer-scrim" aria-hidden="true"></div>
+
+  <div class="toast-region" id="toast-region" aria-live="polite"></div>
+  <div class="modal-root" id="modal-root"></div>
+  <div class="search-overlay" id="search-overlay" aria-hidden="true">
+    <div class="search-card" role="dialog" aria-label="Search this chess platform">
+      <div class="search-line"><span aria-hidden="true">⌕</span><input id="global-search" type="search" placeholder="Search lessons, coaches, players…" autocomplete="off" inputmode="search"><button class="icon-btn" id="search-close" type="button" aria-label="Close search">✕</button></div>
+      <div class="search-hint">Try “Coach Kudi”, “fork puzzles” or “house standings”.</div>
+      <div id="search-results" class="search-results"></div>
+    </div>
+  </div>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,50 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>Riddles</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#0f172a;color:#e2e8f0;user-select:none;touch-action:manipulation}
+#app{height:100vh;height:100dvh;display:flex;flex-direction:column;padding:12px;padding-top:max(12px,env(safe-area-inset-top));padding-bottom:max(12px,env(safe-area-inset-bottom));gap:10px}
+.top{display:flex;justify-content:space-between;align-items:center;flex-shrink:0}
+h1{font-size:clamp(15px,4.5vw,19px);font-weight:800}
+.sc{font-size:clamp(12px,3.4vw,14px);color:#94a3b8}.sc b{color:#fbbf24}
+#q{flex:1;display:flex;align-items:center;justify-content:center;text-align:center;font-size:clamp(18px,6vw,26px);font-weight:700;color:#fde68a;padding:10px;line-height:1.5}
+#opts{display:grid;grid-template-columns:1fr 1fr;gap:10px;flex-shrink:0}
+.opt{border:none;border-radius:14px;background:#1e293b;color:#e2e8f0;font-weight:800;cursor:pointer;min-height:60px;font-size:clamp(14px,4.2vw,18px);box-shadow:0 3px 0 #0b1220}
+.opt:active{transform:translateY(2px)}
+.opt.good{background:#22c55e;color:#052e16}
+.opt.bad{background:#ef4444}
+.msg{text-align:center;font-weight:700;color:#fbbf24;font-size:clamp(12px,3.8vw,15px);min-height:1.4em;flex-shrink:0}
+</style></head>
+<body><div id="app">
+<div class="top"><h1>Riddles</h1><div class="sc">Score: <b id="s">0</b></div></div>
+<div id="q"></div>
+<div id="opts"></div>
+<div class="msg" id="msg"></div>
+</div><script>
+(function(){
+const DATA=[
+ {q:'I have keys but no locks. I have space but no room. You can enter but not go outside. What am I?',a:'A keyboard',opts:['A keyboard','A map','A book','A door']},
+ {q:'What has to be broken before you can use it?',a:'An egg',opts:['An egg','A window','A promise','A toy']},
+ {q:'I am tall when I am young, and short when I am old. What am I?',a:'A candle',opts:['A candle','A tree','A person','A building']},
+ {q:'What has hands but cannot clap?',a:'A clock',opts:['A clock','A robot','A statue','A glove']},
+ {q:'What gets wetter the more it dries?',a:'A towel',opts:['A towel','A sponge','A river','A cloud']},
+ {q:'What has many teeth but cannot bite?',a:'A comb',opts:['A comb','A saw','A zipper','A fork']}
+];
+const qEl=document.getElementById('q'),optsEl=document.getElementById('opts'),msg=document.getElementById('msg'),sEl=document.getElementById('s');
+let score=0,cur=null,lock=false;
+const shuffle=a=>a.slice().sort(()=>Math.random()-.5);
+function newRound(){
+ lock=false;msg.textContent='Solve the riddle';
+ cur=DATA[Math.floor(Math.random()*DATA.length)];
+ qEl.textContent=cur.q;
+ optsEl.innerHTML='';
+ shuffle(cur.opts).forEach(o=>{const b=document.createElement('button');b.className='opt';b.textContent=o;b.onclick=()=>pick(b,o);optsEl.appendChild(b)});
+}
+function pick(btn,o){
+ if(lock||btn.classList.contains('good')||btn.classList.contains('bad'))return;
+ if(o===cur.a){btn.classList.add('good');score++;sEl.textContent=score;msg.textContent='✓ Correct!';lock=true;setTimeout(newRound,900)}
+ else{btn.classList.add('bad');setTimeout(()=>btn.classList.remove('bad'),400);msg.textContent='Try again'}
+}
+newRound();
+})();
+</script></body></html>

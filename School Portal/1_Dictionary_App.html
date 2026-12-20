@@ -127,7 +127,7 @@ input,select,textarea{font:inherit;color:var(--ink)}
 .trow .sub{display:block;margin-top:2px;font-size:13px}
 
 /* Activities */
-.gcard{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--cream);color:var(--ink);border-radius:14px;padding:12px 14px;margin-bottom:10px}
+.gcard{display:flex;align-items:center;gap:12px;width:100%;text-align:left;text-decoration:none;background:var(--cream);color:var(--ink);border-radius:14px;padding:12px 14px;margin-bottom:10px}
 .gic{font-size:22px;width:46px;height:46px;border-radius:12px;background:var(--brown);display:flex;align-items:center;justify-content:center;flex-shrink:0}
 .gcard b{display:block;color:var(--brown-d);font-size:15px}
 .gcard .sub{display:block;margin-top:2px}
@@ -610,14 +610,35 @@ VIEWS.gtopic=p=>{
     ${t.ex.length?`<div class="lbl">Examples</div><ul class="exl">${t.ex.map(e=>`<li>${e}</li>`).join('')}</ul>`:''}</div>`;
 };
 
-VIEWS.activities=()=>`<h1 class="pagetitle">Activities</h1>
-  <div class="sec"><h2>Age group</h2>
-  <div class="hint">Choose the age group. It sets the difficulty of every game.</div>
+VIEWS.activities=()=>{
+  const groups=[
+    {t:'Word Play & Spelling',items:[
+      {n:'Wordplay',d:'Word match, spelling and odd-one-out',h:'HUB/2_Game_Wordplay.html',i:'🧩'},
+      {n:'Word Scramble',d:'Unscramble letters from clues',h:'HUB/10_Word_Scramble.html',i:'🔀'},
+      {n:'Spelling Bee',d:'Spell words correctly',h:'HUB/11_Spelling_Bee.html',i:'🐝'},
+      {n:'Word Builder',d:'Build words from letters',h:'HUB/13_Word_Builder.html',i:'🏗️'},
+      {n:'Build-a-Word',d:'Drag letters to spell the pictured word',h:'HUB/19_Build_A_Word_Letter_Arrangement.html',i:'🔤'}
+    ]},
+    {t:'Word Relationships',items:[
+      {n:'Synonym & Antonym Challenge',d:'Word relationship challenge',h:'HUB/12_Synonym_Antonym_Challenge.html',i:'↔️'}
+    ]},
+    {t:'Alphabet & Letter Skills',items:[
+      {n:'Alphabetical Adventure',d:'Tap letters in A to Z order',h:'HUB/18_Alphabetical_Adventure.html',i:'🔤'},
+      {n:'Drag & Drop Letters',d:'Drag each letter to its matching target',h:'HUB/20_Drag_And_Drop_Letters_Matching.html',i:'🧲'}
+    ]}
+  ];
+  const ext=groups.map(g=>`<div class="sec"><h2>${esc(g.t)}</h2>${g.items.map(it=>
+    `<a class="gcard" href="${esc(it.h)}"><span class="gic">${it.i}</span><span class="grow"><b>${esc(it.n)}</b><span class="sub">${esc(it.d)}</span></span></a>`
+  ).join('')}</div>`).join('');
+  return `<h1 class="pagetitle">Activities</h1>
+  ${ext}
+  <div class="sec"><h2>Dictionary practice games</h2>
+  <div class="hint">Choose the age group. It sets the difficulty of every built-in game below.</div>
   <select class="sel wide" id="std">${[1,2,3,4,5,6,7].map(n=>
-    `<option value="${n}" ${n===S.standard?'selected':''}>Standard ${n} · age ${n+5}</option>`).join('')}</select></div>
+    `<option value="${n}" ${n===S.standard?'selected':''}>Standard ${n} (age ${n+5})</option>`).join('')}</select></div>
   ${GAMES.map(g=>`<button class="gcard" data-go="game" data-k="${g.id}">
     <span class="gic">${g.icon}</span><span class="grow"><b>${esc(g.name)}</b><span class="sub">${esc(g.desc)}</span></span></button>`).join('')}`;
-
+};
 VIEWS.game=p=>{
   const g=GAMES.find(x=>x.id===p.k);
   if(!g)return notFound();

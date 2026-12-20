@@ -1,0 +1,431 @@
+{
+  "schemaVersion": "1.0.0",
+  "terms": [
+    {
+      "term": "Algebraic Notation",
+      "short": "Standard way of writing chess moves.",
+      "long": "Moves are written using the piece letter and destination square, e.g. Nf3, Bc4, Qxe7+. Pawns have no letter, so e4 means a pawn moves to e4.",
+      "relatedTerms": ["FEN", "PGN", "UCI"]
+    },
+    {
+      "term": "Analysis",
+      "short": "Deep examination of a position.",
+      "long": "Studying a position move by move, usually with an engine or coach, to understand the plans and tactics.",
+      "relatedTerms": ["Game Review", "Engine"]
+    },
+    {
+      "term": "Attack",
+      "short": "Aggressive play against a target.",
+      "long": "Directing pieces at the enemy king, a weak pawn, or a key square.",
+      "relatedTerms": ["Initiative", "Sacrifice", "Mate"]
+    },
+    {
+      "term": "Bishop",
+      "short": "Sliding piece that moves diagonally.",
+      "long": "Bishops stay on one color for the whole game. Two bishops together are called 'the bishop pair' and are a long-term asset.",
+      "relatedTerms": ["Diagonal", "Bishop Pair"]
+    },
+    {
+      "term": "Blunder",
+      "short": "A serious mistake that loses material or the game.",
+      "long": "A move that turns a winning or drawing position into a losing one. Blunders are typically flagged in Game Review.",
+      "relatedTerms": ["Mistake", "Inaccuracy"]
+    },
+    {
+      "term": "Blitz",
+      "short": "Very fast chess.",
+      "long": "Games where each player has a small amount of time, typically 3–5 minutes with no or small increment.",
+      "relatedTerms": ["Bullet", "Rapid", "Time Control"]
+    },
+    {
+      "term": "Book Move",
+      "short": "A move that follows known opening theory.",
+      "long": "A move that appears in published opening databases. When a player leaves 'book', they are on their own.",
+      "relatedTerms": ["Opening", "Repertoire"]
+    },
+    {
+      "term": "Bullet",
+      "short": "Ultra-fast chess, usually under 3 minutes.",
+      "long": "Games where each player has less than 3 minutes total. Speed and instinct dominate.",
+      "relatedTerms": ["Blitz", "Rapid"]
+    },
+    {
+      "term": "Capture",
+      "short": "Taking an opponent's piece.",
+      "long": "A move that removes an opponent's piece from the board, typically landing on its square.",
+      "relatedTerms": ["Exchange", "Trade"]
+    },
+    {
+      "term": "Castle",
+      "short": "A special king move to safety.",
+      "long": "The king moves two squares toward a rook, and the rook jumps over to the square the king crossed. Kingside castling is O-O; queenside is O-O-O.",
+      "relatedTerms": ["King Safety", "Luft"]
+    },
+    {
+      "term": "Check",
+      "short": "The king is under attack.",
+      "long": "A position where the king is attacked by an enemy piece. The player must respond immediately.",
+      "relatedTerms": ["Checkmate", "Stalemate"]
+    },
+    {
+      "term": "Checkmate",
+      "short": "The king is in check and cannot escape.",
+      "long": "The game ends immediately. Checkmate is the goal of chess.",
+      "relatedTerms": ["Check", "Stalemate", "Mate"]
+    },
+    {
+      "term": "Clock",
+      "short": "The timer used in timed chess.",
+      "long": "In timed games, each player has a clock. Running out of time ('flagging') loses the game unless the opponent cannot checkmate.",
+      "relatedTerms": ["Time Control", "Flag"]
+    },
+    {
+      "term": "Combination",
+      "short": "A forced tactical sequence.",
+      "long": "A series of forcing moves that achieves a concrete goal — usually material gain or mate.",
+      "relatedTerms": ["Tactic", "Sacrifice"]
+    },
+    {
+      "term": "Development",
+      "short": "Bringing your pieces into play.",
+      "long": "Moving pieces from their starting squares to active positions. Development is a key opening principle.",
+      "relatedTerms": ["Opening", "Tempo"]
+    },
+    {
+      "term": "Diagonal",
+      "short": "A line of squares sloping at 45 degrees.",
+      "long": "Diagonals are the movement lines of bishops and queens. Long diagonals run eight squares.",
+      "relatedTerms": ["Bishop", "Queen", "File", "Rank"]
+    },
+    {
+      "term": "Discovered Attack",
+      "short": "Moving a piece reveals an attack by another piece behind it.",
+      "long": "When a piece moves out of the way and unmasks a bishop, rook, or queen attack behind it.",
+      "relatedTerms": ["Double Check", "Pin"]
+    },
+    {
+      "term": "Double Check",
+      "short": "Two pieces check the king at once.",
+      "long": "Both the moving piece and another piece behind it deliver check simultaneously. The king must move.",
+      "relatedTerms": ["Discovered Attack", "Check"]
+    },
+    {
+      "term": "Draw",
+      "short": "A game with no winner.",
+      "long": "A draw can occur by stalemate, agreement, threefold repetition, insufficient material, the fifty-move rule, or time-out with insufficient mating material.",
+      "relatedTerms": ["Stalemate", "Threefold Repetition"]
+    },
+    {
+      "term": "Endgame",
+      "short": "The final phase of the game.",
+      "long": "When few pieces remain. Technique matters most — many endgames are theoretically won or drawn.",
+      "relatedTerms": ["Middlegame", "Opening", "Technique"]
+    },
+    {
+      "term": "En Passant",
+      "short": "A special pawn capture.",
+      "long": "If an enemy pawn advances two squares next to your pawn, you may capture it as if it had moved one square.",
+      "relatedTerms": ["Pawn", "Capture"]
+    },
+    {
+      "term": "Exchange",
+      "short": "Trading a rook for a minor piece; also trading equal pieces.",
+      "long": "Giving up a rook (5 points) for a bishop or knight (3 points) is 'the exchange'. Winning the exchange means gaining that advantage.",
+      "relatedTerms": ["Trade", "Material"]
+    },
+    {
+      "term": "FEN",
+      "short": "Forsyth–Edwards Notation — a text string describing a position.",
+      "long": "A compact way to describe any chess position including piece placement, turn, castling rights, en passant, and move counters.",
+      "relatedTerms": ["PGN", "UCI"]
+    },
+    {
+      "term": "Fianchetto",
+      "short": "Developing a bishop on a long diagonal.",
+      "long": "Playing b3 followed by Bb2 (or g3 followed by Bg2) to develop the bishop on a long diagonal.",
+      "relatedTerms": ["Bishop", "Diagonal"]
+    },
+    {
+      "term": "File",
+      "short": "A vertical column of squares.",
+      "long": "Files are labeled a–h from White's left. Open files are strong for rooks.",
+      "relatedTerms": ["Rank", "Diagonal"]
+    },
+    {
+      "term": "Fork",
+      "short": "A move that attacks two or more enemy pieces at once.",
+      "long": "A classic tactical motif. Knights fork most often because their attack pattern is hard to see.",
+      "relatedTerms": ["Tactic", "Knight"]
+    },
+    {
+      "term": "Gambit",
+      "short": "An opening that sacrifices material for development.",
+      "long": "Usually a pawn sacrifice to gain time and initiative — for example, the Queen's Gambit.",
+      "relatedTerms": ["Sacrifice", "Opening"]
+    },
+    {
+      "term": "Hanging",
+      "short": "A piece that is undefended and can be taken.",
+      "long": "A piece that is attacked and not adequately defended. Hanging pieces are the most common reason beginners lose games.",
+      "relatedTerms": ["Blunder", "Capture"]
+    },
+    {
+      "term": "Initiative",
+      "short": "The ability to make threats and force the opponent to react.",
+      "long": "A player with the initiative controls the flow of the game. Initiative often matters more than material in sharp positions.",
+      "relatedTerms": ["Attack", "Tempo"]
+    },
+    {
+      "term": "Isolated Pawn",
+      "short": "A pawn with no friendly pawns on adjacent files.",
+      "long": "Isolated pawns cannot be defended by other pawns and often become targets. However, they grant open files.",
+      "relatedTerms": ["Pawn Structure", "File"]
+    },
+    {
+      "term": "King Safety",
+      "short": "Keeping the king protected from attack.",
+      "long": "A core opening and middlegame principle. Castling early is the most common way to ensure king safety.",
+      "relatedTerms": ["Castle", "Luft"]
+    },
+    {
+      "term": "Knight",
+      "short": "A piece that jumps in an L-shape.",
+      "long": "The knight is the only piece that can jump over other pieces. It moves two squares in one direction and one in the other.",
+      "relatedTerms": ["Fork", "Minor Piece"]
+    },
+    {
+      "term": "Luft",
+      "short": "A breathing square for the king.",
+      "long": "A pawn move (often h3 or g3) that gives the king an escape square to avoid back-rank mates.",
+      "relatedTerms": ["Back-Rank", "King Safety"]
+    },
+    {
+      "term": "Mate",
+      "short": "Short for checkmate.",
+      "long": "The king is attacked and cannot escape. The game is over.",
+      "relatedTerms": ["Checkmate"]
+    },
+    {
+      "term": "Material",
+      "short": "The value of your pieces.",
+      "long": "Standard values: pawn 1, knight 3, bishop 3, rook 5, queen 9. A material advantage often converts to a win with good technique.",
+      "relatedTerms": ["Exchange", "Trade"]
+    },
+    {
+      "term": "Middlegame",
+      "short": "The phase between opening and endgame.",
+      "long": "Where plans clash and tactics decide games. Piece activity and king safety dominate.",
+      "relatedTerms": ["Opening", "Endgame", "Strategy"]
+    },
+    {
+      "term": "Open File",
+      "short": "A file with no pawns on it.",
+      "long": "Rooks are strongest on open files, where they can attack from a distance and invade the seventh rank.",
+      "relatedTerms": ["File", "Rook"]
+    },
+    {
+      "term": "Opening",
+      "short": "The early phase of the game.",
+      "long": "The first 10–15 moves. Goals: control the center, develop pieces, keep the king safe.",
+      "relatedTerms": ["Development", "Repertoire"]
+    },
+    {
+      "term": "Opposition",
+      "short": "Kings facing each other with one square between.",
+      "long": "A key concept in king-and-pawn endgames. The player who does NOT have to move has the opposition and can often force promotion.",
+      "relatedTerms": ["Endgame", "Pawn"]
+    },
+    {
+      "term": "Overprotection",
+      "short": "Defending a key square or piece more than strictly necessary.",
+      "long": "A Nimzowitsch concept: overprotected pieces can safely move and the protecting pieces gain activity.",
+      "relatedTerms": ["Prophylaxis", "Strategy"]
+    },
+    {
+      "term": "Passed Pawn",
+      "short": "A pawn with no enemy pawns ahead on its file or adjacent files.",
+      "long": "Passed pawns are strong because they can advance to promotion without being blocked by an enemy pawn.",
+      "relatedTerms": ["Promotion", "Pawn Structure"]
+    },
+    {
+      "term": "Pawn Chain",
+      "short": "A diagonal line of connected pawns.",
+      "long": "Pawns defend each other along a diagonal. The base of the chain is often a target.",
+      "relatedTerms": ["Pawn Structure", "Diagonal"]
+    },
+    {
+      "term": "Pawn Structure",
+      "short": "The arrangement of pawns.",
+      "long": "Pawns cannot move backward, so their structure shapes the whole game. Weak pawns are often decisive.",
+      "relatedTerms": ["Isolated Pawn", "Passed Pawn"]
+    },
+    {
+      "term": "Perpetual Check",
+      "short": "A repeated check leading to a draw.",
+      "long": "When one player can check forever, the game is drawn by threefold repetition.",
+      "relatedTerms": ["Draw", "Threefold Repetition"]
+    },
+    {
+      "term": "PGN",
+      "short": "Portable Game Notation — a text format for games.",
+      "long": "Stores the moves of a full game in algebraic notation, with headers for players, event, date, and result.",
+      "relatedTerms": ["FEN", "Algebraic Notation"]
+    },
+    {
+      "term": "Pin",
+      "short": "A piece is attacked and cannot move without exposing a more valuable piece.",
+      "long": "An absolute pin targets the king; the pinned piece cannot legally move. A relative pin targets a queen or rook; the piece can move but loses material.",
+      "relatedTerms": ["Skewer", "Tactic"]
+    },
+    {
+      "term": "Plan",
+      "short": "A strategic idea for the next few moves.",
+      "long": "A long-term goal (e.g., attack the king, trade into a winning endgame, pressure a weak pawn). Plans connect tactical decisions to strategy.",
+      "relatedTerms": ["Strategy", "Position"]
+    },
+    {
+      "term": "Position",
+      "short": "A specific board state.",
+      "long": "The arrangement of all pieces and whose turn it is. 'Positional play' means improving your position quietly.",
+      "relatedTerms": ["Strategy", "FEN"]
+    },
+    {
+      "term": "Promotion",
+      "short": "Turning a pawn into a queen (or other piece) on the last rank.",
+      "long": "A pawn reaching the eighth rank (for White) or first rank (for Black) must become a queen, rook, bishop, or knight. Underpromotion is rare but sometimes best.",
+      "relatedTerms": ["Pawn", "Endgame"]
+    },
+    {
+      "term": "Prophylaxis",
+      "short": "Preventing the opponent's plan.",
+      "long": "A quiet move that stops an enemy threat before it becomes dangerous. Many top players rely on prophylaxis.",
+      "relatedTerms": ["Strategy", "Plan"]
+    },
+    {
+      "term": "Queen",
+      "short": "The most powerful piece.",
+      "long": "Moves like a rook and bishop combined. Worth 9 points — do not bring her out too early.",
+      "relatedTerms": ["Rook", "Bishop"]
+    },
+    {
+      "term": "Queenside",
+      "short": "The a–d files.",
+      "long": "The left half of the board from White's perspective. Queenside castling is O-O-O.",
+      "relatedTerms": ["Kingside", "Castle"]
+    },
+    {
+      "term": "Quiet Move",
+      "short": "A move that is not a check, capture, or threat.",
+      "long": "Quiet moves often set up deeper plans and are easy to overlook.",
+      "relatedTerms": ["Prophylaxis", "Strategy"]
+    },
+    {
+      "term": "Rank",
+      "short": "A horizontal row of squares.",
+      "long": "Ranks are numbered 1–8 from White's side. The seventh rank is a key target for rooks.",
+      "relatedTerms": ["File", "Diagonal"]
+    },
+    {
+      "term": "Rapid",
+      "short": "Medium-speed chess.",
+      "long": "Games typically 10–15 minutes per side with a small increment.",
+      "relatedTerms": ["Blitz", "Bullet"]
+    },
+    {
+      "term": "Rating",
+      "short": "A number estimating playing strength.",
+      "long": "Ratings go up and down based on results. They are estimates, not measures of intelligence.",
+      "relatedTerms": ["Glicko-2", "Provisional"]
+    },
+    {
+      "term": "Resignation",
+      "short": "Giving up the game.",
+      "long": "A player who sees the position is lost can resign, ending the game without playing every move out.",
+      "relatedTerms": ["Draw", "Checkmate"]
+    },
+    {
+      "term": "Rook",
+      "short": "A powerful sliding piece.",
+      "long": "Moves horizontally and vertically. Worth 5 points. Strongest on open files and the seventh rank.",
+      "relatedTerms": ["Open File", "Queen"]
+    },
+    {
+      "term": "Sacrifice",
+      "short": "Giving up material for a greater gain.",
+      "long": "A sacrifice trades material for initiative, an attack, or a winning endgame. Sound sacrifices are precise.",
+      "relatedTerms": ["Gambit", "Initiative"]
+    },
+    {
+      "term": "Skewer",
+      "short": "A valuable piece is attacked, and behind it a less valuable piece.",
+      "long": "The reverse of a pin. The attacked piece must move, exposing the piece behind.",
+      "relatedTerms": ["Pin", "Tactic"]
+    },
+    {
+      "term": "Stalemate",
+      "short": "The player to move has no legal move but is not in check.",
+      "long": "Stalemate is a draw. It often saves a losing player and punishes careless winning technique.",
+      "relatedTerms": ["Draw", "Checkmate"]
+    },
+    {
+      "term": "Strategy",
+      "short": "Long-term planning and positional ideas.",
+      "long": "Strategy contrasts with tactics. It covers piece improvement, pawn structure, and controlling squares.",
+      "relatedTerms": ["Plan", "Tactic"]
+    },
+    {
+      "term": "Tactic",
+      "short": "A short forced sequence that wins material or mates.",
+      "long": "Tactics are the 'tricks' of chess: forks, pins, skewers, discovered attacks, and sacrifices.",
+      "relatedTerms": ["Combination", "Strategy"]
+    },
+    {
+      "term": "Tempo",
+      "short": "A single move, measured as time.",
+      "long": "Gaining a tempo means making a move that also improves your position while forcing the opponent to respond.",
+      "relatedTerms": ["Initiative", "Development"]
+    },
+    {
+      "term": "Threefold Repetition",
+      "short": "The same position occurs three times → draw.",
+      "long": "If the same position appears three times with the same player to move, the game is drawn on request.",
+      "relatedTerms": ["Draw", "Perpetual Check"]
+    },
+    {
+      "term": "Trade",
+      "short": "Trading equal or similar pieces.",
+      "long": "Trading pieces can simplify toward a good endgame or relieve pressure.",
+      "relatedTerms": ["Exchange", "Material"]
+    },
+    {
+      "term": "Trap",
+      "short": "A tactic disguised as an invitation.",
+      "long": "A trap invites the opponent to make a natural-looking move that loses. Common in openings.",
+      "relatedTerms": ["Tactic", "Gambit"]
+    },
+    {
+      "term": "UCI",
+      "short": "A machine-readable move format.",
+      "long": "Universal Chess Interface notation: e.g. e2e4, g1f3, e7e8q. Used by engines and puzzle solutions.",
+      "relatedTerms": ["FEN", "PGN"]
+    },
+    {
+      "term": "Underpromotion",
+      "short": "Promoting a pawn to something other than a queen.",
+      "long": "Usually to a knight (for a fork or check) or a rook (to avoid stalemate). Rare but valuable.",
+      "relatedTerms": ["Promotion", "Stalemate"]
+    },
+    {
+      "term": "Variation",
+      "short": "A sequence of moves in analysis.",
+      "long": "An alternative line of play explored during analysis. Engines show many variations.",
+      "relatedTerms": ["Analysis", "Line"]
+    },
+    {
+      "term": "Zugzwang",
+      "short": "Being forced to move when every move is bad.",
+      "long": "A German term meaning 'compulsion to move'. Common in endgames.",
+      "relatedTerms": ["Endgame", "Opposition"]
+    }
+  ]
+}

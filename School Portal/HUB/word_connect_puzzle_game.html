@@ -1,0 +1,1134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Word Connect — Four Groups of Four</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    /* Base portrait mobile styling tuned for 360x800 and 393x852 screens */
+    :root {
+      --bg-canvas: #f8f7fc;
+      --surface: #ffffff;
+      --ink-primary: #1a1726;
+      --ink-muted: #5f5a75;
+      --accent-purple: #6b4fbb;
+      --accent-purple-dark: #53399c;
+      --tile-bg: #d9e6ef;
+      --tile-border: #c2d5e3;
+      --tile-selected: #6b4fbb;
+      --tile-selected-text: #ffffff;
+      --hairline: #e3dfef;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      min-height: 100dvh;
+      background-color: var(--bg-canvas);
+      color: var(--ink-primary);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      font-size: 16px;
+      overflow-x: hidden;
+      overscroll-behavior-y: contain;
+    }
+
+    /* Portrait mobile frame centered cleanly on desktop, full width on mobile */
+    .game-shell {
+      width: 100%;
+      max-width: 440px;
+      min-height: 100dvh;
+      margin: 0 auto;
+      background: var(--surface);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: calc(10px + env(safe-area-inset-top)) 12px calc(14px + env(safe-area-inset-bottom)) 12px;
+      border-left: 1px solid var(--hairline);
+      border-right: 1px solid var(--hairline);
+    }
+
+    /* Shake animation when a submission is incorrect */
+    @keyframes tile-shake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-6px); }
+      40% { transform: translateX(6px); }
+      60% { transform: translateX(-4px); }
+      80% { transform: translateX(4px); }
+    }
+
+    .animate-shake {
+      animation: tile-shake 0.36s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+    }
+
+    /* Pop-in animation for newly solved category cards */
+    @keyframes card-pop {
+      0% { opacity: 0; transform: scale(0.96) translateY(4px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .animate-card-pop {
+      animation: card-pop 0.25s ease-out forwards;
+    }
+
+    /* Tile button styling with crisp borders and safe text wrapping on 360px screens */
+    .word-tile {
+      min-height: 54px;
+      background-color: var(--tile-bg);
+      border: 1px solid var(--tile-border);
+      color: var(--ink-primary);
+      border-radius: 10px;
+      padding: 6px 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      font-weight: 700;
+      line-height: 1.15;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+      user-select: none;
+      touch-action: manipulation;
+      transition: transform 0.12s ease, background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+    }
+
+    .word-tile:active:not(:disabled) {
+      transform: scale(0.96);
+    }
+
+    .word-tile.selected {
+      background-color: var(--tile-selected);
+      border-color: var(--tile-selected-text);
+      color: var(--tile-selected-text);
+      box-shadow: 0 3px 0 var(--accent-purple-dark);
+      transform: translateY(-1px);
+    }
+
+    .word-tile:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    /* Action buttons with clear touch targets */
+    .action-btn {
+      min-height: 44px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 16px;
+      border: 1px solid #c9bfe6;
+      background: #ffffff;
+      color: var(--accent-purple);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 14px;
+      user-select: none;
+      touch-action: manipulation;
+      transition: background-color 0.14s ease, transform 0.1s ease, opacity 0.14s ease;
+    }
+
+    .action-btn:active:not(:disabled) {
+      transform: scale(0.97);
+    }
+
+    .action-btn.primary {
+      background: var(--accent-purple);
+      border-color: var(--accent-purple);
+      color: #ffffff;
+    }
+
+    .action-btn.primary:hover:not(:disabled) {
+      background: var(--accent-purple-dark);
+    }
+
+    .action-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .top-pill-btn {
+      min-height: 36px;
+      border-radius: 10px;
+      border: 1px solid #d4cbe9;
+      background: #ffffff;
+      color: var(--accent-purple);
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      touch-action: manipulation;
+      transition: background-color 0.12s ease, transform 0.1s ease;
+    }
+
+    .top-pill-btn:active {
+      transform: scale(0.96);
+      background: #f3effc;
+    }
+  </style>
+</head>
+<body>
+  <main id="app" class="game-shell" aria-label="Word Connect Game">
+    <!-- 1. TOP BAR: Give Up, Live MM:SS Timer, Sound Toggle & Pause -->
+    <header class="flex items-center justify-between gap-2 pb-2 border-b border-[#ece8f5]">
+      <div class="flex items-center gap-2">
+        <button
+          id="giveUpBtn"
+          type="button"
+          class="top-pill-btn px-2.5 text-xs tracking-wide uppercase"
+          aria-label="Give up current round"
+        >
+          Give Up
+        </button>
+        <span
+          id="timerDisplay"
+          class="text-base font-extrabold tracking-tight text-[#6b4fbb] tabular-nums"
+          aria-live="off"
+        >
+          00:00
+        </span>
+      </div>
+
+      <div class="flex items-center gap-1.5">
+        <span
+          id="puzzleBadge"
+          class="text-xs font-bold px-2 py-1 rounded-full bg-[#f1edf9] text-[#53399c] border border-[#dfd8f2]"
+        >
+          1/4
+        </span>
+        <button
+          id="muteBtn"
+          type="button"
+          class="top-pill-btn w-9 h-9"
+          aria-label="Toggle sound effects"
+          title="Sound On/Off"
+        >
+          <!-- Speaker SVG icon updated dynamically -->
+          <svg id="muteIcon" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+          </svg>
+        </button>
+        <button
+          id="pauseBtn"
+          type="button"
+          class="top-pill-btn w-9 h-9"
+          aria-label="Pause game"
+          title="Pause"
+        >
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
+            <rect x="6" y="4" width="4" height="16" rx="1"></rect>
+            <rect x="14" y="4" width="4" height="16" rx="1"></rect>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- 2. PROMPT HEADING & COMPACT STATUS / TOAST BANNER -->
+    <section class="pt-2.5 pb-1.5 text-center">
+      <h1 id="promptHeading" class="text-[19px] leading-snug font-extrabold text-[#1a1726] tracking-tight">
+        Create four groups of four
+      </h1>
+      <p id="puzzleTitleLabel" class="text-xs font-semibold text-[#5f5a75] mt-0.5">
+        World Culture &amp; Icons
+      </p>
+
+      <!-- Status / Toast banner with fixed height reserve so layout never jumps -->
+      <div class="mt-2 min-h-[34px] flex items-center justify-center">
+        <div
+          id="statusBanner"
+          role="status"
+          aria-live="polite"
+          class="w-full rounded-lg px-3 py-1.5 text-sm font-bold border border-transparent bg-[#f4f1fb] text-[#4b388a] transition-colors duration-150"
+        >
+          Tap 4 words that belong together
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. SOLVED CATEGORY CARDS + 4. RESPONSIVE 4x4 TILE GRID -->
+    <section class="flex-1 flex flex-col justify-center gap-2 my-1" aria-label="Puzzle Board">
+      <!-- Solved groups appear pinned right above remaining tiles -->
+      <div id="solvedContainer" class="flex flex-col gap-1.5"></div>
+
+      <!-- Remaining active tiles in a clean 4-column portrait grid -->
+      <div id="tilesGrid" class="grid grid-cols-4 gap-1.5"></div>
+    </section>
+
+    <!-- 5. REMAINING HEARTS + ACTION BUTTONS (SHUFFLE, SUBMIT, CLEAR) -->
+    <footer class="pt-1.5">
+      <!-- 3 Heart icons for remaining mistakes -->
+      <div id="livesRow" class="flex items-center justify-center gap-2 mb-2.5" aria-label="Remaining lives">
+        <!-- Populated by JS -->
+      </div>
+
+      <!-- Primary control buttons -->
+      <div class="grid grid-cols-3 gap-2">
+        <button id="shuffleBtn" type="button" class="action-btn">Shuffle</button>
+        <button id="submitBtn" type="button" class="action-btn primary" disabled>Submit</button>
+        <button id="clearBtn" type="button" class="action-btn" disabled>Clear</button>
+      </div>
+    </footer>
+  </main>
+
+  <!-- PAUSE MODAL -->
+  <div
+    id="pauseModal"
+    class="fixed inset-0 z-40 hidden items-center justify-center bg-[#1a1726]/55 p-4 backdrop-blur-[1px]"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="pauseModalTitle"
+  >
+    <div class="w-full max-w-[340px] rounded-2xl bg-white p-5 border border-[#e3dfef] shadow-xl text-center">
+      <h2 id="pauseModalTitle" class="text-xl font-extrabold text-[#1a1726]">Game Paused</h2>
+      <p class="text-sm text-[#5f5a75] mt-1">Take a breather! Your timer is paused.</p>
+      <div class="mt-4 rounded-xl bg-[#f7f5fc] p-3 text-sm font-semibold text-[#4b388a] flex justify-around">
+        <div>Time: <span id="pauseTimeVal" class="font-extrabold">00:00</span></div>
+        <div>Found: <span id="pauseSolvedVal" class="font-extrabold">0/4</span></div>
+      </div>
+      <div class="mt-5 flex flex-col gap-2.5">
+        <button id="resumeBtn" type="button" class="action-btn primary w-full">Resume</button>
+        <button id="restartFromPauseBtn" type="button" class="action-btn w-full">Restart Puzzle</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- END-OF-ROUND SUMMARY MODAL -->
+  <div
+    id="summaryModal"
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-[#1a1726]/60 p-4 backdrop-blur-[1px]"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="summaryTitle"
+  >
+    <div class="w-full max-w-[360px] rounded-2xl bg-white p-5 border border-[#e3dfef] shadow-2xl">
+      <div class="text-center">
+        <p id="summaryBadge" class="inline-block text-xs font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full bg-[#efeafd] text-[#6b4fbb]">
+          Round Complete
+        </p>
+        <h2 id="summaryTitle" class="text-2xl font-extrabold text-[#1a1726] mt-2">Great Grouping!</h2>
+        <p id="summarySubtitle" class="text-sm text-[#5f5a75] mt-1">You found all four groups.</p>
+      </div>
+
+      <!-- Compact stats row -->
+      <div class="grid grid-cols-3 gap-2 mt-4 text-center">
+        <div class="rounded-xl bg-[#f7f5fc] border border-[#eae5f7] p-2.5">
+          <div class="text-[11px] font-bold uppercase text-[#5f5a75]">Time</div>
+          <div id="summaryTime" class="text-base font-extrabold text-[#1a1726] mt-0.5 tabular-nums">00:00</div>
+        </div>
+        <div class="rounded-xl bg-[#f7f5fc] border border-[#eae5f7] p-2.5">
+          <div class="text-[11px] font-bold uppercase text-[#5f5a75]">Groups</div>
+          <div id="summaryGroups" class="text-base font-extrabold text-[#1a1726] mt-0.5">4/4</div>
+        </div>
+        <div class="rounded-xl bg-[#f7f5fc] border border-[#eae5f7] p-2.5">
+          <div class="text-[11px] font-bold uppercase text-[#5f5a75]">Hearts</div>
+          <div id="summaryHearts" class="text-base font-extrabold text-[#6b4fbb] mt-0.5">3/3</div>
+        </div>
+      </div>
+
+      <!-- Reveal all four categories cleanly in summary -->
+      <div id="summaryCategories" class="mt-3.5 max-h-[210px] overflow-y-auto flex flex-col gap-1.5 pr-0.5"></div>
+
+      <!-- Puzzle switcher & round actions -->
+      <div class="mt-4 flex flex-col gap-2">
+        <button id="nextPuzzleBtn" type="button" class="action-btn primary w-full">Next Puzzle</button>
+        <div class="grid grid-cols-2 gap-2">
+          <button id="playAgainBtn" type="button" class="action-btn w-full">Play Again</button>
+          <button id="switchPuzzleBtn" type="button" class="action-btn w-full">Choose Set</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PUZZLE SWITCHER MODAL -->
+  <div
+    id="chooserModal"
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-[#1a1726]/60 p-4 backdrop-blur-[1px]"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="chooserTitle"
+  >
+    <div class="w-full max-w-[360px] rounded-2xl bg-white p-5 border border-[#e3dfef] shadow-2xl">
+      <div class="flex items-center justify-between mb-3">
+        <h2 id="chooserTitle" class="text-lg font-extrabold text-[#1a1726]">Pick a Puzzle</h2>
+        <button id="closeChooserBtn" type="button" class="top-pill-btn px-3 text-xs">Close</button>
+      </div>
+      <div id="puzzleListContainer" class="flex flex-col gap-2"></div>
+    </div>
+  </div>
+
+  <script>
+    /**
+     * =========================================================================
+     * 1. PUZZLE DATA (School-friendly themes + screenshot-inspired set)
+     * =========================================================================
+     */
+    const PUZZLES = [
+      {
+        id: 'world-culture-icons',
+        title: 'World Culture & Icons',
+        groups: [
+          {
+            name: 'Coffee Drinks',
+            colorBg: '#f9df8a',
+            colorBorder: '#e2be4b',
+            colorText: '#3b2b00',
+            words: ['Espresso', 'Latte', 'Mocha', 'Americano']
+          },
+          {
+            name: 'World Landmarks',
+            colorBg: '#b8e5b0',
+            colorBorder: '#82c577',
+            colorText: '#143810',
+            words: ['Eiffel Tower', 'Taj Mahal', 'The Acropolis', 'The Colosseum']
+          },
+          {
+            name: 'Dance Styles',
+            colorBg: '#c8b8f5',
+            colorBorder: '#9b82e6',
+            colorText: '#28165c',
+            words: ['Salsa', 'Tango', 'Flamenco', 'Hip-hop']
+          },
+          {
+            name: 'Japanese & Traditional Arts',
+            colorBg: '#b7def7',
+            colorBorder: '#7bbce8',
+            colorText: '#0e334d',
+            words: ['Origami', 'Bonsai', 'Kabuki', 'Calligraphy']
+          }
+        ]
+      },
+      {
+        id: 'science-and-nature',
+        title: 'Science & Nature',
+        groups: [
+          {
+            name: 'Planets in Our Solar System',
+            colorBg: '#f9df8a',
+            colorBorder: '#e2be4b',
+            colorText: '#3b2b00',
+            words: ['Mercury', 'Venus', 'Saturn', 'Neptune']
+          },
+          {
+            name: 'Parts of a Plant',
+            colorBg: '#b8e5b0',
+            colorBorder: '#82c577',
+            colorText: '#143810',
+            words: ['Root', 'Stem', 'Leaf', 'Petal']
+          },
+          {
+            name: 'Weather Wonders',
+            colorBg: '#c8b8f5',
+            colorBorder: '#9b82e6',
+            colorText: '#28165c',
+            words: ['Rainbow', 'Thunder', 'Tornado', 'Blizzard']
+          },
+          {
+            name: 'Things That Float',
+            colorBg: '#b7def7',
+            colorBorder: '#7bbce8',
+            colorText: '#0e334d',
+            words: ['Cloud', 'Balloon', 'Buoy', 'Iceberg']
+          }
+        ]
+      },
+      {
+        id: 'classroom-adventures',
+        title: 'School & Storytime',
+        groups: [
+          {
+            name: 'Math Shapes',
+            colorBg: '#f9df8a',
+            colorBorder: '#e2be4b',
+            colorText: '#3b2b00',
+            words: ['Triangle', 'Hexagon', 'Cylinder', 'Rhombus']
+          },
+          {
+            name: 'Musical Instruments',
+            colorBg: '#b8e5b0',
+            colorBorder: '#82c577',
+            colorText: '#143810',
+            words: ['Xylophone', 'Trumpet', 'Violin', 'Tambourine']
+          },
+          {
+            name: 'Fairy Tale Characters',
+            colorBg: '#c8b8f5',
+            colorBorder: '#9b82e6',
+            colorText: '#28165c',
+            words: ['Dragon', 'Wizard', 'Mermaid', 'Giant']
+          },
+          {
+            name: 'Words After "Book"',
+            colorBg: '#b7def7',
+            colorBorder: '#7bbce8',
+            colorText: '#0e334d',
+            words: ['Worm', 'Shelf', 'Store', 'Mark']
+          }
+        ]
+      },
+      {
+        id: 'sports-and-games',
+        title: 'Sports & Play',
+        groups: [
+          {
+            name: 'Board & Card Games',
+            colorBg: '#f9df8a',
+            colorBorder: '#e2be4b',
+            colorText: '#3b2b00',
+            words: ['Checkers', 'Dominoes', 'Scrabble', 'Uno']
+          },
+          {
+            name: 'Olympic Track & Field',
+            colorBg: '#b8e5b0',
+            colorBorder: '#82c577',
+            colorText: '#143810',
+            words: ['Sprinting', 'Hurdles', 'Javelin', 'Pole Vault']
+          },
+          {
+            name: 'Playground Gear',
+            colorBg: '#c8b8f5',
+            colorBorder: '#9b82e6',
+            colorText: '#28165c',
+            words: ['Swing', 'See-saw', 'Slide', 'Monkey Bars']
+          },
+          {
+            name: 'Things You Bounce',
+            colorBg: '#b7def7',
+            colorBorder: '#7bbce8',
+            colorText: '#0e334d',
+            words: ['Basketball', 'Pogo Stick', 'Trampoline', 'Check']
+          }
+        ]
+      }
+    ];
+
+    // Fix accidental "Check" in puzzle 4's "Things You Bounce" -> use "Tennis Ball"
+    PUZZLES[3].groups[3].words[3] = 'Tennis Ball';
+
+    /**
+     * =========================================================================
+     * 2. SUBTLE WEB AUDIO API SOUND ENGINE (Zero external audio files)
+     * =========================================================================
+     */
+    const SoundFX = (() => {
+      let ctx = null;
+      let muted = false;
+
+      try {
+        const savedMute = localStorage.getItem('word_connect_muted');
+        if (savedMute === 'true') muted = true;
+      } catch (_) {}
+
+      function ensureContext() {
+        if (muted) return null;
+        if (!ctx) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (AudioCtx) {
+            ctx = new AudioCtx();
+          }
+        }
+        if (ctx && ctx.state === 'suspended') {
+          ctx.resume().catch(() => {});
+        }
+        return ctx;
+      }
+
+      function playTone(freq, duration = 0.12, type = 'sine', volume = 0.08, delay = 0) {
+        const audioCtx = ensureContext();
+        if (!audioCtx) return;
+
+        const startTime = audioCtx.currentTime + delay;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, startTime);
+
+        gain.gain.setValueAtTime(0.0001, startTime);
+        gain.gain.exponentialRampToValueAtTime(volume, startTime + 0.015);
+        gain.gain.exponentialRampToValueAtTime(0.0001, startTime + duration);
+
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+
+        osc.start(startTime);
+        osc.stop(startTime + duration + 0.02);
+      }
+
+      return {
+        select(isSelected) {
+          playTone(isSelected ? 540 : 410, 0.06, 'triangle', 0.06);
+        },
+        shuffle() {
+          playTone(360, 0.07, 'sine', 0.05, 0);
+          playTone(460, 0.07, 'sine', 0.05, 0.045);
+        },
+        success() {
+          playTone(523.25, 0.12, 'triangle', 0.08, 0);
+          playTone(659.25, 0.12, 'triangle', 0.08, 0.09);
+          playTone(783.99, 0.18, 'triangle', 0.09, 0.18);
+        },
+        oneAway() {
+          playTone(440, 0.1, 'sine', 0.07, 0);
+          playTone(554.37, 0.12, 'sine', 0.07, 0.09);
+        },
+        mistake() {
+          playTone(230, 0.14, 'sawtooth', 0.05, 0);
+          playTone(175, 0.18, 'sawtooth', 0.05, 0.09);
+        },
+        winRound() {
+          const notes = [523.25, 659.25, 783.99, 1046.5];
+          notes.forEach((n, idx) => playTone(n, 0.16, 'triangle', 0.085, idx * 0.1));
+        },
+        isMuted() {
+          return muted;
+        },
+        toggleMute() {
+          muted = !muted;
+          try {
+            localStorage.setItem('word_connect_muted', String(muted));
+          } catch (_) {}
+          if (!muted) {
+            playTone(600, 0.08, 'sine', 0.06);
+          }
+          return muted;
+        }
+      };
+    })();
+
+    /**
+     * =========================================================================
+     * 3. GAME STATE & LOCAL PERSISTENCE
+     * =========================================================================
+     */
+    const MAX_LIVES = 3;
+    const MAX_SELECTION = 4;
+
+    const state = {
+      puzzleIndex: 0,
+      remainingWords: [],
+      selectedWords: [],
+      solvedGroups: [],
+      lives: MAX_LIVES,
+      elapsedSeconds: 0,
+      isPaused: false,
+      isRoundOver: false,
+      timerId: null,
+      triedGuesses: new Set(),
+      completedPuzzleIds: new Set()
+    };
+
+    try {
+      const savedCompleted = JSON.parse(localStorage.getItem('word_connect_completed') || '[]');
+      if (Array.isArray(savedCompleted)) {
+        savedCompleted.forEach(id => state.completedPuzzleIds.add(id));
+      }
+    } catch (_) {}
+
+    function saveCompletedPuzzles() {
+      try {
+        localStorage.setItem('word_connect_completed', JSON.stringify([...state.completedPuzzleIds]));
+      } catch (_) {}
+    }
+
+    /**
+     * =========================================================================
+     * 4. DOM REFERENCES
+     * =========================================================================
+     */
+    const els = {
+      giveUpBtn: document.getElementById('giveUpBtn'),
+      timerDisplay: document.getElementById('timerDisplay'),
+      puzzleBadge: document.getElementById('puzzleBadge'),
+      muteBtn: document.getElementById('muteBtn'),
+      muteIcon: document.getElementById('muteIcon'),
+      pauseBtn: document.getElementById('pauseBtn'),
+      puzzleTitleLabel: document.getElementById('puzzleTitleLabel'),
+      statusBanner: document.getElementById('statusBanner'),
+      solvedContainer: document.getElementById('solvedContainer'),
+      tilesGrid: document.getElementById('tilesGrid'),
+      livesRow: document.getElementById('livesRow'),
+      shuffleBtn: document.getElementById('shuffleBtn'),
+      submitBtn: document.getElementById('submitBtn'),
+      clearBtn: document.getElementById('clearBtn'),
+      // Pause modal
+      pauseModal: document.getElementById('pauseModal'),
+      pauseTimeVal: document.getElementById('pauseTimeVal'),
+      pauseSolvedVal: document.getElementById('pauseSolvedVal'),
+      resumeBtn: document.getElementById('resumeBtn'),
+      restartFromPauseBtn: document.getElementById('restartFromPauseBtn'),
+      // Summary modal
+      summaryModal: document.getElementById('summaryModal'),
+      summaryBadge: document.getElementById('summaryBadge'),
+      summaryTitle: document.getElementById('summaryTitle'),
+      summarySubtitle: document.getElementById('summarySubtitle'),
+      summaryTime: document.getElementById('summaryTime'),
+      summaryGroups: document.getElementById('summaryGroups'),
+      summaryHearts: document.getElementById('summaryHearts'),
+      summaryCategories: document.getElementById('summaryCategories'),
+      nextPuzzleBtn: document.getElementById('nextPuzzleBtn'),
+      playAgainBtn: document.getElementById('playAgainBtn'),
+      switchPuzzleBtn: document.getElementById('switchPuzzleBtn'),
+      // Switcher modal
+      chooserModal: document.getElementById('chooserModal'),
+      closeChooserBtn: document.getElementById('closeChooserBtn'),
+      puzzleListContainer: document.getElementById('puzzleListContainer')
+    };
+
+    /**
+     * =========================================================================
+     * 5. HELPER & TIMER FUNCTIONS
+     * =========================================================================
+     */
+    function formatTime(totalSec) {
+      const mins = Math.floor(totalSec / 60);
+      const secs = totalSec % 60;
+      return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+    }
+
+    function startTimer() {
+      stopTimer();
+      state.timerId = setInterval(() => {
+        if (!state.isPaused && !state.isRoundOver) {
+          state.elapsedSeconds += 1;
+          els.timerDisplay.textContent = formatTime(state.elapsedSeconds);
+        }
+      }, 1000);
+    }
+
+    function stopTimer() {
+      if (state.timerId) {
+        clearInterval(state.timerId);
+        state.timerId = null;
+      }
+    }
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function setBanner(message, tone = 'neutral') {
+      els.statusBanner.textContent = message;
+      els.statusBanner.className = 'w-full rounded-lg px-3 py-1.5 text-sm font-bold border transition-colors duration-150';
+
+      if (tone === 'success') {
+        els.statusBanner.classList.add('bg-[#e8f7e6]', 'border-[#9ed697]', 'text-[#154511]');
+      } else if (tone === 'warn') {
+        els.statusBanner.classList.add('bg-[#fff5d6]', 'border-[#edd074]', 'text-[#594100]');
+      } else if (tone === 'error') {
+        els.statusBanner.classList.add('bg-[#fdebec]', 'border-[#f3b8bd]', 'text-[#7c1d26]');
+      } else {
+        els.statusBanner.classList.add('bg-[#f4f1fb]', 'border-[#e3dcf5]', 'text-[#4b388a]');
+      }
+    }
+
+    function updateMuteIcon() {
+      const muted = SoundFX.isMuted();
+      if (muted) {
+        els.muteIcon.innerHTML = `
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+          <line x1="23" y1="9" x2="17" y2="15"></line>
+          <line x1="17" y1="9" x2="23" y2="15"></line>
+        `;
+      } else {
+        els.muteIcon.innerHTML = `
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+          <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+          <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+        `;
+      }
+    }
+
+    /**
+     * =========================================================================
+     * 6. RENDERING FUNCTIONS
+     * =========================================================================
+     */
+    function renderLives() {
+      els.livesRow.innerHTML = '';
+      for (let i = 0; i < MAX_LIVES; i++) {
+        const active = i < state.lives;
+        const heart = document.createElement('span');
+        heart.className = 'inline-flex items-center justify-center transition-transform duration-200';
+        heart.innerHTML = `
+          <svg class="w-6 h-6 ${active ? 'text-[#6b4fbb] scale-100' : 'text-[#ddd8ec] scale-90'}" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+          </svg>
+        `;
+        els.livesRow.appendChild(heart);
+      }
+    }
+
+    function renderSolvedGroups() {
+      els.solvedContainer.innerHTML = '';
+      state.solvedGroups.forEach(group => {
+        const card = document.createElement('div');
+        card.className = 'animate-card-pop rounded-xl overflow-hidden border';
+        card.style.backgroundColor = group.colorBg;
+        card.style.borderColor = group.colorBorder;
+        card.style.color = group.colorText;
+
+        card.innerHTML = `
+          <div class="px-3 py-1.5 text-center">
+            <div class="text-xs font-extrabold uppercase tracking-wide">${group.name}</div>
+            <div class="text-[13px] font-semibold mt-0.5 leading-snug">${group.words.join(' · ')}</div>
+          </div>
+        `;
+        els.solvedContainer.appendChild(card);
+      });
+    }
+
+    function getTileFontSizeClass(word) {
+      // Keeps long strings like "The Colosseum" or "Americano" clean on 360px screens
+      if (word.length >= 13) return 'text-[12px]';
+      if (word.length >= 10) return 'text-[13px]';
+      if (word.length >= 8) return 'text-[14px]';
+      return 'text-[15px]';
+    }
+
+    function renderTilesGrid() {
+      els.tilesGrid.innerHTML = '';
+
+      state.remainingWords.forEach(word => {
+        const isSelected = state.selectedWords.includes(word);
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `word-tile ${getTileFontSizeClass(word)} ${isSelected ? 'selected' : ''}`;
+        btn.textContent = word;
+        btn.disabled = state.isRoundOver || state.isPaused;
+        btn.setAttribute('aria-pressed', String(isSelected));
+
+        btn.addEventListener('click', () => handleTileToggle(word));
+        els.tilesGrid.appendChild(btn);
+      });
+
+      const hasSelection = state.selectedWords.length > 0;
+      els.clearBtn.disabled = !hasSelection || state.isRoundOver || state.isPaused;
+      els.submitBtn.disabled = state.selectedWords.length !== MAX_SELECTION || state.isRoundOver || state.isPaused;
+      els.shuffleBtn.disabled = state.remainingWords.length < 2 || state.isRoundOver || state.isPaused;
+    }
+
+    function renderAll() {
+      const puzzle = PUZZLES[state.puzzleIndex];
+      els.puzzleTitleLabel.textContent = puzzle.title;
+      els.puzzleBadge.textContent = `${state.puzzleIndex + 1}/${PUZZLES.length}`;
+      els.timerDisplay.textContent = formatTime(state.elapsedSeconds);
+      renderLives();
+      renderSolvedGroups();
+      renderTilesGrid();
+    }
+
+    /**
+     * =========================================================================
+     * 7. GAMEPLAY ACTIONS & GUESS EVALUATION
+     * =========================================================================
+     */
+    function loadPuzzle(index, keepNonSolvedShuffle = true) {
+      const safeIndex = ((index % PUZZLES.length) + PUZZLES.length) % PUZZLES.length;
+      state.puzzleIndex = safeIndex;
+      const puzzle = PUZZLES[safeIndex];
+
+      const allWords = puzzle.groups.flatMap(g => g.words);
+      state.remainingWords = keepNonSolvedShuffle ? shuffleArray(allWords) : [...allWords];
+      state.selectedWords = [];
+      state.solvedGroups = [];
+      state.lives = MAX_LIVES;
+      state.elapsedSeconds = 0;
+      state.isPaused = false;
+      state.isRoundOver = false;
+      state.triedGuesses.clear();
+
+      closeAllModals();
+      setBanner('Tap 4 words that belong together', 'neutral');
+      renderAll();
+      startTimer();
+    }
+
+    function handleTileToggle(word) {
+      if (state.isRoundOver || state.isPaused) return;
+
+      const idx = state.selectedWords.indexOf(word);
+      if (idx !== -1) {
+        state.selectedWords.splice(idx, 1);
+        SoundFX.select(false);
+      } else {
+        if (state.selectedWords.length >= MAX_SELECTION) {
+          setBanner('You can only select 4 words at once', 'warn');
+          return;
+        }
+        state.selectedWords.push(word);
+        SoundFX.select(true);
+      }
+
+      renderTilesGrid();
+    }
+
+    function handleClear() {
+      if (state.isRoundOver || state.isPaused) return;
+      state.selectedWords = [];
+      setBanner('Selection cleared', 'neutral');
+      renderTilesGrid();
+    }
+
+    function handleShuffle() {
+      if (state.isRoundOver || state.isPaused) return;
+      state.remainingWords = shuffleArray(state.remainingWords);
+      SoundFX.shuffle();
+      renderTilesGrid();
+    }
+
+    function triggerShakeOnSelected() {
+      const tileButtons = els.tilesGrid.querySelectorAll('.word-tile.selected');
+      tileButtons.forEach(btn => {
+        btn.classList.remove('animate-shake');
+        void btn.offsetWidth; // Reflow for reliable replay
+        btn.classList.add('animate-shake');
+      });
+    }
+
+    function handleSubmit() {
+      if (state.selectedWords.length !== MAX_SELECTION || state.isRoundOver || state.isPaused) return;
+
+      const puzzle = PUZZLES[state.puzzleIndex];
+      const guessKey = [...state.selectedWords].sort().join('|');
+
+      if (state.triedGuesses.has(guessKey)) {
+        setBanner('Already tried that group!', 'warn');
+        triggerShakeOnSelected();
+        SoundFX.mistake();
+        return;
+      }
+
+      // Check if selection matches any unsolved group
+      const matchedGroup = puzzle.groups.find(group =>
+        !state.solvedGroups.some(sg => sg.name === group.name) &&
+        state.selectedWords.every(w => group.words.includes(w))
+      );
+
+      if (matchedGroup) {
+        SoundFX.success();
+        state.solvedGroups.push(matchedGroup);
+        state.remainingWords = state.remainingWords.filter(w => !matchedGroup.words.includes(w));
+        state.selectedWords = [];
+
+        // Auto-solve final remaining group when 3 of 4 are found
+        if (state.solvedGroups.length === 3 && state.remainingWords.length === 4) {
+          const finalGroup = puzzle.groups.find(
+            g => !state.solvedGroups.some(sg => sg.name === g.name)
+          );
+          if (finalGroup) {
+            state.solvedGroups.push(finalGroup);
+            state.remainingWords = [];
+          }
+        }
+
+        renderAll();
+
+        if (state.solvedGroups.length === puzzle.groups.length) {
+          finishRound(true);
+        } else {
+          setBanner(`Nice! Found "${matchedGroup.name}"`, 'success');
+        }
+        return;
+      }
+
+      // Wrong guess: record attempt, check "one away" (3 of 4 match any group), deduct 1 heart
+      state.triedGuesses.add(guessKey);
+      state.lives = Math.max(0, state.lives - 1);
+      triggerShakeOnSelected();
+      renderLives();
+
+      const isOneAway = puzzle.groups.some(group => {
+        const overlapCount = state.selectedWords.filter(w => group.words.includes(w)).length;
+        return overlapCount === 3;
+      });
+
+      if (state.lives === 0) {
+        SoundFX.mistake();
+        finishRound(false, 'Out of hearts!');
+      } else if (isOneAway) {
+        SoundFX.oneAway();
+        setBanner('One away! 3 of 4 match a group', 'warn');
+      } else {
+        SoundFX.mistake();
+        setBanner('Not a match — try another 4 words', 'error');
+      }
+    }
+
+    function handleGiveUp() {
+      if (state.isRoundOver) return;
+      state.isPaused = false;
+      els.pauseModal.classList.add('hidden');
+      els.pauseModal.classList.remove('flex');
+      finishRound(false, 'Round ended early');
+    }
+
+    function finishRound(won, reasonText = '') {
+      state.isRoundOver = true;
+      stopTimer();
+
+      const puzzle = PUZZLES[state.puzzleIndex];
+
+      // Reveal any remaining unsolved groups on the board so the player sees all 4
+      puzzle.groups.forEach(group => {
+        if (!state.solvedGroups.some(sg => sg.name === group.name)) {
+          state.solvedGroups.push(group);
+        }
+      });
+      state.remainingWords = [];
+      state.selectedWords = [];
+      renderAll();
+
+      if (won) {
+        state.completedPuzzleIds.add(puzzle.id);
+        saveCompletedPuzzles();
+        SoundFX.winRound();
+        setBanner('Awesome job! All 4 groups found!', 'success');
+        els.summaryBadge.textContent = 'Puzzle Solved';
+        els.summaryTitle.textContent = 'Four Groups Complete!';
+        els.summarySubtitle.textContent = `Solved "${puzzle.title}" in ${formatTime(state.elapsedSeconds)}.`;
+      } else {
+        setBanner(reasonText || 'Here are all four groups', 'error');
+        els.summaryBadge.textContent = 'Round Summary';
+        els.summaryTitle.textContent = reasonText === 'Round ended early' ? 'You Gave Up' : 'Out of Hearts!';
+        els.summarySubtitle.textContent = 'Review the four groups below and try another round.';
+      }
+
+      els.summaryTime.textContent = formatTime(state.elapsedSeconds);
+      els.summaryGroups.textContent = `${won ? 4 : puzzle.groups.length - (state.lives === 0 ? 0 : 0)}/4`;
+      // Accurate count of groups solved before reveal:
+      const groupsSolvedByPlayer = won
+        ? 4
+        : puzzle.groups.filter(g => g.words.every(w => !els.tilesGrid.textContent.includes(w))).length;
+      els.summaryGroups.textContent = `${won ? 4 : Math.min(3, state.solvedGroups.length - (puzzle.groups.length - groupsSolvedByPlayer))}/4`;
+      els.summaryHearts.textContent = `${state.lives}/${MAX_LIVES}`;
+
+      // Populate category cards inside summary modal
+      els.summaryCategories.innerHTML = '';
+      puzzle.groups.forEach(group => {
+        const item = document.createElement('div');
+        item.className = 'rounded-lg px-2.5 py-1.5 border text-left';
+        item.style.backgroundColor = group.colorBg;
+        item.style.borderColor = group.colorBorder;
+        item.style.color = group.colorText;
+        item.innerHTML = `
+          <div class="text-[11px] font-extrabold uppercase">${group.name}</div>
+          <div class="text-xs font-semibold">${group.words.join(', ')}</div>
+        `;
+        els.summaryCategories.appendChild(item);
+      });
+
+      setTimeout(() => {
+        openModal(els.summaryModal);
+      }, won ? 450 : 350);
+    }
+
+    /**
+     * =========================================================================
+     * 8. MODALS (PAUSE, SUMMARY, PUZZLE SWITCHER)
+     * =========================================================================
+     */
+    function openModal(modalEl) {
+      modalEl.classList.remove('hidden');
+      modalEl.classList.add('flex');
+      renderTilesGrid();
+    }
+
+    function closeModal(modalEl) {
+      modalEl.classList.add('hidden');
+      modalEl.classList.remove('flex');
+      renderTilesGrid();
+    }
+
+    function closeAllModals() {
+      [els.pauseModal, els.summaryModal, els.chooserModal].forEach(closeModal);
+    }
+
+    function openPauseModal() {
+      if (state.isRoundOver) return;
+      state.isPaused = true;
+      els.pauseTimeVal.textContent = formatTime(state.elapsedSeconds);
+      els.pauseSolvedVal.textContent = `${state.solvedGroups.length}/4`;
+      openModal(els.pauseModal);
+    }
+
+    function resumeGame() {
+      state.isPaused = false;
+      closeModal(els.pauseModal);
+    }
+
+    function openPuzzleChooser() {
+      els.puzzleListContainer.innerHTML = '';
+      PUZZLES.forEach((p, idx) => {
+        const isCurrent = idx === state.puzzleIndex;
+        const isDone = state.completedPuzzleIds.has(p.id);
+        const row = document.createElement('button');
+        row.type = 'button';
+        row.className = `w-full text-left rounded-xl p-3 border transition flex items-center justify-between gap-2 ${
+          isCurrent
+            ? 'bg-[#efeafd] border-[#6b4fbb] text-[#3a247a]'
+            : 'bg-[#faf9fd] border-[#e4dff2] text-[#1a1726] hover:bg-[#f2effb]'
+        }`;
+        row.innerHTML = `
+          <div>
+            <div class="text-sm font-extrabold">${idx + 1}. ${p.title}</div>
+            <div class="text-xs text-[#5f5a75] mt-0.5">${p.groups.map(g => g.name).join(' • ')}</div>
+          </div>
+          <span class="text-xs font-extrabold px-2 py-0.5 rounded-full shrink-0 ${
+            isDone ? 'bg-[#dcf4da] text-[#184c14]' : 'bg-white border border-[#ded8ee] text-[#6b4fbb]'
+          }">
+            ${isDone ? 'Solved' : isCurrent ? 'Playing' : 'Play'}
+          </span>
+        `;
+        row.addEventListener('click', () => loadPuzzle(idx, true));
+        els.puzzleListContainer.appendChild(row);
+      });
+
+      closeModal(els.summaryModal);
+      openModal(els.chooserModal);
+    }
+
+    /**
+     * =========================================================================
+     * 9. EVENT LISTENERS & INITIALIZATION
+     * =========================================================================
+     */
+    els.shuffleBtn.addEventListener('click', handleShuffle);
+    els.clearBtn.addEventListener('click', handleClear);
+    els.submitBtn.addEventListener('click', handleSubmit);
+    els.giveUpBtn.addEventListener('click', handleGiveUp);
+    els.pauseBtn.addEventListener('click', openPauseModal);
+    els.resumeBtn.addEventListener('click', resumeGame);
+    els.restartFromPauseBtn.addEventListener('click', () => loadPuzzle(state.puzzleIndex, true));
+
+    els.muteBtn.addEventListener('click', () => {
+      SoundFX.toggleMute();
+      updateMuteIcon();
+    });
+
+    els.playAgainBtn.addEventListener('click', () => loadPuzzle(state.puzzleIndex, true));
+    els.nextPuzzleBtn.addEventListener('click', () => loadPuzzle(state.puzzleIndex + 1, true));
+    els.switchPuzzleBtn.addEventListener('click', openPuzzleChooser);
+    els.closeChooserBtn.addEventListener('click', () => {
+      closeModal(els.chooserModal);
+      if (!state.isRoundOver && state.isPaused) {
+        resumeGame();
+      }
+    });
+
+    updateMuteIcon();
+    loadPuzzle(0, true);
+  </script>
+</body>
+</html>

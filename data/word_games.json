@@ -1,0 +1,660 @@
+{
+  "title": "Ethan School Extended Word Games Pack",
+  "version": 1,
+  "scramble": [
+    {
+      "word": "garden",
+      "clue": "A place where flowers, vegetables or trees are grown.",
+      "level": "Primary"
+    },
+    {
+      "word": "journey",
+      "clue": "A trip from one place to another.",
+      "level": "Primary"
+    },
+    {
+      "word": "blanket",
+      "clue": "A warm covering used on a bed.",
+      "level": "Primary"
+    },
+    {
+      "word": "library",
+      "clue": "A place where people borrow and read books.",
+      "level": "Primary"
+    },
+    {
+      "word": "whisper",
+      "clue": "To speak very softly.",
+      "level": "Primary"
+    },
+    {
+      "word": "protect",
+      "clue": "To keep someone or something safe.",
+      "level": "Primary"
+    },
+    {
+      "word": "measure",
+      "clue": "To find the size, length or amount of something.",
+      "level": "Primary"
+    },
+    {
+      "word": "brilliant",
+      "clue": "Very clever or shining brightly.",
+      "level": "Primary"
+    },
+    {
+      "word": "community",
+      "clue": "People who live in the same area or share something.",
+      "level": "Primary"
+    },
+    {
+      "word": "discover",
+      "clue": "To find or learn something for the first time.",
+      "level": "Primary"
+    },
+    {
+      "word": "habitat",
+      "clue": "The natural home of an animal or plant.",
+      "level": "Primary"
+    },
+    {
+      "word": "courage",
+      "clue": "The ability to face fear or difficulty.",
+      "level": "Primary"
+    },
+    {
+      "word": "accurate",
+      "clue": "Correct and free from mistakes.",
+      "level": "Secondary"
+    },
+    {
+      "word": "resilient",
+      "clue": "Able to recover after difficulty.",
+      "level": "Secondary"
+    },
+    {
+      "word": "evidence",
+      "clue": "Facts or information that support an idea.",
+      "level": "Secondary"
+    },
+    {
+      "word": "interpret",
+      "clue": "To explain the meaning of information.",
+      "level": "Secondary"
+    },
+    {
+      "word": "significant",
+      "clue": "Important or large enough to matter.",
+      "level": "Secondary"
+    },
+    {
+      "word": "consequence",
+      "clue": "A result that follows an action or event.",
+      "level": "Secondary"
+    },
+    {
+      "word": "environment",
+      "clue": "The surroundings in which living things exist.",
+      "level": "Secondary"
+    },
+    {
+      "word": "hypothesis",
+      "clue": "A testable proposed explanation.",
+      "level": "Secondary"
+    },
+    {
+      "word": "perspective",
+      "clue": "A particular way of looking at something.",
+      "level": "Secondary"
+    },
+    {
+      "word": "sustainable",
+      "clue": "Able to continue without exhausting resources.",
+      "level": "Secondary"
+    },
+    {
+      "word": "communicate",
+      "clue": "To share information, thoughts or feelings.",
+      "level": "Secondary"
+    },
+    {
+      "word": "responsibility",
+      "clue": "A duty to take care of something or do a task.",
+      "level": "Secondary"
+    }
+  ],
+  "spelling": [
+    {
+      "word": "because",
+      "clue": "The word used to give a reason.",
+      "level": "Primary",
+      "options": [
+        "because",
+        "becaus",
+        "beacause",
+        "becose"
+      ]
+    },
+    {
+      "word": "different",
+      "clue": "Not the same as something else.",
+      "level": "Primary",
+      "options": [
+        "different",
+        "diffrent",
+        "diferent",
+        "diffirent"
+      ]
+    },
+    {
+      "word": "library",
+      "clue": "A place where books can be borrowed.",
+      "level": "Primary",
+      "options": [
+        "library",
+        "libary",
+        "librery",
+        "liberry"
+      ]
+    },
+    {
+      "word": "beautiful",
+      "clue": "Pleasing to look at.",
+      "level": "Primary",
+      "options": [
+        "beautiful",
+        "beautifull",
+        "beautifal",
+        "beutiful"
+      ]
+    },
+    {
+      "word": "Wednesday",
+      "clue": "The day between Tuesday and Thursday.",
+      "level": "Primary",
+      "options": [
+        "Wednesday",
+        "Wensday",
+        "Wendesday",
+        "Wednsday"
+      ]
+    },
+    {
+      "word": "February",
+      "clue": "The second month of the year.",
+      "level": "Primary",
+      "options": [
+        "February",
+        "Febuary",
+        "Febraury",
+        "Feburary"
+      ]
+    },
+    {
+      "word": "necessary",
+      "clue": "Needed or required.",
+      "level": "Secondary",
+      "options": [
+        "necessary",
+        "neccessary",
+        "necesary",
+        "necessery"
+      ]
+    },
+    {
+      "word": "environment",
+      "clue": "The natural world around us.",
+      "level": "Secondary",
+      "options": [
+        "environment",
+        "enviroment",
+        "envirornment",
+        "enviornment"
+      ]
+    },
+    {
+      "word": "separate",
+      "clue": "To keep apart or divide.",
+      "level": "Secondary",
+      "options": [
+        "separate",
+        "seperate",
+        "separrate",
+        "seperete"
+      ]
+    },
+    {
+      "word": "accommodation",
+      "clue": "A place to stay or the act of making room.",
+      "level": "Secondary",
+      "options": [
+        "accommodation",
+        "accomodation",
+        "accommmodation",
+        "acommodation"
+      ]
+    },
+    {
+      "word": "privilege",
+      "clue": "A special advantage or right.",
+      "level": "Secondary",
+      "options": [
+        "privilege",
+        "privelege",
+        "priviledge",
+        "privilage"
+      ]
+    },
+    {
+      "word": "knowledge",
+      "clue": "Information and understanding gained through learning.",
+      "level": "Secondary",
+      "options": [
+        "knowledge",
+        "knowlege",
+        "nolledge",
+        "knowladge"
+      ]
+    },
+    {
+      "word": "conscience",
+      "clue": "A sense of right and wrong.",
+      "level": "Secondary",
+      "options": [
+        "conscience",
+        "concience",
+        "consciense",
+        "conscince"
+      ]
+    },
+    {
+      "word": "definitely",
+      "clue": "Without doubt.",
+      "level": "Secondary",
+      "options": [
+        "definitely",
+        "definately",
+        "definitly",
+        "definatly"
+      ]
+    },
+    {
+      "word": "independent",
+      "clue": "Not controlled by another person or thing.",
+      "level": "Secondary",
+      "options": [
+        "independent",
+        "independant",
+        "independet",
+        "independennt"
+      ]
+    },
+    {
+      "word": "receive",
+      "clue": "To be given or accept something.",
+      "level": "Primary",
+      "options": [
+        "receive",
+        "recieve",
+        "receeve",
+        "receve"
+      ]
+    },
+    {
+      "word": "believe",
+      "clue": "To accept something as true.",
+      "level": "Primary",
+      "options": [
+        "believe",
+        "beleive",
+        "belive",
+        "believ"
+      ]
+    },
+    {
+      "word": "grammar",
+      "clue": "Rules for how words are used in a language.",
+      "level": "Primary",
+      "options": [
+        "grammar",
+        "grammer",
+        "gramar",
+        "grammur"
+      ]
+    },
+    {
+      "word": "temperature",
+      "clue": "A measure of how hot or cold something is.",
+      "level": "Secondary",
+      "options": [
+        "temperature",
+        "temprature",
+        "tempereture",
+        "temparature"
+      ]
+    },
+    {
+      "word": "opportunity",
+      "clue": "A chance to do something.",
+      "level": "Secondary",
+      "options": [
+        "opportunity",
+        "oppertunity",
+        "oportunity",
+        "opportunety"
+      ]
+    },
+    {
+      "word": "rhythm",
+      "clue": "A pattern of beats or movement.",
+      "level": "Secondary",
+      "options": [
+        "rhythm",
+        "rythm",
+        "rhythym",
+        "rithm"
+      ]
+    },
+    {
+      "word": "ancient",
+      "clue": "Belonging to the distant past.",
+      "level": "Primary",
+      "options": [
+        "ancient",
+        "anchient",
+        "aincient",
+        "ancent"
+      ]
+    },
+    {
+      "word": "science",
+      "clue": "The study of the natural and physical world.",
+      "level": "Primary",
+      "options": [
+        "science",
+        "sience",
+        "sciense",
+        "scince"
+      ]
+    },
+    {
+      "word": "strength",
+      "clue": "The quality of being strong.",
+      "level": "Secondary",
+      "options": [
+        "strength",
+        "strenghth",
+        "strenth",
+        "strenght"
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "word": "brave",
+      "synonym": "courageous",
+      "antonym": "cowardly",
+      "level": "Primary"
+    },
+    {
+      "word": "ancient",
+      "synonym": "old",
+      "antonym": "modern",
+      "level": "Primary"
+    },
+    {
+      "word": "rapid",
+      "synonym": "quick",
+      "antonym": "slow",
+      "level": "Primary"
+    },
+    {
+      "word": "tiny",
+      "synonym": "small",
+      "antonym": "huge",
+      "level": "Primary"
+    },
+    {
+      "word": "begin",
+      "synonym": "start",
+      "antonym": "finish",
+      "level": "Primary"
+    },
+    {
+      "word": "silent",
+      "synonym": "quiet",
+      "antonym": "noisy",
+      "level": "Primary"
+    },
+    {
+      "word": "generous",
+      "synonym": "giving",
+      "antonym": "selfish",
+      "level": "Primary"
+    },
+    {
+      "word": "simple",
+      "synonym": "easy",
+      "antonym": "complicated",
+      "level": "Primary"
+    },
+    {
+      "word": "assist",
+      "synonym": "help",
+      "antonym": "hinder",
+      "level": "Secondary"
+    },
+    {
+      "word": "accurate",
+      "synonym": "correct",
+      "antonym": "incorrect",
+      "level": "Secondary"
+    },
+    {
+      "word": "expand",
+      "synonym": "enlarge",
+      "antonym": "shrink",
+      "level": "Secondary"
+    },
+    {
+      "word": "abundant",
+      "synonym": "plentiful",
+      "antonym": "scarce",
+      "level": "Secondary"
+    },
+    {
+      "word": "fragile",
+      "synonym": "delicate",
+      "antonym": "sturdy",
+      "level": "Secondary"
+    },
+    {
+      "word": "hostile",
+      "synonym": "unfriendly",
+      "antonym": "friendly",
+      "level": "Secondary"
+    },
+    {
+      "word": "reluctant",
+      "synonym": "unwilling",
+      "antonym": "eager",
+      "level": "Secondary"
+    },
+    {
+      "word": "transparent",
+      "synonym": "clear",
+      "antonym": "opaque",
+      "level": "Secondary"
+    },
+    {
+      "word": "conceal",
+      "synonym": "hide",
+      "antonym": "reveal",
+      "level": "Secondary"
+    },
+    {
+      "word": "optimistic",
+      "synonym": "hopeful",
+      "antonym": "pessimistic",
+      "level": "Secondary"
+    },
+    {
+      "word": "vacant",
+      "synonym": "empty",
+      "antonym": "occupied",
+      "level": "Secondary"
+    },
+    {
+      "word": "major",
+      "synonym": "important",
+      "antonym": "minor",
+      "level": "Secondary"
+    },
+    {
+      "word": "purchase",
+      "synonym": "buy",
+      "antonym": "sell",
+      "level": "Primary"
+    },
+    {
+      "word": "correct",
+      "synonym": "right",
+      "antonym": "wrong",
+      "level": "Primary"
+    },
+    {
+      "word": "frequent",
+      "synonym": "common",
+      "antonym": "rare",
+      "level": "Secondary"
+    },
+    {
+      "word": "victory",
+      "synonym": "triumph",
+      "antonym": "defeat",
+      "level": "Secondary"
+    }
+  ],
+  "builder": [
+    {
+      "word": "planet",
+      "clue": "A large object that orbits a star.",
+      "level": "Primary"
+    },
+    {
+      "word": "pencil",
+      "clue": "A tool used for writing or drawing.",
+      "level": "Primary"
+    },
+    {
+      "word": "school",
+      "clue": "A place where learners study.",
+      "level": "Primary"
+    },
+    {
+      "word": "bridge",
+      "clue": "A structure built over a river or road.",
+      "level": "Primary"
+    },
+    {
+      "word": "market",
+      "clue": "A place where people buy and sell goods.",
+      "level": "Primary"
+    },
+    {
+      "word": "animal",
+      "clue": "A living creature that is not a plant.",
+      "level": "Primary"
+    },
+    {
+      "word": "energy",
+      "clue": "The ability to do work or cause change.",
+      "level": "Primary"
+    },
+    {
+      "word": "forest",
+      "clue": "A large area covered with trees.",
+      "level": "Primary"
+    },
+    {
+      "word": "fraction",
+      "clue": "A number representing part of a whole.",
+      "level": "Secondary"
+    },
+    {
+      "word": "cylinder",
+      "clue": "A three-dimensional shape with two circular ends.",
+      "level": "Secondary"
+    },
+    {
+      "word": "democracy",
+      "clue": "A system where people participate in choosing leaders.",
+      "level": "Secondary"
+    },
+    {
+      "word": "equality",
+      "clue": "The state of having the same rights or opportunities.",
+      "level": "Secondary"
+    },
+    {
+      "word": "gravity",
+      "clue": "The force that attracts objects towards each other.",
+      "level": "Secondary"
+    },
+    {
+      "word": "erosion",
+      "clue": "The wearing away of soil or rock.",
+      "level": "Secondary"
+    },
+    {
+      "word": "variable",
+      "clue": "A symbol representing a quantity that can change.",
+      "level": "Secondary"
+    },
+    {
+      "word": "continent",
+      "clue": "One of Earth's large continuous land areas.",
+      "level": "Primary"
+    },
+    {
+      "word": "language",
+      "clue": "A system of words used to communicate.",
+      "level": "Primary"
+    },
+    {
+      "word": "solution",
+      "clue": "An answer to a problem.",
+      "level": "Primary"
+    },
+    {
+      "word": "recycle",
+      "clue": "To process used materials for use again.",
+      "level": "Primary"
+    },
+    {
+      "word": "compass",
+      "clue": "A tool used to find direction.",
+      "level": "Primary"
+    },
+    {
+      "word": "evaporation",
+      "clue": "The change of a liquid into a gas.",
+      "level": "Secondary"
+    },
+    {
+      "word": "photosynthesis",
+      "clue": "The process plants use to make food using light.",
+      "level": "Secondary"
+    },
+    {
+      "word": "ecosystem",
+      "clue": "Living things interacting with their environment.",
+      "level": "Secondary"
+    },
+    {
+      "word": "parliament",
+      "clue": "A body of people who make or change laws.",
+      "level": "Secondary"
+    }
+  ]
+}

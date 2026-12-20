@@ -1,54 +1,54 @@
 {
   "support_staff": [
-    { "support_id": "SUP-0001", "title": "Ms", "first_name": "Keolebogile", "last_name": "Tau", "full_name": "Keolebogile Tau", "position": "School Librarian", "role_id": "ROLE-LIBRARIAN",
+    { "support_id": "SUP-0001", "title": "Ms", "first_name": "Keolebogile", "last_name": "Tau", "full_name": "Keolebogile Tau", "photo": "Staff/row-4-column-4.jpg", "position": "School Librarian", "role_id": "ROLE-LIBRARIAN",
       "department_id": "DEP-LANG", "campus_id": "CAM-BROADHURST", "reports_to": "ADM-0002", "primary_room_id": "ROOM-LIB",
       "email": "library@ethan.ac.bw", "phone": "+267 71 100 201", "employment": { "type": "full-time", "start_date": "2014-01-13", "status": "active" },
       "qualifications": [ { "qualification": "Diploma in Library & Information Studies", "institution": "University of Botswana", "year": 2011 } ], "years_experience": 15 },
 
-    { "support_id": "SUP-0002", "title": "Mr", "first_name": "Tumisang", "last_name": "Moreri", "full_name": "Tumisang Moreri", "position": "Science Laboratory Assistant", "role_id": "ROLE-LAB-ASSISTANT",
+    { "support_id": "SUP-0002", "title": "Mr", "first_name": "Tumisang", "last_name": "Moreri", "full_name": "Tumisang Moreri", "photo": "Staff/row-4-column-5.jpg", "position": "Science Laboratory Assistant", "role_id": "ROLE-LAB-ASSISTANT",
       "department_id": "DEP-SCI", "campus_id": "CAM-BROADHURST", "reports_to": "TCH-0003", "primary_room_id": "ROOM-SCI",
       "email": "lab@ethan.ac.bw", "phone": "+267 71 100 202", "employment": { "type": "full-time", "start_date": "2017-01-09", "status": "active" },
       "qualifications": [ { "qualification": "Diploma in Laboratory Technology", "institution": "Botswana Open University", "year": 2016 } ], "years_experience": 10 },
 
-    { "support_id": "SUP-0003", "title": "Mr", "first_name": "Lebogang", "last_name": "Pule", "full_name": "Lebogang Pule", "position": "ICT Technician", "role_id": "ROLE-ICT-TECH",
+    { "support_id": "SUP-0003", "title": "Mr", "first_name": "Lebogang", "last_name": "Pule", "full_name": "Lebogang Pule", "photo": "Staff/row-4-column-6.jpg", "position": "ICT Technician", "role_id": "ROLE-ICT-TECH",
       "department_id": "DEP-ICT", "campus_id": "CAM-BROADHURST", "reports_to": "TCH-0007", "primary_room_id": "ROOM-ICT",
       "email": "ictsupport@ethan.ac.bw", "phone": "+267 71 100 203", "employment": { "type": "full-time", "start_date": "2019-01-14", "status": "active" },
       "qualifications": [ { "qualification": "B.Sc (Computer Science)", "institution": "Botswana International University of Science and Technology", "year": 2018 } ], "years_experience": 8 },
 
-    { "support_id": "SUP-0004", "title": "Ms", "first_name": "Dineo", "last_name": "Mosarwa", "full_name": "Dineo Mosarwa", "position": "School Nurse", "role_id": "ROLE-NURSE",
+    { "support_id": "SUP-0004", "title": "Ms", "first_name": "Dineo", "last_name": "Mosarwa", "full_name": "Dineo Mosarwa", "photo": "Staff/row-4-column-7.jpg", "position": "School Nurse", "role_id": "ROLE-NURSE",
       "department_id": null, "campus_id": "CAM-BROADHURST", "reports_to": "ADM-0002", "primary_room_id": null,
       "email": "health@ethan.ac.bw", "phone": "+267 71 100 204", "employment": { "type": "full-time", "start_date": "2020-01-13", "status": "active" },
       "qualifications": [ { "qualification": "Diploma in Nursing", "institution": "Institute of Health Sciences, Gaborone", "year": 2015 }, { "qualification": "Certificate in Paediatric First Aid", "institution": "Botswana Red Cross Society", "year": 2021 } ], "years_experience": 11 },
 
-    { "support_id": "SUP-0005", "title": "Mr", "first_name": "Kabelo", "last_name": "Dipholo", "full_name": "Kabelo Dipholo", "position": "Grounds & Maintenance Supervisor", "role_id": "ROLE-SUPPORT",
+    { "support_id": "SUP-0005", "title": "Mr", "first_name": "Kabelo", "last_name": "Dipholo", "full_name": "Kabelo Dipholo", "photo": "Staff/row-4-column-8.jpg", "position": "Grounds & Maintenance Supervisor", "role_id": "ROLE-SUPPORT",
       "department_id": null, "campus_id": "CAM-BROADHURST", "reports_to": "ADM-0002", "primary_room_id": null,
       "email": "maintenance@ethan.ac.bw", "phone": "+267 71 100 205", "employment": { "type": "full-time", "start_date": "2011-03-01", "status": "active" },
       "qualifications": [ { "qualification": "Trade Certificate in General Maintenance", "institution": "Gaborone Technical College", "year": 2010 } ], "years_experience": 16 },
 
-    { "support_id": "SUP-0006", "title": "Ms", "first_name": "Gorata", "last_name": "Mpaesetlhana", "full_name": "Gorata Mpaesetlhana", "position": "Cleaner", "role_id": "ROLE-SUPPORT",
+    { "support_id": "SUP-0006", "title": "Ms", "first_name": "Gorata", "last_name": "Mpaesetlhana", "full_name": "Gorata Mpaesetlhana", "photo": "Staff/row-4-column-9.jpg", "position": "Cleaner", "role_id": "ROLE-SUPPORT",
       "department_id": null, "campus_id": "CAM-BROADHURST", "reports_to": "SUP-0005", "primary_room_id": null,
       "email": null, "phone": "+267 71 100 206", "employment": { "type": "full-time", "start_date": "2018-02-05", "status": "active" }, "qualifications": [], "years_experience": 9 },
 
-    { "support_id": "SUP-0007", "title": "Ms", "first_name": "Keitumetse", "last_name": "Ramosweu", "full_name": "Keitumetse Ramosweu", "position": "Cleaner", "role_id": "ROLE-SUPPORT",
+    { "support_id": "SUP-0007", "title": "Ms", "first_name": "Keitumetse", "last_name": "Ramosweu", "full_name": "Keitumetse Ramosweu", "photo": "Staff/row-5-column-1.jpg", "position": "Cleaner", "role_id": "ROLE-SUPPORT",
       "department_id": null, "campus_id": "CAM-BROADHURST", "reports_to": "SUP-0005", "primary_room_id": null,
       "email": null, "phone": "+267 71 100 207", "employment": { "type": "full-time", "start_date": "2021-01-11", "status": "active" }, "qualifications": [], "years_experience": 6 },
 
-    { "support_id": "SUP-0008", "title": "Mr", "first_name": "Thapelo", "last_name": "Mmutle", "full_name": "Thapelo Mmutle", "position": "Security Officer", "role_id": "ROLE-SECURITY",
+    { "support_id": "SUP-0008", "title": "Mr", "first_name": "Thapelo", "last_name": "Mmutle", "full_name": "Thapelo Mmutle", "photo": "Staff/row-5-column-10.jpg", "position": "Security Officer", "role_id": "ROLE-SECURITY",
       "department_id": null, "campus_id": "CAM-BROADHURST", "reports_to": "SUP-0005", "primary_room_id": null,
       "email": null, "phone": "+267 71 100 208", "employment": { "type": "full-time", "start_date": "2016-04-04", "status": "active" },
       "qualifications": [ { "qualification": "Certificate in Security Operations", "institution": "Botswana Police College", "year": 2015 } ], "years_experience": 11 },
 
-    { "support_id": "SUP-0009", "title": "Mr", "first_name": "Ishmael", "last_name": "Pheto", "full_name": "Ishmael Pheto", "position": "School Bus Driver", "role_id": "ROLE-TRANSPORT",
+    { "support_id": "SUP-0009", "title": "Mr", "first_name": "Ishmael", "last_name": "Pheto", "full_name": "Ishmael Pheto", "photo": "Staff/row-5-column-2.jpg", "position": "School Bus Driver", "role_id": "ROLE-TRANSPORT",
       "department_id": null, "campus_id": "CAM-BROADHURST", "reports_to": "ADM-0002", "primary_room_id": null,
       "email": "transport@ethan.ac.bw", "phone": "+267 71 100 209", "employment": { "type": "full-time", "start_date": "2013-01-14", "status": "active" },
       "qualifications": [ { "qualification": "Botswana Code EC Driver's Licence", "institution": "Department of Road Transport and Safety", "year": 2008 }, { "qualification": "Certificate in Passenger Safety", "institution": "Department of Road Transport and Safety", "year": 2012 } ], "years_experience": 18 },
 
-    { "support_id": "SUP-0010", "title": "Mr", "first_name": "Jackson", "last_name": "Moyo", "full_name": "Jackson Moyo", "position": "Bus Attendant", "role_id": "ROLE-TRANSPORT",
+    { "support_id": "SUP-0010", "title": "Mr", "first_name": "Jackson", "last_name": "Moyo", "full_name": "Jackson Moyo", "photo": "Staff/row-5-column-3.jpg", "position": "Bus Attendant", "role_id": "ROLE-TRANSPORT",
       "department_id": null, "campus_id": "CAM-BROADHURST", "reports_to": "SUP-0009", "primary_room_id": null,
       "email": null, "phone": "+267 71 100 210", "employment": { "type": "part-time", "start_date": "2022-01-10", "status": "active" },
       "qualifications": [ { "qualification": "Certificate in Child Safety & First Aid", "institution": "Botswana Red Cross Society", "year": 2021 } ], "years_experience": 5 },
 
-    { "support_id": "SUP-0011", "title": "Ms", "first_name": "Tshepo", "last_name": "Dingake", "full_name": "Tshepo Dingake", "position": "Sports Coaching Assistant", "role_id": "ROLE-SUPPORT",
+    { "support_id": "SUP-0011", "title": "Ms", "first_name": "Tshepo", "last_name": "Dingake", "full_name": "Tshepo Dingake", "photo": "Staff/row-5-column-4.jpg", "position": "Sports Coaching Assistant", "role_id": "ROLE-SUPPORT",
       "department_id": "DEP-CAP", "campus_id": "CAM-BROADHURST", "reports_to": "TCH-0026", "primary_room_id": "ROOM-PLAY",
       "email": null, "phone": "+267 71 100 211", "employment": { "type": "part-time", "start_date": "2022-01-10", "status": "active" },
       "qualifications": [ { "qualification": "Certificate in Sports Coaching", "institution": "Botswana National Olympic Committee", "year": 2021 } ], "years_experience": 5 }

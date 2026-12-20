@@ -1,0 +1,11 @@
+{
+  "academic_year_id": "AY-2027",
+  "houses": [
+    { "house_id": "kudu", "name": "Kudu", "color": "#b23b2e", "motto": "Swift & Resilient", "points": 1240, "house_master": "Kefilwe Mmusi", "house_master_id": "TCH-0026", "captain": "Kgotso Thipe", "captain_student_id": "STU-0213", "kit": "Crimson PE shirt, white shorts, crimson socks", "chant": "Kudu run, never yield, masters of the track and field!", "logo": "kudu.png", "students": 60 },
+    { "house_id": "eagle", "name": "Eagle", "color": "#1f5a8a", "motto": "Soar Above All", "points": 1185, "house_master": "Warona Tabengwa", "house_master_id": "TCH-0027", "captain": "Kefilwe Kgetse", "captain_student_id": "STU-0214", "kit": "Royal blue PE shirt, navy shorts, blue socks", "chant": "Eyes on high, wings spread wide, Eagle spirit is our pride!", "logo": "eagle.png", "students": 60 },
+    { "house_id": "lion", "name": "Lion", "color": "#c4841d", "motto": "Courage & Honour", "points": 1120, "house_master": "Thabiso Lesole", "house_master_id": "TCH-0028", "captain": "Tumisang Seitshiro", "captain_student_id": "STU-0211", "kit": "Gold PE shirt, black shorts, gold trim socks", "chant": "Hear the roar, stand tall, Lion House conquers all!", "logo": "lion.png", "students": 60 },
+    { "house_id": "baobab", "name": "Baobab", "color": "#2f6b3a", "motto": "Deep Roots, Strong Future", "points": 1075, "house_master": "Keitumetse Moatlhodi", "house_master_id": "TCH-0029", "captain": "Sethunya Tawana", "captain_student_id": "STU-0212", "kit": "Emerald green PE shirt, white shorts, green socks", "chant": "Rooted deep, standing strong, Baobab leads all term long!", "logo": "baobab.png", "students": 60 }
+  ],
+  "totals": { "houses": 4, "students_per_house": 60, "students_assigned": 240, "assignment_rule": "round-robin over Students.json order (house_id cycles kudu > eagle > lion > baobab)" },
+  "note": "House names, colours, mottos, kits and chants match School Portal/3_School_houses.html. house_master_id points at Teachers.json; captain_student_id points at the first Standard 7 learner of that house in Students.json."
+}

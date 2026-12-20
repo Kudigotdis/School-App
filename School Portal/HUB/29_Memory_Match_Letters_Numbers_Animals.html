@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Memory Match</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#0f172a;color:#e2e8f0;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+#app{
+  height:100vh;height:100dvh;
+  display:flex;flex-direction:column;gap:8px;
+  padding:12px;
+  padding-top:max(12px,env(safe-area-inset-top));
+  padding-bottom:max(12px,env(safe-area-inset-bottom));
+}
+.topbar{display:flex;justify-content:space-between;align-items:center;flex-shrink:0}
+h1{font-size:clamp(15px,4.5vw,20px);color:#fbbf24;font-weight:800}
+#moves{font-size:clamp(12px,3.5vw,14px);color:#94a3b8}
+#moves b{color:#fbbf24}
+.modes{display:flex;gap:6px;flex-shrink:0}
+.mode{
+  flex:1;padding:9px 4px;border:none;border-radius:12px;
+  background:#1e293b;color:#94a3b8;font-weight:700;
+  font-size:clamp(11px,3.2vw,13px);cursor:pointer;
+  transition:background .15s,color .15s;
+}
+.mode.active{background:#fbbf24;color:#0f172a}
+#boardWrap{flex:1;min-height:0;display:flex;align-items:center;justify-content:center}
+#board{
+  --gap:clamp(6px,2vw,10px);
+  width:min(calc(100vw - 24px), max(200px, calc(100dvh - 240px)));
+  aspect-ratio:1;
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  grid-template-rows:repeat(4,1fr);
+  gap:var(--gap);
+}
+.card{position:relative;cursor:pointer;perspective:800px;aspect-ratio:1}
+.card-inner{
+  position:relative;width:100%;height:100%;
+  transition:transform .45s cubic-bezier(.4,0,.2,1);
+  transform-style:preserve-3d;border-radius:14px;
+}
+.card.flipped .card-inner{transform:rotateY(180deg)}
+.card-front,.card-back{
+  position:absolute;inset:0;border-radius:14px;
+  display:flex;align-items:center;justify-content:center;
+  backface-visibility:hidden;-webkit-backface-visibility:hidden;
+  font-weight:800;
+}
+.card-front{
+  background:linear-gradient(135deg,#1e293b,#334155);
+  box-shadow:0 3px 0 #0b1220, inset 0 0 0 2px #475569;
+  color:#64748b;font-size:clamp(20px,7vw,32px);
+}
+.card-front::after{content:'?'}
+.card-back{
+  background:linear-gradient(135deg,#334155,#1e293b);
+  transform:rotateY(180deg);
+  box-shadow:inset 0 0 0 2px #fbbf24;
+  font-size:clamp(28px,10vw,48px);
+}
+.card.matched .card-back{
+  background:linear-gradient(135deg,#052e16,#064e3b);
+  box-shadow:inset 0 0 0 2px #22c55e;
+}
+.card.matched{cursor:default}
+.card.matched .card-back::after{
+  content:'✓';position:absolute;top:4px;right:8px;
+  font-size:clamp(12px,3.5vw,16px);color:#22c55e;
+}
+@keyframes pop{0%{transform:scale(1)}50%{transform:scale(1.12)}100%{transform:scale(1)}}
+.card.matched .card-inner{animation:pop .4s}
+#msg{
+  text-align:center;font-weight:700;color:#fbbf24;
+  font-size:clamp(12px,3.8vw,15px);min-height:1.4em;flex-shrink:0;
+}
+.home-btn{align-self:flex-start;display:inline-flex;align-items:center;justify-content:center;min-height:36px;padding:6px 14px;border-radius:999px;background:#1e293b;color:#e2e8f0;text-decoration:none;font-size:13px;font-weight:700;border:1px solid #475569;flex-shrink:0}
+</style>
+</head>
+<body>
+<div id="app">
+  <a class="home-btn" href="../0-School_Portal_Main.html">Home</a>
+  <div class="topbar">
+    <h1>Memory Match</h1>
+    <div id="moves">Moves: <b id="m">0</b></div>
+  </div>
+  <div class="modes">
+    <button class="mode active" data-mode="letters">Letters</button>
+    <button class="mode" data-mode="numbers">Numbers</button>
+    <button class="mode" data-mode="animals">Animals</button>
+  </div>
+  <div id="boardWrap"><div id="board"></div></div>
+  <div id="msg"></div>
+</div>
+<script>
+(function(){
+  const board=document.getElementById('board');
+  const msg=document.getElementById('msg');
+  const mEl=document.getElementById('m');
+
+  const SETS={
+    letters:['A','B','C','D','E','F','G','H'],
+    numbers:['1','2','3','4','5','6','7','8'],
+    animals:['🐶','🐱','🐸','🐵','🦊','🐼','🐨','🐯']
+  };
+
+  let mode='letters', first=null, lock=false, moves=0, matched=0;
+
+  function shuffle(a){
+    const r=a.slice();
+    for(let i=r.length-1;i>0;i--){
+      const j=Math.floor(Math.random()*(i+1));
+      [r[i],r[j]]=[r[j],r[i]];
+    }
+    return r;
+  }
+
+  function newGame(){
+    moves=0; matched=0; first=null; lock=false;
+    mEl.textContent='0';
+    const deck=shuffle([...SETS[mode],...SETS[mode]]);
+    board.innerHTML='';
+    deck.forEach(v=>{
+      const c=document.createElement('div');
+      c.className='card';
+      c.innerHTML=
+        '<div class="card-inner">'+
+          '<div class="card-front"></div>'+
+          '<div class="card-back">'+v+'</div>'+
+        '</div>';
+      c.addEventListener('click',()=>flip(c,v));
+      board.appendChild(c);
+    });
+    msg.textContent='Tap a card to flip';
+  }
+
+  function flip(card,val){
+    if(lock||card.classList.contains('flipped')||card.classList.contains('matched'))return;
+    card.classList.add('flipped');
+    if(!first){first={card,val};return;}
+
+    moves++; mEl.textContent=moves;
+
+    if(first.val===val){
+      first.card.classList.add('matched');
+      card.classList.add('matched');
+      first=null; matched++;
+      if(matched===8){
+        msg.textContent='All matched in '+moves+' moves!';
+        setTimeout(()=>{
+          msg.textContent='New game…';
+          setTimeout(newGame,700);
+        },1400);
+      } else {
+        msg.textContent='Match!';
+      }
+    } else {
+      lock=true;
+      const a=first.card, b=card;
+      setTimeout(()=>{
+        a.classList.remove('flipped');
+        b.classList.remove('flipped');
+        first=null; lock=false;
+      },750);
+    }
+  }
+
+  document.querySelectorAll('.mode').forEach(b=>{
+    b.addEventListener('click',()=>{
+      document.querySelectorAll('.mode').forEach(x=>x.classList.remove('active'));
+      b.classList.add('active');
+      mode=b.dataset.mode;
+      newGame();
+    });
+  });
+
+  newGame();
+})();
+</script>
+</body>
+</html>

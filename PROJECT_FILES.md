@@ -8,13 +8,15 @@ Project file inventory and purpose tracker for this workspace.
 - Keep entries factual (based on file name/path/content checked). Mark uncertain items `TODO: confirm`.
 
 ## Tally
-- Total tracked files: **714** (includes this file; full project inventory at time of update)
+- Total tracked files: **782** (includes this file; full repo file count at time of update; includes pre-existing untracked HUB files now listed)
 - Root files: **7**
-- Assets/: **528**
+- Assets/: **529**
 - School Arena/: **11**
-- School Portal/: **52**
+- School Portal/: **102**
 - School Viewer/: **2**
-- data/: **114**
+- data/: **128**
+- docs/: **1**
+- scripts/: **2**
 
 ## Root
 - `AGENTS.md` — Project agent rules (constraints, style, verification).
@@ -575,7 +577,8 @@ Project file inventory and purpose tracker for this workspace.
 - `Assets/images/Standard7/row-5-column-9.jpg` — Standard7 student portrait image used by portal Yearbook (positional mapping).
 
 ### Assets/logos/
-- `Assets/logos/favicon.ico` — Favicon/icon asset.
+- `Assets/logos/ethan_logo_favicon.ico` — Portal/launcher favicon (header uses ../Assets/logos/ethan_logo_favicon.ico); replaces the removed `Assets/logos/favicon.ico`.
+- `Assets/logos/Ethan_School_Logo.webp` — Default school logo image used as the portal header badge / settings logo.
 
 ## School Arena/
 - `School Arena/activities_info.backup.json` — Backup of activities_info.json taken by normalise-catalogue.js before normalisation; reference only, not loaded.
@@ -590,8 +593,10 @@ Project file inventory and purpose tracker for this workspace.
 - `School Arena/scorecard-sample-data.json` — School Arena sample scorecard data (reference only; not loaded by the app).
 - `School Arena/shared-store.js` — Legacy IndexedDB store (`school_arena_v3` / `kv` / `state`) and `addTeam`; not loaded by any page (school_arena_main.html uses its own `school_arena_v7` store).
 
+## docs/
+- `docs/games-activities-grouping.md` — Approved grouping plan for School Hub vs Dictionary Activities; records one-home-per-game rule, word/letter games moved to Dictionary Activities, new Learn & Play additions, and sequence-overlap decisions.
 ## School Portal/
-- `School Portal/0-School_Portal_Main.html` — Main school portal: hub/launcher, notice board, yearbook, calendar/events and school data loading (IndexedDB) with bundled fallbacks from data/; School Hub tile "School Arena" opens ../School Arena/school_arena_main.html (School Life & Teams bucket), the single Arena page.
+- `School Portal/0-School_Portal_Main.html` — Main school portal: hub/launcher, notice board, yearbook, calendar/events and school data loading (IndexedDB) with bundled fallbacks from data/ (parallel cached fetch + early render); School Hub tile "School Arena" opens ../School Arena/school_arena_main.html (School Life & Teams bucket), the single Arena page. Header uses bundled favicon (../Assets/logos/ethan_logo_favicon.ico) and top-left logo (../Assets/logos/Ethan_School_Logo.webp) as default badge/settings logo with uploaded logo override. imgUrl() no longer remaps path-based refs to notice-board flyers (fixes Staff/yearbook fallback). Bundled notice-board flyers load from ./waterfalls_school-noticeboard_flyers/; bundled fetch timeout uses safe AbortSignal.timeout feature-check. Yearbook thumbnails render image-only (no text overlay). Bundled notice-board fallback reloads when only stale bundled notice-board key exists (console warns on flyer load failure). renderYGrid(sec, refresh) now returns '' when called without a section outside the Yearbook tab (fixes the TypeError that aborted every render() on the Notice Board) and otherwise re-resolves the open section via yearbookSections().find(key === S.yOpen) to refresh the expanded .y-acc-b body. imgUrl() resolves "<folder>/<file>" photo refs (Staff/, Standard1A…7/) against ../Assets/images/ via ASSET_IMG_DIR/ASSET_IMG_RE before the blob-name lookup, so class folders never collide on file names and bare flyer filenames still fall back to ./waterfalls_school-noticeboard_flyers/. loadBundledSchoolData() now runs before loadBundledNoticeBoard(); the bundled flyers JSON is skipped when Notice_posts.json (or another notice source) is present, and the duplicate guard also matches notice_posts. EXPECTED_JSON and loadBundledSchoolData().needed include Houses.json and transport_routes.json (46 default files); the "recommended additions" hint now describes them as shipped.
 - `School Portal/1_Dictionary_App.html` — Dictionary app (portal sub-app); syncs/loads English dictionary from portal IDB or bundled English_dictionary.json; back to portal.
 - `School Portal/2_Admin_dashboard_portal.html` — Portal dashboard page (2 Admin dashboard portal).
 - `School Portal/2_Coach_dashboard_portal.html` — Portal dashboard page (2 Coach dashboard portal).
@@ -604,24 +609,97 @@ Project file inventory and purpose tracker for this workspace.
 - `School Portal/English_dictionary.json` — Bundled English dictionary JSON used by Dictionary app fallback/sync.
 
 ### School Portal/HUB/
-- `School Portal/HUB/10_Word_Scramble.html` — HUB game: Word Scramble.
-- `School Portal/HUB/11_Spelling_Bee.html` — HUB game: Spelling Bee.
-- `School Portal/HUB/12_Synonym_Antonym_Challenge.html` — HUB game: Synonym/Antonym Challenge.
-- `School Portal/HUB/13_Word_Builder.html` — HUB game: Word Builder.
-- `School Portal/HUB/14_Times_Tables_Arena.html` — HUB game: Times Tables Arena.
-- `School Portal/HUB/15_Fraction_Workshop.html` — HUB game: Fraction Workshop.
-- `School Portal/HUB/16_Number_Sequences.html` — HUB game: Number Sequences.
-- `School Portal/HUB/17_Equation_Quest.html` — HUB game: Equation Quest.
-- `School Portal/HUB/2_Game_Word_Match.html` — HUB game: Word Match (legacy/stub page kept in place).
-- `School Portal/HUB/2_Game_Wordplay.html` — HUB game: Wordplay (uses word game data from portal/IDB packs).
-- `School Portal/HUB/3_Game_Math_Sprint.html` — HUB game: Math Sprint (legacy/stub page kept in place).
-- `School Portal/HUB/3_Game_Mathsplay.html` — HUB game: Mathsplay (uses math drills/game data).
-- `School Portal/HUB/4_Game_Fact_Trivia.html` — HUB game: Fact/Trivia.
-- `School Portal/HUB/5_Study_Notes_And_Sheets.html` — HUB tool: Study notes and sheets.
-- `School Portal/HUB/6_Homework_And_Prep.html` — HUB tool: Homework and prep (can load school homework/assessments).
-- `School Portal/HUB/7_Study_Timer.html` — HUB tool: Study timer.
-- `School Portal/HUB/8_Kit_Checklist.html` — HUB tool: Kit checklist (can load kit checklist data).
-- `School Portal/HUB/9_Exam_Countdown.html` — HUB tool: Exam countdown.
+### School Portal/HUB/Chess/
+- `School Portal/HUB/Chess/chess-board.html` - Playable chess board page (local practice/coach modes, move logic/UI, PGN export); used standalone or embedded by Chess app. Added Home link back to portal.
+- `School Portal/HUB/Chess/index.html` - Chess app shell (hash-routed multi-screen UI: play/learn/compete/profile/admin etc.); added Home link back to portal.
+- `School Portal/HUB/Chess/README.md` - Chess platform README/setup notes (updated expected `chess-*.json` data filenames).
+- `School Portal/HUB/Chess/PLATFORM-BLUEPRINT.txt` - Chess platform blueprint/design notes (reference doc).
+
+#### School Portal/HUB/Chess/css/
+- `School Portal/HUB/Chess/css/styles.css` - Chess app stylesheet.
+
+#### School Portal/HUB/Chess/data/
+- `School Portal/HUB/Chess/data/chess-achievements.json` - Chess content data: achievements.
+- `School Portal/HUB/Chess/data/chess-articles.json` - Chess content data: articles/news.
+- `School Portal/HUB/Chess/data/chess-avatars.json` - Chess content data: avatars.
+- `School Portal/HUB/Chess/data/chess-chess_today.json` - Chess content data: daily chess/today items.
+- `School Portal/HUB/Chess/data/chess-coaches.json` - Chess content data: coach profiles/settings.
+- `School Portal/HUB/Chess/data/chess-drills.json` - Chess content data: drills.
+- `School Portal/HUB/Chess/data/chess-endgames.json` - Chess content data: endgames.
+- `School Portal/HUB/Chess/data/chess-glossary.json` - Chess content data: glossary.
+- `School Portal/HUB/Chess/data/chess-lessons.json` - Chess content data: lessons/curriculum.
+- `School Portal/HUB/Chess/data/chess-openings.json` - Chess content data: openings.
+- `School Portal/HUB/Chess/data/chess-puzzles.json` - Chess content data: puzzles.
+- `School Portal/HUB/Chess/data/README.txt` - Chess data folder note (updated expected `chess-*.json` filenames).
+
+#### School Portal/HUB/Chess/js/
+- `School Portal/HUB/Chess/js/app.js` - Chess app logic/router/UI rendering and data loading; `DATA_FILES` mapped to bundled `chess-*.json` names so content loads.
+
+#### School Portal/HUB/Chess/scripts/
+- `School Portal/HUB/Chess/scripts/validate-data.mjs` - Node script to validate Chess JSON data files (updated to bundled `chess-*.json` names).
+
+### School Portal/HUB/
+- `School Portal/HUB/10_Word_Scramble.html` - HUB game: Word Scramble (word/language; linked from Dictionary Activities, not Hub tile).
+- `School Portal/HUB/11_Spelling_Bee.html` - HUB game: Spelling Bee (word/language; linked from Dictionary Activities).
+- `School Portal/HUB/12_Synonym_Antonym_Challenge.html` - HUB game: Synonym/Antonym Challenge (word/language; linked from Dictionary Activities).
+- `School Portal/HUB/13_Word_Builder.html` - HUB game: Word Builder (word/language; linked from Dictionary Activities).
+- `School Portal/HUB/14_Times_Tables_Arena.html` - HUB game: Times Tables Arena.
+- `School Portal/HUB/15_Fraction_Workshop.html` - HUB game: Fraction Workshop.
+- `School Portal/HUB/16_Number_Sequences.html` - HUB game: Number Sequences (canonical sequence game in Hub).
+- `School Portal/HUB/17_Equation_Quest.html` - HUB game: Equation Quest.
+- `School Portal/HUB/18_Alphabetical_Adventure.html` - HUB game: Alphabetical Adventure (alphabet order); linked from Dictionary Activities; has Home button to portal.
+- `School Portal/HUB/19_Build_A_Word_Letter_Arrangement.html` - HUB game: Build-a-Word letter arrangement; linked from Dictionary Activities; has Home button to portal.
+- `School Portal/HUB/20_Drag_And_Drop_Letters_Matching.html` - HUB game: Drag & Drop letter matching; linked from Dictionary Activities; has Home button to portal.
+- `School Portal/HUB/21_Game_Of_Sums.html` - HUB game: Game of Sums (addition); Learn & Play tile; has Home button to portal.
+- `School Portal/HUB/22_Set_Sizes_Shapes.html` - HUB game: Set Sizes shapes/counting; Learn & Play tile; has Home button to portal.
+- `School Portal/HUB/23_Arithmetic_0_18_Add_Subtract.html` - HUB game: Arithmetic 0-18 add/subtract; Learn & Play tile; has Home button to portal.
+- `School Portal/HUB/24_Place_Value_Builders.html` - HUB game: Place-Value Builders; Learn & Play tile; has Home button to portal.
+- `School Portal/HUB/25_Fraction_Bridge.html` - HUB game: Fraction Bridge (compare fractions); Learn & Play tile; has Home button to portal.
+- `School Portal/HUB/26_Clockwork_Critters.html` - HUB game: Clockwork Critters (time); Learn & Play tile; has Home button to portal.
+- `School Portal/HUB/27_Math_Meteor_Patrol.html` - HUB game: Math Meteor Patrol (timed arithmetic); Learn & Play tile; has Home button to portal.
+- `School Portal/HUB/28_Triple_Number_Memory.html` - HUB game: Triple Number Memory; Learn & Play tile; has Home button to portal.
+- `School Portal/HUB/29_Memory_Match_Letters_Numbers_Animals.html` - HUB game: Memory Match (letters/numbers/animals); Learn & Play tile; has Home button to portal.
+- `School Portal/HUB/2_Game_Word_Match.html` - HUB game: Word Match (legacy/stub page kept in place).
+- `School Portal/HUB/2_Game_Wordplay.html` - HUB game: Wordplay (uses word game data from portal/IDB packs); linked from Dictionary Activities.
+- `School Portal/HUB/30_Number_Sequence_Missing_Number.html` - HUB game: Number sequence missing-number variant; renamed to safe slug, unlinked (duplicate/overlap with 16_Number_Sequences); has Home button to portal.
+- `School Portal/HUB/31_Number_Trail.html` - HUB game: Number Trail missing-number variant; renamed to safe slug, unlinked (duplicate/overlap with 16_Number_Sequences); has Home button to portal.
+- `School Portal/HUB/3_Game_Math_Sprint.html` - HUB game: Math Sprint (legacy/stub page kept in place).
+- `School Portal/HUB/3_Game_Mathsplay.html` - HUB game: Mathsplay (uses math drills/game data).
+- `School Portal/HUB/4_Game_Fact_Trivia.html` - HUB game: Fact/Trivia.
+- `School Portal/HUB/5_Study_Notes_And_Sheets.html` - HUB tool: Study notes and sheets.
+- `School Portal/HUB/6_Homework_And_Prep.html` - HUB tool: Homework and prep (can load school homework/assessments).
+- `School Portal/HUB/7_Study_Timer.html` - HUB tool: Study timer.
+- `School Portal/HUB/8_Kit_Checklist.html` - HUB tool: Kit checklist (can load kit checklist data).
+- `School Portal/HUB/9_Exam_Countdown.html` - HUB tool: Exam countdown.
+- `School Portal/HUB/assessments.json` - HUB/school pack data: assessments JSON.
+- `School Portal/HUB/Categories.html` - HUB word game page (existing; not wired into Hub/Dictionary nav by this change).
+- `School Portal/HUB/Connections.html` - HUB word game page (existing; not wired into Hub/Dictionary nav by this change).
+- `School Portal/HUB/Emoji Word.html` - HUB word game page (existing; not wired into Hub/Dictionary nav by this change).
+- `School Portal/HUB/flyby_four.html` - HUB game/page (existing; not wired into Hub/Dictionary nav by this change).
+- `School Portal/HUB/kit_checklist.json` - HUB pack data: kit checklist items JSON.
+- `School Portal/HUB/Mad Libs.html` - HUB word game page (existing; not wired into Hub/Dictionary nav by this change).
+- `School Portal/HUB/math_drills.json` - HUB game data: math drills JSON.
+- `School Portal/HUB/math_games.json` - HUB game data: math games JSON.
+- `School Portal/HUB/Missing Letter.html` - HUB word game page (existing; not wired into Hub/Dictionary nav by this change).
+- `School Portal/HUB/omg_word_genius_swipe_to_connect_game.html` - HUB word game page (existing; not wired into Hub/Dictionary nav by this change).
+- `School Portal/HUB/Parts of Speech.html` - HUB word game page (existing; not wired into Hub/Dictionary nav by this change).
+- `School Portal/HUB/README.txt` - HUB folder readme/notes.
+- `School Portal/HUB/Riddles.html` - HUB word game page (existing; not wired into Hub/Dictionary nav by this change).
+- `School Portal/HUB/Sentence Structure.html` - HUB word game page (existing; not wired into Hub/Dictionary nav by this change).
+- `School Portal/HUB/student_homework.json` - HUB/school pack data: student homework JSON.
+- `School Portal/HUB/study_notes.json` - HUB pack data: study notes JSON.
+- `School Portal/HUB/Syllables.html` - HUB word game page (existing; not wired into Hub/Dictionary nav by this change).
+- `School Portal/HUB/Synonyms & Antonyms.html` - HUB word game page (existing; not wired into Hub/Dictionary nav by this change).
+- `School Portal/HUB/trivia_questions.json` - HUB game data: trivia questions JSON.
+- `School Portal/HUB/Unscramble.html` - HUB word game page (existing; not wired into Hub/Dictionary nav by this change).
+- `School Portal/HUB/word_association_mobile_game.html` - HUB word game page (existing; not wired into Hub/Dictionary nav by this change).
+- `School Portal/HUB/word_connect_puzzle_game.html` - HUB word game page (existing; not wired into Hub/Dictionary nav by this change).
+- `School Portal/HUB/word_finder_portrait_word_search.html` - HUB word game page (existing; not wired into Hub/Dictionary nav by this change).
+- `School Portal/HUB/word_games.json` - HUB game data: word games JSON.
+- `School Portal/HUB/word_match.json` - HUB game data: word match JSON.
+- `School Portal/HUB/WORD_MATH_GAME_DATA_GUIDE.txt` - Guide for word/math HUB game data formats.
+- `School Portal/HUB/word_scrambled_mobile_game.html` - HUB word game page (existing; not wired into Hub/Dictionary nav by this change).
+- `School Portal/HUB/wordler_mobile_word_game.html` - HUB word game page (existing; not wired into Hub/Dictionary nav by this change).
 - `School Portal/HUB/assessments.json` — HUB/school pack data: assessments JSON.
 - `School Portal/HUB/kit_checklist.json` — HUB pack data: kit checklist items JSON.
 - `School Portal/HUB/math_drills.json` — HUB game data: math drills JSON.
@@ -637,7 +715,6 @@ Project file inventory and purpose tracker for this workspace.
 ### School Portal/waterfalls_school-noticeboard_flyers/
 - `School Portal/waterfalls_school-noticeboard_flyers/After-School Chess Club.jpg` — Portal notice-board flyer image asset (waterfalls/portal copy).
 - `School Portal/waterfalls_school-noticeboard_flyers/Custom Birthday Cakes & Party Treats.jpg` — Portal notice-board flyer image asset (waterfalls/portal copy).
-- `School Portal/waterfalls_school-noticeboard_flyers/Ethan English Medium.jpg` — Portal notice-board flyer image asset (waterfalls/portal copy).
 - `School Portal/waterfalls_school-noticeboard_flyers/ethan_school_notice_board_flyers.json` — Portal notice-board flyers JSON (waterfalls/portal copy).
 - `School Portal/waterfalls_school-noticeboard_flyers/Holiday Camps & Sports Clinics.jpg` — Portal notice-board flyer image asset (waterfalls/portal copy).
 - `School Portal/waterfalls_school-noticeboard_flyers/Home Catering & Family Meal Prep.jpg` — Portal notice-board flyer image asset (waterfalls/portal copy).
@@ -654,6 +731,7 @@ Project file inventory and purpose tracker for this workspace.
 
 ## data/
 - `data/academic_awards.json` — School data: academic awards records (portal data store).
+- `data/DATA_MAP.md` — Markdown map of the data/ folder: record counts per file, the `photo`/`house_id` conventions, how the notice-board flyers are wired, which files the portal loads by default and which need a folder import.
 - `data/academic_year.json` — School data: academic year/term settings.
 
 ### data/activities/
@@ -726,10 +804,11 @@ Project file inventory and purpose tracker for this workspace.
 - `data/activities/TEAM-RUGBY.json` — Activity detail JSON (info/rules/trivia/official) merged into the school_arena_main.html catalogue by id on open (Info/Rules tabs).
 - `data/activities/TEAM-VOLLEYBALL.json` — Activity detail JSON (info/rules/trivia/official) merged into the school_arena_main.html catalogue by id on open (Info/Rules tabs).
 - `data/activity_instructors.json` — School data: activity/sport instructors; read by school_arena_main.html for team and club coach names/phones.
-- `data/Administration.json` — School data: administration/staff records used by portal admin/staff views.
+- `data/Administration.json` — School data: administration/staff records used by portal admin/staff views; `photo` now points at `Staff/<file>`.
 - `data/Assessments.json` — School data: assessments; also consumed by HUB Homework/Prep fallback.
 - `data/Attendants.json` — School data: attendants/staff records.
 - `data/botswana_all_schools.js` — Botswana schools dataset (ESM export BOTSWANA_SCHOOLS, 955 entries) loaded by School Viewer.
+- `data/botswana_all_schools.json` — Same 955 Botswana schools as JSON (`{ tally, schools }`, 5 tally groups) for School Viewer's JSON import path.
 - `data/Campuses.json` — School data: campus records.
 - `data/Class_enrollments.json` — School data: class enrollment records linking students to classes.
 - `data/Class_teachers.json` — School data: class-teacher assignments used by portal/yearbook.
@@ -738,16 +817,22 @@ Project file inventory and purpose tracker for this workspace.
 - `data/Clubs.json` — School data: club memberships; read by school_arena_main.html to build club squads and captains.
 - `data/Departments.json` — School data: departments.
 - `data/duty_roster.json` — School data: duty roster.
+- `data/English_dictionary.json` — School dictionary: 306 A–Z entries (`{ pos, word, definitions[] }`, same shape as School Portal/English_dictionary.json) used by the Dictionary app when the school folder is imported.
+- `data/ethan_school_notice_board_flyers.json` — Notice-board flyer pack with an intentionally empty `notice_board_flyers: []` (the 10 flyers are referenced from Notice_posts.json `image`; an array here would render duplicate tiles).
 - `data/Events_registration.json` — School data: event registrations.
 - `data/Guardians.json` — School data: guardians/parents linked to students.
+- `data/Houses.json` — School data: 4 houses (kudu, eagle, lion, baobab — names/colours/mottos/kits match 3_School_houses.html) with standings `points`, `house_master_id` → Teachers.json and `captain_student_id` → a Standard 7 learner of that house; read by the portal School Houses module.
+- `data/kit_checklist.json` — HUB learning pack copy: school kit checklist items (`{ title, items[] }`) for HUB/8_Kit_Checklist.html.
 - `data/Lost_and_found.json` — School data: lost and found items.
-- `data/Notice_attachments.json` — School data: notice-board attachments metadata.
+- `data/math_drills.json` — HUB learning pack copy: maths drill questions for HUB/3_Game_Mathsplay.html.
+- `data/math_games.json` — HUB learning pack copy: times tables, fractions, sequences and equations for the HUB maths games.
+- `data/Notice_attachments.json` — School data: notice-board attachments metadata (7 image `url`s now name the real flyer files in School Portal/waterfalls_school-noticeboard_flyers/; ATT-0008 stays a PDF path).
 - `data/Notice_authors.json` — School data: notice-board author records.
 - `data/Notice_categories.json` — School data: notice-board categories.
 - `data/Notice_comments.json` — School data: notice-board comments.
-- `data/Notice_posts.json` — School data: notice-board posts/flyers records.
+- `data/Notice_posts.json` — School data: notice-board posts/flyers records (10 posts, each with an `image` naming its flyer in School Portal/waterfalls_school-noticeboard_flyers/).
 - `data/Parent_businesses.json` — School data: parent business listings.
-- `data/report_cards.json` — School data: report card records.
+- `data/report_cards.json` — School data: report card records (210 = 30 issued for Standards 4A/4B + 180 generated by `generation_rules_for_other_classes` from student_marks summaries, Attendants.json and school_settings.json grading_scale; Reception has none; totals record 210 total / 30 delivered / 180 by rule).
 - `data/room_allocations.json` — School data: room allocations.
 - `data/Rooms.json` — School data: rooms/spaces; read by school_arena_main.html for venue names.
 - `data/School_calender.json` — School data: school calendar entries.
@@ -758,14 +843,24 @@ Project file inventory and purpose tracker for this workspace.
 - `data/sports_fixtures.json` — School data: sports fixtures; read by school_arena_main.html to seed the fixture list (times, competition, stage, opponent school ids where they resolve).
 - `data/sports_teams.json` — School data: sports teams; read by school_arena_main.html to seed teams, squads, captains and coaches.
 - `data/Staff_roles.json` — School data: staff role definitions.
+- `data/student_homework.json` — HUB learning pack copy: sample homework list for HUB/6_Homework_And_Prep.html (demo dates, replace with school-approved tasks).
 - `data/student_marks.json` — School data: student marks/grades.
-- `data/Students.json` — School data: student records used by portal/yearbook; read by school_arena_main.html to seed learners.
+- `data/Students.json` — School data: student records used by portal/yearbook; read by school_arena_main.html to seed learners. Each record now carries `photo` ("<folder>/<file>" under Assets/images/, e.g. Standard4/row-1-column-3.jpg; "" for Reception A/B which have no photo folder) and `house_id` (round-robin kudu → eagle → lion → baobab, 60 learners per house).
+- `data/study_notes.json` — HUB learning pack copy: revision sheets for HUB/5_Study_Notes_And_Sheets.html.
 - `data/Subjects.json` — School data: subjects.
 - `data/substitution_roster.json` — School data: substitution roster.
-- `data/Support_staff.json` — School data: support staff records.
+- `data/Support_staff.json` — School data: support staff records; each record now has `photo` ("Staff/<file>").
 - `data/teacher_assignments.json` — School data: teacher-subject/class assignments.
 - `data/teacher_qualifications.json` — School data: teacher qualifications.
 - `data/teacher_timetables.json` — School data: teacher timetables.
-- `data/Teachers.json` — School data: teacher records used by portal/yearbook; read by school_arena_main.html for teacher-coach names and phones.
+- `data/Teachers.json` — School data: teacher records used by portal/yearbook; read by school_arena_main.html for teacher-coach names and phones. `photo` now points at `Staff/<file>` (replaced the dangling `assets/img/staff/tch-*.jpg`).
 - `data/timetables.json` — School data: class timetables.
+- `data/transport_routes.json` — School data: 3 bus routes (B8-N, BR-S, PH-E) matching 2_Transport_dashboard_portal.html — `routeName`, `driver`, `phone`, `vehicle`, `areas`, `stops[]`, `morningTime`, `afternoonTime`, `status` (PH-E carries delayReason/delayEstimate); read by the portal School Transport module.
+- `data/trivia_questions.json` — HUB learning pack copy: fact trivia questions for HUB/4_Game_Fact_Trivia.html.
+- `data/word_games.json` — HUB learning pack copy: scramble/spelling/relationship/builder word packs for the HUB word games.
+- `data/word_match.json` — HUB learning pack copy: word-match pairs for HUB/2_Game_Wordplay.html.
 - `data/zimbabwe_all_schools.js.json` — Zimbabwe schools dataset (JSON array; Schoolnumber/Name/Province/District/SchoolLevel/Grant_Class) loaded by School Viewer.
+
+## scripts/
+- `scripts/check_data.js` — Node check (no deps) for data/: every JSON parses, every EXPECTED_JSON name read from School Portal/0-School_Portal_Main.html exists in data/, and cross-references hold (student class_id/house_id, staff and learner `photo` files on disk and unique, report cards ↔ students/classes/teachers, notice `image`/attachment files in the flyers folder, house master/captain links, unique route ids). Exits 1 on failure. Run: `node scripts/check_data.js`.
+- `scripts/scan_images.js` — Node scan (no deps) comparing Assets/images with the portal's CLASS_IMG_DIR / CLASS_IMG_FILES / STAFF_IMG_DIR / STAFF_IMG_FILES lists and with the `photo` values in Students.json, Teachers.json, Administration.json and Support_staff.json; prints per-folder disk/used/free counts. Exits 1 when a listed image is missing or a disk image is unlisted. Run: `node scripts/scan_images.js`.

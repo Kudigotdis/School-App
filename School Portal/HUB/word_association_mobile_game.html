@@ -1,0 +1,1043 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Word Association — School Puzzle</title>
+  <style>
+    /* =========================================================================
+       1. DESIGN TOKENS & PORTRAIT MOBILE RESET (360x800 & 393x852)
+       ========================================================================= */
+    :root {
+      --bg-page: #ffffff;
+      --top-bar-bg: #042033;
+      --top-bar-ink: #ffffff;
+      --home-tile-bg: #ffffff;
+      --home-tile-shadow: #49b6f6;
+      --score-underline: #8b8f1d;
+
+      --case-card-bg: #b8e6fc;
+      --case-card-shadow: #033554;
+      --case-ink: #0f172a;
+
+      --tray-border: #a3c928;
+      --tray-shadow: #86d7f7;
+      --option-bg: #bce8fd;
+      --option-bg-hover: #a7e0fc;
+      --option-selected-bg: #0b6fa4;
+      --option-selected-ink: #ffffff;
+      --option-correct-bg: #1e9e5a;
+      --option-correct-ink: #ffffff;
+      --option-wrong-bg: #dc3545;
+      --option-wrong-ink: #ffffff;
+      --option-ink: #0f172a;
+
+      --modal-frame-border: #38a8e8;
+      --modal-frame-shadow: rgba(15, 23, 42, 0.36);
+      --start-btn-bg: #bce8fd;
+      --start-btn-ink: #071324;
+
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      min-height: 100dvh;
+      background-color: var(--bg-page);
+      color: var(--case-ink);
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      font-size: 16px;
+      overflow: hidden;
+      touch-action: manipulation;
+    }
+
+    /* Portrait frame tuned for 360x800 (Android) and 393x852 (tall iPhone) */
+    .portrait-shell {
+      position: relative;
+      width: 100%;
+      max-width: 430px;
+      height: 100dvh;
+      margin: 0 auto;
+      background: var(--bg-page);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+    }
+
+    /* =========================================================================
+       2. ANIMATIONS (SHAKE & POP)
+       ========================================================================= */
+    @keyframes gentle-shake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-5px); }
+      40% { transform: translateX(5px); }
+      60% { transform: translateX(-4px); }
+      80% { transform: translateX(4px); }
+    }
+
+    @keyframes pill-pop {
+      0% { transform: scale(0.95); }
+      60% { transform: scale(1.03); }
+      100% { transform: scale(1); }
+    }
+
+    .anim-shake {
+      animation: gentle-shake 0.34s ease-in-out;
+    }
+
+    .anim-pop {
+      animation: pill-pop 0.14s ease-out;
+    }
+
+    /* =========================================================================
+       3. TOP HEADER BAR (HOME BUTTON, SCORE, LEVEL, SOUND & DOWNLOAD)
+       ========================================================================= */
+    .top-header {
+      background: var(--top-bar-bg);
+      color: var(--top-bar-ink);
+      padding-top: calc(8px + var(--safe-top));
+      padding-bottom: 10px;
+      padding-left: 10px;
+      padding-right: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-shrink: 0;
+      z-index: 20;
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .home-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 7px;
+      border: none;
+      background: var(--home-tile-bg);
+      color: #0b2239;
+      box-shadow: -3px 3px 0 var(--home-tile-shadow);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      padding: 0;
+      transition: transform 0.08s ease;
+    }
+
+    .home-btn:active {
+      transform: translate(-1px, 1px);
+      box-shadow: -2px 2px 0 var(--home-tile-shadow);
+    }
+
+    .score-readout {
+      font-size: clamp(16px, 4.4vw, 21px);
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .score-label-underlined {
+      border-bottom: 2.5px solid var(--score-underline);
+      padding-bottom: 1px;
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .level-readout {
+      font-size: clamp(16px, 4.3vw, 20px);
+      font-weight: 500;
+      letter-spacing: 0.03em;
+      white-space: nowrap;
+      margin-right: 2px;
+    }
+
+    .mini-hud-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(255, 255, 255, 0.1);
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      padding: 0;
+      flex-shrink: 0;
+      transition: background-color 0.14s ease, transform 0.08s ease;
+    }
+
+    .mini-hud-btn:active {
+      transform: scale(0.93);
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    /* =========================================================================
+       4. MAIN PLAY AREA (CASE CARD, STATUS STRIP, 3x2 OPTION TRAY & ACTIONS)
+       ========================================================================= */
+    .play-body {
+      flex: 1 1 auto;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 12px 12px calc(10px + var(--safe-bottom)) 12px;
+      gap: 10px;
+    }
+
+    /* Sky-blue scenario card with deep navy offset shadow */
+    .case-card {
+      position: relative;
+      flex: 1 1 auto;
+      min-height: 175px;
+      background: var(--case-card-bg);
+      box-shadow: 10px 10px 0 var(--case-card-shadow);
+      margin-right: 10px;
+      padding: 16px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      overflow-y: auto;
+    }
+
+    .case-text {
+      margin: 0;
+      font-size: clamp(16px, 4.3vw, 19px);
+      line-height: 1.42;
+      font-weight: 500;
+      color: var(--case-ink);
+      overflow-wrap: anywhere;
+    }
+
+    /* Feedback / selection status bar */
+    .feedback-bar {
+      min-height: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 0 4px;
+      flex-shrink: 0;
+    }
+
+    .feedback-message {
+      font-size: 16px;
+      font-weight: 600;
+      color: #1e293b;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .feedback-message.good {
+      color: #15803d;
+    }
+
+    .feedback-message.bad {
+      color: #b91c1c;
+    }
+
+    .pick-count-pill {
+      font-size: 16px;
+      font-weight: 700;
+      color: #0b6fa4;
+      flex-shrink: 0;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Lime-bordered 3x2 association tile tray */
+    .options-tray {
+      border: 3px solid var(--tray-border);
+      box-shadow: 4px 4px 0 var(--tray-shadow);
+      background: #ffffff;
+      padding: 10px 8px;
+      margin-right: 4px;
+      flex-shrink: 0;
+    }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-rows: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .option-tile {
+      min-height: 58px;
+      border: none;
+      border-radius: 13px;
+      background: var(--option-bg);
+      color: var(--option-ink);
+      font-size: clamp(13px, 3.55vw, 15px);
+      font-weight: 500;
+      line-height: 1.22;
+      padding: 6px 5px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      cursor: pointer;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+      transition: background-color 0.14s ease, color 0.14s ease, transform 0.09s ease;
+    }
+
+    .option-tile:hover:not(:disabled) {
+      background: var(--option-bg-hover);
+    }
+
+    .option-tile:active:not(:disabled) {
+      transform: scale(0.96);
+    }
+
+    .option-tile.selected {
+      background: var(--option-selected-bg);
+      color: var(--option-selected-ink);
+      font-weight: 600;
+      box-shadow: inset 0 0 0 2px #7dd3fc;
+    }
+
+    .option-tile.correct-mark {
+      background: var(--option-correct-bg);
+      color: var(--option-correct-ink);
+      font-weight: 600;
+    }
+
+    .option-tile.wrong-mark {
+      background: var(--option-wrong-bg);
+      color: var(--option-wrong-ink);
+      font-weight: 600;
+    }
+
+    /* Compact action bar below option tray */
+    .bottom-actions {
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .action-btn {
+      min-height: 44px;
+      border-radius: 11px;
+      border: 2px solid #0b6fa4;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 6px 10px;
+      transition: transform 0.08s ease, opacity 0.14s ease, background-color 0.14s ease;
+    }
+
+    .action-btn:active:not(:disabled) {
+      transform: scale(0.97);
+    }
+
+    .action-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .action-btn.clear-btn {
+      background: #ffffff;
+      color: #0b6fa4;
+    }
+
+    .action-btn.submit-btn {
+      background: #0b6fa4;
+      color: #ffffff;
+    }
+
+    /* =========================================================================
+       5. INSTRUCTIONS & ROUND SUMMARY OVERLAYS
+       ========================================================================= */
+    .overlay-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 40;
+      background: rgba(90, 96, 104, 0.72);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .overlay-backdrop.hidden {
+      display: none;
+    }
+
+    .instructions-card {
+      position: relative;
+      width: 100%;
+      max-width: 356px;
+      background: #ffffff;
+      border: 5px solid var(--modal-frame-border);
+      box-shadow: 7px 7px 0 var(--modal-frame-shadow);
+      padding: 26px 18px 24px 18px;
+      text-align: center;
+    }
+
+    .instructions-heading {
+      margin: 0 0 16px 0;
+      font-size: clamp(24px, 7.2vw, 32px);
+      font-weight: 500;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      color: #071324;
+      line-height: 1.15;
+    }
+
+    .instructions-copy {
+      margin: 0 0 22px 0;
+      font-size: clamp(18px, 5.2vw, 23px);
+      font-weight: 400;
+      line-height: 1.32;
+      color: #071324;
+    }
+
+    .start-pill-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 124px;
+      min-height: 44px;
+      padding: 8px 22px;
+      border: none;
+      border-radius: 5px;
+      background: var(--start-btn-bg);
+      color: var(--start-btn-ink);
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: transform 0.08s ease, background-color 0.14s ease;
+    }
+
+    .start-pill-btn:hover {
+      background: #a5defb;
+    }
+
+    .start-pill-btn:active {
+      transform: scale(0.96);
+    }
+
+    .summary-card {
+      width: 100%;
+      max-width: 356px;
+      background: #ffffff;
+      border: 4px solid var(--modal-frame-border);
+      box-shadow: 7px 7px 0 var(--modal-frame-shadow);
+      padding: 20px 16px;
+      text-align: center;
+    }
+
+    .summary-title {
+      margin: 0 0 6px 0;
+      font-size: 24px;
+      font-weight: 700;
+      color: #071324;
+    }
+
+    .summary-sub {
+      margin: 0 0 14px 0;
+      font-size: 16px;
+      line-height: 1.35;
+      color: #334155;
+    }
+
+    .matched-list {
+      background: #eef8fe;
+      border: 1.5px solid #9fd8f5;
+      border-radius: 10px;
+      padding: 10px;
+      margin-bottom: 14px;
+      text-align: left;
+      font-size: 16px;
+      line-height: 1.35;
+      color: #0f172a;
+    }
+
+    .summary-btn-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .summary-btn {
+      width: 100%;
+      min-height: 44px;
+      border-radius: 8px;
+      border: 2px solid #0b6fa4;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .summary-btn.primary {
+      background: var(--start-btn-bg);
+      color: #071324;
+    }
+
+    .summary-btn.secondary {
+      background: #ffffff;
+      color: #0b6fa4;
+    }
+  </style>
+</head>
+<body>
+  <div id="gameShell" class="portrait-shell" aria-label="Word Association Game">
+    <!-- =====================================================================
+         1. TOP HEADER BAR (HOME, SCORE, LEVEL, SOUND & DOWNLOAD HTML)
+         ===================================================================== -->
+    <header class="top-header">
+      <div class="header-left">
+        <button id="homeBtn" type="button" class="home-btn" aria-label="Show Instructions" title="Instructions">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 3L2 12h3v8h6v-6h2v6h6v-8h3L12 3z"></path>
+          </svg>
+        </button>
+
+        <div class="score-readout">
+          <span class="score-label-underlined">SCORE</span>: <span id="scoreValue">0</span>
+        </div>
+      </div>
+
+      <div class="header-right">
+        <div id="levelValue" class="level-readout">LEVEL 1</div>
+
+        <button id="soundBtn" type="button" class="mini-hud-btn" aria-label="Toggle Sound" title="Sound">
+          <svg id="soundIcon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+          </svg>
+        </button>
+
+        <button id="downloadHtmlBtn" type="button" class="mini-hud-btn" aria-label="Download HTML Game" title="Download HTML">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- =====================================================================
+         2. MAIN GAMEPLAY BODY (CASE CARD, STATUS, 3x2 TRAY & SUBMIT/CLEAR)
+         ===================================================================== -->
+    <main class="play-body">
+      <section class="case-card" aria-label="Case Scenario">
+        <p id="caseScenarioText" class="case-text"></p>
+      </section>
+
+      <div class="feedback-bar">
+        <span id="feedbackMessage" class="feedback-message">Pick 3 associated values</span>
+        <span id="pickCountPill" class="pick-count-pill">0 / 3</span>
+      </div>
+
+      <section class="options-tray" aria-label="Value Choices">
+        <div id="optionsGrid" class="options-grid"></div>
+      </section>
+
+      <div class="bottom-actions">
+        <button id="clearSelectionBtn" type="button" class="action-btn clear-btn" disabled>Clear</button>
+        <button id="submitChoiceBtn" type="button" class="action-btn submit-btn" disabled>Check 3</button>
+      </div>
+    </main>
+  </div>
+
+  <!-- =======================================================================
+       3. INSTRUCTIONS OVERLAY CARD ("Choose 3 values that associate with the given case" + START)
+       ======================================================================= -->
+  <div id="instructionsModal" class="overlay-backdrop" role="dialog" aria-modal="true" aria-labelledby="instructionsTitle">
+    <div class="instructions-card">
+      <h1 id="instructionsTitle" class="instructions-heading">INSTRUCTIONS</h1>
+      <p class="instructions-copy">Choose 3 values that associate with the given case</p>
+      <button id="startGameBtn" type="button" class="start-pill-btn">START</button>
+    </div>
+  </div>
+
+  <!-- =======================================================================
+       4. ROUND COMPLETE / LEVEL SUMMARY MODAL
+       ======================================================================= -->
+  <div id="summaryModal" class="overlay-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="summaryTitle">
+    <div class="summary-card">
+      <h2 id="summaryTitle" class="summary-title">Level Complete!</h2>
+      <p id="summarySub" class="summary-sub">You matched all 3 associated values.</p>
+      <div id="matchedListBox" class="matched-list"></div>
+      <div class="summary-btn-stack">
+        <button id="nextLevelBtn" type="button" class="summary-btn primary">Next Level</button>
+        <button id="downloadFromModalBtn" type="button" class="summary-btn secondary">Download Game HTML</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* =========================================================================
+       1. SCHOOL LEVELS DATA (Each level has 3 associated target values out of 6)
+       ========================================================================= */
+    const LEVELS_DATA = [
+      {
+        level: 1,
+        caseText: 'Oil and gas companies are facing a critical challenge as the world increasingly shifts towards clean energy transitions. The governor also pressured the companies to reduce global greenhouse gas (GHG) emissions. They plan to limit global temperature rise to 1.50C by the end of the century.',
+        options: [
+          'Climate change mitigation',
+          'Clean energy',
+          'Excellency',
+          'Greenhouse gas (GHG) emissions reduction',
+          'Righteousness',
+          'Honesty'
+        ],
+        correct: [
+          'Climate change mitigation',
+          'Clean energy',
+          'Greenhouse gas (GHG) emissions reduction'
+        ]
+      },
+      {
+        level: 2,
+        caseText: 'A school garden club notices that plastic waste is piling up near the courtyard and wants to water vegetables using rainwater barrels while teaching classmates how to compost food scraps.',
+        options: [
+          'Sustainability',
+          'Recycling & reuse',
+          'Stadium seating',
+          'Water conservation',
+          'Rollercoaster',
+          'Midnight alarm'
+        ],
+        correct: [
+          'Sustainability',
+          'Recycling & reuse',
+          'Water conservation'
+        ]
+      },
+      {
+        level: 3,
+        caseText: 'During a group science project, one student finds an extra source of information that improves the team poster, and everyone credits each other’s ideas fairly before presenting to the class.',
+        options: [
+          'Teamwork',
+          'Fair credit',
+          'Rivalry',
+          'Academic honesty',
+          'Loud distraction',
+          'Skipped homework'
+        ],
+        correct: [
+          'Teamwork',
+          'Fair credit',
+          'Academic honesty'
+        ]
+      },
+      {
+        level: 4,
+        caseText: 'A town library sets up free reading corners, wheelchair-friendly ramps, and multilingual storybooks so every child in the neighborhood can learn and borrow books easily.',
+        options: [
+          'Inclusivity',
+          'Equal access',
+          'Community care',
+          'Locked gates',
+          'Noise penalty',
+          'Hidden shelves'
+        ],
+        correct: [
+          'Inclusivity',
+          'Equal access',
+          'Community care'
+        ]
+      },
+      {
+        level: 5,
+        caseText: 'When a class robotics bridge collapses twice during testing, the students carefully measure where the weight was too heavy, redesign the supports, and try a third time with patience.',
+        options: [
+          'Perseverance',
+          'Problem solving',
+          'Curiosity',
+          'Giving up early',
+          'Guessing blindly',
+          'Ignoring tests'
+        ],
+        correct: [
+          'Perseverance',
+          'Problem solving',
+          'Curiosity'
+        ]
+      }
+    ];
+
+    const TARGET_PICKS = 3;
+    const POINTS_PER_CORRECT_LEVEL = 100;
+
+    /* =========================================================================
+       2. SUBTLE WEB AUDIO API SOUND EFFECTS (Zero External Audio Files)
+       ========================================================================= */
+    const SoundFX = (() => {
+      let ctx = null;
+      let muted = false;
+
+      try {
+        muted = localStorage.getItem('word_assoc_muted') === 'true';
+      } catch (_) {}
+
+      function ensureCtx() {
+        if (muted) return null;
+        if (!ctx) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (AudioCtx) ctx = new AudioCtx();
+        }
+        if (ctx && ctx.state === 'suspended') {
+          ctx.resume().catch(() => {});
+        }
+        return ctx;
+      }
+
+      function playTone(freq, duration, type = 'triangle', vol = 0.065, delay = 0) {
+        const audioCtx = ensureCtx();
+        if (!audioCtx) return;
+
+        const t0 = audioCtx.currentTime + delay;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, t0);
+
+        gain.gain.setValueAtTime(0.0001, t0);
+        gain.gain.exponentialRampToValueAtTime(vol, t0 + 0.012);
+        gain.gain.exponentialRampToValueAtTime(0.0001, t0 + duration);
+
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(t0);
+        osc.stop(t0 + duration + 0.02);
+      }
+
+      return {
+        isMuted: () => muted,
+        toggleMute() {
+          muted = !muted;
+          try {
+            localStorage.setItem('word_assoc_muted', String(muted));
+          } catch (_) {}
+          if (!muted) playTone(560, 0.07, 'sine', 0.055);
+          return muted;
+        },
+        pick(isSelected) {
+          playTone(isSelected ? 520 : 390, 0.055, 'triangle', 0.055);
+        },
+        wrong() {
+          playTone(220, 0.13, 'sawtooth', 0.04, 0);
+          playTone(175, 0.16, 'sawtooth', 0.04, 0.08);
+        },
+        win() {
+          [523.25, 659.25, 783.99, 1046.5].forEach((n, idx) => {
+            playTone(n, 0.15, 'triangle', 0.08, idx * 0.09);
+          });
+        }
+      };
+    })();
+
+    /* =========================================================================
+       3. STATE, PERSISTENCE & DOM REFERENCES
+       ========================================================================= */
+    const state = {
+      levelIndex: 0,
+      score: 0,
+      selected: [],
+      evaluated: false,
+      wrongSet: new Set(),
+      correctSet: new Set(),
+      showingInstructions: true
+    };
+
+    try {
+      const savedScore = Number(localStorage.getItem('word_assoc_score') || '0');
+      if (Number.isFinite(savedScore) && savedScore > 0) {
+        state.score = savedScore;
+      }
+    } catch (_) {}
+
+    const dom = {
+      homeBtn: document.getElementById('homeBtn'),
+      scoreValue: document.getElementById('scoreValue'),
+      levelValue: document.getElementById('levelValue'),
+      soundBtn: document.getElementById('soundBtn'),
+      soundIcon: document.getElementById('soundIcon'),
+      downloadHtmlBtn: document.getElementById('downloadHtmlBtn'),
+      caseScenarioText: document.getElementById('caseScenarioText'),
+      feedbackMessage: document.getElementById('feedbackMessage'),
+      pickCountPill: document.getElementById('pickCountPill'),
+      optionsGrid: document.getElementById('optionsGrid'),
+      clearSelectionBtn: document.getElementById('clearSelectionBtn'),
+      submitChoiceBtn: document.getElementById('submitChoiceBtn'),
+      instructionsModal: document.getElementById('instructionsModal'),
+      startGameBtn: document.getElementById('startGameBtn'),
+      summaryModal: document.getElementById('summaryModal'),
+      summaryTitle: document.getElementById('summaryTitle'),
+      summarySub: document.getElementById('summarySub'),
+      matchedListBox: document.getElementById('matchedListBox'),
+      nextLevelBtn: document.getElementById('nextLevelBtn'),
+      downloadFromModalBtn: document.getElementById('downloadFromModalBtn')
+    };
+
+    function saveScore() {
+      try {
+        localStorage.setItem('word_assoc_score', String(state.score));
+      } catch (_) {}
+    }
+
+    function updateSoundIcon() {
+      if (SoundFX.isMuted()) {
+        dom.soundIcon.innerHTML = `
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+          <line x1="23" y1="9" x2="17" y2="15"></line>
+          <line x1="17" y1="9" x2="23" y2="15"></line>
+        `;
+      } else {
+        dom.soundIcon.innerHTML = `
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+          <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+        `;
+      }
+    }
+
+    function setFeedback(text, tone = 'neutral') {
+      dom.feedbackMessage.textContent = text;
+      dom.feedbackMessage.className = 'feedback-message';
+      if (tone === 'good') dom.feedbackMessage.classList.add('good');
+      if (tone === 'bad') dom.feedbackMessage.classList.add('bad');
+    }
+
+    /* =========================================================================
+       4. RENDERING & GAMEPLAY LOGIC
+       ========================================================================= */
+    function renderHeader() {
+      const current = LEVELS_DATA[state.levelIndex];
+      dom.scoreValue.textContent = String(state.score);
+      dom.levelValue.textContent = `LEVEL ${current.level}`;
+    }
+
+    function renderOptions() {
+      const current = LEVELS_DATA[state.levelIndex];
+      dom.optionsGrid.innerHTML = '';
+
+      current.options.forEach(optText => {
+        const isSelected = state.selected.includes(optText);
+        const isCorrectMarked = state.correctSet.has(optText);
+        const isWrongMarked = state.wrongSet.has(optText);
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'option-tile';
+        if (isCorrectMarked) btn.classList.add('correct-mark');
+        else if (isWrongMarked) btn.classList.add('wrong-mark');
+        else if (isSelected) btn.classList.add('selected');
+
+        btn.textContent = optText;
+        btn.disabled = state.evaluated;
+        btn.setAttribute('aria-pressed', String(isSelected));
+
+        btn.addEventListener('click', () => handleOptionClick(optText, btn));
+        dom.optionsGrid.appendChild(btn);
+      });
+
+      dom.pickCountPill.textContent = `${state.selected.length} / ${TARGET_PICKS}`;
+      dom.clearSelectionBtn.disabled = state.evaluated || state.selected.length === 0;
+      dom.submitChoiceBtn.disabled = state.evaluated || state.selected.length !== TARGET_PICKS;
+    }
+
+    function loadLevel(idx) {
+      const safeIdx = ((idx % LEVELS_DATA.length) + LEVELS_DATA.length) % LEVELS_DATA.length;
+      state.levelIndex = safeIdx;
+      state.selected = [];
+      state.evaluated = false;
+      state.wrongSet.clear();
+      state.correctSet.clear();
+
+      const levelObj = LEVELS_DATA[safeIdx];
+      dom.caseScenarioText.textContent = levelObj.caseText;
+      dom.summaryModal.classList.add('hidden');
+      setFeedback('Choose 3 values that fit the case', 'neutral');
+
+      renderHeader();
+      renderOptions();
+    }
+
+    function handleOptionClick(optText, btnEl) {
+      if (state.evaluated) return;
+
+      const idx = state.selected.indexOf(optText);
+      if (idx !== -1) {
+        state.selected.splice(idx, 1);
+        SoundFX.pick(false);
+        setFeedback('Selection updated', 'neutral');
+      } else {
+        if (state.selected.length >= TARGET_PICKS) {
+          setFeedback('Already 3 selected — tap one to swap or press Check 3', 'bad');
+          return;
+        }
+        state.selected.push(optText);
+        SoundFX.pick(true);
+        btnEl.classList.remove('anim-pop');
+        void btnEl.offsetWidth;
+        btnEl.classList.add('anim-pop');
+        setFeedback(
+          state.selected.length === TARGET_PICKS
+            ? 'Ready! Tap "Check 3" to test your choices'
+            : `Pick ${TARGET_PICKS - state.selected.length} more value${TARGET_PICKS - state.selected.length === 1 ? '' : 's'}`,
+          'neutral'
+        );
+      }
+
+      renderOptions();
+    }
+
+    function handleClear() {
+      if (state.evaluated) return;
+      state.selected = [];
+      setFeedback('Cleared selection — choose 3 values', 'neutral');
+      renderOptions();
+    }
+
+    function handleSubmit() {
+      if (state.evaluated || state.selected.length !== TARGET_PICKS) return;
+
+      const levelObj = LEVELS_DATA[state.levelIndex];
+      const targetSet = new Set(levelObj.correct);
+      const allThreeRight =
+        state.selected.length === TARGET_PICKS &&
+        state.selected.every(item => targetSet.has(item));
+
+      if (allThreeRight) {
+        state.evaluated = true;
+        levelObj.correct.forEach(c => state.correctSet.add(c));
+        state.score += POINTS_PER_CORRECT_LEVEL;
+        saveScore();
+        renderHeader();
+        renderOptions();
+        setFeedback(`Spot on! +${POINTS_PER_CORRECT_LEVEL} points`, 'good');
+        SoundFX.win();
+
+        const hasNext = state.levelIndex + 1 < LEVELS_DATA.length;
+        dom.summaryTitle.textContent = `Level ${levelObj.level} Solved!`;
+        dom.summarySub.textContent = `You earned ${POINTS_PER_CORRECT_LEVEL} points! Total Score: ${state.score}.`;
+        dom.matchedListBox.innerHTML = `<strong>Associated Values:</strong><br>• ${levelObj.correct.join('<br>• ')}`;
+        dom.nextLevelBtn.textContent = hasNext ? 'Next Level' : 'Play From Level 1';
+
+        setTimeout(() => {
+          dom.summaryModal.classList.remove('hidden');
+        }, 420);
+      } else {
+        const rightCount = state.selected.filter(item => targetSet.has(item)).length;
+        state.wrongSet.clear();
+        state.selected.forEach(item => {
+          if (!targetSet.has(item)) state.wrongSet.add(item);
+        });
+
+        renderOptions();
+        dom.optionsGrid.classList.remove('anim-shake');
+        void dom.optionsGrid.offsetWidth;
+        dom.optionsGrid.classList.add('anim-shake');
+
+        SoundFX.wrong();
+        setFeedback(
+          `${rightCount} of 3 match the case — tap a red tile to adjust`,
+          'bad'
+        );
+
+        setTimeout(() => {
+          state.wrongSet.clear();
+          renderOptions();
+        }, 750);
+      }
+    }
+
+    /* =========================================================================
+       5. DOWNLOADABLE SELF-CONTAINED HTML FILE GENERATOR
+       ========================================================================= */
+    function downloadGameHtmlFile() {
+      try {
+        const htmlContent = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+        const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = 'word-association.html';
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        setFeedback('Downloaded word-association.html', 'good');
+      } catch (_) {
+        setFeedback('Use your browser menu to save this HTML page', 'neutral');
+      }
+    }
+
+    /* =========================================================================
+       6. OVERLAYS, EVENT LISTENERS & BOOTSTRAP
+       ========================================================================= */
+    function openInstructions() {
+      state.showingInstructions = true;
+      dom.instructionsModal.classList.remove('hidden');
+    }
+
+    function closeInstructions() {
+      state.showingInstructions = false;
+      dom.instructionsModal.classList.add('hidden');
+    }
+
+    dom.startGameBtn.addEventListener('click', () => {
+      SoundFX.pick(true);
+      closeInstructions();
+    });
+
+    dom.homeBtn.addEventListener('click', () => {
+      SoundFX.pick(false);
+      openInstructions();
+    });
+
+    dom.clearSelectionBtn.addEventListener('click', handleClear);
+    dom.submitChoiceBtn.addEventListener('click', handleSubmit);
+
+    dom.nextLevelBtn.addEventListener('click', () => {
+      loadLevel(state.levelIndex + 1);
+    });
+
+    dom.downloadHtmlBtn.addEventListener('click', downloadGameHtmlFile);
+    dom.downloadFromModalBtn.addEventListener('click', downloadGameHtmlFile);
+
+    dom.soundBtn.addEventListener('click', () => {
+      SoundFX.toggleMute();
+      updateSoundIcon();
+    });
+
+    updateSoundIcon();
+    loadLevel(0);
+    // Start with the instructions modal ready for instant play when START is tapped
+    openInstructions();
+  </script>
+</body>
+</html>

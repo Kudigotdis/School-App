@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Game of Sums</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#0f172a;color:#e2e8f0;user-select:none;touch-action:manipulation}
+#app{height:100vh;height:100dvh;display:flex;flex-direction:column;padding:12px;padding-top:max(12px,env(safe-area-inset-top));padding-bottom:max(12px,env(safe-area-inset-bottom));gap:8px}
+.topbar{display:flex;justify-content:space-between;align-items:center;flex-shrink:0}
+h1{font-size:clamp(16px,4.8vw,20px);color:#34d399;font-weight:800}
+#score{font-size:clamp(12px,3.5vw,14px);color:#94a3b8}
+#score b{color:#34d399}
+#target{text-align:center;font-size:clamp(40px,14vw,64px);font-weight:900;color:#fbbf24;text-shadow:0 0 20px #f59e0b;flex-shrink:0;min-height:1.2em}
+#picks{display:flex;justify-content:center;gap:12px;flex-shrink:0}
+.pick{font-size:clamp(28px,10vw,44px);font-weight:800;width:clamp(56px,17vw,76px);height:clamp(56px,17vw,76px);border-radius:16px;background:#1e293b;border:2px solid #475569;display:flex;align-items:center;justify-content:center;color:#e2e8f0;cursor:pointer;transition:transform .1s}
+.pick:active{transform:scale(1.08)}
+.pick.selected{border-color:#34d399;background:#052e16;color:#34d399}
+#pad{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;flex-shrink:0}
+.num{font-size:clamp(18px,6vw,26px);font-weight:800;border:none;border-radius:12px;background:#1e293b;color:#e2e8f0;min-height:52px;cursor:pointer;box-shadow:0 3px 0 #0b1220}
+.num:active{transform:translateY(2px)}
+.num.used{opacity:.25;pointer-events:none}
+.num.good{background:#22c55e;color:#052e16}
+.num.bad{background:#ef4444}
+#msg{text-align:center;font-weight:700;color:#34d399;font-size:clamp(13px,4vw,16px);min-height:1.4em;flex-shrink:0}
+.home-btn{align-self:flex-start;display:inline-flex;align-items:center;justify-content:center;min-height:36px;padding:6px 14px;border-radius:999px;background:#1e293b;color:#e2e8f0;text-decoration:none;font-size:13px;font-weight:700;border:1px solid #475569;flex-shrink:0}
+</style>
+</head>
+<body>
+<div id="app">
+  <a class="home-btn" href="../0-School_Portal_Main.html">Home</a>
+  <div class="topbar"><h1>Game of Sums</h1><div id="score">Score: <b id="s">0</b></div></div>
+  <div id="target"></div>
+  <div id="picks"><div class="pick" id="p1">?</div><div class="pick" id="p2">?</div></div>
+  <div id="pad"></div>
+  <div id="msg"></div>
+</div>
+<script>
+(function(){
+  const targetEl=document.getElementById('target'),padEl=document.getElementById('pad'),msg=document.getElementById('msg');
+  const p1=document.getElementById('p1'),p2=document.getElementById('p2'),sEl=document.getElementById('s');
+  const rnd=(a,b)=>Math.floor(Math.random()*(b-a+1))+a;
+  let target=0,picked=[],used=[],score=0,answered=false;
+
+  function newRound(){
+    answered=false; picked=[]; used=[];
+    target=rnd(4,14);
+    targetEl.textContent=target;
+    p1.textContent='?'; p2.textContent='?';
+    p1.classList.remove('selected'); p2.classList.remove('selected');
+    padEl.innerHTML='';
+    for(let i=1;i<=14;i++){
+      const b=document.createElement('button');b.className='num';b.textContent=i;
+      b.addEventListener('click',()=>pickNumber(b,i));padEl.appendChild(b);
+    }
+    msg.textContent='Pick two numbers that add up to '+target;
+  }
+
+  function pickNumber(btn,v){
+    if(answered||btn.classList.contains('used'))return;
+    if(picked.length===0){
+      picked.push({btn,v});
+      btn.classList.add('good');
+      p1.textContent=v; p1.classList.add('selected');
+    } else if(picked.length===1){
+      picked.push({btn,v});
+      btn.classList.add('good');
+      p2.textContent=v; p2.classList.add('selected');
+      answered=true;
+      const sum=picked[0].v+picked[1].v;
+      if(sum===target){
+        score++; sEl.textContent=score;
+        msg.textContent='✓ Correct! '+picked[0].v+' + '+picked[1].v+' = '+target;
+      } else {
+        msg.textContent='✗ '+picked[0].v+' + '+picked[1].v+' = '+sum+' — try again';
+        picked.forEach(p=>{p.btn.classList.remove('good');p.btn.classList.add('bad');});
+      }
+      setTimeout(newRound,1100);
+    }
+  }
+
+  newRound();
+})();
+</script>
+</body>
+</html>

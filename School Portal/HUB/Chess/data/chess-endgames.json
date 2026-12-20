@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "endgames": [
+    {
+      "id": "eg_kq_vs_k",
+      "name": "King and Queen vs King",
+      "fen": "7k/8/6K1/8/8/8/8/7Q w - - 0 1",
+      "goal": "win",
+      "technique": "Box the enemy king with the queen, bring your own king close, then deliver mate. Watch for stalemate traps.",
+      "solutionLine": ["h1h7"],
+      "mateIn": 1,
+      "difficulty": 1,
+      "lessonId": "lesson_013",
+      "tags": ["basic_mate", "queen", "beginner"]
+    },
+    {
+      "id": "eg_kr_vs_k",
+      "name": "King and Rook vs King",
+      "fen": "7k/8/6K1/8/8/8/8/5R2 w - - 0 1",
+      "goal": "win",
+      "technique": "Cut off the enemy king with your rook, bring your king close, then deliver rook mate on the edge.",
+      "solutionLine": ["f1f8"],
+      "mateIn": 1,
+      "difficulty": 2,
+      "lessonId": "lesson_014",
+      "tags": ["basic_mate", "rook", "intermediate"]
+    },
+    {
+      "id": "eg_kp_vs_k",
+      "name": "King and Pawn vs King (Promotion)",
+      "fen": "8/P7/8/8/8/8/8/4K2k w - - 0 1",
+      "goal": "win",
+      "technique": "When the pawn is on the seventh rank and the enemy king is far, promote immediately. If the enemy king is close, use your king to gain opposition first.",
+      "solutionLine": ["a7a8q"],
+      "difficulty": 1,
+      "lessonId": "lesson_015",
+      "tags": ["promotion", "pawn", "beginner"]
+    },
+    {
+      "id": "eg_k2p_vs_k",
+      "name": "Two Connected Pawns vs King",
+      "fen": "8/PP6/8/8/8/8/8/4K2k w - - 0 1",
+      "goal": "win",
+      "technique": "Advance one pawn to distract the king, then promote the other. Connected pawns on the sixth or seventh rank are usually winning.",
+      "solutionLine": ["a7a8q"],
+      "difficulty": 2,
+      "lessonId": "lesson_015",
+      "tags": ["promotion", "pawns", "beginner"]
+    },
+    {
+      "id": "eg_pawn_breakthrough",
+      "name": "Pawn Breakthrough",
+      "fen": "8/ppp5/8/PPP5/8/8/8/4K2k w - - 0 1",
+      "goal": "win",
+      "technique": "Sacrifice a pawn to deflect the enemy pawns and queen the remaining passer.",
+      "solutionLine": ["b5b6","a7b6","c5c6","b7c6","a5a6"],
+      "difficulty": 4,
+      "lessonId": "lesson_015",
+      "tags": ["breakthrough", "pawns", "advanced"]
+    },
+    {
+      "id": "eg_opposition",
+      "name": "Opposition in Pawn Endgames",
+      "fen": "8/4k3/8/4K3/8/8/4P3/8 b - - 0 1",
+      "goal": "win",
+      "technique": "With Black to move, White has the opposition. White's king advances and supports the pawn to promotion.",
+      "solutionLine": ["e7e8","e5e6","e8f8","e6d7"],
+      "difficulty": 4,
+      "lessonId": "lesson_015",
+      "tags": ["opposition", "pawn", "advanced"]
+    },
+    {
+      "id": "eg_kb_vs_k",
+      "name": "King and Bishop vs King",
+      "fen": "8/8/4k3/8/8/4K3/8/5B2 w - - 0 1",
+      "goal": "draw",
+      "technique": "Bishop alone cannot mate. The defender just needs to avoid being cornered into a mating net (which is impossible) — the position is always a draw with correct play.",
+      "solutionLine": [],
+      "difficulty": 1,
+      "lessonId": "lesson_013",
+      "tags": ["insufficient_material", "draw", "beginner"]
+    },
+    {
+      "id": "eg_kn_vs_k",
+      "name": "King and Knight vs King",
+      "fen": "8/8/4k3/8/8/4K3/8/6N1 w - - 0 1",
+      "goal": "draw",
+      "technique": "Knight alone cannot mate. The position is always drawn with correct play.",
+      "solutionLine": [],
+      "difficulty": 1,
+      "lessonId": "lesson_013",
+      "tags": ["insufficient_material", "draw", "beginner"]
+    },
+    {
+      "id": "eg_kbn_vs_k",
+      "name": "King, Bishop and Knight vs King",
+      "fen": "8/8/8/4k3/8/8/8/2B1KN2 w - - 0 1",
+      "goal": "win",
+      "technique": "Drive the enemy king to a corner of the bishop's color, then deliver mate with king, bishop, and knight. This is the hardest basic mate and requires precise technique.",
+      "solutionLine": [],
+      "difficulty": 5,
+      "lessonId": "lesson_014",
+      "tags": ["basic_mate", "bishop_knight", "advanced"]
+    },
+    {
+      "id": "eg_rook_pawn_philidor",
+      "name": "Philidor Position (Rook + Pawn vs Rook)",
+      "fen": "3k4/8/2KP4/8/8/8/3r4/3R4 b - - 0 1",
+      "goal": "draw",
+      "technique": "Defender places the rook on the third rank to stop the attacking king. When the attacker pushes the pawn, check from behind. This is the standard drawing method.",
+      "solutionLine": ["d2d6"],
+      "difficulty": 4,
+      "lessonId": "lesson_014",
+      "tags": ["rook_endgame", "draw", "advanced"]
+    }
+  ]
+}
