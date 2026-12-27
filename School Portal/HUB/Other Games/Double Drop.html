@@ -171,39 +171,16 @@
   .lb-score { font-weight: 900; color: var(--yellow); text-align: right; font-variant-numeric: tabular-nums; }
   .lb-chain { font-size: 11px; font-weight: 700; color: var(--green); text-align: right; }
 
-/* injected: portal hub header + portrait guard */
-.portal-hdr{position:sticky;top:0;z-index:999;height:62px;background:#fff;color:#2d1a12;display:flex;align-items:center;gap:8px;padding:0 14px;box-shadow:0 1px 6px rgba(0,0,0,.2);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
-.portal-hdr-l{display:flex;align-items:center;gap:4px;flex-shrink:0}
-.portal-back,.portal-hub{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#2d1a12;text-decoration:none;border:none;background:none;font:inherit;cursor:pointer}
-.portal-back:hover,.portal-hub:hover{background:#f1ece7}
-.portal-back svg,.portal-hub svg{width:24px;height:24px}
-.portal-badge{width:44px;height:44px;display:flex;align-items:center;justify-content:center;flex-shrink:0;text-decoration:none}
-.portal-badge img{width:100%;height:100%;object-fit:contain}
-.portal-hdr-name{margin-left:auto;font-weight:700;font-size:15px;color:#2d1a12;text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
-#portalPortraitGuard{display:none;position:fixed;inset:0;z-index:99999;background:rgba(45,26,18,.96);color:#fff;align-items:center;justify-content:center;text-align:center;padding:24px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
-#portalPortraitGuard .pg-card{max-width:320px}
-#portalPortraitGuard h2{font-size:20px;margin-bottom:8px}
-#portalPortraitGuard p{font-size:14px;line-height:1.5;color:rgba(255,255,255,.85)}
-@media (orientation: landscape) and (max-height: 520px){#portalPortraitGuard{display:flex}}
-body{overflow-x:hidden}
 </style>
 </head>
 <body>
-<header class="portal-hdr">
-  <div class="portal-hdr-l">
-    <button class="portal-back" id="portalBackBtn" aria-label="Back" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg></button>
-    <button class="portal-hub" id="portalHubBtn" aria-label="Hub" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg></button>
-  <button class="portal-hub" id="portalLbBtn" aria-label="Leaderboard" type="button" title="Leaderboard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 21h8"/><path d="M12 17v4"/><path d="M7 4h10v4a5 5 0 01-10 0V4z"/><path d="M7 8H5a2 2 0 010-4h2"/><path d="M17 8h2a2 2 0 000-4h-2"/></svg></button>
-
-    <a class="portal-badge" href="../../0-School_Portal_Main.html" aria-label="Go to main app"><img src="../../../Assets/logos/Ethan_School_Logo.webp" alt="Ethan logo" onerror="this.style.display='none'"></a>
-  </div>
-  <div class="portal-hdr-name">Double Drop</div>
-</header>
-<div id="portalPortraitGuard" aria-live="polite"><div class="pg-card"><h2>Portrait mode recommended</h2><p>This game is designed for mobile portrait view. Please rotate your device for the best experience.</p></div></div>
 <div class="app">
 
   <!-- TITLE / SETUP SCREEN -->
   <section id="titleScreen" class="screen title-screen">
+    <div style="display:flex;justify-content:flex-start;margin-bottom:8px;">
+      <button id="portalReturnHubBtn" class="btn btn-secondary" type="button" style="padding:8px 12px;font-size:12px;" title="Return to Hub" aria-label="Return to Hub">&#8592; Return to Hub</button>
+    </div>
     <div class="logo">
       <h1>CHROMA NEST</h1>
       <p>Nested Layer Score Attack</p>
@@ -1297,11 +1274,9 @@ body{overflow-x:hidden}
 <script>
 /* PortalHubNav+Leaderboard bootstrap */
 (function(){
-  var back=document.getElementById('portalBackBtn');
   function hubTarget(){ return '../../0-School_Portal_Main.html#hub'; }
-  if(back) back.addEventListener('click', function(){ if(history.length>1) history.back(); else location.href=hubTarget(); });
-  var hub=document.getElementById('portalHubBtn');
-  if(hub) hub.addEventListener('click', function(){ location.href=hubTarget(); });
+  var ret=document.getElementById('portalReturnHubBtn');
+  if(ret) ret.addEventListener('click', function(){ location.href=hubTarget(); });
   try {
     if(window.PortalLeaderboard) window.PortalLeaderboard.init({ gameId: "double-drop", gameName: "Double Drop", metric:'score', direction:'desc' });
   } catch(e) {}
@@ -1312,69 +1287,5 @@ body{overflow-x:hidden}
 window.__portalSubmitScore = async function(score, meta){ try { if(window.PortalLeaderboard) return await window.PortalLeaderboard.submitScore({ score: score, meta: meta||{} }); } catch(e){} };
 </script>
 
-<div id="portalLbOverlay" style="display:none;position:fixed;inset:0;z-index:100000;background:rgba(0,0,0,.55);padding:72px 12px 20px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif">
-  <div style="max-width:520px;margin:0 auto;background:#fbf6ee;color:#2a1b13;border-radius:16px;padding:16px;max-height:calc(100vh - 92px);overflow:auto">
-    <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px">
-      <h2 style="margin:0;font-size:18px;color:#2d1a12">Leaderboard</h2>
-      <button id="portalLbClose" type="button" style="border:none;background:#efe4d6;color:#4b2e21;border-radius:8px;padding:8px 10px;font:inherit;font-weight:700;cursor:pointer">Close</button>
-    </div>
-    <p id="portalLbMeta" style="margin:0 0 10px;font-size:13px;color:#8b7163;line-height:1.4">Your best scores on this device. School-wide sync can be connected later.</p>
-    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px">
-      <select id="portalLbScope" style="flex:1;min-width:120px;padding:10px;border:1.5px solid #eadfd2;border-radius:10px;background:#fff;color:#2a1b13;font:inherit">
-        <option value="school">Top scores</option><option value="class">My class</option><option value="personal">My scores</option>
-      </select>
-      <select id="portalLbPeriod" style="flex:1;min-width:120px;padding:10px;border:1.5px solid #eadfd2;border-radius:10px;background:#fff;color:#2a1b13;font:inherit">
-        <option value="all">All time</option><option value="weekly">This week</option><option value="daily">Today</option>
-      </select>
-    </div>
-    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px">
-      <button id="portalLbRefresh" type="button" style="border:none;background:#4b2e21;color:#fff;border-radius:10px;padding:10px 14px;font:inherit;font-weight:700;cursor:pointer">Refresh</button>
-      <button id="portalLbSubmit" type="button" style="border:none;background:#fff;color:#4b2e21;box-shadow:inset 0 0 0 1.5px #4b2e21;border-radius:10px;padding:10px 14px;font:inherit;font-weight:700;cursor:pointer">Save score</button>
-    </div>
-    <div id="portalLbList" style="display:flex;flex-direction:column;gap:8px"></div>
-  </div>
-</div>
-<script>
-(function(){
-  function esc(s){ return String(s==null?'':s).replace(/[&<>"]/g,function(c){return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c];}); }
-  var btn=document.getElementById('portalLbBtn'), ov=document.getElementById('portalLbOverlay');
-  if(!btn||!ov) return;
-  var close=document.getElementById('portalLbClose'), refresh=document.getElementById('portalLbRefresh'), submit=document.getElementById('portalLbSubmit');
-  var scopeSel=document.getElementById('portalLbScope'), periodSel=document.getElementById('portalLbPeriod');
-  var list=document.getElementById('portalLbList'), meta=document.getElementById('portalLbMeta');
-  function guessScore(){
-    var cands=[window.score, window.gameScore, window.points, window.currentScore, window.totalScore];
-    for(var i=0;i<cands.length;i++){ if(typeof cands[i]==='number' && isFinite(cands[i])) return cands[i]; }
-    try{ var el=document.querySelector('[id*=score],[class*=score],[data-score]'); if(el){ var n=parseFloat(String(el.textContent||'').replace(/[^0-9.\-]/g,'')); if(isFinite(n)) return n; } }catch(e){}
-    return null;
-  }
-  async function render(){
-    if(!window.PortalLeaderboard){ list.innerHTML='<div style="color:#8b7163;font-size:13px">Leaderboard unavailable.</div>'; return; }
-    var q={scope:scopeSel.value, period:periodSel.value, limit:10};
-    var res=await PortalLeaderboard.getLeaderboard(q);
-    var mine=await PortalLeaderboard.getMyBest({period:q.period});
-    meta.textContent=(mine.best?('Your best: '+mine.best.score+'. '):'No saved score yet. ')+'Source: '+(res.adapter||'local')+'. Compete with classmates when school sync is enabled.';
-    if(!res.items.length){ list.innerHTML='<div style="color:#8b7163;font-size:13px;padding:8px 0">No scores yet. Play, then tap Save score.</div>'; return; }
-    list.innerHTML=res.items.map(function(r,i){
-      return '<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;background:#fff;border:1px solid #eadfd2;border-radius:12px">'
-        +'<div style="display:flex;align-items:center;gap:10px;min-width:0"><div style="width:28px;height:28px;border-radius:50%;background:#efe4d6;color:#4b2e21;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:12px;flex-shrink:0">'+(i+1)+'</div><div style="min-width:0"><b style="display:block;font-size:14px;color:#2d1a12;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+esc(r.displayName||'Player')+'</b><small style="display:block;font-size:12px;color:#8b7163">'+esc(r.classId||r.role||'student')+' · '+new Date(r.playedAt).toLocaleDateString()+'</small></div></div>'
-        +'<div style="font-weight:800;color:#2d1a12;font-size:16px">'+esc(r.score)+'</div></div>';
-    }).join('');
-  }
-  btn.addEventListener('click', function(){ ov.style.display='block'; render(); });
-  close.addEventListener('click', function(){ ov.style.display='none'; });
-  refresh.addEventListener('click', render);
-  scopeSel.addEventListener('change', render);
-  periodSel.addEventListener('change', render);
-  submit.addEventListener('click', async function(){
-    var s = guessScore();
-    if(s==null){ var v = prompt('Enter your score to save to the leaderboard:'); if(v==null) return; s=parseFloat(v); }
-    if(!isFinite(s)) { alert('Could not detect a valid score.'); return; }
-    var res = await window.__portalSubmitScore(s, {source:'manual'});
-    if(res && res.ok) { await render(); alert(res.isBest ? 'Saved! New personal best: '+s : 'Score saved: '+s); }
-    else { alert('Score could not be saved.'); }
-  });
-})();
-</script>
 </body>
 </html>
