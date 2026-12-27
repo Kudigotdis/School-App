@@ -1,0 +1,2062 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b0f17" id="metaThemeColor" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <title>Color Ring</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root,
+    :root[data-theme="dark"] {
+      --bg-outer: radial-gradient(circle at 50% 0%, #1d283d 0%, #06090f 78%);
+      --bg-app: #0b0f17;
+      --bg-overlay: rgba(11, 15, 23, 0.96);
+      --surface: #141a26;
+      --surface-elevated: #1b2333;
+      --surface-board: #111724;
+      --surface-slot: #182132;
+      --slot-guide: rgba(255, 255, 255, 0.06);
+      --border: rgba(255, 255, 255, 0.1);
+      --border-strong: rgba(255, 255, 255, 0.2);
+      --text: #f8fafc;
+      --text-secondary: #cbd5e1;
+      --muted: #8b9bb4;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.16);
+      --accent-text: #06121e;
+      --ok: #10b981;
+      --ok-soft: rgba(16, 185, 129, 0.16);
+      --warn: #f59e0b;
+      --warn-soft: rgba(245, 158, 11, 0.16);
+      --danger: #f43f5e;
+      --danger-soft: rgba(244, 63, 94, 0.16);
+      --shadow-shell: 0 28px 80px rgba(0, 0, 0, 0.72);
+      --shadow-card: 0 6px 18px rgba(0, 0, 0, 0.24);
+      --shadow-btn: 0 3px 0 rgba(0, 0, 0, 0.36);
+      --input-bg: #0c111b;
+    }
+
+    :root[data-theme="light"] {
+      --bg-outer: radial-gradient(circle at 50% 0%, #dbeafe 0%, #e2e8f0 78%);
+      --bg-app: #f4f7fb;
+      --bg-overlay: rgba(244, 247, 251, 0.96);
+      --surface: #ffffff;
+      --surface-elevated: #f8fafc;
+      --surface-board: #ffffff;
+      --surface-slot: #eef2f8;
+      --slot-guide: rgba(15, 23, 42, 0.065);
+      --border: rgba(15, 23, 42, 0.09);
+      --border-strong: rgba(15, 23, 42, 0.18);
+      --text: #0f172a;
+      --text-secondary: #334155;
+      --muted: #64748b;
+      --accent: #0284c7;
+      --accent-soft: rgba(2, 132, 199, 0.12);
+      --accent-text: #ffffff;
+      --ok: #059669;
+      --ok-soft: rgba(5, 150, 105, 0.12);
+      --warn: #d97706;
+      --warn-soft: rgba(217, 119, 6, 0.12);
+      --danger: #e11d48;
+      --danger-soft: rgba(225, 29, 72, 0.12);
+      --shadow-shell: 0 24px 64px rgba(15, 23, 42, 0.16);
+      --shadow-card: 0 4px 16px rgba(15, 23, 42, 0.06);
+      --shadow-btn: 0 3px 0 rgba(15, 23, 42, 0.12);
+      --input-bg: #f1f5f9;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      -webkit-user-select: none;
+      user-select: none;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+    input, textarea, select {
+      -webkit-user-select: text;
+      user-select: text;
+    }
+    *::-webkit-scrollbar {
+      display: none;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overscroll-behavior: none;
+      background: var(--bg-outer);
+      color: var(--text);
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-size: 16px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.25s ease, color 0.2s ease;
+    }
+
+    .font-display {
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    }
+
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .portrait-shell {
+      position: relative;
+      width: 100vw;
+      height: 100dvh;
+      max-width: 430px;
+      max-height: 100dvh;
+      background: var(--bg-app);
+      border: 1px solid var(--border);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: calc(10px + env(safe-area-inset-top)) 14px calc(12px + env(safe-area-inset-bottom)) 14px;
+      box-shadow: var(--shadow-shell);
+      transition: background-color 0.25s ease, border-color 0.25s ease;
+    }
+
+    @media (min-width: 480px) and (min-height: 680px) {
+      .portrait-shell {
+        border-radius: 30px;
+        height: min(94dvh, 820px);
+      }
+    }
+
+    .surface-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      box-shadow: var(--shadow-card);
+      transition: background-color 0.25s ease, border-color 0.25s ease;
+    }
+
+    .surface-pill {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      transition: transform 0.12s ease, background-color 0.2s ease, border-color 0.2s ease;
+    }
+    .surface-pill:active {
+      transform: scale(0.94);
+    }
+
+    .btn-modern {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      white-space: nowrap;
+      transition: transform 0.12s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.15s ease, background-color 0.2s ease;
+      box-shadow: var(--shadow-btn);
+      cursor: pointer;
+    }
+    .btn-modern:active:not(:disabled) {
+      transform: translateY(2px) scale(0.985);
+      box-shadow: 0 1px 0 rgba(0, 0, 0, 0.2);
+    }
+    .btn-modern:disabled {
+      opacity: 0.42;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: var(--accent-text);
+      border-color: transparent;
+    }
+    .btn-success {
+      background: var(--ok);
+      color: #ffffff;
+      border-color: transparent;
+    }
+    .btn-surface {
+      background: var(--surface-elevated);
+      color: var(--text);
+    }
+
+    /* Accordion */
+    .accordion-body { display: none; }
+    .accordion-item.open .accordion-body { display: block; }
+    .accordion-chevron { transition: transform 0.2s ease; }
+    .accordion-item.open .accordion-chevron { transform: rotate(180deg); }
+
+    /* Non-overlapping flexible board container */
+    #boardStage {
+      flex: 1 1 0;
+      min-height: 0;
+      min-width: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    #boardCard {
+      flex-shrink: 0;
+      background: var(--surface-board);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 10px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    #ringGrid {
+      width: 100%;
+      height: 100%;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-rows: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    /* 3x3 Board Slots */
+    .cell-slot {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      min-width: 0;
+      min-height: 0;
+      padding: 8%;
+      border-radius: 18px;
+      background: var(--surface-slot);
+      border: 1.5px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      touch-action: none;
+      transition: border-color 0.14s ease, transform 0.14s cubic-bezier(0.2, 0.8, 0.2, 1), background-color 0.14s ease, box-shadow 0.14s ease;
+    }
+    .cell-slot.drop-valid {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      transform: scale(1.03);
+      box-shadow: 0 0 0 2px var(--accent-soft);
+    }
+    .cell-slot.drop-invalid {
+      border-color: var(--danger);
+      background: var(--danger-soft);
+    }
+    .cell-slot.assist-target {
+      border-color: var(--warn);
+      box-shadow: 0 0 0 2px var(--warn-soft);
+    }
+
+    @keyframes popIn {
+      0% { transform: scale(0.82); }
+      65% { transform: scale(1.06); }
+      100% { transform: scale(1); }
+    }
+    .cell-pop svg {
+      animation: popIn 0.22s cubic-bezier(0.2, 0.9, 0.3, 1);
+    }
+
+    @keyframes clearFlash {
+      0% { box-shadow: 0 0 0 0 var(--ok); background: var(--ok-soft); transform: scale(1.04); }
+      100% { box-shadow: 0 0 0 10px transparent; transform: scale(1); }
+    }
+    .cell-cleared {
+      animation: clearFlash 0.38s ease-out;
+    }
+
+    /* Tray Cards */
+    #trayGrid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      height: clamp(72px, 11.5dvh, 96px);
+    }
+
+    .tray-card {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      min-width: 0;
+      min-height: 0;
+      padding: 10px;
+      border-radius: 18px;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      box-shadow: var(--shadow-card);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      touch-action: none;
+      transition: transform 0.15s cubic-bezier(0.2, 0.8, 0.2, 1), border-color 0.15s ease, opacity 0.15s ease, box-shadow 0.15s ease;
+    }
+    .tray-card:active:not(.used) {
+      transform: scale(0.95);
+    }
+    .tray-card.selected {
+      border-color: var(--accent);
+      transform: translateY(-3px);
+      box-shadow: 0 8px 20px var(--accent-soft), 0 0 0 2px var(--accent-soft);
+    }
+    .tray-card.assist-piece {
+      border-color: var(--warn);
+    }
+    .tray-card.used {
+      opacity: 0.2;
+      pointer-events: none;
+      box-shadow: none;
+    }
+
+    #dragGhost {
+      position: fixed;
+      width: 88px;
+      height: 88px;
+      z-index: 100;
+      pointer-events: none;
+      display: none;
+      transform: translate(-50%, -50%) scale(1.12);
+      filter: drop-shadow(0 14px 22px rgba(0, 0, 0, 0.35));
+      will-change: left, top;
+    }
+
+    .overlay-backdrop {
+      background: var(--bg-overlay);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+    }
+
+    .input-field {
+      background: var(--input-bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 12px;
+    }
+    .input-field:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+  
+/* injected: portal hub header + portrait guard */
+.portal-hdr{position:sticky;top:0;z-index:999;height:62px;background:#fff;color:#2d1a12;display:flex;align-items:center;gap:8px;padding:0 14px;box-shadow:0 1px 6px rgba(0,0,0,.2);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+.portal-hdr-l{display:flex;align-items:center;gap:4px;flex-shrink:0}
+.portal-back,.portal-hub{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#2d1a12;text-decoration:none;border:none;background:none;font:inherit;cursor:pointer}
+.portal-back:hover,.portal-hub:hover{background:#f1ece7}
+.portal-back svg,.portal-hub svg{width:24px;height:24px}
+.portal-badge{width:44px;height:44px;display:flex;align-items:center;justify-content:center;flex-shrink:0;text-decoration:none}
+.portal-badge img{width:100%;height:100%;object-fit:contain}
+.portal-hdr-name{margin-left:auto;font-weight:700;font-size:15px;color:#2d1a12;text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+#portalPortraitGuard{display:none;position:fixed;inset:0;z-index:99999;background:rgba(45,26,18,.96);color:#fff;align-items:center;justify-content:center;text-align:center;padding:24px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+#portalPortraitGuard .pg-card{max-width:320px}
+#portalPortraitGuard h2{font-size:20px;margin-bottom:8px}
+#portalPortraitGuard p{font-size:14px;line-height:1.5;color:rgba(255,255,255,.85)}
+@media (orientation: landscape) and (max-height: 520px){#portalPortraitGuard{display:flex}}
+body{overflow-x:hidden}
+</style>
+</head>
+<body>
+<header class="portal-hdr">
+  <div class="portal-hdr-l">
+    <button class="portal-back" id="portalBackBtn" aria-label="Back" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg></button>
+    <button class="portal-hub" id="portalHubBtn" aria-label="Hub" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg></button>
+  <button class="portal-hub" id="portalLbBtn" aria-label="Leaderboard" type="button" title="Leaderboard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 21h8"/><path d="M12 17v4"/><path d="M7 4h10v4a5 5 0 01-10 0V4z"/><path d="M7 8H5a2 2 0 010-4h2"/><path d="M17 8h2a2 2 0 000-4h-2"/></svg></button>
+
+    <a class="portal-badge" href="../../0-School_Portal_Main.html" aria-label="Go to main app"><img src="../../../Assets/logos/Ethan_School_Logo.webp" alt="Ethan logo" onerror="this.style.display='none'"></a>
+  </div>
+  <div class="portal-hdr-name">Colour Rings</div>
+</header>
+<div id="portalPortraitGuard" aria-live="polite"><div class="pg-card"><h2>Portrait mode recommended</h2><p>This game is designed for mobile portrait view. Please rotate your device for the best experience.</p></div></div>
+  <div id="portraitShell" class="portrait-shell">
+    <!-- Custom Board Background Layer -->
+    <div id="customBgLayer" class="absolute inset-0 bg-cover bg-center opacity-20 pointer-events-none hidden"></div>
+
+    <!-- 1. TOP HUD BAR (Never wraps, never overlaps) -->
+    <header class="relative z-20 shrink-0 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-1.5 min-w-0">
+        <button id="btnTitle" aria-label="Home" class="surface-pill w-9 h-9 flex items-center justify-center shrink-0" style="color: var(--text-secondary);">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 10.5L12 3l9 7.5V20a1 1 0 01-1 1h-5.5v-6.5h-5V21H4a1 1 0 01-1-1v-9.5z" />
+          </svg>
+        </button>
+
+        <div class="surface-card px-2.5 py-1 flex items-center gap-2 rounded-xl min-w-0">
+          <div class="min-w-0">
+            <div class="text-[9px] font-bold uppercase tracking-wider leading-none" style="color: var(--muted);">Score</div>
+            <div class="flex items-baseline gap-1">
+              <span id="hudScore" class="text-sm font-extrabold tabular-nums leading-tight" style="color: var(--accent);">0</span>
+              <span id="hudScoreDelta" class="text-[10px] font-extrabold tabular-nums hidden" style="color: var(--ok);"></span>
+            </div>
+          </div>
+          <div class="h-5 w-px shrink-0" style="background: var(--border);"></div>
+          <div class="min-w-0">
+            <div class="text-[9px] font-bold uppercase tracking-wider leading-none" style="color: var(--muted);">Best</div>
+            <div id="hudBest" class="text-sm font-extrabold tabular-nums leading-tight" style="color: var(--warn);">0</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button id="btnThemeHud" aria-label="Toggle Light/Dark Mode" class="surface-pill w-9 h-9 flex items-center justify-center" style="color: var(--warn);">
+          <svg id="iconSunHud" class="w-4 h-4 hidden" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="4" /><path stroke-linecap="round" d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41" />
+          </svg>
+          <svg id="iconMoonHud" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3a7 7 0 009.79 9.79z" />
+          </svg>
+        </button>
+
+        <button id="btnQuickBoard" aria-label="Leaderboard" class="surface-pill w-9 h-9 flex items-center justify-center" style="color: var(--ok);">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8 21h8m-4-4v4m-5-9V5h10v7a5 5 0 01-10 0zm-2-5H4a2 2 0 00-2 2v1a3 3 0 003 3h2m10-6h3a2 2 0 012 2v1a3 3 0 01-3 3h-2" />
+          </svg>
+        </button>
+
+        <button id="btnQuickGear" aria-label="Settings" class="surface-pill w-9 h-9 flex items-center justify-center" style="color: var(--text-secondary);">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+            <circle cx="12" cy="12" r="3" />
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- 2. DEDICATED STATUS & FEEDBACK BAR (Inline messages, zero floating overlap) -->
+    <div class="relative z-20 shrink-0 h-7 flex items-center justify-between gap-2 text-xs">
+      <span id="hudCombo" class="shrink-0 font-bold px-2.5 py-0.5 rounded-full whitespace-nowrap" style="background: var(--ok-soft); color: var(--ok);">Combo ×1</span>
+      <span id="hudStatusText" class="truncate text-right font-medium min-w-0" style="color: var(--muted);">AI: Balanced Spawner</span>
+    </div>
+
+    <!-- 3. FLEXIBLE BOARD STAGE (Always fits cleanly between Status Bar and Tray) -->
+    <main id="boardStage" class="relative z-10">
+      <div id="boardCard">
+        <div id="ringGrid"></div>
+      </div>
+    </main>
+
+    <!-- 4. TRAY SECTION -->
+    <section class="relative z-20 shrink-0 space-y-1.5">
+      <div class="flex items-center justify-between gap-2 px-0.5 text-xs font-medium" style="color: var(--muted);">
+        <span class="truncate">Drag or tap a ring set</span>
+        <span id="hudMoves" class="tabular-nums shrink-0 whitespace-nowrap">Moves: 0</span>
+      </div>
+      <div id="trayGrid"></div>
+    </section>
+
+    <!-- 5. BOTTOM POWER-UPS DOCK -->
+    <footer class="relative z-20 shrink-0 grid grid-cols-3 gap-2">
+      <button id="btnSwapTray" class="btn-modern btn-surface py-2.5 px-2 text-[12px] sm:text-sm min-w-0" style="color: var(--accent);">
+        <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h13m0 0l-3-3m3 3l-3 3m6 7H7m0 0l3 3m-3-3l3-3" />
+        </svg>
+        <span class="truncate">Swap (<span id="hudSwaps">3</span>)</span>
+      </button>
+      <button id="btnUndo" class="btn-modern btn-surface py-2.5 px-2 text-[12px] sm:text-sm min-w-0" style="color: var(--warn);">
+        <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 14L4 9m0 0l5-5M4 9h10.5a5.5 5.5 0 010 11H11" />
+        </svg>
+        <span class="truncate">Undo (<span id="hudUndos">2</span>)</span>
+      </button>
+      <button id="btnAssist" class="btn-modern btn-surface py-2.5 px-2 text-[12px] sm:text-sm min-w-0" style="color: var(--ok);">
+        <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.674M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+        </svg>
+        <span class="truncate">Assist</span>
+      </button>
+    </footer>
+
+    <!-- TITLE SCREEN OVERLAY -->
+    <section id="titleOverlay" class="overlay-backdrop absolute inset-0 z-40 flex flex-col justify-between gap-4 p-5 overflow-y-auto">
+      <div class="flex items-center justify-between shrink-0 gap-2">
+        <span id="titlePlayed" class="surface-card px-3 py-1.5 text-xs font-bold rounded-full whitespace-nowrap" style="color: var(--ok);">0 Played</span>
+
+        <button id="btnThemeTitle" class="surface-card px-3 py-1.5 rounded-full flex items-center gap-1.5 text-xs font-bold whitespace-nowrap" style="color: var(--text);">
+          <span id="themePillDot" class="w-2.5 h-2.5 rounded-full shrink-0" style="background: var(--warn);"></span>
+          <span id="themeLabelTitle">Dark Mode</span>
+        </button>
+      </div>
+
+      <div class="text-center space-y-3 my-auto shrink-0">
+        <div class="mx-auto w-20 h-20 rounded-3xl surface-card flex items-center justify-center" style="background: var(--accent-soft);">
+          <svg viewBox="0 0 80 80" class="w-14 h-14">
+            <circle cx="40" cy="40" r="30" fill="none" stroke="#38bdf8" stroke-width="6.5" />
+            <circle cx="40" cy="40" r="19" fill="none" stroke="#f59e0b" stroke-width="6.5" />
+            <circle cx="40" cy="40" r="9" fill="none" stroke="#10b981" stroke-width="6.5" />
+          </svg>
+        </div>
+        <h1 class="font-display text-3xl font-extrabold tracking-tight" style="color: var(--text);">Color Ring</h1>
+        <p class="text-sm max-w-[280px] mx-auto leading-relaxed" style="color: var(--muted);">
+          Stack outer, middle, and inner rings on a 3×3 grid. Match lines or fill cells to clear.
+        </p>
+
+        <div class="pt-2 space-y-2.5 max-w-[290px] mx-auto w-full">
+          <button id="btnResume" class="btn-modern btn-success w-full py-3.5 text-sm hidden">
+            RESUME SAVED GAME
+          </button>
+          <button id="btnPlay" class="btn-modern btn-primary w-full py-3.5 text-sm">
+            PLAY NEW GAME
+          </button>
+          <div class="grid grid-cols-2 gap-2.5">
+            <button id="btnTitleLeaderboard" class="btn-modern btn-surface py-3 text-xs" style="color: var(--warn);">
+              LEADERBOARD
+            </button>
+            <button id="btnTitleSettings" class="btn-modern btn-surface py-3 text-xs">
+              SETTINGS
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="surface-card p-3 grid grid-cols-3 gap-2 text-center rounded-2xl shrink-0">
+        <div class="min-w-0">
+          <div class="text-[10px] font-semibold uppercase tracking-wider" style="color: var(--muted);">Best</div>
+          <div id="titleBest" class="text-base font-extrabold tabular-nums truncate" style="color: var(--warn);">0</div>
+        </div>
+        <div class="min-w-0">
+          <div class="text-[10px] font-semibold uppercase tracking-wider" style="color: var(--muted);">Streak</div>
+          <div id="titleStreak" class="text-base font-extrabold tabular-nums truncate" style="color: var(--ok);">0</div>
+        </div>
+        <div class="min-w-0">
+          <div class="text-[10px] font-semibold uppercase tracking-wider" style="color: var(--muted);">AI</div>
+          <div id="titleAi" class="text-xs font-bold mt-1 truncate" style="color: var(--accent);">Balanced</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SETTINGS DRAWER -->
+    <aside id="settingsDrawer" class="overlay-backdrop absolute inset-0 z-50 hidden flex-col">
+      <div class="shrink-0 flex items-center justify-between px-4 py-3 border-b" style="border-color: var(--border);">
+        <h2 class="font-display text-lg font-bold" style="color: var(--text);">Settings</h2>
+        <button id="btnCloseSettings" class="surface-pill px-4 py-1.5 text-sm font-bold" style="color: var(--accent);">
+          Done
+        </button>
+      </div>
+
+      <div class="flex-1 min-h-0 overflow-y-auto p-4 space-y-3 text-sm">
+        <!-- Appearance & Touch -->
+        <div class="surface-card p-4 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <div class="min-w-0">
+              <div class="font-bold" style="color: var(--text);">Appearance</div>
+              <div class="text-xs" style="color: var(--muted);">Light or Dark UI theme</div>
+            </div>
+            <div class="flex p-1 rounded-xl border shrink-0" style="background: var(--input-bg); border-color: var(--border);">
+              <button id="btnSetLight" type="button" class="px-3 py-1.5 rounded-lg text-xs font-bold transition-colors">Light</button>
+              <button id="btnSetDark" type="button" class="px-3 py-1.5 rounded-lg text-xs font-bold transition-colors">Dark</button>
+            </div>
+          </div>
+          <label class="flex items-center justify-between pt-2 border-t gap-2" style="border-color: var(--border);">
+            <span class="text-xs font-semibold" style="color: var(--text-secondary);">Haptic touch vibration</span>
+            <input id="ruleHaptics" type="checkbox" checked class="w-5 h-5 accent-sky-500 shrink-0" />
+          </label>
+        </div>
+
+        <!-- 1. Music Folder -->
+        <div class="accordion-item surface-card open overflow-hidden">
+          <button type="button" class="accordion-trigger w-full px-4 py-3.5 flex items-center justify-between gap-2 font-bold" style="color: var(--warn);">
+            <span>Music Folder & Audio</span>
+            <div class="flex items-center gap-2 shrink-0">
+              <span id="musicBadge" class="text-xs font-normal" style="color: var(--muted);">Synth</span>
+              <svg class="accordion-chevron w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" /></svg>
+            </div>
+          </button>
+          <div class="accordion-body px-4 pb-4 space-y-3 border-t pt-3" style="border-color: var(--border);">
+            <input id="musicFolderInput" type="file" webkitdirectory directory multiple accept="audio/*"
+              class="block w-full text-xs file:mr-3 file:py-2 file:px-3 file:rounded-xl file:border-0 file:bg-amber-500 file:text-slate-950 file:font-bold" style="color: var(--muted);" />
+            <div class="flex gap-2">
+              <select id="musicTrackSelect" class="input-field flex-1 min-w-0 px-3 py-2 text-xs">
+                <option value="">Synth Ambient Loop</option>
+              </select>
+              <button id="btnMusicToggle" class="btn-modern btn-surface px-4 py-2 text-xs shrink-0" style="color: var(--ok);">Play</button>
+            </div>
+            <div class="space-y-1">
+              <div class="flex justify-between text-xs" style="color: var(--muted);">
+                <span>Volume</span>
+                <span id="musicVolVal">60%</span>
+              </div>
+              <input id="musicVolume" type="range" min="0" max="1" step="0.05" value="0.6" class="w-full accent-amber-500" />
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. Artwork Folder & Slots -->
+        <div class="accordion-item surface-card overflow-hidden">
+          <button type="button" class="accordion-trigger w-full px-4 py-3.5 flex items-center justify-between gap-2 font-bold" style="color: var(--accent);">
+            <span>Artwork Folder & Slots</span>
+            <div class="flex items-center gap-2 shrink-0">
+              <span id="artBadge" class="text-xs font-normal" style="color: var(--muted);">Default</span>
+              <svg class="accordion-chevron w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" /></svg>
+            </div>
+          </button>
+          <div class="accordion-body px-4 pb-4 space-y-3 border-t pt-3" style="border-color: var(--border);">
+            <p class="text-xs leading-relaxed" style="color: var(--muted);">
+              Matches <code>outer</code>, <code>mid</code>, <code>inner</code>, <code>empty</code>, <code>bg</code>, or <code>color0</code>–<code>color5</code>.
+            </p>
+            <input id="artFolderInput" type="file" webkitdirectory directory multiple accept="image/*"
+              class="block w-full text-xs file:mr-3 file:py-2 file:px-3 file:rounded-xl file:border-0 file:bg-sky-500 file:text-white file:font-bold" style="color: var(--muted);" />
+            <div id="artSlotsGrid" class="grid grid-cols-2 gap-2 text-xs"></div>
+            <button id="btnResetArt" class="btn-modern btn-surface w-full py-2.5 text-xs">
+              Reset Artwork
+            </button>
+          </div>
+        </div>
+
+        <!-- 3. Spawner / AI .json -->
+        <div class="accordion-item surface-card overflow-hidden">
+          <button type="button" class="accordion-trigger w-full px-4 py-3.5 flex items-center justify-between gap-2 font-bold" style="color: var(--ok);">
+            <span>Spawner / AI (.json)</span>
+            <div class="flex items-center gap-2 shrink-0">
+              <span id="aiBadge" class="text-xs font-normal" style="color: var(--muted);">Balanced</span>
+              <svg class="accordion-chevron w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" /></svg>
+            </div>
+          </button>
+          <div class="accordion-body px-4 pb-4 space-y-3 border-t pt-3" style="border-color: var(--border);">
+            <div class="grid grid-cols-2 gap-2">
+              <select id="aiPresetSelect" class="input-field px-2.5 py-2 text-xs min-w-0">
+                <option value="balanced">Balanced Spawner</option>
+                <option value="combo">Combo Architect</option>
+                <option value="stack">Stack Builder</option>
+                <option value="chaos">Chaos Dealer</option>
+              </select>
+              <label class="surface-pill px-2.5 py-2 text-xs text-center font-bold cursor-pointer flex items-center justify-center" style="color: var(--ok);">
+                Load .json
+                <input id="aiJsonFile" type="file" accept=".json,application/json" class="hidden" />
+              </label>
+            </div>
+            <textarea id="aiJsonEditor" rows="7" spellcheck="false"
+              class="input-field w-full p-2.5 text-xs font-mono" style="color: var(--ok);"></textarea>
+            <div class="grid grid-cols-2 gap-2">
+              <button id="btnApplyAi" class="btn-modern btn-success py-2.5 text-xs">Apply & Save</button>
+              <button id="btnExportAi" class="btn-modern btn-surface py-2.5 text-xs">Export .json</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4. Board & Rules -->
+        <div class="accordion-item surface-card overflow-hidden">
+          <button type="button" class="accordion-trigger w-full px-4 py-3.5 flex items-center justify-between gap-2 font-bold text-purple-400">
+            <span>Board & Rules</span>
+            <div class="flex items-center gap-2 shrink-0">
+              <span class="text-xs font-normal" style="color: var(--muted);">3×3 Rings</span>
+              <svg class="accordion-chevron w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" /></svg>
+            </div>
+          </button>
+          <div class="accordion-body px-4 pb-4 space-y-3 border-t pt-3 text-xs" style="border-color: var(--border);">
+            <label class="flex items-center justify-between gap-2">
+              <span style="color: var(--text-secondary);">Multi-size stacking (Outer/Mid/Inner)</span>
+              <input id="ruleMultiSize" type="checkbox" checked class="w-5 h-5 accent-sky-500 shrink-0" />
+            </label>
+            <label class="flex items-center justify-between gap-2">
+              <span style="color: var(--text-secondary);">Same-size stacking allowed</span>
+              <input id="ruleSameSize" type="checkbox" class="w-5 h-5 accent-sky-500 shrink-0" />
+            </label>
+            <label class="flex items-center justify-between gap-2">
+              <span style="color: var(--text-secondary);">Diagonal line clears</span>
+              <input id="ruleDiagonals" type="checkbox" checked class="w-5 h-5 accent-sky-500 shrink-0" />
+            </label>
+            <label class="flex items-center justify-between gap-2">
+              <span style="color: var(--text-secondary);">Same-cell triple-ring clear</span>
+              <input id="ruleTripleClear" type="checkbox" checked class="w-5 h-5 accent-sky-500 shrink-0" />
+            </label>
+            <label class="flex items-center justify-between gap-2">
+              <span style="color: var(--text-secondary);">Chain combo multipliers</span>
+              <input id="ruleCombos" type="checkbox" checked class="w-5 h-5 accent-sky-500 shrink-0" />
+            </label>
+            <label class="flex items-center justify-between gap-2">
+              <span style="color: var(--text-secondary);">AI Assist highlight</span>
+              <input id="ruleAssist" type="checkbox" checked class="w-5 h-5 accent-sky-500 shrink-0" />
+            </label>
+            <button id="btnNewGameFromSettings" class="btn-modern btn-primary w-full py-3 text-xs">
+              Start Fresh 3×3 Game
+            </button>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- LEADERBOARD MODAL -->
+    <section id="leaderboardModal" class="overlay-backdrop absolute inset-0 z-50 hidden flex-col">
+      <div class="shrink-0 flex items-center justify-between px-4 py-3 border-b" style="border-color: var(--border);">
+        <h2 class="font-display text-lg font-bold" style="color: var(--text);">Leaderboard</h2>
+        <button id="btnCloseLeaderboard" class="surface-pill px-4 py-1.5 text-sm font-bold" style="color: var(--accent);">
+          Close
+        </button>
+      </div>
+      <div id="leaderboardList" class="flex-1 min-h-0 overflow-y-auto p-4 space-y-2.5"></div>
+      <div class="shrink-0 p-4 border-t grid grid-cols-3 gap-2" style="border-color: var(--border);">
+        <button id="btnExportLb" class="btn-modern btn-surface py-2.5 text-xs" style="color: var(--accent);">Export</button>
+        <label class="btn-modern btn-surface py-2.5 text-xs cursor-pointer" style="color: var(--ok);">
+          Import
+          <input id="importLbInput" type="file" accept=".json,application/json" class="hidden" />
+        </label>
+        <button id="btnClearLb" class="btn-modern btn-surface py-2.5 text-xs" style="color: var(--danger);">Clear</button>
+      </div>
+    </section>
+
+    <!-- GAME OVER MODAL -->
+    <div id="gameOverModal" class="absolute inset-0 z-50 hidden items-center justify-center p-5 bg-black/60 backdrop-blur-md overflow-y-auto">
+      <div class="surface-card w-full max-w-[340px] p-5 space-y-4 rounded-[24px]">
+        <div class="text-center space-y-1.5">
+          <div class="inline-block px-3 py-1 rounded-full text-xs font-bold" style="background: var(--warn-soft); color: var(--warn);">
+            NO MOVES LEFT
+          </div>
+          <h3 class="font-display text-2xl font-extrabold" style="color: var(--text);">Run Complete</h3>
+          <p id="endScoreText" class="text-sm font-semibold tabular-nums" style="color: var(--muted);">Score: 0</p>
+        </div>
+
+        <div id="submitScoreBox" class="space-y-2">
+          <label class="block text-xs font-semibold" style="color: var(--text-secondary);">Player Name for Leaderboard</label>
+          <div class="flex gap-2">
+            <input id="playerNameInput" type="text" maxlength="20" placeholder="Enter your name"
+              class="input-field flex-1 min-w-0 px-3 py-2.5 text-sm" />
+            <button id="btnSubmitScore" class="btn-modern btn-primary px-4 py-2.5 text-sm shrink-0">
+              Save
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2.5">
+          <button id="btnPlayAgain" class="btn-modern btn-success py-3 text-sm">Play Again</button>
+          <button id="btnEndTitle" class="btn-modern btn-surface py-3 text-sm">Title Screen</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Drag Ghost -->
+  <div id="dragGhost"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const KEYS = {
+        SAVED_GAME: 'cr_saved_game_v2',
+        STATS: 'cr_stats_v2',
+        LEADERBOARD: 'cr_leaderboard_v2',
+        AI: 'cr_ai_config_v2',
+        RULES: 'cr_rules_v2',
+        THEME: 'cr_theme_v2'
+      };
+
+      const COLORS = [
+        '#38bdf8', // 0: Sky
+        '#f59e0b', // 1: Amber
+        '#10b981', // 2: Emerald
+        '#f43f5e', // 3: Rose
+        '#a855f7', // 4: Purple
+        '#eab308'  // 5: Yellow
+      ];
+
+      const RING_RADII = [41, 28, 15];
+      const RING_WIDTH = 9.5;
+      const TOUCH_DRAG_OFFSET_Y = 44;
+
+      const AI_PRESETS = {
+        balanced: {
+          name: 'Balanced Spawner',
+          comboBias: 0.45,
+          stackBias: 0.4,
+          colorDiversity: 0.5,
+          multiClearWeight: 0.5,
+          aiAssistMode: 'best-fit'
+        },
+        combo: {
+          name: 'Combo Architect',
+          comboBias: 0.9,
+          stackBias: 0.25,
+          colorDiversity: 0.2,
+          multiClearWeight: 0.95,
+          aiAssistMode: 'max-clear'
+        },
+        stack: {
+          name: 'Stack Builder',
+          comboBias: 0.3,
+          stackBias: 0.95,
+          colorDiversity: 0.35,
+          multiClearWeight: 0.65,
+          aiAssistMode: 'stack-focus'
+        },
+        chaos: {
+          name: 'Chaos Dealer',
+          comboBias: 0.1,
+          stackBias: 0.1,
+          colorDiversity: 0.95,
+          multiClearWeight: 0.15,
+          aiAssistMode: 'random'
+        }
+      };
+
+      const ART_SLOTS = [
+        'outer', 'mid', 'inner', 'empty', 'bg',
+        'color0', 'color1', 'color2', 'color3', 'color4', 'color5'
+      ];
+
+      const state = {
+        theme: 'dark',
+        rules: {
+          multiSize: true,
+          sameSize: false,
+          diagonals: true,
+          tripleClear: true,
+          combos: true,
+          assist: true,
+          haptics: true
+        },
+        stats: {
+          bestScore: 0,
+          gamesPlayed: 0,
+          streak: 0,
+          lastPlayerName: ''
+        },
+        leaderboard: [],
+        ai: structuredClone(AI_PRESETS.balanced),
+        game: {
+          board: null,
+          tray: [],
+          score: 0,
+          moves: 0,
+          combo: 0,
+          swapsLeft: 3,
+          undosLeft: 2,
+          history: [],
+          selectedTrayIdx: null,
+          assistCell: null,
+          lastPlacedCell: null,
+          lastClearedCells: []
+        },
+        artwork: {
+          images: {},
+          names: {}
+        },
+        audio: {
+          tracks: [],
+          el: new Audio(),
+          ctx: null,
+          synthTimer: null,
+          volume: 0.6,
+          muted: false,
+          playingCustom: false
+        },
+        drag: {
+          active: false,
+          pointerId: null,
+          isTouch: false,
+          trayIdx: null,
+          hoverCell: null,
+          startX: 0,
+          startY: 0,
+          moved: false
+        }
+      };
+
+      const $ = (id) => document.getElementById(id);
+
+      function haptic(ms = 12) {
+        if (!state.rules.haptics) return;
+        if (navigator.vibrate) {
+          try { navigator.vibrate(ms); } catch (e) {}
+        }
+      }
+
+      // Dedicated non-overlapping inline status feedback
+      function showStatus(msg, highlightColor = null) {
+        const el = $('hudStatusText');
+        el.textContent = msg;
+        el.style.color = highlightColor || 'var(--ok)';
+        clearTimeout(showStatus._t);
+        showStatus._t = setTimeout(() => {
+          el.textContent = `AI: ${state.ai.name}`;
+          el.style.color = 'var(--muted)';
+        }, 2000);
+      }
+
+      function showScoreDelta(delta) {
+        const el = $('hudScoreDelta');
+        el.textContent = `+${delta}`;
+        el.classList.remove('hidden');
+        clearTimeout(showScoreDelta._t);
+        showScoreDelta._t = setTimeout(() => el.classList.add('hidden'), 1200);
+      }
+
+      // ============================================================
+      // RESPONSIVE SQUARE BOARD SIZING (Guarantees Zero Overlap)
+      // ============================================================
+      function fitBoardSquare() {
+        const stage = $('boardStage');
+        const card = $('boardCard');
+        if (!stage || !card) return;
+        const rect = stage.getBoundingClientRect();
+        const size = Math.max(160, Math.floor(Math.min(rect.width, rect.height)));
+        card.style.width = size + 'px';
+        card.style.height = size + 'px';
+      }
+
+      const stageObserver = typeof ResizeObserver !== 'undefined'
+        ? new ResizeObserver(() => fitBoardSquare())
+        : null;
+
+      // ============================================================
+      // THEME ENGINE (LIGHT / DARK)
+      // ============================================================
+      function applyTheme(theme) {
+        state.theme = theme === 'light' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', state.theme);
+        $('metaThemeColor').setAttribute('content', state.theme === 'light' ? '#f4f7fb' : '#0b0f17');
+
+        const isLight = state.theme === 'light';
+        $('iconSunHud').classList.toggle('hidden', !isLight);
+        $('iconMoonHud').classList.toggle('hidden', isLight);
+        $('themeLabelTitle').textContent = isLight ? 'Light Mode' : 'Dark Mode';
+        $('themePillDot').style.background = isLight ? 'var(--accent)' : 'var(--warn)';
+
+        const btnLight = $('btnSetLight');
+        const btnDark = $('btnSetDark');
+        btnLight.style.background = isLight ? 'var(--accent)' : 'transparent';
+        btnLight.style.color = isLight ? 'var(--accent-text)' : 'var(--muted)';
+        btnDark.style.background = !isLight ? 'var(--accent)' : 'transparent';
+        btnDark.style.color = !isLight ? 'var(--accent-text)' : 'var(--muted)';
+
+        try { localStorage.setItem(KEYS.THEME, state.theme); } catch (e) {}
+      }
+
+      function toggleTheme() {
+        haptic(8);
+        applyTheme(state.theme === 'dark' ? 'light' : 'dark');
+      }
+
+      // ============================================================
+      // PERSISTENCE
+      // ============================================================
+      function loadMemory() {
+        try {
+          const savedTheme = localStorage.getItem(KEYS.THEME);
+          if (savedTheme === 'light' || savedTheme === 'dark') {
+            state.theme = savedTheme;
+          } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) {
+            state.theme = 'light';
+          }
+        } catch (e) {}
+
+        try {
+          const st = JSON.parse(localStorage.getItem(KEYS.STATS) || 'null');
+          if (st) Object.assign(state.stats, st);
+        } catch (e) {}
+        try {
+          const lb = JSON.parse(localStorage.getItem(KEYS.LEADERBOARD) || '[]');
+          if (Array.isArray(lb)) state.leaderboard = lb;
+        } catch (e) {}
+        try {
+          const ai = JSON.parse(localStorage.getItem(KEYS.AI) || 'null');
+          if (ai && typeof ai === 'object') state.ai = sanitizeAi(ai);
+        } catch (e) {}
+        try {
+          const r = JSON.parse(localStorage.getItem(KEYS.RULES) || 'null');
+          if (r) Object.assign(state.rules, r);
+        } catch (e) {}
+      }
+
+      function saveMemory() {
+        try {
+          localStorage.setItem(KEYS.STATS, JSON.stringify(state.stats));
+          localStorage.setItem(KEYS.LEADERBOARD, JSON.stringify(state.leaderboard));
+          localStorage.setItem(KEYS.AI, JSON.stringify(state.ai));
+          localStorage.setItem(KEYS.RULES, JSON.stringify(state.rules));
+        } catch (e) {}
+      }
+
+      function saveCurrentGame() {
+        try {
+          const snap = {
+            board: state.game.board,
+            tray: state.game.tray,
+            score: state.game.score,
+            moves: state.game.moves,
+            combo: state.game.combo,
+            swapsLeft: state.game.swapsLeft,
+            undosLeft: state.game.undosLeft
+          };
+          localStorage.setItem(KEYS.SAVED_GAME, JSON.stringify(snap));
+        } catch (e) {}
+      }
+
+      function clearSavedGame() {
+        try { localStorage.removeItem(KEYS.SAVED_GAME); } catch (e) {}
+      }
+
+      function hasSavedGame() {
+        try {
+          const raw = localStorage.getItem(KEYS.SAVED_GAME);
+          if (!raw) return false;
+          const parsed = JSON.parse(raw);
+          return Array.isArray(parsed.board) && Array.isArray(parsed.tray);
+        } catch (e) {
+          return false;
+        }
+      }
+
+      function sanitizeAi(raw) {
+        const base = structuredClone(AI_PRESETS.balanced);
+        const clamp01 = (v, d) => {
+          const n = Number(v);
+          return Number.isFinite(n) ? Math.max(0, Math.min(1, n)) : d;
+        };
+        return {
+          name: typeof raw.name === 'string' && raw.name.trim() ? raw.name.trim().slice(0, 32) : base.name,
+          comboBias: clamp01(raw.comboBias, base.comboBias),
+          stackBias: clamp01(raw.stackBias, base.stackBias),
+          colorDiversity: clamp01(raw.colorDiversity, base.colorDiversity),
+          multiClearWeight: clamp01(raw.multiClearWeight, base.multiClearWeight),
+          aiAssistMode: typeof raw.aiAssistMode === 'string' ? raw.aiAssistMode : base.aiAssistMode
+        };
+      }
+
+      // ============================================================
+      // AUDIO ENGINE
+      // ============================================================
+      function ensureAudio() {
+        if (!state.audio.ctx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (AC) state.audio.ctx = new AC();
+        }
+        if (state.audio.ctx && state.audio.ctx.state === 'suspended') {
+          state.audio.ctx.resume().catch(() => {});
+        }
+      }
+
+      function playTone(freq, dur = 0.09, type = 'sine', gain = 0.05) {
+        if (state.audio.muted || state.audio.volume <= 0) return;
+        ensureAudio();
+        const ac = state.audio.ctx;
+        if (!ac) return;
+        try {
+          const osc = ac.createOscillator();
+          const g = ac.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, ac.currentTime);
+          g.gain.setValueAtTime(gain * state.audio.volume, ac.currentTime);
+          g.gain.exponentialRampToValueAtTime(0.0001, ac.currentTime + dur);
+          osc.connect(g);
+          g.connect(ac.destination);
+          osc.start();
+          osc.stop(ac.currentTime + dur);
+        } catch (e) {}
+      }
+
+      function startSynth() {
+        stopSynth();
+        const notes = [293.66, 369.99, 440.0, 587.33, 440.0, 369.99];
+        let i = 0;
+        state.audio.synthTimer = setInterval(() => {
+          if (state.audio.muted || state.audio.playingCustom) return;
+          playTone(notes[i % notes.length], 0.25, 'sine', 0.018);
+          i++;
+        }, 760);
+      }
+
+      function stopSynth() {
+        if (state.audio.synthTimer) {
+          clearInterval(state.audio.synthTimer);
+          state.audio.synthTimer = null;
+        }
+      }
+
+      function playTrackByIndex(idx) {
+        if (!state.audio.tracks.length) {
+          state.audio.playingCustom = false;
+          startSynth();
+          $('musicBadge').textContent = 'Synth';
+          return;
+        }
+        const i = ((idx % state.audio.tracks.length) + state.audio.tracks.length) % state.audio.tracks.length;
+        $('musicTrackSelect').value = String(i);
+        const track = state.audio.tracks[i];
+        state.audio.el.src = track.url;
+        state.audio.el.volume = state.audio.volume;
+        state.audio.el.muted = state.audio.muted;
+        state.audio.el.play().then(() => {
+          state.audio.playingCustom = true;
+          stopSynth();
+          $('musicBadge').textContent = `${i + 1}/${state.audio.tracks.length}`;
+          $('btnMusicToggle').textContent = 'Pause';
+        }).catch(() => {
+          state.audio.playingCustom = false;
+          startSynth();
+        });
+      }
+
+      // ============================================================
+      // ARTWORK OVERRIDES
+      // ============================================================
+      function buildArtSlotsUI() {
+        const grid = $('artSlotsGrid');
+        grid.innerHTML = ART_SLOTS.map((slot) => `
+          <div class="surface-card p-2.5 space-y-1 rounded-xl">
+            <div class="flex items-center justify-between text-[11px]">
+              <span class="font-bold" style="color: var(--text);">${slot}</span>
+              <span id="artName_${slot}" class="truncate max-w-[70px]" style="color: var(--muted);">Default</span>
+            </div>
+            <input type="file" accept="image/*" data-slot="${slot}" class="art-slot-input w-full text-[10px]" style="color: var(--muted);" />
+          </div>
+        `).join('');
+
+        grid.querySelectorAll('.art-slot-input').forEach((inp) => {
+          inp.addEventListener('change', (e) => {
+            const file = e.target.files && e.target.files[0];
+            if (file) loadArtSlot(e.target.dataset.slot, file);
+          });
+        });
+      }
+
+      function loadArtSlot(slot, file) {
+        const url = URL.createObjectURL(file);
+        const img = new Image();
+        img.onload = () => {
+          state.artwork.images[slot] = url;
+          state.artwork.names[slot] = file.name;
+          const label = $('artName_' + slot);
+          if (label) label.textContent = file.name;
+          if (slot === 'bg') {
+            $('customBgLayer').style.backgroundImage = `url("${url}")`;
+            $('customBgLayer').classList.remove('hidden');
+          }
+          const count = Object.keys(state.artwork.images).length;
+          $('artBadge').textContent = count ? `${count} Custom` : 'Default';
+          renderBoard();
+          renderTray();
+        };
+        img.src = url;
+      }
+
+      // ============================================================
+      // PROPORTIONAL RING SVG RENDERER
+      // ============================================================
+      function createRingSvg(rings, showGuides = false) {
+        const ns = 'http://www.w3.org/2000/svg';
+        const svg = document.createElementNS(ns, 'svg');
+        svg.setAttribute('viewBox', '0 0 100 100');
+        svg.style.width = '100%';
+        svg.style.height = '100%';
+        svg.style.display = 'block';
+        svg.style.pointerEvents = 'none';
+
+        const emptyUrl = state.artwork.images.empty;
+        if (emptyUrl) {
+          const img = document.createElementNS(ns, 'image');
+          img.setAttribute('href', emptyUrl);
+          img.setAttribute('x', '6');
+          img.setAttribute('y', '6');
+          img.setAttribute('width', '88');
+          img.setAttribute('height', '88');
+          img.setAttribute('opacity', '0.45');
+          svg.appendChild(img);
+        } else if (showGuides) {
+          for (let i = 0; i < 3; i++) {
+            const g = document.createElementNS(ns, 'circle');
+            g.setAttribute('cx', '50');
+            g.setAttribute('cy', '50');
+            g.setAttribute('r', String(RING_RADII[i]));
+            g.setAttribute('fill', 'none');
+            g.setAttribute('stroke', 'var(--slot-guide)');
+            g.setAttribute('stroke-width', String(RING_WIDTH - 1));
+            svg.appendChild(g);
+          }
+        }
+
+        const slotKeys = ['outer', 'mid', 'inner'];
+        for (let i = 0; i < 3; i++) {
+          const colorIdx = rings ? rings[i] : null;
+          if (colorIdx === null || colorIdx === undefined) continue;
+          const customUrl = state.artwork.images[slotKeys[i]] || state.artwork.images['color' + colorIdx];
+          if (customUrl) {
+            const img = document.createElementNS(ns, 'image');
+            img.setAttribute('href', customUrl);
+            const pad = i * 11 + 6;
+            const dim = 100 - pad * 2;
+            img.setAttribute('x', String(pad));
+            img.setAttribute('y', String(pad));
+            img.setAttribute('width', String(dim));
+            img.setAttribute('height', String(dim));
+            svg.appendChild(img);
+          } else {
+            const c = document.createElementNS(ns, 'circle');
+            c.setAttribute('cx', '50');
+            c.setAttribute('cy', '50');
+            c.setAttribute('r', String(RING_RADII[i]));
+            c.setAttribute('fill', 'none');
+            c.setAttribute('stroke', COLORS[colorIdx % COLORS.length]);
+            c.setAttribute('stroke-width', String(RING_WIDTH));
+            c.setAttribute('stroke-linecap', 'round');
+            svg.appendChild(c);
+          }
+        }
+        return svg;
+      }
+
+      // ============================================================
+      // GAME ENGINE
+      // ============================================================
+      function emptyBoard() {
+        return Array.from({ length: 3 }, () =>
+          Array.from({ length: 3 }, () => [null, null, null])
+        );
+      }
+
+      function generateRingSet() {
+        const ai = state.ai;
+        const rings = [null, null, null];
+        const count = Math.random() < ai.stackBias ? (Math.random() < 0.45 ? 2 : 1) : (Math.random() < 0.6 ? 1 : 2);
+        const slots = [0, 1, 2].sort(() => Math.random() - 0.5).slice(0, count);
+
+        let baseColor = Math.floor(Math.random() * COLORS.length);
+        for (const s of slots) {
+          if (Math.random() < ai.colorDiversity) {
+            baseColor = Math.floor(Math.random() * COLORS.length);
+          }
+          rings[s] = baseColor;
+        }
+        return { rings, used: false };
+      }
+
+      function startNewGame() {
+        state.game = {
+          board: emptyBoard(),
+          tray: [generateRingSet(), generateRingSet(), generateRingSet()],
+          score: 0,
+          moves: 0,
+          combo: 0,
+          swapsLeft: 3,
+          undosLeft: 2,
+          history: [],
+          selectedTrayIdx: null,
+          assistCell: null,
+          lastPlacedCell: null,
+          lastClearedCells: []
+        };
+        $('gameOverModal').classList.add('hidden');
+        $('gameOverModal').classList.remove('flex');
+        $('submitScoreBox').classList.remove('hidden');
+        $('hudScoreDelta').classList.add('hidden');
+        computeAssist();
+        saveCurrentGame();
+        renderAll();
+        requestAnimationFrame(fitBoardSquare);
+      }
+
+      function resumeSavedGame() {
+        try {
+          const snap = JSON.parse(localStorage.getItem(KEYS.SAVED_GAME) || 'null');
+          if (!snap) return startNewGame();
+          state.game = {
+            board: snap.board,
+            tray: snap.tray,
+            score: snap.score || 0,
+            moves: snap.moves || 0,
+            combo: snap.combo || 0,
+            swapsLeft: snap.swapsLeft ?? 3,
+            undosLeft: snap.undosLeft ?? 2,
+            history: [],
+            selectedTrayIdx: null,
+            assistCell: null,
+            lastPlacedCell: null,
+            lastClearedCells: []
+          };
+          computeAssist();
+          renderAll();
+          requestAnimationFrame(fitBoardSquare);
+        } catch (e) {
+          startNewGame();
+        }
+      }
+
+      function canPlaceSet(cellRings, setRings) {
+        let placedAny = false;
+        for (let i = 0; i < 3; i++) {
+          const incoming = setRings[i];
+          if (incoming === null || incoming === undefined) continue;
+          const existing = cellRings[i];
+          if (existing === null || existing === undefined) {
+            if (!state.rules.multiSize && i !== 0) return false;
+            placedAny = true;
+          } else if (state.rules.sameSize && existing !== incoming) {
+            placedAny = true;
+          } else {
+            return false;
+          }
+        }
+        return placedAny;
+      }
+
+      function cloneBoard(b) {
+        return b.map((row) => row.map((cell) => cell.slice()));
+      }
+
+      function applyPlacement(r, c, trayIdx) {
+        const item = state.game.tray[trayIdx];
+        if (!item || item.used) return false;
+        const cell = state.game.board[r][c];
+        if (!canPlaceSet(cell, item.rings)) return false;
+
+        state.game.history.push({
+          board: cloneBoard(state.game.board),
+          tray: state.game.tray.map((t) => ({ rings: t.rings.slice(), used: t.used })),
+          score: state.game.score,
+          moves: state.game.moves,
+          combo: state.game.combo
+        });
+
+        let placedCount = 0;
+        for (let i = 0; i < 3; i++) {
+          if (item.rings[i] !== null && item.rings[i] !== undefined) {
+            cell[i] = item.rings[i];
+            placedCount++;
+          }
+        }
+        item.used = true;
+        state.game.moves += 1;
+        state.game.selectedTrayIdx = null;
+        state.game.lastPlacedCell = `${r},${c}`;
+        haptic(14);
+        playTone(460, 0.07, 'triangle', 0.06);
+
+        const { clearCount, clearedKeys } = evaluateAndClearLines();
+        state.game.lastClearedCells = clearedKeys;
+
+        let gained = placedCount * 10;
+        if (clearCount > 0) {
+          state.game.combo += 1;
+          const mult = state.rules.combos ? 1 + (state.game.combo - 1) * 0.5 * (0.6 + state.ai.comboBias) : 1;
+          gained += Math.round(clearCount * 60 * mult);
+          haptic([18, 30, 22]);
+          playTone(680 + state.game.combo * 70, 0.16, 'sine', 0.08);
+          showScoreDelta(gained);
+          showStatus(`Cleared ${clearCount} · +${gained} pts`, 'var(--ok)');
+        } else {
+          state.game.combo = 0;
+        }
+
+        state.game.score += gained;
+        if (state.game.score > state.stats.bestScore) {
+          state.stats.bestScore = state.game.score;
+        }
+
+        if (state.game.tray.every((t) => t.used)) {
+          state.game.tray = [generateRingSet(), generateRingSet(), generateRingSet()];
+        }
+
+        computeAssist();
+        saveMemory();
+        saveCurrentGame();
+        renderAll();
+
+        state.game.lastPlacedCell = null;
+        state.game.lastClearedCells = [];
+
+        if (!hasAnyValidMove()) {
+          setTimeout(triggerGameOver, 280);
+        }
+        return true;
+      }
+
+      function evaluateAndClearLines() {
+        const b = state.game.board;
+        const toClearCells = new Set();
+        const clearedKeys = new Set();
+        let clearCount = 0;
+
+        if (state.rules.tripleClear) {
+          for (let r = 0; r < 3; r++) {
+            for (let c = 0; c < 3; c++) {
+              const cell = b[r][c];
+              if (cell[0] !== null && cell[1] !== null && cell[2] !== null) {
+                toClearCells.add(`${r},${c}`);
+                clearedKeys.add(`${r},${c}`);
+                clearCount++;
+              }
+            }
+          }
+        }
+
+        const lines = [
+          [[0,0],[0,1],[0,2]], [[1,0],[1,1],[1,2]], [[2,0],[2,1],[2,2]],
+          [[0,0],[1,0],[2,0]], [[0,1],[1,1],[2,1]], [[0,2],[1,2],[2,2]]
+        ];
+        if (state.rules.diagonals) {
+          lines.push([[0,0],[1,1],[2,2]], [[0,2],[1,1],[2,0]]);
+        }
+
+        for (const line of lines) {
+          for (let ringSlot = 0; ringSlot < 3; ringSlot++) {
+            const c0 = b[line[0][0]][line[0][1]][ringSlot];
+            if (c0 === null) continue;
+            if (
+              b[line[1][0]][line[1][1]][ringSlot] === c0 &&
+              b[line[2][0]][line[2][1]][ringSlot] === c0
+            ) {
+              clearCount++;
+              for (const [r, c] of line) {
+                b[r][c][ringSlot] = null;
+                clearedKeys.add(`${r},${c}`);
+              }
+            }
+          }
+        }
+
+        for (const key of toClearCells) {
+          const [r, c] = key.split(',').map(Number);
+          b[r][c] = [null, null, null];
+        }
+
+        return { clearCount, clearedKeys: Array.from(clearedKeys) };
+      }
+
+      function hasAnyValidMove() {
+        for (const item of state.game.tray) {
+          if (item.used) continue;
+          for (let r = 0; r < 3; r++) {
+            for (let c = 0; c < 3; c++) {
+              if (canPlaceSet(state.game.board[r][c], item.rings)) return true;
+            }
+          }
+        }
+        return false;
+      }
+
+      function computeAssist(force = false) {
+        state.game.assistCell = null;
+        if (!state.rules.assist && !force) return;
+        let best = null;
+        let bestScore = -Infinity;
+
+        for (let t = 0; t < state.game.tray.length; t++) {
+          const item = state.game.tray[t];
+          if (item.used) continue;
+          for (let r = 0; r < 3; r++) {
+            for (let c = 0; c < 3; c++) {
+              if (!canPlaceSet(state.game.board[r][c], item.rings)) continue;
+              let s = 0;
+              for (let i = 0; i < 3; i++) {
+                if (item.rings[i] !== null) {
+                  s += state.game.board[r][c][i] === null ? 10 : 18 * state.ai.stackBias;
+                }
+              }
+              if (s > bestScore) {
+                bestScore = s;
+                best = { r, c, trayIdx: t };
+              }
+            }
+          }
+        }
+        state.game.assistCell = best;
+      }
+
+      function triggerGameOver() {
+        state.stats.gamesPlayed += 1;
+        state.stats.streak = state.game.score >= state.stats.bestScore && state.game.score > 0 ? state.stats.streak + 1 : 0;
+        saveMemory();
+        clearSavedGame();
+        syncTitleStats();
+
+        $('endScoreText').textContent = `Score: ${state.game.score} · Best: ${state.stats.bestScore}`;
+        $('playerNameInput').value = state.stats.lastPlayerName || '';
+        $('gameOverModal').classList.remove('hidden');
+        $('gameOverModal').classList.add('flex');
+      }
+
+      // ============================================================
+      // RENDERING & MOBILE POINTER DRAG-AND-DROP
+      // ============================================================
+      function renderBoard() {
+        const grid = $('ringGrid');
+        grid.innerHTML = '';
+        for (let r = 0; r < 3; r++) {
+          for (let c = 0; c < 3; c++) {
+            const key = `${r},${c}`;
+            const slot = document.createElement('div');
+            slot.className = 'cell-slot';
+            slot.dataset.r = String(r);
+            slot.dataset.c = String(c);
+
+            if (state.game.lastPlacedCell === key) slot.classList.add('cell-pop');
+            if (state.game.lastClearedCells.includes(key)) slot.classList.add('cell-cleared');
+            if (state.game.assistCell && state.game.assistCell.r === r && state.game.assistCell.c === c) {
+              slot.classList.add('assist-target');
+            }
+
+            slot.appendChild(createRingSvg(state.game.board[r][c], true));
+            slot.addEventListener('click', () => {
+              if (state.game.selectedTrayIdx !== null) {
+                if (!applyPlacement(r, c, state.game.selectedTrayIdx)) {
+                  haptic(30);
+                  showStatus('Cannot place rings there', 'var(--danger)');
+                }
+              }
+            });
+            grid.appendChild(slot);
+          }
+        }
+      }
+
+      function renderTray() {
+        const tray = $('trayGrid');
+        tray.innerHTML = '';
+        state.game.tray.forEach((item, idx) => {
+          const card = document.createElement('div');
+          card.className = 'tray-card';
+          if (item.used) card.classList.add('used');
+          if (state.game.selectedTrayIdx === idx) card.classList.add('selected');
+          if (state.game.assistCell && state.game.assistCell.trayIdx === idx && !item.used) {
+            card.classList.add('assist-piece');
+          }
+          card.appendChild(createRingSvg(item.rings, false));
+
+          card.addEventListener('pointerdown', (e) => {
+            if (item.used) return;
+            e.preventDefault();
+            ensureAudio();
+            haptic(8);
+
+            const isTouch = e.pointerType === 'touch';
+            state.drag.active = true;
+            state.drag.pointerId = e.pointerId;
+            state.drag.isTouch = isTouch;
+            state.drag.trayIdx = idx;
+            state.drag.startX = e.clientX;
+            state.drag.startY = e.clientY;
+            state.drag.moved = false;
+
+            const ghost = $('dragGhost');
+            ghost.innerHTML = '';
+            ghost.appendChild(createRingSvg(item.rings, false));
+            ghost.style.display = 'block';
+            positionGhost(e.clientX, e.clientY, isTouch);
+          });
+
+          tray.appendChild(card);
+        });
+      }
+
+      function positionGhost(clientX, clientY, isTouch) {
+        const visualY = isTouch ? clientY - TOUCH_DRAG_OFFSET_Y : clientY;
+        const ghost = $('dragGhost');
+        ghost.style.left = clientX + 'px';
+        ghost.style.top = visualY + 'px';
+        return { x: clientX, y: visualY };
+      }
+
+      window.addEventListener('pointermove', (e) => {
+        if (!state.drag.active || e.pointerId !== state.drag.pointerId) return;
+
+        if (Math.hypot(e.clientX - state.drag.startX, e.clientY - state.drag.startY) > 6) {
+          state.drag.moved = true;
+        }
+
+        const pt = positionGhost(e.clientX, e.clientY, state.drag.isTouch);
+        const target = document.elementFromPoint(pt.x, pt.y);
+        const slot = target ? target.closest('.cell-slot') : null;
+
+        document.querySelectorAll('.cell-slot').forEach((el) => {
+          el.classList.remove('drop-valid', 'drop-invalid');
+        });
+
+        if (slot) {
+          const r = Number(slot.dataset.r);
+          const c = Number(slot.dataset.c);
+          const item = state.game.tray[state.drag.trayIdx];
+          const ok = item && !item.used && canPlaceSet(state.game.board[r][c], item.rings);
+          slot.classList.add(ok ? 'drop-valid' : 'drop-invalid');
+          state.drag.hoverCell = { r, c, ok };
+        } else {
+          state.drag.hoverCell = null;
+        }
+      }, { passive: true });
+
+      function endDrag(e) {
+        if (!state.drag.active || (e && e.pointerId !== undefined && e.pointerId !== state.drag.pointerId)) return;
+        const hover = state.drag.hoverCell;
+        const idx = state.drag.trayIdx;
+        const wasTap = !state.drag.moved;
+
+        state.drag.active = false;
+        state.drag.pointerId = null;
+        state.drag.trayIdx = null;
+        state.drag.hoverCell = null;
+        $('dragGhost').style.display = 'none';
+
+        document.querySelectorAll('.cell-slot').forEach((el) => {
+          el.classList.remove('drop-valid', 'drop-invalid');
+        });
+
+        if (hover && hover.ok) {
+          applyPlacement(hover.r, hover.c, idx);
+        } else if (wasTap) {
+          state.game.selectedTrayIdx = state.game.selectedTrayIdx === idx ? null : idx;
+          renderTray();
+        } else if (hover && !hover.ok) {
+          haptic(25);
+        }
+      }
+
+      window.addEventListener('pointerup', endDrag);
+      window.addEventListener('pointercancel', endDrag);
+
+      function renderHud() {
+        $('hudScore').textContent = String(state.game.score);
+        $('hudBest').textContent = String(state.stats.bestScore);
+        $('hudCombo').textContent = `Combo ×${Math.max(1, state.game.combo)}`;
+        if (!showStatus._active) {
+          $('hudStatusText').textContent = `AI: ${state.ai.name}`;
+        }
+        $('hudMoves').textContent = `Moves: ${state.game.moves}`;
+        $('hudSwaps').textContent = String(state.game.swapsLeft);
+        $('hudUndos').textContent = String(state.game.undosLeft);
+        $('btnSwapTray').disabled = state.game.swapsLeft <= 0;
+        $('btnUndo').disabled = state.game.undosLeft <= 0 || state.game.history.length === 0;
+      }
+
+      function renderAll() {
+        renderBoard();
+        renderTray();
+        renderHud();
+      }
+
+      function syncTitleStats() {
+        $('titlePlayed').textContent = `${state.stats.gamesPlayed} Played`;
+        $('titleBest').textContent = String(state.stats.bestScore);
+        $('titleStreak').textContent = String(state.stats.streak);
+        $('titleAi').textContent = state.ai.name;
+        $('btnResume').classList.toggle('hidden', !hasSavedGame());
+        $('aiJsonEditor').value = JSON.stringify(state.ai, null, 2);
+        $('aiBadge').textContent = state.ai.name;
+
+        $('ruleMultiSize').checked = state.rules.multiSize;
+        $('ruleSameSize').checked = state.rules.sameSize;
+        $('ruleDiagonals').checked = state.rules.diagonals;
+        $('ruleTripleClear').checked = state.rules.tripleClear;
+        $('ruleCombos').checked = state.rules.combos;
+        $('ruleAssist').checked = state.rules.assist;
+        $('ruleHaptics').checked = state.rules.haptics;
+      }
+
+      // ============================================================
+      // LEADERBOARD
+      // ============================================================
+      function renderLeaderboard() {
+        const list = $('leaderboardList');
+        if (!state.leaderboard.length) {
+          list.innerHTML = '<div class="surface-card p-6 text-center text-sm" style="color: var(--muted);">No scores recorded yet.</div>';
+          return;
+        }
+        const sorted = [...state.leaderboard].sort((a, b) => b.score - a.score);
+        list.innerHTML = sorted.map((e, i) => `
+          <div class="surface-card px-4 py-3 flex items-center justify-between gap-2 text-sm rounded-2xl">
+            <div class="min-w-0">
+              <div class="font-bold truncate" style="color: var(--text);">#${i + 1} ${escapeHtml(e.name)}</div>
+              <div class="text-xs truncate" style="color: var(--muted);">${escapeHtml(e.aiProfile)} · ${e.moves} moves</div>
+            </div>
+            <div class="font-extrabold text-base tabular-nums shrink-0" style="color: var(--accent);">${e.score}</div>
+          </div>
+        `).join('');
+      }
+
+      function escapeHtml(s) {
+        return String(s).replace(/[&<>"']/g, (m) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+      }
+
+      // ============================================================
+      // EVENTS
+      // ============================================================
+      function wireEvents() {
+        $('btnThemeHud').addEventListener('click', toggleTheme);
+        $('btnThemeTitle').addEventListener('click', toggleTheme);
+        $('btnSetLight').addEventListener('click', () => { haptic(8); applyTheme('light'); });
+        $('btnSetDark').addEventListener('click', () => { haptic(8); applyTheme('dark'); });
+
+        $('btnPlay').addEventListener('click', () => {
+          haptic(12);
+          ensureAudio();
+          startSynth();
+          $('titleOverlay').classList.add('hidden');
+          startNewGame();
+        });
+        $('btnResume').addEventListener('click', () => {
+          haptic(12);
+          ensureAudio();
+          startSynth();
+          $('titleOverlay').classList.add('hidden');
+          resumeSavedGame();
+        });
+        $('btnTitle').addEventListener('click', () => {
+          haptic(8);
+          syncTitleStats();
+          $('titleOverlay').classList.remove('hidden');
+        });
+
+        $('btnTitleSettings').addEventListener('click', () => { haptic(8); toggleDrawer('settingsDrawer', true); });
+        $('btnQuickGear').addEventListener('click', () => { haptic(8); toggleDrawer('settingsDrawer', true); });
+        $('btnCloseSettings').addEventListener('click', () => { haptic(8); toggleDrawer('settingsDrawer', false); });
+
+        $('btnTitleLeaderboard').addEventListener('click', () => {
+          haptic(8);
+          renderLeaderboard();
+          toggleDrawer('leaderboardModal', true);
+        });
+        $('btnQuickBoard').addEventListener('click', () => {
+          haptic(8);
+          renderLeaderboard();
+          toggleDrawer('leaderboardModal', true);
+        });
+        $('btnCloseLeaderboard').addEventListener('click', () => { haptic(8); toggleDrawer('leaderboardModal', false); });
+
+        document.querySelectorAll('.accordion-trigger').forEach((btn) => {
+          btn.addEventListener('click', () => btn.parentElement.classList.toggle('open'));
+        });
+
+        // Power-ups
+        $('btnSwapTray').addEventListener('click', () => {
+          if (state.game.swapsLeft <= 0) return;
+          haptic(12);
+          state.game.swapsLeft -= 1;
+          state.game.tray = [generateRingSet(), generateRingSet(), generateRingSet()];
+          state.game.selectedTrayIdx = null;
+          computeAssist();
+          saveCurrentGame();
+          renderAll();
+          showStatus('Tray swapped', 'var(--accent)');
+        });
+
+        $('btnUndo').addEventListener('click', () => {
+          const snap = state.game.history.pop();
+          if (!snap || state.game.undosLeft <= 0) return;
+          haptic(12);
+          state.game.undosLeft -= 1;
+          state.game.board = snap.board;
+          state.game.tray = snap.tray;
+          state.game.score = snap.score;
+          state.game.moves = snap.moves;
+          state.game.combo = snap.combo;
+          state.game.selectedTrayIdx = null;
+          computeAssist();
+          saveCurrentGame();
+          renderAll();
+          showStatus('Move undone', 'var(--warn)');
+        });
+
+        $('btnAssist').addEventListener('click', () => {
+          haptic(10);
+          computeAssist(true);
+          renderBoard();
+          renderTray();
+          showStatus(
+            state.game.assistCell
+              ? `Hint: Row ${state.game.assistCell.r + 1}, Col ${state.game.assistCell.c + 1}`
+              : 'No move available',
+            'var(--warn)'
+          );
+        });
+
+        // Audio
+        $('musicFolderInput').addEventListener('change', (e) => {
+          const files = Array.from(e.target.files || []).filter((f) => f.type.startsWith('audio/') || /\.(mp3|ogg|wav|m4a)$/i.test(f.name));
+          if (!files.length) return showStatus('No audio files found', 'var(--danger)');
+          state.audio.tracks = files.map((f) => ({ name: f.name, url: URL.createObjectURL(f) }));
+          const sel = $('musicTrackSelect');
+          sel.innerHTML = state.audio.tracks.map((t, i) => `<option value="${i}">${escapeHtml(t.name)}</option>`).join('');
+          playTrackByIndex(0);
+          showStatus(`Loaded ${files.length} tracks`, 'var(--ok)');
+        });
+        $('musicTrackSelect').addEventListener('change', (e) => {
+          if (e.target.value !== '') playTrackByIndex(Number(e.target.value));
+        });
+        $('btnMusicToggle').addEventListener('click', () => {
+          if (state.audio.tracks.length) {
+            if (state.audio.el.paused) {
+              state.audio.el.play().catch(() => {});
+              $('btnMusicToggle').textContent = 'Pause';
+            } else {
+              state.audio.el.pause();
+              $('btnMusicToggle').textContent = 'Play';
+            }
+          } else {
+            state.audio.muted = !state.audio.muted;
+            $('btnMusicToggle').textContent = state.audio.muted ? 'Play' : 'Mute';
+          }
+        });
+        $('musicVolume').addEventListener('input', (e) => {
+          state.audio.volume = Number(e.target.value);
+          state.audio.el.volume = state.audio.volume;
+          $('musicVolVal').textContent = `${Math.round(state.audio.volume * 100)}%`;
+        });
+
+        // Artwork folder
+        $('artFolderInput').addEventListener('change', (e) => {
+          const files = Array.from(e.target.files || []);
+          let matched = 0;
+          for (const f of files) {
+            const base = f.name.toLowerCase().replace(/\.[^.]+$/, '');
+            if (ART_SLOTS.includes(base)) {
+              loadArtSlot(base, f);
+              matched++;
+            }
+          }
+          showStatus(matched ? `Matched ${matched} artwork files` : 'No matching slot names', 'var(--accent)');
+        });
+        $('btnResetArt').addEventListener('click', () => {
+          state.artwork.images = {};
+          state.artwork.names = {};
+          $('customBgLayer').classList.add('hidden');
+          $('artBadge').textContent = 'Default';
+          ART_SLOTS.forEach((s) => {
+            const el = $('artName_' + s);
+            if (el) el.textContent = 'Default';
+          });
+          renderAll();
+          showStatus('Artwork reset', 'var(--accent)');
+        });
+
+        // AI JSON
+        $('aiPresetSelect').addEventListener('change', (e) => {
+          const p = AI_PRESETS[e.target.value];
+          if (!p) return;
+          state.ai = structuredClone(p);
+          saveMemory();
+          syncTitleStats();
+          renderHud();
+          showStatus(`AI: ${state.ai.name}`, 'var(--ok)');
+        });
+        $('aiJsonFile').addEventListener('change', (e) => {
+          const f = e.target.files && e.target.files[0];
+          if (!f) return;
+          const r = new FileReader();
+          r.onload = () => {
+            try {
+              state.ai = sanitizeAi(JSON.parse(String(r.result)));
+              saveMemory();
+              syncTitleStats();
+              renderHud();
+              showStatus('AI JSON loaded', 'var(--ok)');
+            } catch (err) {
+              showStatus('Invalid JSON', 'var(--danger)');
+            }
+          };
+          r.readAsText(f);
+        });
+        $('btnApplyAi').addEventListener('click', () => {
+          try {
+            state.ai = sanitizeAi(JSON.parse($('aiJsonEditor').value));
+            saveMemory();
+            syncTitleStats();
+            renderHud();
+            showStatus('AI JSON applied', 'var(--ok)');
+          } catch (err) {
+            showStatus('JSON syntax error', 'var(--danger)');
+          }
+        });
+        $('btnExportAi').addEventListener('click', () => {
+          const blob = new Blob([JSON.stringify(state.ai, null, 2)], { type: 'application/json' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = 'color-ring-ai.json';
+          a.click();
+          URL.revokeObjectURL(url);
+        });
+
+        // Rules
+        const ruleMap = [
+          ['ruleMultiSize', 'multiSize'],
+          ['ruleSameSize', 'sameSize'],
+          ['ruleDiagonals', 'diagonals'],
+          ['ruleTripleClear', 'tripleClear'],
+          ['ruleCombos', 'combos'],
+          ['ruleAssist', 'assist'],
+          ['ruleHaptics', 'haptics']
+        ];
+        ruleMap.forEach(([id, key]) => {
+          $(id).addEventListener('change', (e) => {
+            state.rules[key] = e.target.checked;
+            saveMemory();
+            computeAssist();
+            renderBoard();
+            renderTray();
+          });
+        });
+        $('btnNewGameFromSettings').addEventListener('click', () => {
+          toggleDrawer('settingsDrawer', false);
+          $('titleOverlay').classList.add('hidden');
+          startNewGame();
+        });
+
+        // Leaderboard
+        $('btnSubmitScore').addEventListener('click', () => {
+          const name = ($('playerNameInput').value || 'Player').trim().slice(0, 20);
+          state.stats.lastPlayerName = name;
+          state.leaderboard.push({
+            name,
+            score: state.game.score,
+            moves: state.game.moves,
+            aiProfile: state.ai.name,
+            date: Date.now()
+          });
+          saveMemory();
+          $('submitScoreBox').classList.add('hidden');
+          renderLeaderboard();
+        });
+        $('btnPlayAgain').addEventListener('click', startNewGame);
+        $('btnEndTitle').addEventListener('click', () => {
+          $('gameOverModal').classList.add('hidden');
+          $('gameOverModal').classList.remove('flex');
+          syncTitleStats();
+          $('titleOverlay').classList.remove('hidden');
+        });
+
+        $('btnExportLb').addEventListener('click', () => {
+          const blob = new Blob([JSON.stringify({ stats: state.stats, leaderboard: state.leaderboard }, null, 2)], { type: 'application/json' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = 'color-ring-leaderboard.json';
+          a.click();
+          URL.revokeObjectURL(url);
+        });
+        $('importLbInput').addEventListener('change', (e) => {
+          const f = e.target.files && e.target.files[0];
+          if (!f) return;
+          const r = new FileReader();
+          r.onload = () => {
+            try {
+              const d = JSON.parse(String(r.result));
+              if (Array.isArray(d.leaderboard)) state.leaderboard = d.leaderboard.concat(state.leaderboard);
+              if (d.stats && typeof d.stats.bestScore === 'number') {
+                state.stats.bestScore = Math.max(state.stats.bestScore, d.stats.bestScore);
+              }
+              saveMemory();
+              syncTitleStats();
+              renderLeaderboard();
+            } catch (err) {}
+          };
+          r.readAsText(f);
+        });
+        $('btnClearLb').addEventListener('click', () => {
+          state.leaderboard = [];
+          saveMemory();
+          renderLeaderboard();
+        });
+
+        window.addEventListener('resize', fitBoardSquare);
+      }
+
+      function toggleDrawer(id, open) {
+        $(id).classList.toggle('hidden', !open);
+        $(id).classList.toggle('flex', open);
+      }
+
+      // ============================================================
+      // INIT
+      // ============================================================
+      loadMemory();
+      applyTheme(state.theme);
+      buildArtSlotsUI();
+      wireEvents();
+      syncTitleStats();
+      if (stageObserver) stageObserver.observe($('boardStage'));
+      startNewGame();
+    })();
+  </script>
+
+<script src="../leaderboard.js"></script>
+<script>
+/* PortalHubNav+Leaderboard bootstrap */
+(function(){
+  var back=document.getElementById('portalBackBtn');
+  function hubTarget(){ return '../../0-School_Portal_Main.html#hub'; }
+  if(back) back.addEventListener('click', function(){ if(history.length>1) history.back(); else location.href=hubTarget(); });
+  var hub=document.getElementById('portalHubBtn');
+  if(hub) hub.addEventListener('click', function(){ location.href=hubTarget(); });
+  try {
+    if(window.PortalLeaderboard) window.PortalLeaderboard.init({ gameId: "colour-rings", gameName: "Colour Rings", metric:'score', direction:'desc' });
+  } catch(e) {}
+})();
+</script>
+
+<script>
+window.__portalSubmitScore = async function(score, meta){ try { if(window.PortalLeaderboard) return await window.PortalLeaderboard.submitScore({ score: score, meta: meta||{} }); } catch(e){} };
+</script>
+
+<div id="portalLbOverlay" style="display:none;position:fixed;inset:0;z-index:100000;background:rgba(0,0,0,.55);padding:72px 12px 20px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif">
+  <div style="max-width:520px;margin:0 auto;background:#fbf6ee;color:#2a1b13;border-radius:16px;padding:16px;max-height:calc(100vh - 92px);overflow:auto">
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px">
+      <h2 style="margin:0;font-size:18px;color:#2d1a12">Leaderboard</h2>
+      <button id="portalLbClose" type="button" style="border:none;background:#efe4d6;color:#4b2e21;border-radius:8px;padding:8px 10px;font:inherit;font-weight:700;cursor:pointer">Close</button>
+    </div>
+    <p id="portalLbMeta" style="margin:0 0 10px;font-size:13px;color:#8b7163;line-height:1.4">Your best scores on this device. School-wide sync can be connected later.</p>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px">
+      <select id="portalLbScope" style="flex:1;min-width:120px;padding:10px;border:1.5px solid #eadfd2;border-radius:10px;background:#fff;color:#2a1b13;font:inherit">
+        <option value="school">Top scores</option><option value="class">My class</option><option value="personal">My scores</option>
+      </select>
+      <select id="portalLbPeriod" style="flex:1;min-width:120px;padding:10px;border:1.5px solid #eadfd2;border-radius:10px;background:#fff;color:#2a1b13;font:inherit">
+        <option value="all">All time</option><option value="weekly">This week</option><option value="daily">Today</option>
+      </select>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px">
+      <button id="portalLbRefresh" type="button" style="border:none;background:#4b2e21;color:#fff;border-radius:10px;padding:10px 14px;font:inherit;font-weight:700;cursor:pointer">Refresh</button>
+      <button id="portalLbSubmit" type="button" style="border:none;background:#fff;color:#4b2e21;box-shadow:inset 0 0 0 1.5px #4b2e21;border-radius:10px;padding:10px 14px;font:inherit;font-weight:700;cursor:pointer">Save score</button>
+    </div>
+    <div id="portalLbList" style="display:flex;flex-direction:column;gap:8px"></div>
+  </div>
+</div>
+<script>
+(function(){
+  function esc(s){ return String(s==null?'':s).replace(/[&<>"]/g,function(c){return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c];}); }
+  var btn=document.getElementById('portalLbBtn'), ov=document.getElementById('portalLbOverlay');
+  if(!btn||!ov) return;
+  var close=document.getElementById('portalLbClose'), refresh=document.getElementById('portalLbRefresh'), submit=document.getElementById('portalLbSubmit');
+  var scopeSel=document.getElementById('portalLbScope'), periodSel=document.getElementById('portalLbPeriod');
+  var list=document.getElementById('portalLbList'), meta=document.getElementById('portalLbMeta');
+  function guessScore(){
+    var cands=[window.score, window.gameScore, window.points, window.currentScore, window.totalScore];
+    for(var i=0;i<cands.length;i++){ if(typeof cands[i]==='number' && isFinite(cands[i])) return cands[i]; }
+    try{ var el=document.querySelector('[id*=score],[class*=score],[data-score]'); if(el){ var n=parseFloat(String(el.textContent||'').replace(/[^0-9.\-]/g,'')); if(isFinite(n)) return n; } }catch(e){}
+    return null;
+  }
+  async function render(){
+    if(!window.PortalLeaderboard){ list.innerHTML='<div style="color:#8b7163;font-size:13px">Leaderboard unavailable.</div>'; return; }
+    var q={scope:scopeSel.value, period:periodSel.value, limit:10};
+    var res=await PortalLeaderboard.getLeaderboard(q);
+    var mine=await PortalLeaderboard.getMyBest({period:q.period});
+    meta.textContent=(mine.best?('Your best: '+mine.best.score+'. '):'No saved score yet. ')+'Source: '+(res.adapter||'local')+'. Compete with classmates when school sync is enabled.';
+    if(!res.items.length){ list.innerHTML='<div style="color:#8b7163;font-size:13px;padding:8px 0">No scores yet. Play, then tap Save score.</div>'; return; }
+    list.innerHTML=res.items.map(function(r,i){
+      return '<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;background:#fff;border:1px solid #eadfd2;border-radius:12px">'
+        +'<div style="display:flex;align-items:center;gap:10px;min-width:0"><div style="width:28px;height:28px;border-radius:50%;background:#efe4d6;color:#4b2e21;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:12px;flex-shrink:0">'+(i+1)+'</div><div style="min-width:0"><b style="display:block;font-size:14px;color:#2d1a12;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+esc(r.displayName||'Player')+'</b><small style="display:block;font-size:12px;color:#8b7163">'+esc(r.classId||r.role||'student')+' · '+new Date(r.playedAt).toLocaleDateString()+'</small></div></div>'
+        +'<div style="font-weight:800;color:#2d1a12;font-size:16px">'+esc(r.score)+'</div></div>';
+    }).join('');
+  }
+  btn.addEventListener('click', function(){ ov.style.display='block'; render(); });
+  close.addEventListener('click', function(){ ov.style.display='none'; });
+  refresh.addEventListener('click', render);
+  scopeSel.addEventListener('change', render);
+  periodSel.addEventListener('change', render);
+  submit.addEventListener('click', async function(){
+    var s = guessScore();
+    if(s==null){ var v = prompt('Enter your score to save to the leaderboard:'); if(v==null) return; s=parseFloat(v); }
+    if(!isFinite(s)) { alert('Could not detect a valid score.'); return; }
+    var res = await window.__portalSubmitScore(s, {source:'manual'});
+    if(res && res.ok) { await render(); alert(res.isBest ? 'Saved! New personal best: '+s : 'Score saved: '+s); }
+    else { alert('Score could not be saved.'); }
+  });
+})();
+</script>
+</body>
+</html>

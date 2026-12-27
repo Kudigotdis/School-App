@@ -1,0 +1,250 @@
+{
+  "registryVersion": "1.0.0",
+  "defaultCountry": "BW",
+  "integrationTarget": "0-School_Portal_Main.html",
+  "navigationMode": "standalone_module_pages_with_shared_core",
+  "modules": [
+    {
+      "order": 1,
+      "id": "mod_aps_sim",
+      "slug": "aps_sim",
+      "title": "Subject Impact & Admission Simulator",
+      "category": "Subjects & Career Pathways",
+      "entry": "modules/01-aps-sim.html",
+      "dataKeys": [],
+      "status": "planned",
+      "description": "Choose subjects, test what-if changes, and compare eligibility using country-specific, verified admission rules."
+    },
+    {
+      "order": 2,
+      "id": "mod_passion_match",
+      "slug": "passion_match",
+      "title": "Interest & Career Matcher",
+      "category": "Subjects & Career Pathways",
+      "entry": "modules/02-passion-match.html",
+      "dataKeys": [],
+      "status": "planned",
+      "description": "Connect interests and strengths to realistic career families, adjacent roles, and portfolio tasks."
+    },
+    {
+      "order": 3,
+      "id": "mod_parent_brief",
+      "slug": "parent_brief",
+      "title": "Family Pathways Briefing",
+      "category": "Subjects & Career Pathways",
+      "entry": "modules/03-parent-brief.html",
+      "dataKeys": [],
+      "status": "planned",
+      "description": "Help learners and parents compare STEM, commerce, humanities, creative, vocational, and technical routes without stigma."
+    },
+    {
+      "order": 4,
+      "id": "mod_tvet_compare",
+      "slug": "tvet_compare",
+      "title": "TVET, Trade & Degree Comparator",
+      "category": "Subjects & Career Pathways",
+      "entry": "modules/04-tvet-compare.html",
+      "dataKeys": [],
+      "status": "planned",
+      "description": "Compare certificates, diplomas, apprenticeships, trades, and degrees by entry rules, duration, cost, and progression."
+    },
+    {
+      "order": 5,
+      "id": "mod_skill_roadmap",
+      "slug": "skill_roadmap",
+      "title": "Career Skills Roadmap",
+      "category": "Subjects & Career Pathways",
+      "entry": "modules/05-skill-roadmap.html",
+      "dataKeys": [],
+      "status": "planned",
+      "description": "Map roles and qualifications to practical skills, tools, entry-level evidence, and portfolio projects."
+    },
+    {
+      "order": 6,
+      "id": "mod_exam_heatmap",
+      "slug": "exam_heatmap",
+      "title": "Exam Topic Heatmap & Drill Lab",
+      "category": "Subjects & Career Pathways",
+      "entry": "modules/06-exam-heatmap.html",
+      "dataKeys": [],
+      "status": "planned",
+      "description": "Identify difficult topics, practise timed questions, review mistakes, and connect weak areas to learning resources."
+    },
+    {
+      "order": 7,
+      "id": "mod_read_packs",
+      "slug": "read_packs",
+      "title": "Reading Milestone Centre",
+      "category": "Learning Foundations",
+      "entry": "modules/07-read-packs.html",
+      "dataKeys": [],
+      "status": "planned",
+      "description": "Offer respectful graded reading packs, comprehension tasks, and progress benchmarks."
+    },
+    {
+      "order": 8,
+      "id": "mod_cursive_lab",
+      "slug": "cursive_lab",
+      "title": "Handwriting & Cursive Studio",
+      "category": "Learning Foundations",
+      "entry": "modules/08-cursive-lab.html",
+      "dataKeys": [],
+      "status": "planned",
+      "description": "Practise letter formation, joins, fluency, and legibility with printable or on-screen tracing."
+    },
+    {
+      "order": 9,
+      "id": "mod_phonics_reader",
+      "slug": "phonics_reader",
+      "title": "Phonics & Audio Story Reader",
+      "category": "Learning Foundations",
+      "entry": "modules/09-phonics-reader.html",
+      "dataKeys": [],
+      "status": "planned",
+      "description": "Support decoding with phonics, syllable highlighting, graded stories, and offline audio."
+    },
+    {
+      "order": 10,
+      "id": "mod_math_drills",
+      "slug": "math_drills",
+      "title": "Mental Maths & Algebra Drills",
+      "category": "Learning Foundations",
+      "entry": "modules/10-math-drills.html",
+      "dataKeys": [],
+      "status": "planned",
+      "description": "Deliver short adaptive practice and tag errors to guide revision."
+    },
+    {
+      "order": 11,
+      "id": "mod_textbook_vault",
+      "slug": "textbook_vault",
+      "title": "Digital Textbook & Resource Library",
+      "category": "Learning Resources",
+      "entry": "modules/11-textbook-vault.html",
+      "dataKeys": [],
+      "status": "planned",
+      "description": "Find and read authorised textbook editions and offline learning resources."
+    },
+    {
+      "order": 12,
+      "id": "mod_explain_decks",
+      "slug": "explain_decks",
+      "title": "Explain-It Revision Decks",
+      "category": "Real-World Knowledge",
+      "entry": "modules/12-explain-decks.html",
+      "dataKeys": [],
+      "status": "planned",
+      "description": "Use spaced repetition and learner explanations to deepen understanding."
+    },
+    {
+      "order": 13,
+      "id": "mod_paper_vault",
+      "slug": "paper_vault",
+      "title": "Past Paper & Exam Wellbeing Vault",
+      "category": "Real-World Knowledge",
+      "entry": "modules/13-paper-vault.html",
+      "dataKeys": [],
+      "status": "planned",
+      "description": "Organise authorised past papers, worked solutions, alternative valid methods, and exam wellbeing guidance."
+    },
+    {
+      "order": 14,
+      "id": "mod_mining_lab",
+      "slug": "mining_lab",
+      "title": "Mining & Geology Value-Chain Lab",
+      "category": "Real-World Knowledge",
+      "entry": "modules/14-mining-lab.html",
+      "dataKeys": [],
+      "status": "planned",
+      "description": "Explore geology, mining, beneficiation, safety, regulation, and the wider value chain."
+    },
+    {
+      "order": 15,
+      "id": "mod_agri_sim",
+      "slug": "agri_sim",
+      "title": "Agriculture & Agribusiness Simulator",
+      "category": "Real-World Knowledge",
+      "entry": "modules/15-agri-sim.html",
+      "dataKeys": [],
+      "status": "planned",
+      "description": "Model climate-aware crop or livestock decisions, costs, yields, risks, and market outcomes."
+    },
+    {
+      "order": 16,
+      "id": "mod_mfg_game",
+      "slug": "mfg_game",
+      "title": "Manufacturing & Supply-Chain Simulator",
+      "category": "Real-World Knowledge",
+      "entry": "modules/16-mfg-game.html",
+      "dataKeys": [],
+      "status": "planned",
+      "description": "Explore production planning, unit economics, quality, waste, logistics, and profit."
+    },
+    {
+      "order": 17,
+      "id": "mod_finance_lab",
+      "slug": "finance_lab",
+      "title": "Everyday Financial Literacy Lab",
+      "category": "Real-World Knowledge",
+      "entry": "modules/17-finance-lab.html",
+      "dataKeys": [],
+      "status": "planned",
+      "description": "Learn payslips, budgeting, tax concepts, saving, credit, interest, and debt risk."
+    },
+    {
+      "order": 18,
+      "id": "mod_cv_builder",
+      "slug": "cv_builder",
+      "title": "First CV & Competency Builder",
+      "category": "Employment & Future",
+      "entry": "modules/18-cv-builder.html",
+      "dataKeys": [],
+      "status": "planned",
+      "description": "Turn school roles, projects, responsibilities, and evidence into honest CV statements."
+    },
+    {
+      "order": 19,
+      "id": "mod_interview_lab",
+      "slug": "interview_lab",
+      "title": "Mock Interview Practice",
+      "category": "Employment & Future",
+      "entry": "modules/19-interview-lab.html",
+      "dataKeys": [],
+      "status": "planned",
+      "description": "Practise role-specific interviews and score answers against transparent rubrics."
+    },
+    {
+      "order": 20,
+      "id": "mod_parent_sync",
+      "slug": "parent_sync",
+      "title": "Family Milestone & Planning Tracker",
+      "category": "Employment & Future",
+      "entry": "modules/20-parent-sync.html",
+      "dataKeys": [],
+      "status": "planned",
+      "description": "Coordinate learner and parent milestones with consent-aware shared checklists."
+    },
+    {
+      "order": 21,
+      "id": "mod_funding_hub",
+      "slug": "funding_hub",
+      "title": "Scholarship & Funding Finder",
+      "category": "Employment & Future",
+      "entry": "modules/21-funding-hub.html",
+      "dataKeys": [],
+      "status": "planned",
+      "description": "Filter verified scholarships and funding opportunities; accept partner submissions for review."
+    },
+    {
+      "order": 22,
+      "id": "mod_limbo_planner",
+      "slug": "limbo_planner",
+      "title": "Post-Exam Transition Planner",
+      "category": "Employment & Future",
+      "entry": "modules/22-limbo-planner.html",
+      "dataKeys": [],
+      "status": "planned",
+      "description": "Build practical plans for results, rewrites, TVET intakes, certificates, job search, or gap periods."
+    }
+  ]
+}

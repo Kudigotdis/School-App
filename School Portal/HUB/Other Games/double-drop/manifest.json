@@ -1,0 +1,30 @@
+{
+  "id": "double-drop",
+  "name": "Double Drop",
+  "version": "1.0.0",
+  "type": "game",
+  "entry": "../Double Drop.html",
+  "roles": [
+    "student",
+    "admin",
+    "teacher",
+    "parent"
+  ],
+  "menu": {
+    "label": "Double Drop",
+    "icon": "gamepad",
+    "order": 17
+  },
+  "leaderboard": {
+    "enabled": true,
+    "metric": "score",
+    "direction": "desc"
+  },
+  "contributes": {
+    "routes": [],
+    "views": [
+      "../Double Drop.html"
+    ],
+    "settings": {}
+  }
+}

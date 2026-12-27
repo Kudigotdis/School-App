@@ -1,0 +1,30 @@
+{
+  "dataset": "math_error_tags",
+  "schemaVersion": "1.0.0",
+  "dataVersion": "0.1.0",
+  "country": "BW",
+  "academicYear": null,
+  "language": "en",
+  "lastUpdated": "2026-12-23",
+  "source": null,
+  "verificationStatus": "starter_unverified",
+  "isIllustrative": true,
+  "notes": "Illustrative starter record only; verify all country-, institution-, employer-, price-, deadline-, legal-, and curriculum-specific facts before use.",
+  "records": [
+    {
+      "id": "place_value",
+      "label": "Place-value misunderstanding",
+      "remediation": "Review place value with worked examples."
+    },
+    {
+      "id": "operation_choice",
+      "label": "Selected the wrong operation",
+      "remediation": "Underline what the question asks before calculating."
+    },
+    {
+      "id": "algebra_sign",
+      "label": "Sign or transposition error",
+      "remediation": "Show each inverse operation on a separate line."
+    }
+  ]
+}

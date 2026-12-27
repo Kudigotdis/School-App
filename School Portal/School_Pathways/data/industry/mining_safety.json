@@ -1,0 +1,14 @@
+{
+  "dataset": "mining_safety",
+  "schemaVersion": "1.0.0",
+  "dataVersion": "0.1.0",
+  "country": "BW",
+  "academicYear": null,
+  "language": "en",
+  "lastUpdated": "2026-12-23",
+  "source": null,
+  "verificationStatus": "starter_unverified",
+  "isIllustrative": true,
+  "notes": "No factual entries supplied intentionally. Populate from current primary sources and retain source URL, date checked, jurisdiction, and expiry.",
+  "records": []
+}

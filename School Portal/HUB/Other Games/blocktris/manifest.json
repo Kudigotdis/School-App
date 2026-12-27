@@ -1,0 +1,30 @@
+{
+  "id": "blocktris",
+  "name": "Blocktris",
+  "version": "1.0.0",
+  "type": "game",
+  "entry": "../Blocktris.html",
+  "roles": [
+    "student",
+    "admin",
+    "teacher",
+    "parent"
+  ],
+  "menu": {
+    "label": "Blocktris",
+    "icon": "gamepad",
+    "order": 10
+  },
+  "leaderboard": {
+    "enabled": true,
+    "metric": "score",
+    "direction": "desc"
+  },
+  "contributes": {
+    "routes": [],
+    "views": [
+      "../Blocktris.html"
+    ],
+    "settings": {}
+  }
+}

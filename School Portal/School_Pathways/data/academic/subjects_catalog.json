@@ -1,0 +1,54 @@
+{
+  "dataset": "subjects_catalog",
+  "schemaVersion": "1.0.0",
+  "dataVersion": "0.1.0",
+  "country": "BW",
+  "academicYear": null,
+  "language": "en",
+  "lastUpdated": "2026-12-23",
+  "source": null,
+  "verificationStatus": "starter_unverified",
+  "isIllustrative": true,
+  "notes": "Illustrative starter record only; verify all country-, institution-, employer-, price-, deadline-, legal-, and curriculum-specific facts before use.",
+  "records": [
+    {
+      "id": "mathematics",
+      "name": "Mathematics",
+      "category": "core_or_elective",
+      "country": "BW",
+      "availableGrades": [
+        "G9",
+        "G10",
+        "G11",
+        "G12"
+      ],
+      "verified": false
+    },
+    {
+      "id": "english",
+      "name": "English",
+      "category": "language",
+      "country": "BW",
+      "availableGrades": [
+        "G9",
+        "G10",
+        "G11",
+        "G12"
+      ],
+      "verified": false
+    },
+    {
+      "id": "biology",
+      "name": "Biology",
+      "category": "science",
+      "country": "BW",
+      "availableGrades": [
+        "G9",
+        "G10",
+        "G11",
+        "G12"
+      ],
+      "verified": false
+    }
+  ]
+}

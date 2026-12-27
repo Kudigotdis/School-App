@@ -1,0 +1,44 @@
+{
+  "defaultCountry": "BW",
+  "profiles": [
+    {
+      "code": "BW",
+      "name": "Botswana",
+      "currency": "BWP",
+      "educationSystemLabel": "BGCSE and Botswana post-secondary pathways",
+      "admissionsDataset": "subjects_aps_rules.json",
+      "fundingDataset": "bursaries_directory.json",
+      "fundingBodyLabels": [
+        "DTEF and institution-specific funding (verify current programme names and rules)"
+      ],
+      "verificationRequired": true,
+      "notes": "Botswana is the default context. Do not apply South African APS, NSFAS, or ZAR assumptions."
+    },
+    {
+      "code": "ZA",
+      "name": "South Africa",
+      "currency": "ZAR",
+      "educationSystemLabel": "NSC and South African post-school pathways",
+      "admissionsDataset": "subjects_aps_rules.json",
+      "fundingDataset": "bursaries_directory.json",
+      "fundingBodyLabels": [
+        "NSFAS and institution-specific funding (verify current rules)"
+      ],
+      "verificationRequired": true,
+      "notes": "Use only for learners who explicitly select South Africa. APS rules vary by institution and programme."
+    },
+    {
+      "code": "ZW",
+      "name": "Zimbabwe",
+      "currency": "USD",
+      "educationSystemLabel": "ZIMSEC and Zimbabwe post-school pathways",
+      "admissionsDataset": "subjects_aps_rules.json",
+      "fundingDataset": "bursaries_directory.json",
+      "fundingBodyLabels": [
+        "Government, institutional, and private funding (verify current rules)"
+      ],
+      "verificationRequired": true,
+      "notes": "Use only for learners who explicitly select Zimbabwe. Validate currency and qualification details per source."
+    }
+  ]
+}

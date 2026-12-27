@@ -1,0 +1,567 @@
+{
+  "schemaVersion": "1.0.0",
+  "app": {
+    "id": "school-portal-main",
+    "name": "School Portal",
+    "root": ".",
+    "entry": "0-School_Portal_Main.html"
+  },
+  "roles": [
+    {
+      "id": "admin",
+      "label": "Administrator"
+    },
+    {
+      "id": "teacher",
+      "label": "Teacher"
+    },
+    {
+      "id": "student",
+      "label": "Student"
+    },
+    {
+      "id": "parent",
+      "label": "Parent"
+    },
+    {
+      "id": "coach",
+      "label": "Coach"
+    },
+    {
+      "id": "sickbay",
+      "label": "Sickbay / Health"
+    },
+    {
+      "id": "transport",
+      "label": "Transport"
+    }
+  ],
+  "dashboards": [
+    {
+      "id": "dictionary",
+      "name": "Dictionary",
+      "type": "shared",
+      "path": "1_Dictionary_App.html",
+      "entry": "1_Dictionary_App.html",
+      "roles": [
+        "admin",
+        "teacher",
+        "student",
+        "parent",
+        "coach",
+        "sickbay",
+        "transport"
+      ],
+      "menu": {
+        "label": "Dictionary",
+        "icon": "book",
+        "order": 100
+      },
+      "enabled": true
+    },
+    {
+      "id": "admin-dashboard",
+      "name": "Admin Dashboard",
+      "type": "dashboard",
+      "path": "2_Admin_dashboard_portal.html",
+      "entry": "2_Admin_dashboard_portal.html",
+      "roles": [
+        "admin"
+      ],
+      "menu": {
+        "label": "Admin",
+        "icon": "shield",
+        "order": 1
+      },
+      "enabled": true
+    },
+    {
+      "id": "coach-dashboard",
+      "name": "Coach Dashboard",
+      "type": "dashboard",
+      "path": "2_Coach_dashboard_portal.html",
+      "entry": "2_Coach_dashboard_portal.html",
+      "roles": [
+        "coach"
+      ],
+      "menu": {
+        "label": "Coach",
+        "icon": "users",
+        "order": 2
+      },
+      "enabled": true
+    },
+    {
+      "id": "parent-dashboard",
+      "name": "Parent Dashboard",
+      "type": "dashboard",
+      "path": "2_Parent_dashboard_portal.html",
+      "entry": "2_Parent_dashboard_portal.html",
+      "roles": [
+        "parent"
+      ],
+      "menu": {
+        "label": "Parent",
+        "icon": "home",
+        "order": 3
+      },
+      "enabled": true
+    },
+    {
+      "id": "sickbay-dashboard",
+      "name": "Sickbay & Health Dashboard",
+      "type": "dashboard",
+      "path": "2_Sickbay_and_health_dashboard_portal.html",
+      "entry": "2_Sickbay_and_health_dashboard_portal.html",
+      "roles": [
+        "sickbay"
+      ],
+      "menu": {
+        "label": "Sickbay",
+        "icon": "heart-pulse",
+        "order": 4
+      },
+      "enabled": true
+    },
+    {
+      "id": "student-dashboard",
+      "name": "Student Dashboard",
+      "type": "dashboard",
+      "path": "2_Student_dashboard_portal.html",
+      "entry": "2_Student_dashboard_portal.html",
+      "roles": [
+        "student"
+      ],
+      "menu": {
+        "label": "Student",
+        "icon": "graduation-cap",
+        "order": 5
+      },
+      "enabled": true
+    },
+    {
+      "id": "teacher-dashboard",
+      "name": "Teacher Dashboard",
+      "type": "dashboard",
+      "path": "2_Teacher_dashboard_portal.html",
+      "entry": "2_Teacher_dashboard_portal.html",
+      "roles": [
+        "teacher"
+      ],
+      "menu": {
+        "label": "Teacher",
+        "icon": "chalkboard-user",
+        "order": 6
+      },
+      "enabled": true
+    },
+    {
+      "id": "transport-dashboard",
+      "name": "Transport Dashboard",
+      "type": "dashboard",
+      "path": "2_Transport_dashboard_portal.html",
+      "entry": "2_Transport_dashboard_portal.html",
+      "roles": [
+        "transport"
+      ],
+      "menu": {
+        "label": "Transport",
+        "icon": "bus",
+        "order": 7
+      },
+      "enabled": true
+    },
+    {
+      "id": "school-houses",
+      "name": "School Houses",
+      "type": "shared",
+      "path": "3_School_houses.html",
+      "entry": "3_School_houses.html",
+      "roles": [
+        "admin",
+        "teacher",
+        "student"
+      ],
+      "menu": {
+        "label": "Houses",
+        "icon": "flag",
+        "order": 50
+      },
+      "enabled": true
+    }
+  ],
+  "modules": [
+    {
+      "id": "funding-hub",
+      "name": "Funding Hub",
+      "type": "feature",
+      "path": "Modules/funding-hub.html",
+      "entry": "Modules/funding-hub.html",
+      "manifest": "Modules/funding-hub/manifest.json",
+      "roles": [
+        "student",
+        "parent",
+        "admin"
+      ],
+      "menu": {
+        "label": "Funding Hub",
+        "icon": "coins",
+        "order": 10
+      },
+      "enabled": true
+    },
+    {
+      "id": "limbo-planner",
+      "name": "Post-Exam Transition Planner",
+      "type": "feature",
+      "path": "Modules/limbo-planner.html",
+      "entry": "Modules/limbo-planner.html",
+      "manifest": "Modules/limbo-planner/manifest.json",
+      "roles": [
+        "student",
+        "teacher",
+        "admin"
+      ],
+      "menu": {
+        "label": "Transition Planner",
+        "icon": "hourglass",
+        "order": 11
+      },
+      "enabled": true
+    },
+    {
+      "id": "mod_application_tracker",
+      "name": "Application Tracker",
+      "type": "feature",
+      "path": "Modules/mod_application_tracker.html",
+      "entry": "Modules/mod_application_tracker.html",
+      "manifest": "Modules/mod_application_tracker/manifest.json",
+      "roles": [
+        "student",
+        "admin"
+      ],
+      "menu": {
+        "label": "Applications",
+        "icon": "list-check",
+        "order": 12
+      },
+      "enabled": true
+    },
+    {
+      "id": "mod_aps_sim",
+      "name": "APS Simulator",
+      "type": "feature",
+      "path": "Modules/mod_aps_sim.html",
+      "entry": "Modules/mod_aps_sim.html",
+      "manifest": "Modules/mod_aps_sim/manifest.json",
+      "roles": [
+        "student",
+        "admin"
+      ],
+      "menu": {
+        "label": "APS Simulator",
+        "icon": "calculator",
+        "order": 13
+      },
+      "enabled": true
+    },
+    {
+      "id": "mod_bursary_finder",
+      "name": "Bursary Finder",
+      "type": "feature",
+      "path": "Modules/mod_bursary_finder.html",
+      "entry": "Modules/mod_bursary_finder.html",
+      "manifest": "Modules/mod_bursary_finder/manifest.json",
+      "roles": [
+        "student",
+        "admin"
+      ],
+      "menu": {
+        "label": "Bursary Finder",
+        "icon": "search-dollar",
+        "order": 14
+      },
+      "enabled": true
+    },
+    {
+      "id": "mod_career_portfolio",
+      "name": "Career Portfolio",
+      "type": "feature",
+      "path": "Modules/mod_career_portfolio.html",
+      "entry": "Modules/mod_career_portfolio.html",
+      "manifest": "Modules/mod_career_portfolio/manifest.json",
+      "roles": [
+        "student",
+        "admin"
+      ],
+      "menu": {
+        "label": "Career Portfolio",
+        "icon": "briefcase",
+        "order": 15
+      },
+      "enabled": true
+    },
+    {
+      "id": "mod_cursive_lab",
+      "name": "Cursive Lab",
+      "type": "feature",
+      "path": "Modules/mod_cursive_lab.html",
+      "entry": "Modules/mod_cursive_lab.html",
+      "manifest": "Modules/mod_cursive_lab/manifest.json",
+      "roles": [
+        "student",
+        "admin"
+      ],
+      "menu": {
+        "label": "Cursive Lab",
+        "icon": "pen-fancy",
+        "order": 16
+      },
+      "enabled": true
+    },
+    {
+      "id": "mod_digital_skills_lab",
+      "name": "Digital Skills Lab",
+      "type": "feature",
+      "path": "Modules/mod_digital_skills_lab.html",
+      "entry": "Modules/mod_digital_skills_lab.html",
+      "manifest": "Modules/mod_digital_skills_lab/manifest.json",
+      "roles": [
+        "student",
+        "admin"
+      ],
+      "menu": {
+        "label": "Digital Skills",
+        "icon": "laptop-code",
+        "order": 17
+      },
+      "enabled": true
+    },
+    {
+      "id": "mod_entrepreneur_lab",
+      "name": "Entrepreneur Lab",
+      "type": "feature",
+      "path": "Modules/mod_entrepreneur_lab.html",
+      "entry": "Modules/mod_entrepreneur_lab.html",
+      "manifest": "Modules/mod_entrepreneur_lab/manifest.json",
+      "roles": [
+        "student",
+        "admin"
+      ],
+      "menu": {
+        "label": "Entrepreneur Lab",
+        "icon": "lightbulb",
+        "order": 18
+      },
+      "enabled": true
+    },
+    {
+      "id": "mod_exam_heatmap",
+      "name": "Exam Heatmap",
+      "type": "feature",
+      "path": "Modules/mod_exam_heatmap.html",
+      "entry": "Modules/mod_exam_heatmap.html",
+      "manifest": "Modules/mod_exam_heatmap/manifest.json",
+      "roles": [
+        "student",
+        "teacher",
+        "admin"
+      ],
+      "menu": {
+        "label": "Exam Heatmap",
+        "icon": "fire",
+        "order": 19
+      },
+      "enabled": true
+    },
+    {
+      "id": "mod_flashcard_arena",
+      "name": "Flashcard Arena",
+      "type": "feature",
+      "path": "Modules/mod_flashcard_arena.html",
+      "entry": "Modules/mod_flashcard_arena.html",
+      "manifest": "Modules/mod_flashcard_arena/manifest.json",
+      "roles": [
+        "student",
+        "admin"
+      ],
+      "menu": {
+        "label": "Flashcards",
+        "icon": "layer-group",
+        "order": 20
+      },
+      "enabled": true
+    },
+    {
+      "id": "mod_goal_tracker",
+      "name": "Goal Tracker",
+      "type": "feature",
+      "path": "Modules/mod_goal_tracker.html",
+      "entry": "Modules/mod_goal_tracker.html",
+      "manifest": "Modules/mod_goal_tracker/manifest.json",
+      "roles": [
+        "student",
+        "admin"
+      ],
+      "menu": {
+        "label": "Goals",
+        "icon": "bullseye",
+        "order": 21
+      },
+      "enabled": true
+    },
+    {
+      "id": "mod_interview_prep",
+      "name": "Interview Prep",
+      "type": "feature",
+      "path": "Modules/mod_interview_prep.html",
+      "entry": "Modules/mod_interview_prep.html",
+      "manifest": "Modules/mod_interview_prep/manifest.json",
+      "roles": [
+        "student",
+        "admin"
+      ],
+      "menu": {
+        "label": "Interview Prep",
+        "icon": "microphone",
+        "order": 22
+      },
+      "enabled": true
+    },
+    {
+      "id": "mod_media_literacy",
+      "name": "Media Literacy",
+      "type": "feature",
+      "path": "Modules/mod_media_literacy.html",
+      "entry": "Modules/mod_media_literacy.html",
+      "manifest": "Modules/mod_media_literacy/manifest.json",
+      "roles": [
+        "student",
+        "teacher",
+        "admin"
+      ],
+      "menu": {
+        "label": "Media Literacy",
+        "icon": "newspaper",
+        "order": 23
+      },
+      "enabled": true
+    },
+    {
+      "id": "mod_parent_brief",
+      "name": "Parent Brief",
+      "type": "feature",
+      "path": "Modules/mod_parent_brief.html",
+      "entry": "Modules/mod_parent_brief.html",
+      "manifest": "Modules/mod_parent_brief/manifest.json",
+      "roles": [
+        "parent",
+        "admin"
+      ],
+      "menu": {
+        "label": "Parent Brief",
+        "icon": "envelope-open-text",
+        "order": 24
+      },
+      "enabled": true
+    },
+    {
+      "id": "mod_passion_match",
+      "name": "Passion Match",
+      "type": "feature",
+      "path": "Modules/mod_passion_match.html",
+      "entry": "Modules/mod_passion_match.html",
+      "manifest": "Modules/mod_passion_match/manifest.json",
+      "roles": [
+        "student",
+        "admin"
+      ],
+      "menu": {
+        "label": "Passion Match",
+        "icon": "heart",
+        "order": 25
+      },
+      "enabled": true
+    },
+    {
+      "id": "mod_read_packs",
+      "name": "Read Packs",
+      "type": "feature",
+      "path": "Modules/mod_read_packs.html",
+      "entry": "Modules/mod_read_packs.html",
+      "manifest": "Modules/mod_read_packs/manifest.json",
+      "roles": [
+        "student",
+        "parent",
+        "admin"
+      ],
+      "menu": {
+        "label": "Read Packs",
+        "icon": "book-open",
+        "order": 26
+      },
+      "enabled": true
+    },
+    {
+      "id": "mod_skill_roadmap",
+      "name": "Skill Roadmap",
+      "type": "feature",
+      "path": "Modules/mod_skill_roadmap.html",
+      "entry": "Modules/mod_skill_roadmap.html",
+      "manifest": "Modules/mod_skill_roadmap/manifest.json",
+      "roles": [
+        "student",
+        "admin"
+      ],
+      "menu": {
+        "label": "Skill Roadmap",
+        "icon": "route",
+        "order": 27
+      },
+      "enabled": true
+    },
+    {
+      "id": "mod_study_planner",
+      "name": "Study Planner",
+      "type": "feature",
+      "path": "Modules/mod_study_planner.html",
+      "entry": "Modules/mod_study_planner.html",
+      "manifest": "Modules/mod_study_planner/manifest.json",
+      "roles": [
+        "student",
+        "admin"
+      ],
+      "menu": {
+        "label": "Study Planner",
+        "icon": "calendar-check",
+        "order": 28
+      },
+      "enabled": true
+    },
+    {
+      "id": "mod_wellbeing_checkin",
+      "name": "Wellbeing Check-in",
+      "type": "feature",
+      "path": "Modules/mod_wellbeing_checkin.html",
+      "entry": "Modules/mod_wellbeing_checkin.html",
+      "manifest": "Modules/mod_wellbeing_checkin/manifest.json",
+      "roles": [
+        "student",
+        "parent",
+        "admin"
+      ],
+      "menu": {
+        "label": "Wellbeing",
+        "icon": "smile",
+        "order": 29
+      },
+      "enabled": true
+    }
+  ],
+  "excluded": [],
+  "hub": {
+    "categoriesEntry": "HUB/Categories.html",
+    "gamesRegistry": "HUB/Other Games/games.registry.json",
+    "leaderboardSdk": "HUB/leaderboard.js"
+  }
+}

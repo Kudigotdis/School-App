@@ -1,0 +1,30 @@
+{
+  "id": "quad-shift",
+  "name": "Quad Shift",
+  "version": "1.0.0",
+  "type": "game",
+  "entry": "../Quad Shift.html",
+  "roles": [
+    "student",
+    "admin",
+    "teacher",
+    "parent"
+  ],
+  "menu": {
+    "label": "Quad Shift",
+    "icon": "gamepad",
+    "order": 22
+  },
+  "leaderboard": {
+    "enabled": true,
+    "metric": "score",
+    "direction": "desc"
+  },
+  "contributes": {
+    "routes": [],
+    "views": [
+      "../Quad Shift.html"
+    ],
+    "settings": {}
+  }
+}

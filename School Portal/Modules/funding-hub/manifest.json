@@ -1,0 +1,14 @@
+{
+  "id": "funding-hub",
+  "name": "Funding Hub",
+  "version": "1.0.0",
+  "type": "feature",
+  "entry": "../funding-hub.html",
+  "roles": ["student", "parent", "admin"],
+  "menu": { "label": "Funding Hub", "icon": "coins", "order": 10 },
+  "contributes": {
+    "routes": [],
+    "views": ["../funding-hub.html"],
+    "settings": {}
+  }
+}

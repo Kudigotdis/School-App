@@ -1,0 +1,14 @@
+{
+  "id": "limbo-planner",
+  "name": "Post-Exam Transition Planner",
+  "version": "1.0.0",
+  "type": "feature",
+  "entry": "../limbo-planner.html",
+  "roles": ["student", "teacher", "admin"],
+  "menu": { "label": "Transition Planner", "icon": "hourglass", "order": 11 },
+  "contributes": {
+    "routes": [],
+    "views": ["../limbo-planner.html"],
+    "settings": {}
+  }
+}

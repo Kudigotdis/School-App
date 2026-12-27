@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<title>Small Business &amp; Entrepreneurship Lab</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--brown:#4b2e21;--brown-d:#2d1a12;--brown-l:#7a5340;--tan:#dcbc8f;--cream:#fbf6ee;--ink:#2a1b13;--muted:#8b7163;--line:#eadfd2;--danger:#b23b2e;--ok:#2f6b3a;--warn:#a8701a}
+[hidden]{display:none!important}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--brown);color:#fff;min-height:100vh;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
+input,select,textarea{font:inherit;color:var(--ink)}
+.hdr{position:sticky;top:0;z-index:30;height:62px;background:#fff;color:var(--brown-d);display:flex;align-items:center;gap:8px;padding:0 14px;box-shadow:0 1px 6px rgba(0,0,0,.2)}
+.back{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--brown-d);font-size:22px;line-height:1}
+.back svg{width:24px;height:24px}
+.hdr-name{margin-left:auto;font-weight:700;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.main{max-width:560px;margin:0 auto;padding:16px 12px 40px}
+.pagetitle{font-family:Georgia,"Times New Roman",serif;font-size:23px;font-weight:700;color:#fff;margin:4px 2px 4px}
+.lede{font-size:13px;color:rgba(255,255,255,.78);line-height:1.5;margin:0 2px 14px}
+.sec{background:var(--cream);color:var(--ink);border-radius:16px;padding:16px;margin-bottom:12px}
+.sec h2{font-size:16px;color:var(--brown-d);margin-bottom:4px}
+.hint{font-size:13px;color:var(--muted);line-height:1.5;margin-bottom:12px}
+.btn{display:inline-block;padding:11px 16px;border-radius:10px;background:var(--brown);color:#fff;font-weight:600;font-size:14px;text-align:center}
+.btn.small{padding:8px 12px;font-size:13px;border-radius:8px}
+.btn.ghost{background:#fff;color:var(--brown);box-shadow:inset 0 0 0 1.5px var(--brown)}
+.btn.tan{background:var(--tan);color:var(--brown-d)}
+.btn.danger{background:var(--danger)}
+.btn.full{display:block;width:100%;margin-top:8px}
+.btn-row{display:flex;gap:8px;flex-wrap:wrap}
+.field{margin-bottom:12px}
+.field>label{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:700;margin-bottom:5px}
+.field input,.field select,.field textarea{width:100%;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:#fff;outline:none;font-size:15px}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--brown)}
+.field textarea{resize:vertical;min-height:60px}
+.idea{background:#fff;border-radius:14px;padding:14px;margin-bottom:10px;border:1px solid var(--line)}
+.idea h3{font-size:15px;color:var(--brown-d);margin-bottom:4px}
+.idea .sub{font-size:12px;color:var(--muted);line-height:1.45;margin-top:2px}
+.idea p{font-size:13px;line-height:1.55;color:#4a3a30;margin-top:6px}
+.row2{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px solid var(--line);font-size:13px}
+.row2:last-child{border-bottom:none}
+.row2 span{color:var(--muted);flex-shrink:0}
+.row2 b{text-align:right;font-weight:600}
+.tag{display:inline-block;font-size:11px;background:#efe4d6;color:var(--brown);padding:2px 8px;border-radius:20px;margin-top:4px}
+.tag.ok{background:#e1f0df;color:var(--ok)}
+.tag.warn{background:#fbe8d2;color:var(--warn)}
+.tag.bad{background:#fbe3df;color:var(--danger)}
+.note{background:#fff;border-left:3px solid var(--tan);padding:10px 12px;border-radius:8px;font-size:12px;line-height:1.5;color:#5e4b3f;margin:8px 0}
+.prog{height:8px;border-radius:6px;background:#efe4d6;overflow:hidden;margin:6px 0}
+.prog i{display:block;height:100%;background:var(--brown);border-radius:6px}
+.stat-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.stat{flex:1;min-width:80px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px;text-align:center}
+.stat b{display:block;font-size:18px;color:var(--brown-d)}
+.stat span{font-size:10px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.toast{position:fixed;top:74px;left:50%;transform:translate(-50%,-6px);background:var(--brown-d);color:#fff;padding:10px 16px;border-radius:10px;font-size:14px;z-index:200;opacity:0;transition:opacity .25s,transform .25s;pointer-events:none;max-width:90%;text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.toast.error{background:#7b241c}
+.toast.success{background:#2f6b3a}
+
+/* --- injected: main-app header + portrait guard --- */
+.hdr-l{display:flex;align-items:center;gap:4px;flex-shrink:0}
+.badge{width:44px;height:44px;display:flex;align-items:center;justify-content:center;flex-shrink:0;text-decoration:none}
+.badge img{width:100%;height:100%;object-fit:contain}
+.hdr-name{margin-left:auto;font-weight:700;font-size:15px;color:var(--brown-d);text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.back svg{width:24px;height:24px}
+#portraitGuard{display:none;position:fixed;inset:0;z-index:9999;background:rgba(45,26,18,.96);color:#fff;align-items:center;justify-content:center;text-align:center;padding:24px}
+#portraitGuard .pg-card{max-width:320px}
+#portraitGuard h2{font-size:20px;margin-bottom:8px}
+#portraitGuard p{font-size:14px;line-height:1.5;color:rgba(255,255,255,.85)}
+@media (orientation: landscape) and (max-height: 520px){#portraitGuard{display:flex}}
+</style>
+</head>
+<body>
+<header class="hdr">
+  <div class="hdr-l">
+    <button class="back" id="backBtn" aria-label="Back" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg></button>
+    <a class="badge" href="../0-School_Portal_Main.html" aria-label="Go to main app"><img src="../../Assets/logos/Ethan_School_Logo.webp" alt="Ethan logo" onerror="this.style.display='none'"></a>
+  </div>
+  <div class="hdr-name">Small Business &amp;amp; Entrepreneurship Lab</div>
+</header>
+
+<div id="portraitGuard" aria-live="polite">
+  <div class="pg-card">
+    <h2>Portrait mode recommended</h2>
+    <p>This School Portal module is designed for mobile portrait view. Please rotate your device for the best experience.</p>
+  </div>
+</div>
+<main class="main" id="main" data-state="loading">
+  <div class="sec"><div class="note">Loading…</div></div>
+</main>
+<div class="toast" id="toast"></div>
+
+<script>
+(function () {
+  "use strict";
+
+  var $ = function (id) { return document.getElementById(id); };
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+
+  function toast(msg, type) {
+    var t = $("toast");
+    if (!t) return;
+    t.textContent = msg;
+    t.className = "toast show" + (type === "success" ? " success" : type === "error" ? " error" : "");
+    clearTimeout(toast._t);
+    toast._t = setTimeout(function () { t.classList.remove("show"); }, 2600);
+  }
+
+  var dbPromise = null;
+  function openDB() {
+    if (dbPromise) return dbPromise;
+    dbPromise = new Promise(function (res, rej) {
+      try {
+        var r = indexedDB.open("ethan_pathways_v1", 1);
+        r.onupgradeneeded = function () {
+          try { r.result.createObjectStore("kv"); } catch (e) {}
+        };
+        r.onsuccess = function () { res(r.result); };
+        r.onerror = function () { rej(r.error || new Error("IndexedDB error")); };
+        r.onblocked = function () { rej(new Error("IndexedDB blocked")); };
+      } catch (e) { rej(e); }
+    });
+    return dbPromise;
+  }
+  function tx(mode, fn) {
+    return openDB().then(function (db) {
+      return new Promise(function (res, rej) {
+        try {
+          var t = db.transaction("kv", mode);
+          var req = fn(t.objectStore("kv"));
+          t.oncomplete = function () { res(req ? req.result : undefined); };
+          t.onerror = function () { rej(t.error || new Error("tx error")); };
+        } catch (e) { rej(e); }
+      });
+    });
+  }
+  var store = {
+    get: function (k) { return tx("readonly", function (s) { return s.get(k); }); },
+    put: function (k, v) { return tx("readwrite", function (s) { return s.put(v, k); }); }
+  };
+
+  var SECTIONS = [
+    { id: "problem", label: "Problem", hint: "What problem does your business solve? Who has this problem?", placeholder: "e.g. Students cannot buy affordable school supplies nearby." },
+    { id: "customer", label: "Customer", hint: "Who will pay for your product or service? Be specific.", placeholder: "e.g. Learners at my school and their parents." },
+    { id: "offer", label: "Offer", hint: "What exactly are you selling? Price, size, quality.", placeholder: "e.g. A small stationery pack (pens, ruler, notebook) at a fair price." },
+    { id: "cost", label: "Costs", hint: "What will it cost you to make or deliver one item? Include materials, time, transport.", placeholder: "e.g. R2 per pack for materials, R15 transport per week." },
+    { id: "price", label: "Price", hint: "What will you charge? How did you choose this price?", placeholder: "e.g. R5 per pack — cheaper than the nearest shop." },
+    { id: "proof", label: "Proof", hint: "What evidence do you have that people will buy? A test sale, a survey, a waitlist.", placeholder: "e.g. 12 classmates said they would buy at R5." },
+    { id: "next", label: "Next step", hint: "What is the smallest thing you will do this week to test the idea?", placeholder: "e.g. Sell 5 packs at school on Friday and record how many sell." }
+  ];
+
+  var S = {
+    view: "home",
+    idea: { name: "", oneLine: "", customer: "", price: "" },
+    plan: {},
+    calc: { price: "", cost: "", units: "" },
+    saved: []
+  };
+
+  function num(v) {
+    var n = parseFloat(v);
+    return isNaN(n) ? 0 : n;
+  }
+
+  function render() {
+    var main = $("main");
+    if (!main) return;
+    var backBtn = $("backBtn");
+    if (backBtn) backBtn.innerHTML = "‹";
+    var html;
+    if (S.view === "idea") html = renderIdea();
+    else if (S.view === "plan") html = renderPlan();
+    else if (S.view === "calc") html = renderCalc();
+    else if (S.view === "saved") html = renderSaved();
+    else html = renderHome();
+    main.innerHTML = html;
+    main.setAttribute("data-state", "ready");
+  }
+
+  function renderHome() {
+    return '<h1 class="pagetitle">Small Business &amp; Entrepreneurship Lab</h1>' +
+      '<p class="lede">Turn an idea into a one-page plan. No income promises and no invented numbers — every calculation uses numbers you enter.</p>' +
+      '<div class="sec">' +
+      '<h2>Start with an idea</h2>' +
+      '<p class="hint">A business is a person solving a problem for someone else. Start small.</p>' +
+      '<div class="field"><label for="iName">Idea name</label>' +
+      '<input id="iName" placeholder="e.g. School stationery packs" value="' + esc(S.idea.name) + '"></div>' +
+      '<div class="field"><label for="iOne">In one sentence, what will you do?</label>' +
+      '<textarea id="iOne" placeholder="e.g. I will sell affordable stationery packs to learners at my school.">' + esc(S.idea.oneLine) + '</textarea></div>' +
+      '<button class="btn full" data-a="plan">Build the one-page plan</button>' +
+      '</div>' +
+      '<div class="sec">' +
+      '<h2>Mini calculator</h2>' +
+      '<p class="hint">Simple arithmetic on numbers you enter. Nothing is predicted or estimated for you.</p>' +
+      '<div class="btn-row">' +
+      '<button class="btn" data-a="calc">Open calculator</button>' +
+      '<button class="btn ghost" data-a="saved">Saved ideas (' + S.saved.length + ')</button>' +
+      '</div>' +
+      '</div>' +
+      '<div class="sec">' +
+      '<h2>Practical tips</h2>' +
+      '<div class="note">Start with one customer, not a hundred. If one stranger buys and is happy, the idea has a chance.</div>' +
+      '<div class="note">Keep every receipt and write down every sale, even small ones. Numbers tell the truth.</div>' +
+      '<div class="note">Do not spend money on stock before someone has agreed to buy.</div>' +
+      '<div class="note">Price too low is as dangerous as price too high. Cover your costs first, then add a margin.</div>' +
+      '<div class="note">Ask three people who would pay for your idea: "What would make you say yes?" Listen carefully.</div>' +
+      '</div>';
+  }
+
+  function renderIdea() {
+    return '<h1 class="pagetitle">Your idea</h1>' +
+      '<p class="lede">Fill in what you can. You can always come back and change it.</p>' +
+      '<div class="sec">' +
+      '<div class="field"><label for="iName">Idea name</label>' +
+      '<input id="iName" placeholder="e.g. School stationery packs" value="' + esc(S.idea.name) + '"></div>' +
+      '<div class="field"><label for="iOne">One sentence</label>' +
+      '<textarea id="iOne">' + esc(S.idea.oneLine) + '</textarea></div>' +
+      '<div class="field"><label for="iCustomer">Who will buy?</label>' +
+      '<input id="iCustomer" placeholder="e.g. Learners at my school and their parents" value="' + esc(S.idea.customer) + '"></div>' +
+      '<div class="field"><label for="iPrice">Price you have in mind</label>' +
+      '<input id="iPrice" type="number" min="0" step="0.01" value="' + esc(S.idea.price) + '"></div>' +
+      '<div class="btn-row">' +
+      '<button class="btn" data-a="saveidea">Save idea</button>' +
+      '<button class="btn ghost" data-a="back">Cancel</button>' +
+      '</div>' +
+      '</div>';
+  }
+
+  function renderPlan() {
+    var blocks = SECTIONS.map(function (s) {
+      var val = S.plan[s.id] || "";
+      return '<div class="sec">' +
+        '<h2>' + esc(s.label) + '</h2>' +
+        '<p class="hint">' + esc(s.hint) + '</p>' +
+        '<div class="field">' +
+        '<textarea data-a="planfield" data-v="' + esc(s.id) + '" placeholder="' + esc(s.placeholder) + '">' + esc(val) + '</textarea>' +
+        '</div>' +
+        '</div>';
+    }).join("");
+    return '<h1 class="pagetitle">One-page plan</h1>' +
+      '<p class="lede">Seven short sections. Each one can be written in two or three sentences.</p>' +
+      blocks +
+      '<div class="sec">' +
+      '<div class="btn-row">' +
+      '<button class="btn" data-a="saveplan">Save plan</button>' +
+      '<button class="btn ghost" data-a="calc">Open calculator</button>' +
+      '<button class="btn ghost" data-a="back">Back</button>' +
+      '</div>' +
+      '</div>';
+  }
+
+  function renderCalc() {
+    var price = num(S.calc.price);
+    var cost = num(S.calc.cost);
+    var units = num(S.calc.units);
+    var perUnit = Math.max(0, price - cost);
+    var profit = perUnit * units;
+    var breakeven = perUnit > 0 ? Math.ceil(cost / perUnit) : null;
+    return '<h1 class="pagetitle">Mini calculator</h1>' +
+      '<p class="lede">Enter your own numbers. The calculator does the arithmetic — it does not predict anything.</p>' +
+      '<div class="sec">' +
+      '<div class="field"><label for="cPrice">Price per item</label>' +
+      '<input id="cPrice" type="number" min="0" step="0.01" value="' + esc(S.calc.price) + '"></div>' +
+      '<div class="field"><label for="cCost">Cost per item</label>' +
+      '<input id="cCost" type="number" min="0" step="0.01" value="' + esc(S.calc.cost) + '"></div>' +
+      '<div class="field"><label for="cUnits">Number of items</label>' +
+      '<input id="cUnits" type="number" min="0" step="1" value="' + esc(S.calc.units) + '"></div>' +
+      '</div>' +
+      '<div class="sec">' +
+      '<h2>Result</h2>' +
+      '<div class="row2"><span>Profit per item</span><b>' + perUnit.toFixed(2) + '</b></div>' +
+      '<div class="row2"><span>Total profit</span><b>' + profit.toFixed(2) + '</b></div>' +
+      '<div class="row2"><span>Break-even items</span><b>' + (breakeven == null ? "Not possible at this price" : String(breakeven)) + '</b></div>' +
+      '<div class="note" style="margin-top:8px">Break-even means how many items you need to sell to cover your costs at this price. If "not possible at this price", your price is below your cost.</div>' +
+      '<button class="btn full tan" data-a="back">Back</button>' +
+      '</div>';
+  }
+
+  function renderSaved() {
+    var list = S.saved.slice().reverse();
+    var cards = list.map(function (i) {
+      var savedAt = new Date(i.created).toLocaleString();
+      return '<div class="idea">' +
+        '<h3>' + esc(i.name || "Untitled idea") + '</h3>' +
+        '<div class="sub">' + esc(i.oneLine || "") + '</div>' +
+        '<div class="sub">Saved ' + esc(savedAt) + '</div>' +
+        '<div class="btn-row" style="margin-top:8px">' +
+        '<button class="btn small" data-a="loadplan" data-v="' + esc(i.id) + '">Open</button>' +
+        '<button class="btn small danger" data-a="delplan" data-v="' + esc(i.id) + '">Delete</button>' +
+        '</div>' +
+        '</div>';
+    }).join("");
+    var body = cards || '<div class="note">Nothing saved yet.</div>';
+    return '<h1 class="pagetitle">Saved ideas</h1>' +
+      '<p class="lede">Your one-page plans, kept on this device.</p>' +
+      body +
+      '<button class="btn full tan" data-a="back">Back</button>';
+  }
+
+  function act(a, v) {
+    if (a === "back") {
+      if (S.view !== "home") { S.view = "home"; return render(); }
+      if (history.length > 1) history.back();
+      else location.href = "../0-School_Portal_Main.html";
+      return;
+    }
+    if (a === "idea") { S.view = "idea"; return render(); }
+    if (a === "plan") {
+      var nameInput = $("iName"), oneInput = $("iOne");
+      if (nameInput) S.idea.name = nameInput.value.trim() || S.idea.name;
+      if (oneInput) S.idea.oneLine = oneInput.value.trim() || S.idea.oneLine;
+      S.view = "plan";
+      return render();
+    }
+    if (a === "calc") { S.view = "calc"; return render(); }
+    if (a === "saved") { S.view = "saved"; return render(); }
+    if (a === "saveidea") {
+      S.idea.name = ($("iName") ? $("iName").value : "").trim();
+      S.idea.oneLine = ($("iOne") ? $("iOne").value : "").trim();
+      S.idea.customer = ($("iCustomer") ? $("iCustomer").value : "").trim();
+      S.idea.price = ($("iPrice") ? $("iPrice").value : "").trim();
+      if (!S.plan.customer && S.idea.customer) S.plan.customer = S.idea.customer;
+      toast("Idea saved locally — build the plan to keep it", "success");
+      S.view = "plan";
+      return render();
+    }
+    if (a === "saveplan") {
+      if (!S.idea.name) { toast("Give the idea a name first", "error"); return; }
+      var rec = {
+        id: "bp_" + Date.now().toString(36),
+        name: S.idea.name,
+        oneLine: S.idea.oneLine,
+        plan: {},
+        created: Date.now()
+      };
+      for (var k in S.plan) rec.plan[k] = S.plan[k];
+      S.saved.push(rec);
+      try { store.put("entre_saved", S.saved).catch(function () {}); } catch (e) {}
+      toast("Plan saved", "success");
+      S.view = "saved";
+      return render();
+    }
+    if (a === "loadplan") {
+      var found = null;
+      for (var i = 0; i < S.saved.length; i++) if (S.saved[i].id === v) found = S.saved[i];
+      if (!found) return;
+      S.idea = { name: found.name, oneLine: found.oneLine, customer: "", price: "" };
+      S.plan = {};
+      for (var k2 in found.plan) S.plan[k2] = found.plan[k2];
+      S.view = "plan";
+      return render();
+    }
+    if (a === "delplan") {
+      if (!confirm("Delete this saved plan?")) return;
+      S.saved = S.saved.filter(function (x) { return x.id !== v; });
+      try { store.put("entre_saved", S.saved).catch(function () {}); } catch (e) {}
+      render();
+      return;
+    }
+  }
+
+  document.addEventListener("click", function (e) {
+    var el = e.target && e.target.closest ? e.target.closest("[data-a]") : null;
+    if (el) act(el.getAttribute("data-a"), el.getAttribute("data-v"));
+  });
+
+  document.addEventListener("input", function (e) {
+    var t = e.target;
+    if (!t) return;
+    if (t.getAttribute && t.getAttribute("data-a") === "planfield") {
+      S.plan[t.getAttribute("data-v")] = t.value;
+      return;
+    }
+    if (t.id === "cPrice") S.calc.price = t.value;
+    if (t.id === "cCost") S.calc.cost = t.value;
+    if (t.id === "cUnits") S.calc.units = t.value;
+  });
+
+  document.addEventListener("change", function (e) {
+    var t = e.target;
+    if (!t || !t.id) return;
+    if (t.id === "cPrice" || t.id === "cCost" || t.id === "cUnits") {
+      S.calc.price = $("cPrice") ? $("cPrice").value : "";
+      S.calc.cost = $("cCost") ? $("cCost").value : "";
+      S.calc.units = $("cUnits") ? $("cUnits").value : "";
+      render();
+    }
+  });
+
+  window.addEventListener("error", function (e) {
+    var main = $("main");
+    if (main && main.getAttribute("data-state") !== "ready") {
+      main.innerHTML = '<div class="sec"><h2>Could not load</h2><div class="note">' +
+        esc(e.message || "Script error") + '</div></div>';
+      main.setAttribute("data-state", "error");
+    }
+  });
+
+  render();
+
+  try {
+    store.get("entre_saved").then(function (s) {
+      if (Array.isArray(s)) {
+        S.saved = s;
+        if (S.view === "home" || S.view === "saved") render();
+      }
+    }).catch(function () {});
+  } catch (e) {}
+})();
+</script>
+
+<script>
+/* PortalMainNavInit */
+(function(){
+  var b=document.getElementById('backBtn');
+  if(b){ b.addEventListener('click', function(){ if(history.length>1) history.back(); else location.href='../0-School_Portal_Main.html'; }); }
+  // portrait guard is CSS-driven; this ensures it doesn't block when not landscape-phone
+})();
+</script>
+</body>
+</html>

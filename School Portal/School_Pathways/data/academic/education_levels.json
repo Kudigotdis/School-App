@@ -1,0 +1,22 @@
+{
+  "dataset": "education_levels",
+  "schemaVersion": "1.0.0",
+  "dataVersion": "0.1.0",
+  "country": "BW",
+  "academicYear": null,
+  "language": "en",
+  "lastUpdated": "2026-12-23",
+  "source": null,
+  "verificationStatus": "starter_unverified",
+  "isIllustrative": true,
+  "notes": "Illustrative starter record only; verify all country-, institution-, employer-, price-, deadline-, legal-, and curriculum-specific facts before use.",
+  "records": [
+    {
+      "id": "secondary_upper",
+      "label": "Upper secondary",
+      "country": "BW",
+      "qualificationCode": null,
+      "sortOrder": 1
+    }
+  ]
+}

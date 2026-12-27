@@ -1,0 +1,872 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<title>Post-Exam Transition Planner</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--brown:#4b2e21;--brown-d:#2d1a12;--brown-l:#7a5340;--tan:#dcbc8f;--cream:#fbf6ee;--ink:#2a1b13;--muted:#8b7163;--line:#eadfd2;--danger:#b23b2e;--ok:#2f6b3a;--warn:#a8701a}
+[hidden]{display:none!important}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--brown);color:#fff;min-height:100vh;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
+input,select,textarea{font:inherit;color:var(--ink)}
+.hdr{position:sticky;top:0;z-index:30;height:62px;background:#fff;color:var(--brown-d);display:flex;align-items:center;gap:8px;padding:0 14px;box-shadow:0 1px 6px rgba(0,0,0,.2)}
+.back{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--brown-d);font-size:22px;line-height:1}
+.hdr-name{margin-left:auto;font-weight:700;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.main{max-width:560px;margin:0 auto;padding:16px 12px 40px}
+.pagetitle{font-family:Georgia,"Times New Roman",serif;font-size:23px;font-weight:700;color:#fff;margin:4px 2px 4px}
+.lede{font-size:13px;color:rgba(255,255,255,.78);line-height:1.5;margin:0 2px 14px}
+.sec{background:var(--cream);color:var(--ink);border-radius:16px;padding:16px;margin-bottom:12px}
+.sec h2{font-size:16px;color:var(--brown-d);margin-bottom:4px}
+.hint{font-size:13px;color:var(--muted);line-height:1.5;margin-bottom:12px}
+.btn{display:inline-block;padding:11px 16px;border-radius:10px;background:var(--brown);color:#fff;font-weight:600;font-size:14px;text-align:center}
+.btn.small{padding:8px 12px;font-size:13px;border-radius:8px}
+.btn.ghost{background:#fff;color:var(--brown);box-shadow:inset 0 0 0 1.5px var(--brown)}
+.btn.tan{background:var(--tan);color:var(--brown-d)}
+.btn.danger{background:var(--danger)}
+.btn.full{display:block;width:100%;margin-top:8px}
+.btn-row{display:flex;gap:8px;flex-wrap:wrap}
+.field{margin-bottom:12px}
+.field>label{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:700;margin-bottom:5px}
+.field input,.field select,.field textarea{width:100%;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:#fff;outline:none;font-size:15px}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--brown)}
+.field textarea{resize:vertical;min-height:70px}
+.card{background:#fff;border-radius:14px;padding:14px;margin-bottom:10px;border:1px solid var(--line)}
+.card h3{font-size:15px;color:var(--brown-d);margin-bottom:4px}
+.card .sub{font-size:12px;color:var(--muted);line-height:1.45;margin-top:2px}
+.card p{font-size:13px;line-height:1.55;color:#4a3a30;margin-top:6px}
+.tag{display:inline-block;font-size:11px;background:#efe4d6;color:var(--brown);padding:2px 8px;border-radius:20px;margin:2px 4px 2px 0}
+.tag.demo{background:#fbe8d2;color:var(--warn);font-weight:700}
+.tag.ok{background:#e1f0df;color:var(--ok)}
+.tag.warn{background:#fbe8d2;color:var(--warn)}
+.tag.bad{background:#fbe3df;color:var(--danger)}
+.note{background:#fff;border-left:3px solid var(--tan);padding:10px 12px;border-radius:8px;font-size:12px;line-height:1.5;color:#5e4b3f;margin:8px 0}
+.note.warn{border-left-color:var(--warn)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.gcard{background:#fff;border-radius:14px;padding:14px;border:1px solid var(--line);text-align:left;cursor:pointer;width:100%}
+.gcard .ic{font-size:22px;margin-bottom:6px}
+.gcard .ttl{font-size:13px;font-weight:700;color:var(--brown-d);line-height:1.3}
+.gcard .dsc{font-size:11px;color:var(--muted);margin-top:2px;line-height:1.35}
+.row2{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px solid var(--line);font-size:13px}
+.row2:last-child{border-bottom:none}
+.row2 span{color:var(--muted);flex-shrink:0}
+.row2 b{text-align:right;font-weight:600}
+.check{width:22px;height:22px;border-radius:6px;border:2px solid var(--line);display:flex;align-items:center;justify-content:center;flex-shrink:0;color:#fff;font-size:13px;font-weight:700;background:#fff;cursor:pointer}
+.check.on{background:var(--ok);border-color:var(--ok)}
+.stat-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.stat{flex:1;min-width:80px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px;text-align:center}
+.stat b{display:block;font-size:18px;color:var(--brown-d)}
+.stat span{font-size:10px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.empty{text-align:center;color:rgba(255,255,255,.85);padding:24px 16px;font-size:14px;line-height:1.5}
+.empty .em{font-size:36px;margin-bottom:8px}
+.toast{position:fixed;top:74px;left:50%;transform:translate(-50%,-6px);background:var(--brown-d);color:#fff;padding:10px 16px;border-radius:10px;font-size:14px;z-index:200;opacity:0;transition:opacity .25s,transform .25s;pointer-events:none;max-width:90%;text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.toast.error{background:#7b241c}
+.toast.success{background:#2f6b3a}
+
+/* --- injected: main-app header + portrait guard --- */
+.hdr-l{display:flex;align-items:center;gap:4px;flex-shrink:0}
+.badge{width:44px;height:44px;display:flex;align-items:center;justify-content:center;flex-shrink:0;text-decoration:none}
+.badge img{width:100%;height:100%;object-fit:contain}
+.hdr-name{margin-left:auto;font-weight:700;font-size:15px;color:var(--brown-d);text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.back svg{width:24px;height:24px}
+#portraitGuard{display:none;position:fixed;inset:0;z-index:9999;background:rgba(45,26,18,.96);color:#fff;align-items:center;justify-content:center;text-align:center;padding:24px}
+#portraitGuard .pg-card{max-width:320px}
+#portraitGuard h2{font-size:20px;margin-bottom:8px}
+#portraitGuard p{font-size:14px;line-height:1.5;color:rgba(255,255,255,.85)}
+@media (orientation: landscape) and (max-height: 520px){#portraitGuard{display:flex}}
+</style>
+</head>
+<body data-module-id="mod_limbo_planner">
+<header class="hdr">
+  <div class="hdr-l">
+    <button class="back" id="backBtn" aria-label="Back" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg></button>
+    <a class="badge" href="../0-School_Portal_Main.html" aria-label="Go to main app"><img src="../../Assets/logos/Ethan_School_Logo.webp" alt="Ethan logo" onerror="this.style.display='none'"></a>
+  </div>
+  <div class="hdr-name">Post-Exam Transition Planner</div>
+</header>
+
+<div id="portraitGuard" aria-live="polite">
+  <div class="pg-card">
+    <h2>Portrait mode recommended</h2>
+    <p>This School Portal module is designed for mobile portrait view. Please rotate your device for the best experience.</p>
+  </div>
+</div>
+<main class="main" id="main" data-state="loading">
+  <div class="sec"><div class="note">Loading…</div></div>
+</main>
+<div class="toast" id="toast"></div>
+
+<script>
+(function () {
+  "use strict";
+  var $ = function (id) { return document.getElementById(id); };
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  function toast(msg, type) {
+    var t = $("toast");
+    if (!t) return;
+    t.textContent = msg;
+    t.className = "toast show" + (type === "success" ? " success" : type === "error" ? " error" : "");
+    clearTimeout(toast._t);
+    toast._t = setTimeout(function () { t.classList.remove("show"); }, 2600);
+  }
+
+  var dbPromise = null;
+  function openDB() {
+    if (dbPromise) return dbPromise;
+    dbPromise = new Promise(function (res, rej) {
+      try {
+        var r = indexedDB.open("ethan_pathways_v1", 1);
+        r.onupgradeneeded = function () { try { r.result.createObjectStore("kv"); } catch (e) {} };
+        r.onsuccess = function () { res(r.result); };
+        r.onerror = function () { rej(r.error || new Error("idb")); };
+        r.onblocked = function () { rej(new Error("idb blocked")); };
+      } catch (e) { rej(e); }
+    });
+    return dbPromise;
+  }
+  function tx(mode, fn) {
+    return openDB().then(function (db) {
+      return new Promise(function (res, rej) {
+        try {
+          var t = db.transaction("kv", mode);
+          var req = fn(t.objectStore("kv"));
+          t.oncomplete = function () { res(req ? req.result : undefined); };
+          t.onerror = function () { rej(t.error || new Error("tx")); };
+        } catch (e) { rej(e); }
+      });
+    });
+  }
+  var store = {
+    get: function (k) { return tx("readonly", function (s) { return s.get(k); }); },
+    put: function (k, v) { return tx("readwrite", function (s) { return s.put(v, k); }); }
+  };
+
+  var PATHWAYS = [
+    { id: "uni", icon: "🎓", title: "University", desc: "Degrees and academic qualifications at universities and colleges.", tips: "Check admission requirements, subject prerequisites, and application deadlines. Funding is often available — explore bursaries and scholarships." },
+    { id: "col", icon: "🏛️", title: "College", desc: "Diplomas and college qualifications with practical focus.", tips: "Colleges offer qualifications from certificates to diplomas. Entry requirements vary — check each programme." },
+    { id: "tvet", icon: "🔧", title: "TVET & Vocational", desc: "Practical and technical training — trades, skills, apprenticeships.", tips: "TVET routes lead quickly into employment. Look for accredited providers and government funding programmes." },
+    { id: "work", icon: "💼", title: "Employment", desc: "Entering the workforce while you figure out your next move.", tips: "Entry-level roles build experience and income. Prepare a CV, practice interviews, and look for employers who invest in staff." },
+    { id: "biz", icon: "🚀", title: "Entrepreneurship", desc: "Starting a small business or side project.", tips: "Start small. Solve one problem for real customers. Keep costs low and test before you invest." },
+    { id: "gap", icon: "🌱", title: "Gap Year", desc: "A structured period for skills, work, volunteering, or preparation.", tips: "A gap year works best with goals: what will you learn, save, or prepare? Plan in three-month blocks." },
+    { id: "rewrite", icon: "📚", title: "Rewrite & Improve", desc: "Improve examination results and try again.", tips: "Focus on the subjects that unlock pathways you want. Set a weekly study schedule and track progress." },
+    { id: "intl", icon: "🌍", title: "International", desc: "Study or train outside your home country.", tips: "Check language, qualification, and funding requirements early. Only use official government and institution sources." }
+  ];
+
+  var STAGES = ["Researching", "Requirements Checked", "Documents Preparing", "Ready to Apply", "Submitted", "Awaiting Response", "Interview", "Accepted", "Rejected", "Waitlisted", "Withdrawn"];
+  var MILESTONE_CATS = ["Results", "Rewrite", "Application", "Document", "Funding", "Interview", "Skills", "Employment", "Gap year", "Personal"];
+  var REFLECT = [
+    "What matters most to me right now?",
+    "What am I actually good at?",
+    "What would I like to learn?",
+    "What options have I not considered?",
+    "What is one thing I can do this week?",
+    "Who can help me make this decision?",
+    "What would I regret not trying?",
+    "What does 'success' look like for me in five years?",
+    "What is the smallest step I can take today?",
+    "Who is someone doing work I admire, and what did their path look like?"
+  ];
+  var SKILL_AREAS = ["Digital literacy", "Computer skills", "Programming", "Graphic design", "Communication", "Business skills", "Financial literacy", "Agriculture", "Manufacturing", "Engineering", "Construction", "Hospitality", "Entrepreneurship", "Languages", "Professional development"];
+  var GAP_GOALS = ["Learn a new skill", "Complete a certificate", "Find employment", "Volunteer", "Save money", "Build a portfolio", "Prepare for examinations", "Explore career interests", "Start a small business", "Improve academic results"];
+  var COUNTRY_LABELS = { "BW": "Botswana", "ZA": "South Africa", "ZW": "Zimbabwe" };
+
+  var S = {
+    view: "home",
+    demo: true,
+    country: "BW",
+    profile: { name: "", eduLevel: "", examStatus: "", resultsStatus: "", interests: "", wantsStudy: "", wantsWork: "", wantsBiz: "", considersGap: "" },
+    apps: [],
+    results: [],
+    gapPlan: { duration: "6 months", goals: [], notes: "" },
+    skills: [],
+    portfolio: [],
+    budgets: { pathway: "uni", tuition: "", transport: "", food: "", books: "", equip: "", savings: "" },
+    milestones: [],
+    reflections: {},
+    editId: null,
+    selectedPathway: null
+  };
+
+  function num(v) { var n = parseFloat(v); return isNaN(n) ? 0 : n; }
+  function findPathway(id) {
+    for (var i = 0; i < PATHWAYS.length; i++) if (PATHWAYS[i].id === id) return PATHWAYS[i];
+    return null;
+  }
+  function findApp(id) {
+    for (var i = 0; i < S.apps.length; i++) if (S.apps[i].id === id) return S.apps[i];
+    return null;
+  }
+  function findMilestone(id) {
+    for (var i = 0; i < S.milestones.length; i++) if (S.milestones[i].id === id) return S.milestones[i];
+    return null;
+  }
+
+  function render() {
+    var main = $("main");
+    if (!main) return;
+    var backBtn = $("backBtn");
+    if (backBtn) backBtn.innerHTML = "‹";
+    var html;
+    if (S.view === "profile") html = renderProfile();
+    else if (S.view === "pathways") html = renderPathways();
+    else if (S.view === "pathway") html = renderPathway();
+    else if (S.view === "results") html = renderResults();
+    else if (S.view === "apps") html = renderApps();
+    else if (S.view === "gap") html = renderGap();
+    else if (S.view === "skills") html = renderSkills();
+    else if (S.view === "portfolio") html = renderPortfolio();
+    else if (S.view === "finance") html = renderFinance();
+    else if (S.view === "milestones") html = renderMilestones();
+    else if (S.view === "wellbeing") html = renderWellbeing();
+    else if (S.view === "settings") html = renderSettings();
+    else html = renderHome();
+    main.innerHTML = html;
+    main.setAttribute("data-state", "ready");
+  }
+
+  function renderHome() {
+    var demoChip = S.demo ? '<span class="tag demo">DEMO MODE ON</span>' : '<span class="tag">Verified only</span>';
+    var hasProfile = !!(S.profile.eduLevel || S.profile.resultsStatus);
+    var nextSteps = [];
+    if (!hasProfile) nextSteps.push('<div class="note">Start by filling in your transition profile so this planner can suggest next steps.</div>');
+    if (S.apps.length === 0) nextSteps.push('<div class="note">You have no applications tracked yet. Explore pathways and add what you are working towards.</div>');
+    if (S.milestones.length === 0) nextSteps.push('<div class="note">No milestones yet. Add one thing you want to complete this month.</div>');
+    if (S.portfolio.length === 0) nextSteps.push('<div class="note">Your portfolio is empty. Add projects, skills, or achievements to build your story.</div>');
+    if (nextSteps.length === 0) nextSteps.push('<div class="note">You have a profile, applications, milestones and a portfolio. Keep moving.</div>');
+    return '<h1 class="pagetitle">Post-Exam Transition Planner</h1>' +
+      '<p class="lede">Your next chapter does not have to be decided today. Just make a plan for what comes next. ' + demoChip + '</p>' +
+      '<div class="sec">' +
+      '<h2>Overview</h2>' +
+      '<div class="stat-row">' +
+      '<div class="stat"><b>' + S.apps.length + '</b><span>Applications</span></div>' +
+      '<div class="stat"><b>' + S.milestones.length + '</b><span>Milestones</span></div>' +
+      '<div class="stat"><b>' + S.portfolio.length + '</b><span>Portfolio</span></div>' +
+      '<div class="stat"><b>' + S.skills.length + '</b><span>Skills</span></div>' +
+      '</div>' +
+      '</div>' +
+      '<div class="sec">' +
+      '<h2>Explore</h2>' +
+      '<div class="grid">' +
+      '<button class="gcard" data-a="go" data-v="profile"><div class="ic">👤</div><div class="ttl">Transition profile</div><div class="dsc">' + (hasProfile ? "Update your details" : "Start here") + '</div></button>' +
+      '<button class="gcard" data-a="go" data-v="pathways"><div class="ic">🧭</div><div class="ttl">Explore pathways</div><div class="dsc">8 options to consider</div></button>' +
+      '<button class="gcard" data-a="go" data-v="results"><div class="ic">📊</div><div class="ttl">Results &amp; rewrites</div><div class="dsc">Track subjects</div></button>' +
+      '<button class="gcard" data-a="go" data-v="apps"><div class="ic">📋</div><div class="ttl">Application tracker</div><div class="dsc">' + S.apps.length + ' tracked</div></button>' +
+      '<button class="gcard" data-a="go" data-v="gap"><div class="ic">🌱</div><div class="ttl">Gap year planner</div><div class="dsc">Plan months ahead</div></button>' +
+      '<button class="gcard" data-a="go" data-v="skills"><div class="ic">⚡</div><div class="ttl">Skills roadmap</div><div class="dsc">' + S.skills.length + ' added</div></button>' +
+      '<button class="gcard" data-a="go" data-v="portfolio"><div class="ic">📁</div><div class="ttl">Portfolio</div><div class="dsc">' + S.portfolio.length + ' items</div></button>' +
+      '<button class="gcard" data-a="go" data-v="finance"><div class="ic">💰</div><div class="ttl">Financial planner</div><div class="dsc">Budget &amp; funding</div></button>' +
+      '<button class="gcard" data-a="go" data-v="milestones"><div class="ic">🗓️</div><div class="ttl">Milestones</div><div class="dsc">' + S.milestones.length + ' milestones</div></button>' +
+      '<button class="gcard" data-a="go" data-v="wellbeing"><div class="ic">💭</div><div class="ttl">Reflection</div><div class="dsc">Wellbeing prompts</div></button>' +
+      '</div>' +
+      '</div>' +
+      '<div class="sec">' +
+      '<h2>Recommended next steps</h2>' +
+      nextSteps.join("") +
+      '</div>' +
+      '<div class="sec">' +
+      '<div class="btn-row">' +
+      '<button class="btn ghost" data-a="go" data-v="settings">Settings</button>' +
+      '</div>' +
+      '</div>' +
+      '<div class="sec">' +
+      '<div class="note"><b>Your next chapter does not have to be decided today.</b> Just make a plan for what comes next.</div>' +
+      '</div>';
+  }
+
+  function renderProfile() {
+    var p = S.profile;
+    return '<h1 class="pagetitle">Transition profile</h1>' +
+      '<p class="lede">Tell this planner a bit about where you are. You can skip any question and come back later.</p>' +
+      '<div class="sec">' +
+      '<div class="field"><label for="pName">Your name (optional)</label><input id="pName" value="' + esc(p.name) + '"></div>' +
+      '<div class="field"><label for="pEdu">Current or completed education level</label>' +
+      '<select id="pEdu">' +
+      '<option value="">Select...</option>' +
+      '<option' + (p.eduLevel === "JCE" ? " selected" : "") + '>JCE</option>' +
+      '<option' + (p.eduLevel === "BGCSE" ? " selected" : "") + '>BGCSE</option>' +
+      '<option' + (p.eduLevel === "A-Levels" ? " selected" : "") + '>A-Levels</option>' +
+      '<option' + (p.eduLevel === "Matric" ? " selected" : "") + '>Matric</option>' +
+      '<option' + (p.eduLevel === "Diploma" ? " selected" : "") + '>Diploma</option>' +
+      '<option' + (p.eduLevel === "Degree" ? " selected" : "") + '>Degree</option>' +
+      '</select></div>' +
+      '<div class="field"><label for="pExam">Examination status</label>' +
+      '<select id="pExam">' +
+      '<option value="">Select...</option>' +
+      '<option' + (p.examStatus === "Just finished" ? " selected" : "") + '>Just finished</option>' +
+      '<option' + (p.examStatus === "Awaiting results" ? " selected" : "") + '>Awaiting results</option>' +
+      '<option' + (p.examStatus === "Results received" ? " selected" : "") + '>Results received</option>' +
+      '</select></div>' +
+      '<div class="field"><label for="pRes">Results status</label>' +
+      '<select id="pRes">' +
+      '<option value="">Select...</option>' +
+      '<option' + (p.resultsStatus === "Happy" ? " selected" : "") + '>Happy with results</option>' +
+      '<option' + (p.resultsStatus === "Mixed" ? " selected" : "") + '>Mixed results</option>' +
+      '<option' + (p.resultsStatus === "Disappointed" ? " selected" : "") + '>Disappointed</option>' +
+      '<option' + (p.resultsStatus === "No results yet" ? " selected" : "") + '>No results yet</option>' +
+      '</select></div>' +
+      '<div class="field"><label for="pInt">Career interests (comma-separated)</label>' +
+      '<input id="pInt" placeholder="e.g. engineering, teaching, business" value="' + esc(p.interests) + '"></div>' +
+      '<div class="field"><label for="pStudy">Do you want to continue studying?</label>' +
+      '<select id="pStudy">' +
+      '<option value="">Select...</option>' +
+      '<option' + (p.wantsStudy === "Yes" ? " selected" : "") + '>Yes</option>' +
+      '<option' + (p.wantsStudy === "Maybe" ? " selected" : "") + '>Maybe</option>' +
+      '<option' + (p.wantsStudy === "No" ? " selected" : "") + '>No</option>' +
+      '</select></div>' +
+      '<div class="field"><label for="pWork">Do you want to work?</label>' +
+      '<select id="pWork">' +
+      '<option value="">Select...</option>' +
+      '<option' + (p.wantsWork === "Yes" ? " selected" : "") + '>Yes</option>' +
+      '<option' + (p.wantsWork === "Maybe" ? " selected" : "") + '>Maybe</option>' +
+      '<option' + (p.wantsWork === "No" ? " selected" : "") + '>No</option>' +
+      '</select></div>' +
+      '<div class="field"><label for="pBiz">Interested in starting a business?</label>' +
+      '<select id="pBiz">' +
+      '<option value="">Select...</option>' +
+      '<option' + (p.wantsBiz === "Yes" ? " selected" : "") + '>Yes</option>' +
+      '<option' + (p.wantsBiz === "Maybe" ? " selected" : "") + '>Maybe</option>' +
+      '<option' + (p.wantsBiz === "No" ? " selected" : "") + '>No</option>' +
+      '</select></div>' +
+      '<div class="field"><label for="pGap">Considering a gap year?</label>' +
+      '<select id="pGap">' +
+      '<option value="">Select...</option>' +
+      '<option' + (p.considersGap === "Yes" ? " selected" : "") + '>Yes</option>' +
+      '<option' + (p.considersGap === "Maybe" ? " selected" : "") + '>Maybe</option>' +
+      '<option' + (p.considersGap === "No" ? " selected" : "") + '>No</option>' +
+      '</select></div>' +
+      '<div class="btn-row">' +
+      '<button class="btn" data-a="saveprofile">Save profile</button>' +
+      '<button class="btn ghost" data-a="back">Back</button>' +
+      '</div>' +
+      '</div>';
+  }
+
+  function renderPathways() {
+    var cards = PATHWAYS.map(function (p) {
+      return '<button class="gcard" data-a="pathway" data-v="' + esc(p.id) + '" style="text-align:left">' +
+        '<div class="ic">' + p.icon + '</div>' +
+        '<div class="ttl">' + esc(p.title) + '</div>' +
+        '<div class="dsc">' + esc(p.desc) + '</div>' +
+        '</button>';
+    }).join("");
+    return '<h1 class="pagetitle">Explore pathways</h1>' +
+      '<p class="lede">University is not the only route. Explore all eight and see what fits.</p>' +
+      '<div class="grid">' + cards + '</div>';
+  }
+
+  function renderPathway() {
+    var p = findPathway(S.selectedPathway);
+    if (!p) { S.view = "pathways"; return renderPathways(); }
+    return '<h1 class="pagetitle">' + p.icon + ' ' + esc(p.title) + '</h1>' +
+      '<p class="lede">' + esc(p.desc) + '</p>' +
+      '<div class="sec">' +
+      '<h2>Practical tips</h2>' +
+      '<p style="font-size:14px;line-height:1.6;color:#3d2a1e">' + esc(p.tips) + '</p>' +
+      '</div>' +
+      '<div class="sec">' +
+      '<h2>Next steps for this pathway</h2>' +
+      '<div class="note">Add an application to your tracker for a specific programme or role in this pathway.</div>' +
+      '<div class="btn-row">' +
+      '<button class="btn" data-a="go" data-v="apps">Open application tracker</button>' +
+      '<button class="btn ghost" data-a="go" data-v="milestones">Add a milestone</button>' +
+      '<button class="btn ghost" data-a="go" data-v="pathways">Back to pathways</button>' +
+      '</div>' +
+      '</div>';
+  }
+
+  function renderResults() {
+    var cards = S.results.map(function (r) {
+      return '<div class="card">' +
+        '<h3>' + esc(r.subject) + '</h3>' +
+        '<div class="sub">' + esc(r.exam || "") + ' · ' + esc(r.grade || "No grade") + '</div>' +
+        '<div class="row2" style="margin-top:6px"><span>Target grade</span><b>' + esc(r.target || "—") + '</b></div>' +
+        '<div class="btn-row" style="margin-top:8px">' +
+        '<button class="btn small danger" data-a="delresult" data-v="' + esc(r.id) + '">Delete</button>' +
+        '</div>' +
+        '</div>';
+    }).join("");
+    var body = cards || '<div class="note">No subjects tracked yet. Add your results so the planner can help you spot patterns.</div>';
+    return '<h1 class="pagetitle">Results &amp; rewrites</h1>' +
+      '<p class="lede">Track your subjects, grades and target grades. Identify which subjects you want to improve.</p>' +
+      '<div class="sec">' +
+      '<h2>Add a subject</h2>' +
+      '<div class="field"><label for="rSub">Subject</label><input id="rSub" placeholder="e.g. Mathematics"></div>' +
+      '<div class="field"><label for="rExam">Examination</label><input id="rExam" placeholder="e.g. BGCSE 2024"></div>' +
+      '<div class="field"><label for="rGrade">Grade</label><input id="rGrade" placeholder="e.g. C"></div>' +
+      '<div class="field"><label for="rTarget">Target grade</label><input id="rTarget" placeholder="e.g. B"></div>' +
+      '<button class="btn" data-a="addresult">Add subject</button>' +
+      '</div>' +
+      '<div>' + body + '</div>';
+  }
+
+  function renderApps() {
+    var cards = S.apps.map(function (a) {
+      var stageIdx = STAGES.indexOf(a.stage);
+      var pct = Math.round((stageIdx + 1) / STAGES.length * 100);
+      return '<div class="card">' +
+        '<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;flex-wrap:wrap">' +
+        '<h3>' + esc(a.programme) + '</h3>' +
+        '<span class="tag">' + esc(a.stage) + '</span>' +
+        '</div>' +
+        '<div class="sub">' + esc(a.institution || "") + '</div>' +
+        '<div class="row2"><span>Stage</span><b>' + (stageIdx + 1) + ' of ' + STAGES.length + '</b></div>' +
+        '<div style="height:6px;border-radius:4px;background:#efe4d6;overflow:hidden;margin:6px 0"><div style="height:100%;background:var(--brown);width:' + pct + '%"></div></div>' +
+        '<div class="field" style="margin-top:8px"><label>Update stage</label>' +
+        '<select data-a="appstage" data-v="' + esc(a.id) + '">' +
+        STAGES.map(function (s) { return '<option' + (s === a.stage ? " selected" : "") + '>' + esc(s) + '</option>'; }).join("") +
+        '</select></div>' +
+        (a.notes ? '<div class="note">' + esc(a.notes) + '</div>' : "") +
+        '<div class="btn-row" style="margin-top:8px">' +
+        '<button class="btn small danger" data-a="delapp" data-v="' + esc(a.id) + '">Delete</button>' +
+        '</div>' +
+        '</div>';
+    }).join("");
+    var body = cards || '<div class="empty"><div class="em">📋</div><div>No applications tracked yet.</div></div>';
+    return '<h1 class="pagetitle">Application tracker</h1>' +
+      '<p class="lede">' + S.apps.length + ' tracked. Record each institution, programme and status as you go.</p>' +
+      '<div class="sec">' +
+      '<h2>Add an application</h2>' +
+      '<div class="field"><label for="apProg">Programme or role</label><input id="apProg" placeholder="e.g. BSc Computer Science"></div>' +
+      '<div class="field"><label for="apInst">Institution or organisation</label><input id="apInst" placeholder="e.g. University of Botswana"></div>' +
+      '<div class="field"><label for="apNotes">Notes (requirements, deadline, contact)</label><textarea id="apNotes"></textarea></div>' +
+      '<button class="btn" data-a="addapp">Add application</button>' +
+      '</div>' +
+      '<div>' + body + '</div>';
+  }
+
+  function renderGap() {
+    var g = S.gapPlan;
+    var goalChips = GAP_GOALS.map(function (goal) {
+      var on = g.goals.indexOf(goal) >= 0;
+      return '<button class="chip' + (on ? " on" : "") + '" data-a="gapgoal" data-v="' + esc(goal) + '">' + esc(goal) + '</button>';
+    }).join("");
+    return '<h1 class="pagetitle">Gap year planner</h1>' +
+      '<p class="lede">A gap year works best with goals. Choose a duration and the objectives you want to achieve.</p>' +
+      '<div class="sec">' +
+      '<h2>Duration</h2>' +
+      '<div class="field"><label for="gDur">How long?</label>' +
+      '<select id="gDur">' +
+      ['3 months', '6 months', '9 months', '12 months'].map(function (d) { return '<option' + (g.duration === d ? " selected" : "") + '>' + esc(d) + '</option>'; }).join("") +
+      '</select></div>' +
+      '</div>' +
+      '<div class="sec">' +
+      '<h2>Goals</h2>' +
+      '<div style="display:flex;flex-wrap:wrap;gap:6px">' + goalChips + '</div>' +
+      '</div>' +
+      '<div class="sec">' +
+      '<h2>Notes</h2>' +
+      '<div class="field"><label for="gNotes">Your plan in your own words</label>' +
+      '<textarea id="gNotes" data-a="gapnotes" placeholder="In the first three months I will ...">' + esc(g.notes) + '</textarea></div>' +
+      '</div>' +
+      '<div class="sec">' +
+      '<div class="note">Suggested: break your gap year into three-month blocks. Each block should have one main goal, one supporting activity, and one way to measure progress.</div>' +
+      '</div>';
+  }
+
+  function renderSkills() {
+    var chips = SKILL_AREAS.map(function (area) {
+      var on = S.skills.indexOf(area) >= 0;
+      return '<button class="chip' + (on ? " on" : "") + '" data-a="skill" data-v="' + esc(area) + '">' + esc(area) + '</button>';
+    }).join("");
+    return '<h1 class="pagetitle">Skills roadmap</h1>' +
+      '<p class="lede">Choose areas you want to build. Skills count whether they are learned at school, at home, or online.</p>' +
+      '<div class="sec">' +
+      '<h2>Areas of interest</h2>' +
+      '<div style="display:flex;flex-wrap:wrap;gap:6px">' + chips + '</div>' +
+      '<div class="note" style="margin-top:10px">' + S.skills.length + ' areas selected.</div>' +
+      '</div>' +
+      '<div class="sec">' +
+      '<div class="note">Build a skill by doing a small project. Every portfolio item you add here increases your evidence.</div>' +
+      '<button class="btn ghost full" data-a="go" data-v="portfolio">Go to portfolio</button>' +
+      '</div>';
+  }
+
+  function renderPortfolio() {
+    var cards = S.portfolio.map(function (p) {
+      return '<div class="card">' +
+        '<h3>' + esc(p.title) + '</h3>' +
+        '<div class="sub">' + esc(p.category || "Personal") + (p.date ? ' · ' + esc(p.date) : '') + '</div>' +
+        (p.description ? '<p>' + esc(p.description) + '</p>' : "") +
+        (p.skills ? '<div style="margin-top:6px">' + p.skills.split(",").map(function (s) { return '<span class="tag">' + esc(s.trim()) + '</span>'; }).join("") + '</div>' : "") +
+        '<div class="btn-row" style="margin-top:8px">' +
+        '<button class="btn small danger" data-a="delport" data-v="' + esc(p.id) + '">Delete</button>' +
+        '</div>' +
+        '</div>';
+    }).join("");
+    var body = cards || '<div class="empty"><div class="em">📁</div><div>Your portfolio is empty.</div><div style="margin-top:8px"><button class="btn ghost" data-a="addportform">Add your first item</button></div></div>';
+    return '<h1 class="pagetitle">Portfolio</h1>' +
+      '<p class="lede">A record of what you have done. Add school projects, art, coding, sport, leadership, volunteering, or anything practical.</p>' +
+      '<div class="sec">' +
+      '<h2>Add an item</h2>' +
+      '<div class="field"><label for="ptTitle">Title</label><input id="ptTitle" placeholder="e.g. School science fair project"></div>' +
+      '<div class="field"><label for="ptCat">Category</label>' +
+      '<select id="ptCat">' +
+      ['School', 'Art', 'Writing', 'Coding', 'Sport', 'Leadership', 'Volunteering', 'Business', 'Practical', 'Certificate', 'Personal'].map(function (c) { return '<option>' + esc(c) + '</option>'; }).join("") +
+      '</select></div>' +
+      '<div class="field"><label for="ptDesc">Description</label><textarea id="ptDesc" placeholder="What did you do, and what did you learn?"></textarea></div>' +
+      '<div class="field"><label for="ptSkills">Skills shown (comma-separated)</label><input id="ptSkills" placeholder="e.g. teamwork, problem solving"></div>' +
+      '<div class="field"><label for="ptDate">Date</label><input id="ptDate" type="date"></div>' +
+      '<button class="btn" data-a="addport">Add item</button>' +
+      '</div>' +
+      '<div>' + body + '</div>';
+  }
+
+  function renderFinance() {
+    var b = S.budgets;
+    var costs = num(b.tuition) + num(b.transport) + num(b.food) + num(b.books) + num(b.equip);
+    var gap = Math.max(0, costs - num(b.savings));
+    var pct = costs > 0 ? Math.min(100, Math.round(num(b.savings) / costs * 100)) : 0;
+    return '<h1 class="pagetitle">Financial planner</h1>' +
+      '<p class="lede">Estimate costs for a pathway and see how your savings compare. Numbers are illustrative only.</p>' +
+      '<div class="sec">' +
+      '<h2>Choose a pathway</h2>' +
+      '<div class="field"><label for="bPath">Pathway</label>' +
+      '<select id="bPath" data-a="budgetpath">' +
+      PATHWAYS.map(function (p) { return '<option value="' + esc(p.id) + '"' + (b.pathway === p.id ? " selected" : "") + '>' + esc(p.title) + '</option>'; }).join("") +
+      '</select></div>' +
+      '</div>' +
+      '<div class="sec">' +
+      '<h2>Estimated costs</h2>' +
+      '<div class="field"><label for="b_tuition">Tuition / registration</label><input id="b_tuition" type="number" min="0" value="' + esc(b.tuition) + '"></div>' +
+      '<div class="field"><label for="b_transport">Transport</label><input id="b_transport" type="number" min="0" value="' + esc(b.transport) + '"></div>' +
+      '<div class="field"><label for="b_food">Food</label><input id="b_food" type="number" min="0" value="' + esc(b.food) + '"></div>' +
+      '<div class="field"><label for="b_books">Books &amp; equipment</label><input id="b_books" type="number" min="0" value="' + esc(b.books) + '"></div>' +
+      '<div class="field"><label for="b_equip">Other</label><input id="b_equip" type="number" min="0" value="' + esc(b.equip) + '"></div>' +
+      '<div class="field"><label for="b_savings">Available savings or funding</label><input id="b_savings" type="number" min="0" value="' + esc(b.savings) + '"></div>' +
+      '</div>' +
+      '<div class="sec">' +
+      '<h2>Result</h2>' +
+      '<div class="row2"><span>Total costs</span><b id="bCosts">' + costs.toFixed(2) + '</b></div>' +
+      '<div class="row2"><span>Funding gap</span><b id="bGap">' + gap.toFixed(2) + '</b></div>' +
+      '<div class="row2"><span>Percentage covered</span><b id="bPct">' + pct + '%</b></div>' +
+      '<div class="note">Do not treat these figures as predictions. They are your own estimates.</div>' +
+      '</div>';
+  }
+
+  function renderMilestones() {
+    var cards = S.milestones.slice().reverse().map(function (m) {
+      return '<div class="card">' +
+        '<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;flex-wrap:wrap">' +
+        '<h3>' + esc(m.title) + '</h3>' +
+        '<span class="tag">' + esc(m.category) + '</span>' +
+        '</div>' +
+        (m.date ? '<div class="row2" style="margin-top:6px"><span>Target date</span><b>' + esc(m.date) + '</b></div>' : "") +
+        (m.notes ? '<div class="note">' + esc(m.notes) + '</div>' : "") +
+        '<div class="btn-row" style="margin-top:8px">' +
+        '<button class="btn small ghost" data-a="togglems" data-v="' + esc(m.id) + '">' + (m.done ? "Mark undone" : "Mark done") + '</button>' +
+        '<button class="btn small danger" data-a="delms" data-v="' + esc(m.id) + '">Delete</button>' +
+        '</div>' +
+        '</div>';
+    }).join("");
+    var body = cards || '<div class="empty"><div class="em">🗓️</div><div>No milestones yet.</div></div>';
+    var opts = MILESTONE_CATS.map(function (c) { return '<option>' + esc(c) + '</option>'; }).join("");
+    return '<h1 class="pagetitle">Milestones</h1>' +
+      '<p class="lede">A timeline of the next steps you are working towards.</p>' +
+      '<div class="sec">' +
+      '<h2>Add a milestone</h2>' +
+      '<div class="field"><label for="msTitle">Title</label><input id="msTitle" placeholder="e.g. Submit university application"></div>' +
+      '<div class="field"><label for="msCat">Category</label><select id="msCat">' + opts + '</select></div>' +
+      '<div class="field"><label for="msDate">Target date</label><input id="msDate" type="date"></div>' +
+      '<div class="field"><label for="msNotes">Notes</label><textarea id="msNotes"></textarea></div>' +
+      '<button class="btn" data-a="addms">Add milestone</button>' +
+      '</div>' +
+      '<div>' + body + '</div>';
+  }
+
+  function renderWellbeing() {
+    var cards = REFLECT.map(function (q, i) {
+      var key = "r" + i;
+      var val = S.reflections[key] || "";
+      return '<div class="card">' +
+        '<h3>' + esc(q) + '</h3>' +
+        '<div class="field" style="margin-top:8px"><textarea data-a="reflect" data-v="' + esc(key) + '" placeholder="Your thoughts...">' + esc(val) + '</textarea></div>' +
+        '</div>';
+    }).join("");
+    return '<h1 class="pagetitle">Reflection &amp; wellbeing</h1>' +
+      '<p class="lede">Finishing school can feel uncertain, disappointing, or overwhelming. These prompts are for you — nothing is shared with anyone.</p>' +
+      '<div class="sec">' +
+      '<div class="note">If you feel stuck or hopeless, talk to a trusted adult, a teacher, or a counselling service. This planner is not a mental health service — it is a thinking tool.</div>' +
+      '</div>' +
+      cards;
+  }
+
+  function renderSettings() {
+    return '<h1 class="pagetitle">Settings</h1>' +
+      '<div class="sec">' +
+      '<h2>Demo Mode</h2>' +
+      '<p class="hint">Demo Mode controls whether sample pathways and scenarios are shown.</p>' +
+      '<div class="btn-row">' +
+      '<button class="btn" data-a="demo" data-v="on">' + (S.demo ? "✓ Demo ON" : "Turn Demo ON") + '</button>' +
+      '<button class="btn ghost" data-a="demo" data-v="off">' + (!S.demo ? "✓ Demo OFF" : "Turn Demo OFF") + '</button>' +
+      '</div>' +
+      '<button class="btn small danger" data-a="resetdemo" style="margin-top:8px">Reset all saved data</button>' +
+      '</div>' +
+      '<div class="sec">' +
+      '<h2>Country</h2>' +
+      '<div class="field"><label for="sCountry">Country</label>' +
+      '<select id="sCountry">' +
+      Object.keys(COUNTRY_LABELS).map(function (c) { return '<option value="' + esc(c) + '"' + (S.country === c ? " selected" : "") + '>' + esc(COUNTRY_LABELS[c]) + '</option>'; }).join("") +
+      '</select></div>' +
+      '</div>';
+  }
+
+  function act(a, v) {
+    if (a === "back") {
+      if (S.view !== "home") { S.view = "home"; S.editId = null; return render(); }
+      if (history.length > 1) history.back();
+      else location.href = "../pathways.html";
+      return;
+    }
+    if (a === "go") { S.view = v; return render(); }
+    if (a === "pathway") { S.selectedPathway = v; S.view = "pathway"; return render(); }
+    if (a === "saveprofile") {
+      S.profile = {
+        name: ($("pName") ? $("pName").value : "").trim(),
+        eduLevel: ($("pEdu") ? $("pEdu").value : ""),
+        examStatus: ($("pExam") ? $("pExam").value : ""),
+        resultsStatus: ($("pRes") ? $("pRes").value : ""),
+        interests: ($("pInt") ? $("pInt").value : "").trim(),
+        wantsStudy: ($("pStudy") ? $("pStudy").value : ""),
+        wantsWork: ($("pWork") ? $("pWork").value : ""),
+        wantsBiz: ($("pBiz") ? $("pBiz").value : ""),
+        considersGap: ($("pGap") ? $("pGap").value : "")
+      };
+      try { store.put("limbo_profile", S.profile).catch(function () {}); } catch (e) {}
+      toast("Profile saved", "success");
+      S.view = "home";
+      return render();
+    }
+    if (a === "addresult") {
+      var sub = ($("rSub") ? $("rSub").value : "").trim();
+      if (!sub) { toast("Enter a subject", "error"); return; }
+      S.results.push({
+        id: "r_" + Date.now().toString(36),
+        subject: sub,
+        exam: ($("rExam") ? $("rExam").value : "").trim(),
+        grade: ($("rGrade") ? $("rGrade").value : "").trim(),
+        target: ($("rTarget") ? $("rTarget").value : "").trim()
+      });
+      try { store.put("limbo_results", S.results).catch(function () {}); } catch (e) {}
+      toast("Subject added", "success");
+      return render();
+    }
+    if (a === "delresult") {
+      S.results = S.results.filter(function (x) { return x.id !== v; });
+      try { store.put("limbo_results", S.results).catch(function () {}); } catch (e) {}
+      return render();
+    }
+    if (a === "addapp") {
+      var prog = ($("apProg") ? $("apProg").value : "").trim();
+      if (!prog) { toast("Enter a programme", "error"); return; }
+      S.apps.push({
+        id: "ap_" + Date.now().toString(36),
+        programme: prog,
+        institution: ($("apInst") ? $("apInst").value : "").trim(),
+        notes: ($("apNotes") ? $("apNotes").value : "").trim(),
+        stage: "Researching",
+        created: Date.now()
+      });
+      try { store.put("limbo_apps", S.apps).catch(function () {}); } catch (e) {}
+      toast("Application added", "success");
+      return render();
+    }
+    if (a === "delapp") {
+      if (!confirm("Delete this application?")) return;
+      S.apps = S.apps.filter(function (x) { return x.id !== v; });
+      try { store.put("limbo_apps", S.apps).catch(function () {}); } catch (e) {}
+      return render();
+    }
+    if (a === "gapgoal") {
+      var idx = S.gapPlan.goals.indexOf(v);
+      if (idx >= 0) S.gapPlan.goals.splice(idx, 1);
+      else S.gapPlan.goals.push(v);
+      try { store.put("limbo_gap", S.gapPlan).catch(function () {}); } catch (e) {}
+      return render();
+    }
+    if (a === "skill") {
+      var i2 = S.skills.indexOf(v);
+      if (i2 >= 0) S.skills.splice(i2, 1);
+      else S.skills.push(v);
+      try { store.put("limbo_skills", S.skills).catch(function () {}); } catch (e) {}
+      return render();
+    }
+    if (a === "addport") {
+      var title = ($("ptTitle") ? $("ptTitle").value : "").trim();
+      if (!title) { toast("Enter a title", "error"); return; }
+      S.portfolio.push({
+        id: "po_" + Date.now().toString(36),
+        title: title,
+        category: ($("ptCat") ? $("ptCat").value : "Personal"),
+        description: ($("ptDesc") ? $("ptDesc").value : "").trim(),
+        skills: ($("ptSkills") ? $("ptSkills").value : "").trim(),
+        date: ($("ptDate") ? $("ptDate").value : ""),
+        created: Date.now()
+      });
+      try { store.put("limbo_portfolio", S.portfolio).catch(function () {}); } catch (e) {}
+      toast("Item added", "success");
+      return render();
+    }
+    if (a === "delport") {
+      if (!confirm("Delete this portfolio item?")) return;
+      S.portfolio = S.portfolio.filter(function (x) { return x.id !== v; });
+      try { store.put("limbo_portfolio", S.portfolio).catch(function () {}); } catch (e) {}
+      return render();
+    }
+    if (a === "addms") {
+      var t = ($("msTitle") ? $("msTitle").value : "").trim();
+      if (!t) { toast("Enter a title", "error"); return; }
+      S.milestones.push({
+        id: "ms_" + Date.now().toString(36),
+        title: t,
+        category: ($("msCat") ? $("msCat").value : "Personal"),
+        date: ($("msDate") ? $("msDate").value : ""),
+        notes: ($("msNotes") ? $("msNotes").value : "").trim(),
+        done: false
+      });
+      try { store.put("limbo_milestones", S.milestones).catch(function () {}); } catch (e) {}
+      toast("Milestone added", "success");
+      return render();
+    }
+    if (a === "togglems") {
+      var m = findMilestone(v);
+      if (m) {
+        m.done = !m.done;
+        try { store.put("limbo_milestones", S.milestones).catch(function () {}); } catch (e) {}
+        render();
+      }
+      return;
+    }
+    if (a === "delms") {
+      if (!confirm("Delete this milestone?")) return;
+      S.milestones = S.milestones.filter(function (x) { return x.id !== v; });
+      try { store.put("limbo_milestones", S.milestones).catch(function () {}); } catch (e) {}
+      return render();
+    }
+    if (a === "demo") { S.demo = (v === "on"); try { store.put("limbo_demo", S.demo).catch(function () {}); } catch (e) {} toast(S.demo ? "Demo ON" : "Demo OFF", "success"); return render(); }
+    if (a === "resetdemo") {
+      if (!confirm("Reset all saved Limbo Planner data?")) return;
+      S.profile = { name: "", eduLevel: "", examStatus: "", resultsStatus: "", interests: "", wantsStudy: "", wantsWork: "", wantsBiz: "", considersGap: "" };
+      S.apps = []; S.results = []; S.gapPlan = { duration: "6 months", goals: [], notes: "" }; S.skills = []; S.portfolio = []; S.budgets = { pathway: "uni", tuition: "", transport: "", food: "", books: "", equip: "", savings: "" }; S.milestones = []; S.reflections = {};
+      try {
+        store.put("limbo_profile", S.profile).catch(function () {});
+        store.put("limbo_apps", S.apps).catch(function () {});
+        store.put("limbo_results", S.results).catch(function () {});
+        store.put("limbo_gap", S.gapPlan).catch(function () {});
+        store.put("limbo_skills", S.skills).catch(function () {});
+        store.put("limbo_portfolio", S.portfolio).catch(function () {});
+        store.put("limbo_budgets", S.budgets).catch(function () {});
+        store.put("limbo_milestones", S.milestones).catch(function () {});
+        store.put("limbo_reflections", S.reflections).catch(function () {});
+      } catch (e) {}
+      toast("Data reset", "success");
+      return render();
+    }
+  }
+
+  document.addEventListener("click", function (e) {
+    var el = e.target && e.target.closest ? e.target.closest("[data-a]") : null;
+    if (el) {
+      if (el.tagName === "SELECT" || el.tagName === "INPUT") return;
+      act(el.getAttribute("data-a"), el.getAttribute("data-v"));
+    }
+  });
+  document.addEventListener("change", function (e) {
+    var t = e.target;
+    if (!t) return;
+    if (t.getAttribute && t.getAttribute("data-a") === "appstage") {
+      var app = findApp(t.getAttribute("data-v"));
+      if (app) {
+        app.stage = t.value;
+        try { store.put("limbo_apps", S.apps).catch(function () {}); } catch (er) {}
+        render();
+      }
+      return;
+    }
+    if (t.id === "gDur") {
+      S.gapPlan.duration = t.value;
+      try { store.put("limbo_gap", S.gapPlan).catch(function () {}); } catch (er) {}
+      return;
+    }
+    if (t.id === "sCountry") {
+      S.country = t.value;
+      try { store.put("limbo_country", S.country).catch(function () {}); } catch (er) {}
+      render();
+      return;
+    }
+    if (t.id === "bPath") {
+      S.budgets.pathway = t.value;
+      try { store.put("limbo_budgets", S.budgets).catch(function () {}); } catch (er) {}
+      render();
+      return;
+    }
+  });
+  document.addEventListener("input", function (e) {
+    var t = e.target;
+    if (!t) return;
+    if (t.getAttribute && t.getAttribute("data-a") === "gapnotes") {
+      S.gapPlan.notes = t.value;
+      try { store.put("limbo_gap", S.gapPlan).catch(function () {}); } catch (er) {}
+      return;
+    }
+    if (t.getAttribute && t.getAttribute("data-a") === "reflect") {
+      S.reflections[t.getAttribute("data-v")] = t.value;
+      try { store.put("limbo_reflections", S.reflections).catch(function () {}); } catch (er) {}
+      return;
+    }
+    if (t.id && t.id.indexOf("b_") === 0) {
+      S.budgets[t.id.slice(2)] = t.value;
+      try { store.put("limbo_budgets", S.budgets).catch(function () {}); } catch (er) {}
+      var b = S.budgets;
+      var costs = num(b.tuition) + num(b.transport) + num(b.food) + num(b.books) + num(b.equip);
+      var gap = Math.max(0, costs - num(b.savings));
+      var pct = costs > 0 ? Math.min(100, Math.round(num(b.savings) / costs * 100)) : 0;
+      var cEl = $("bCosts"); if (cEl) cEl.textContent = costs.toFixed(2);
+      var gEl = $("bGap"); if (gEl) gEl.textContent = gap.toFixed(2);
+      var pEl = $("bPct"); if (pEl) pEl.textContent = pct + "%";
+      return;
+    }
+  });
+
+  window.addEventListener("error", function (e) {
+    var main = $("main");
+    if (main && main.getAttribute("data-state") !== "ready") {
+      main.innerHTML = '<div class="sec"><h2>Could not load</h2><div class="note">' + esc(e.message || "Script error") + '</div></div>';
+      main.setAttribute("data-state", "error");
+    }
+  });
+
+  render();
+
+  try {
+    store.get("limbo_profile").then(function (v) { if (v && typeof v === "object") { for (var k in v) S.profile[k] = v[k]; render(); } }).catch(function () {});
+    store.get("limbo_apps").then(function (v) { if (Array.isArray(v)) { S.apps = v; render(); } }).catch(function () {});
+    store.get("limbo_results").then(function (v) { if (Array.isArray(v)) { S.results = v; render(); } }).catch(function () {});
+    store.get("limbo_gap").then(function (v) { if (v && typeof v === "object") { S.gapPlan = v; render(); } }).catch(function () {});
+    store.get("limbo_skills").then(function (v) { if (Array.isArray(v)) { S.skills = v; render(); } }).catch(function () {});
+    store.get("limbo_portfolio").then(function (v) { if (Array.isArray(v)) { S.portfolio = v; render(); } }).catch(function () {});
+    store.get("limbo_budgets").then(function (v) { if (v && typeof v === "object") { S.budgets = v; render(); } }).catch(function () {});
+    store.get("limbo_milestones").then(function (v) { if (Array.isArray(v)) { S.milestones = v; render(); } }).catch(function () {});
+    store.get("limbo_reflections").then(function (v) { if (v && typeof v === "object") { S.reflections = v; render(); } }).catch(function () {});
+    store.get("limbo_demo").then(function (v) { if (typeof v === "boolean") { S.demo = v; render(); } }).catch(function () {});
+    store.get("limbo_country").then(function (v) { if (typeof v === "string") { S.country = v; render(); } }).catch(function () {});
+  } catch (e) {}
+})();
+</script>
+
+<script>
+/* PortalMainNavInit */
+(function(){
+  var b=document.getElementById('backBtn');
+  if(b){ b.addEventListener('click', function(){ if(history.length>1) history.back(); else location.href='../0-School_Portal_Main.html'; }); }
+  // portrait guard is CSS-driven; this ensures it doesn't block when not landscape-phone
+})();
+</script>
+</body>
+</html>

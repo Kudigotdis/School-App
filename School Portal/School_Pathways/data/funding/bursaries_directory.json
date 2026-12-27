@@ -1,0 +1,14 @@
+{
+  "dataset": "bursaries_directory",
+  "schemaVersion": "1.0.0",
+  "dataVersion": "0.1.0",
+  "country": "BW",
+  "academicYear": null,
+  "language": "en",
+  "lastUpdated": "2026-12-23",
+  "source": null,
+  "verificationStatus": "starter_unverified",
+  "isIllustrative": true,
+  "notes": "Intentionally empty. Add only currently open or clearly dated opportunities from official funder sources. Never infer eligibility, amounts, deadlines, or availability.",
+  "records": []
+}

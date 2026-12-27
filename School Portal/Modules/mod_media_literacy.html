@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<title>News &amp; Media Literacy Checker</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--brown:#4b2e21;--brown-d:#2d1a12;--brown-l:#7a5340;--tan:#dcbc8f;--cream:#fbf6ee;--ink:#2a1b13;--muted:#8b7163;--line:#eadfd2;--danger:#b23b2e;--ok:#2f6b3a;--warn:#a8701a}
+[hidden]{display:none!important}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--brown);color:#fff;min-height:100vh;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
+input,select,textarea{font:inherit;color:var(--ink)}
+.hdr{position:sticky;top:0;z-index:30;height:62px;background:#fff;color:var(--brown-d);display:flex;align-items:center;gap:8px;padding:0 14px;box-shadow:0 1px 6px rgba(0,0,0,.2)}
+.back{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--brown-d);font-size:22px;line-height:1}
+.back svg{width:24px;height:24px}
+.hdr-name{margin-left:auto;font-weight:700;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.main{max-width:560px;margin:0 auto;padding:16px 12px 40px}
+.pagetitle{font-family:Georgia,"Times New Roman",serif;font-size:23px;font-weight:700;color:#fff;margin:4px 2px 4px}
+.lede{font-size:13px;color:rgba(255,255,255,.78);line-height:1.5;margin:0 2px 14px}
+.sec{background:var(--cream);color:var(--ink);border-radius:16px;padding:16px;margin-bottom:12px}
+.sec h2{font-size:16px;color:var(--brown-d);margin-bottom:4px}
+.hint{font-size:13px;color:var(--muted);line-height:1.5;margin-bottom:12px}
+.btn{display:inline-block;padding:11px 16px;border-radius:10px;background:var(--brown);color:#fff;font-weight:600;font-size:14px;text-align:center}
+.btn.small{padding:8px 12px;font-size:13px;border-radius:8px}
+.btn.ghost{background:#fff;color:var(--brown);box-shadow:inset 0 0 0 1.5px var(--brown)}
+.btn.tan{background:var(--tan);color:var(--brown-d)}
+.btn.danger{background:var(--danger)}
+.btn.full{display:block;width:100%;margin-top:8px}
+.btn-row{display:flex;gap:8px;flex-wrap:wrap}
+.check-row{display:flex;align-items:flex-start;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.check-row:last-child{border-bottom:none}
+.check-row .grow{flex:1;min-width:0}
+.check-row b{font-size:14px;display:block}
+.check-row .sub{font-size:12px;color:var(--muted);line-height:1.45;margin-top:2px}
+.check{width:22px;height:22px;border-radius:6px;border:2px solid var(--line);display:flex;align-items:center;justify-content:center;flex-shrink:0;color:#fff;font-size:14px;font-weight:700;background:#fff;cursor:pointer}
+.check.on{background:var(--ok);border-color:var(--ok)}
+.score{text-align:center;padding:12px 0}
+.score b{display:block;font-size:40px;color:var(--brown-d);font-family:Georgia,serif;line-height:1}
+.score span{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.prog{height:8px;border-radius:6px;background:#efe4d6;overflow:hidden;margin:6px 0}
+.prog i{display:block;height:100%;background:var(--brown);border-radius:6px}
+.tag{display:inline-block;font-size:11px;background:#efe4d6;color:var(--brown);padding:2px 8px;border-radius:20px;margin-top:4px}
+.tag.ok{background:#e1f0df;color:var(--ok)}
+.tag.warn{background:#fbe8d2;color:var(--warn)}
+.tag.bad{background:#fbe3df;color:var(--danger)}
+.note{background:#fff;border-left:3px solid var(--tan);padding:10px 12px;border-radius:8px;font-size:12px;line-height:1.5;color:#5e4b3f;margin:8px 0}
+.examples{background:#fff;border-radius:14px;padding:14px;margin-bottom:10px;border:1px solid var(--line)}
+.examples h3{font-size:15px;color:var(--brown-d);margin-bottom:4px}
+.examples .sub{font-size:12px;color:var(--muted);line-height:1.45;margin-top:2px}
+.examples p{font-size:13px;line-height:1.55;color:#4a3a30;margin-top:8px}
+.toast{position:fixed;top:74px;left:50%;transform:translate(-50%,-6px);background:var(--brown-d);color:#fff;padding:10px 16px;border-radius:10px;font-size:14px;z-index:200;opacity:0;transition:opacity .25s,transform .25s;pointer-events:none;max-width:90%;text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.toast.error{background:#7b241c}
+.toast.success{background:#2f6b3a}
+
+/* --- injected: main-app header + portrait guard --- */
+.hdr-l{display:flex;align-items:center;gap:4px;flex-shrink:0}
+.badge{width:44px;height:44px;display:flex;align-items:center;justify-content:center;flex-shrink:0;text-decoration:none}
+.badge img{width:100%;height:100%;object-fit:contain}
+.hdr-name{margin-left:auto;font-weight:700;font-size:15px;color:var(--brown-d);text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.back svg{width:24px;height:24px}
+#portraitGuard{display:none;position:fixed;inset:0;z-index:9999;background:rgba(45,26,18,.96);color:#fff;align-items:center;justify-content:center;text-align:center;padding:24px}
+#portraitGuard .pg-card{max-width:320px}
+#portraitGuard h2{font-size:20px;margin-bottom:8px}
+#portraitGuard p{font-size:14px;line-height:1.5;color:rgba(255,255,255,.85)}
+@media (orientation: landscape) and (max-height: 520px){#portraitGuard{display:flex}}
+</style>
+</head>
+<body>
+<header class="hdr">
+  <div class="hdr-l">
+    <button class="back" id="backBtn" aria-label="Back" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg></button>
+    <a class="badge" href="../0-School_Portal_Main.html" aria-label="Go to main app"><img src="../../Assets/logos/Ethan_School_Logo.webp" alt="Ethan logo" onerror="this.style.display='none'"></a>
+  </div>
+  <div class="hdr-name">News &amp;amp; Media Literacy Checker</div>
+</header>
+
+<div id="portraitGuard" aria-live="polite">
+  <div class="pg-card">
+    <h2>Portrait mode recommended</h2>
+    <p>This School Portal module is designed for mobile portrait view. Please rotate your device for the best experience.</p>
+  </div>
+</div>
+<main class="main" id="main" data-state="loading">
+  <div class="sec"><div class="note">Loading…</div></div>
+</main>
+<div class="toast" id="toast"></div>
+
+<script>
+(function () {
+  "use strict";
+
+  var $ = function (id) { return document.getElementById(id); };
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+
+  function toast(msg, type) {
+    var t = $("toast");
+    if (!t) return;
+    t.textContent = msg;
+    t.className = "toast show" + (type === "success" ? " success" : type === "error" ? " error" : "");
+    clearTimeout(toast._t);
+    toast._t = setTimeout(function () { t.classList.remove("show"); }, 2600);
+  }
+
+  var dbPromise = null;
+  function openDB() {
+    if (dbPromise) return dbPromise;
+    dbPromise = new Promise(function (res, rej) {
+      try {
+        var r = indexedDB.open("ethan_pathways_v1", 1);
+        r.onupgradeneeded = function () {
+          try { r.result.createObjectStore("kv"); } catch (e) {}
+        };
+        r.onsuccess = function () { res(r.result); };
+        r.onerror = function () { rej(r.error || new Error("IndexedDB error")); };
+        r.onblocked = function () { rej(new Error("IndexedDB blocked")); };
+      } catch (e) { rej(e); }
+    });
+    return dbPromise;
+  }
+  function tx(mode, fn) {
+    return openDB().then(function (db) {
+      return new Promise(function (res, rej) {
+        try {
+          var t = db.transaction("kv", mode);
+          var req = fn(t.objectStore("kv"));
+          t.oncomplete = function () { res(req ? req.result : undefined); };
+          t.onerror = function () { rej(t.error || new Error("tx error")); };
+        } catch (e) { rej(e); }
+      });
+    });
+  }
+  var store = {
+    get: function (k) { return tx("readonly", function (s) { return s.get(k); }); },
+    put: function (k, v) { return tx("readwrite", function (s) { return s.put(v, k); }); }
+  };
+
+  var CHECKS = [
+    { id: "source", label: "Who made it?", hint: "Is there a named author, organisation or account? Do they exist outside this post?" },
+    { id: "evidence", label: "What is the evidence?", hint: "Are there named sources, data, or links to original documents? Or only strong claims?" },
+    { id: "date", label: "When was it published?", hint: "Old news reshared as new is a common trick. Look for a clear date." },
+    { id: "other", label: "Who else is reporting it?", hint: "Can you find the same story from two independent, reputable outlets?" },
+    { id: "purpose", label: "Why was it shared?", hint: "Is the goal to inform, to sell, to shock, or to get clicks? Emotion is often a signal." },
+    { id: "image", label: "Is the image real?", hint: "Reverse image search or look for context. Old or edited images are common." }
+  ];
+
+  var EXAMPLES = [
+    {
+      id: "e1",
+      title: '"BREAKING: Scientists confirm X causes Y!"',
+      verdict: "Likely misleading",
+      reason: "Strong claims about health usually need a named study, journal and date. Check the actual source before sharing.",
+      flags: ["Shocking headline", "No named source", "No date"]
+    },
+    {
+      id: "e2",
+      title: '"Local school wins national science award"',
+      verdict: "Plausible — verify",
+      reason: "A specific, modest claim is more likely to be true, but still check the awarding body and date.",
+      flags: ["Named organisation", "Specific claim"]
+    },
+    {
+      id: "e3",
+      title: '"Forward this to 10 people or something bad happens"',
+      verdict: "Chain message",
+      reason: "Chain messages are almost always false and often harmful. Do not forward them.",
+      flags: ["Urgency", "Threat", "Asks you to share"]
+    }
+  ];
+
+  var S = { view: "check", ticks: {}, exampleId: null };
+
+  function score() {
+    var n = 0, i;
+    for (i = 0; i < CHECKS.length; i++) if (S.ticks[CHECKS[i].id]) n++;
+    return CHECKS.length ? Math.round(n / CHECKS.length * 100) : 0;
+  }
+
+  function verdictClass(v) {
+    if (v === "Chain message") return "bad";
+    if (v === "Likely misleading") return "warn";
+    return "warn";
+  }
+
+  function render() {
+    var main = $("main");
+    if (!main) return;
+    var backBtn = $("backBtn");
+    if (backBtn) backBtn.innerHTML = "‹";
+    var html;
+    if (S.view === "examples") html = renderExamples();
+    else if (S.view === "example") html = renderExample();
+    else html = renderCheck();
+    main.innerHTML = html;
+    main.setAttribute("data-state", "ready");
+  }
+
+  function renderCheck() {
+    var pct = score();
+    var rows = CHECKS.map(function (c) {
+      var on = !!S.ticks[c.id];
+      return '<div class="check-row">' +
+        '<button class="check' + (on ? ' on' : '') + '" data-a="tick" data-v="' + esc(c.id) + '">' + (on ? '✓' : '') + '</button>' +
+        '<div class="grow"><b>' + esc(c.label) + '</b><div class="sub">' + esc(c.hint) + '</div></div>' +
+        '</div>';
+    }).join("");
+    return '<h1 class="pagetitle">News &amp; Media Literacy Checker</h1>' +
+      '<p class="lede">Before you share something online, run it through these six checks. Tick each one you have actually done.</p>' +
+      '<div class="sec">' +
+      '<h2>Your check</h2>' +
+      '<div class="score"><b>' + pct + '%</b><span>of checks ticked</span></div>' +
+      '<div class="prog"><i style="width:' + pct + '%"></i></div>' +
+      '</div>' +
+      '<div class="sec">' +
+      '<h2>Six checks</h2>' +
+      rows +
+      '<div class="btn-row" style="margin-top:12px">' +
+      '<button class="btn small ghost" data-a="reset">Reset checks</button>' +
+      '<button class="btn small" data-a="examples">See worked examples</button>' +
+      '</div>' +
+      '</div>' +
+      '<div class="sec">' +
+      '<div class="note"><b>Rule of thumb:</b> if you cannot find the answer to at least three of these checks in two minutes, do not share the post.</div>' +
+      '</div>';
+  }
+
+  function renderExamples() {
+    var cards = EXAMPLES.map(function (e) {
+      var flags = e.flags.map(function (f) {
+        return '<span class="tag">' + esc(f) + '</span>';
+      }).join(" ");
+      return '<div class="examples">' +
+        '<h3>' + esc(e.title) + '</h3>' +
+        '<span class="tag ' + verdictClass(e.verdict) + '">' + esc(e.verdict) + '</span>' +
+        '<p>' + esc(e.reason) + '</p>' +
+        '<div class="btn-row" style="margin-top:8px">' + flags + '</div>' +
+        '<button class="btn small" data-a="example" data-v="' + esc(e.id) + '" style="margin-top:8px">Open</button>' +
+        '</div>';
+    }).join("");
+    return '<h1 class="pagetitle">Worked examples</h1>' +
+      '<p class="lede">Three common patterns and how the six checks would treat them.</p>' +
+      cards +
+      '<button class="btn full tan" data-a="back">Back to checks</button>';
+  }
+
+  function renderExample() {
+    var e = null, i;
+    for (i = 0; i < EXAMPLES.length; i++) if (EXAMPLES[i].id === S.exampleId) e = EXAMPLES[i];
+    if (!e) { S.view = "examples"; return renderExamples(); }
+    var flags = e.flags.map(function (f) {
+      return '<span class="tag">' + esc(f) + '</span>';
+    }).join(" ");
+    return '<h1 class="pagetitle">' + esc(e.title) + '</h1>' +
+      '<p class="lede">' + esc(e.verdict) + '</p>' +
+      '<div class="sec">' +
+      '<p style="font-size:15px;line-height:1.6;color:#3d2a1e">' + esc(e.reason) + '</p>' +
+      '<div class="btn-row" style="margin-top:10px">' + flags + '</div>' +
+      '<div class="note" style="margin-top:10px">Try the six checks on a real post you have seen this week. Which check would have caught it?</div>' +
+      '<button class="btn full tan" data-a="back">Back to examples</button>' +
+      '</div>';
+  }
+
+  function act(a, v) {
+    if (a === "back") {
+      if (S.view === "example") { S.view = "examples"; return render(); }
+      if (S.view === "examples") { S.view = "check"; return render(); }
+      if (history.length > 1) history.back();
+      else location.href = "../0-School_Portal_Main.html";
+      return;
+    }
+    if (a === "tick") {
+      S.ticks[v] = !S.ticks[v];
+      try { store.put("media_ticks", S.ticks).catch(function () {}); } catch (e) {}
+      return render();
+    }
+    if (a === "reset") {
+      S.ticks = {};
+      try { store.put("media_ticks", S.ticks).catch(function () {}); } catch (e) {}
+      return render();
+    }
+    if (a === "examples") { S.view = "examples"; return render(); }
+    if (a === "example") { S.exampleId = v; S.view = "example"; return render(); }
+  }
+
+  document.addEventListener("click", function (e) {
+    var el = e.target && e.target.closest ? e.target.closest("[data-a]") : null;
+    if (el) act(el.getAttribute("data-a"), el.getAttribute("data-v"));
+  });
+
+  window.addEventListener("error", function (e) {
+    var main = $("main");
+    if (main && main.getAttribute("data-state") !== "ready") {
+      main.innerHTML = '<div class="sec"><h2>Could not load</h2><div class="note">' +
+        esc(e.message || "Script error") + '</div></div>';
+      main.setAttribute("data-state", "error");
+    }
+  });
+
+  render();
+
+  try {
+    store.get("media_ticks").then(function (t) {
+      if (t && typeof t === "object") {
+        S.ticks = t;
+        render();
+      }
+    }).catch(function () {});
+  } catch (e) {}
+})();
+</script>
+
+<script>
+/* PortalMainNavInit */
+(function(){
+  var b=document.getElementById('backBtn');
+  if(b){ b.addEventListener('click', function(){ if(history.length>1) history.back(); else location.href='../0-School_Portal_Main.html'; }); }
+  // portrait guard is CSS-driven; this ensures it doesn't block when not landscape-phone
+})();
+</script>
+</body>
+</html>

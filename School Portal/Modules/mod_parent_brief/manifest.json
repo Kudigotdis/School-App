@@ -1,0 +1,14 @@
+{
+  "id": "mod_parent_brief",
+  "name": "Parent Brief",
+  "version": "1.0.0",
+  "type": "feature",
+  "entry": "../mod_parent_brief.html",
+  "roles": ["parent", "admin"],
+  "menu": { "label": "Parent Brief", "icon": "envelope-open-text", "order": 24 },
+  "contributes": {
+    "routes": [],
+    "views": ["../mod_parent_brief.html"],
+    "settings": {}
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "baseUrl": ".",
+    "allowJs": true,
+    "checkJs": false,
+    "paths": {
+      "@portal/main": ["0-School_Portal_Main.html"],
+      "@portal/dictionary": ["1_Dictionary_App.html"],
+      "@portal/admin": ["2_Admin_dashboard_portal.html"],
+      "@portal/coach": ["2_Coach_dashboard_portal.html"],
+      "@portal/parent": ["2_Parent_dashboard_portal.html"],
+      "@portal/sickbay": ["2_Sickbay_and_health_dashboard_portal.html"],
+      "@portal/student": ["2_Student_dashboard_portal.html"],
+      "@portal/teacher": ["2_Teacher_dashboard_portal.html"],
+      "@portal/transport": ["2_Transport_dashboard_portal.html"],
+      "@portal/houses": ["3_School_houses.html"],
+      "@modules": ["Modules"],
+      "@modules/*": ["Modules/*"]
+    }
+  },
+  "include": ["**/*.html", "**/*.js", "**/*.ts", "**/*.json", "**/*.css"],
+  "exclude": [
+    "node_modules",
+    "**/node_modules",
+    "chroma_drop/**",
+    "connect_4_classic/**",
+    "English_dictionary.json",
+    "waterfalls_school-noticeboard_flyers/**",
+    "School_Pathways/**",
+    "HUB/**"
+  ]
+}

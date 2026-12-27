@@ -5,37 +5,36 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Shamisai</title>
 <style>
-:root{--bg:#ffffff;--text:#1b1d22;--muted:#6b7280;--line:#e5e7eb;--soft:#f5f6f8;--dark:#1b1d22;--r:14px}
+:root{--bg:#ffffff;--text:#1b1d22;--muted:#6b7280;--line:#e5e7eb;--soft:#f5f6f8;--dark:#1b1d22;--accent:#0f766e;--r:14px}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
-html,body{margin:0;min-height:100%;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:15px;line-height:1.4;-webkit-tap-highlight-color:transparent}
-button,input,select{font:inherit}
-.app{max-width:520px;margin:0 auto;min-height:100vh;background:var(--bg);display:flex;flex-direction:column}
+html,body{margin:0;min-height:100%;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:15px;line-height:1.45;-webkit-tap-highlight-color:transparent}
+button,input,select,textarea{font:inherit}
+.app{max-width:520px;margin:0 auto;min-height:100vh;background:var(--bg);display:flex;flex-direction:column;position:relative}
 .muted{color:var(--muted);font-size:13px;margin:4px 0 0}
 .center{text-align:center}
-h1,h2{margin:0}
+h1,h2,h3{margin:0}
 h2{font-size:15px;margin-bottom:10px}
+h3{font-size:14px;margin-bottom:6px}
 
-.thumb{width:90px;height:90px;min-width:90px;border:0;padding:0;border-radius:12px;background:#f1f2f5;overflow:hidden;display:flex;align-items:center;justify-content:center;cursor:pointer;font-weight:700;font-size:22px;color:var(--text)}
+.thumb{width:84px;height:84px;min-width:84px;border:0;padding:0;border-radius:12px;background:#f1f2f5;overflow:hidden;display:flex;align-items:center;justify-content:center;cursor:pointer;font-weight:700;font-size:20px;color:var(--text)}
 .thumb img{width:100%;height:100%;object-fit:cover;display:block}
 div.thumb{cursor:default}
 
 /* Home */
-.home{flex:1;display:flex;flex-direction:column;align-items:center;padding:12vh 16px 24px}
+.home{flex:1;display:flex;flex-direction:column;align-items:center;padding:8vh 16px 24px}
 .home>*{width:100%}
-.home-logo-wrap{display:flex;flex-direction:column;align-items:center;margin-bottom:28px}
-.home-logo{height:120px;max-width:80%;object-fit:contain;border:0;display:block}
-.wordmark{display:flex;flex-direction:column;align-items:center;gap:10px}
-.wordmark span{font-size:30px;font-weight:800;letter-spacing:-.02em}
+.home-logo-wrap{display:flex;flex-direction:column;align-items:center;margin-bottom:22px}
+.home-logo{height:108px;max-width:80%;object-fit:contain;border:0;display:block}
 .search{width:100%;height:50px;border-radius:26px;border:1px solid var(--line);padding:0 20px;font-size:16px;box-shadow:0 1px 6px rgba(0,0,0,.08);outline:none;background:#fff;color:var(--text)}
 .search:focus{border-color:#9ca3af}
 .hbtns{display:flex;gap:10px;margin-top:14px}
 .pill{flex:1;padding:12px;border-radius:999px;border:1px solid var(--line);background:#fff;font-weight:600;font-size:14px;color:var(--text);cursor:pointer}
-.links{display:flex;gap:28px;justify-content:center;margin-top:12px}
-.links button{background:none;border:0;color:var(--text);font-weight:600;font-size:15px;padding:8px 6px;cursor:pointer}
-#results{margin-top:20px}
+.links{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+.links button{background:none;border:0;color:var(--text);font-weight:600;font-size:14px;padding:8px 6px;cursor:pointer}
+#results{margin-top:18px}
 .list{border-top:1px solid var(--line)}
-.row{display:flex;gap:14px;align-items:center;padding:10px 16px;border-bottom:1px solid var(--line);cursor:pointer}
+.row{display:flex;gap:12px;align-items:center;padding:11px 16px;border-bottom:1px solid var(--line);cursor:pointer}
 .row:active{background:#f7f8fa}
 .row-body{min-width:0;flex:1}
 .row-title{font-weight:600;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -43,61 +42,107 @@ div.thumb{cursor:default}
 .letter{padding:6px 16px;font-size:12px;font-weight:700;color:var(--muted);background:#f7f8fa;border-bottom:1px solid var(--line)}
 
 /* Pages */
-.page{flex:1;display:flex;flex-direction:column;min-height:100vh}
-.topbar{padding:14px 16px;border-bottom:1px solid var(--line);position:sticky;top:0;background:#fff;z-index:5}
+.page{flex:1;display:flex;flex-direction:column;min-height:100vh;padding-bottom:84px}
+.topbar{padding:14px 16px;border-bottom:1px solid var(--line);position:sticky;top:0;background:#fff;z-index:10;display:flex;align-items:center;justify-content:space-between;gap:8px}
 .brand{font-weight:800;font-size:18px;letter-spacing:-.01em}
 .count{padding:10px 16px 6px}
-.card{background:#fff;border-radius:var(--r);padding:16px;margin:0 16px 12px}
-.school-head{display:flex;gap:14px;align-items:center;padding:18px 16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:15px;margin:0 16px 12px}
+.school-head{display:flex;gap:14px;align-items:center;padding:18px 16px 12px}
 .head-text{min-width:0;flex:1}
 .school-head h1{font-size:20px;line-height:1.25;margin-bottom:4px}
+.badge-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.badge{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px;background:#ecfdf5;color:#065f46;border:1px solid #a7f3d0}
+.badge.vac{background:#eff6ff;color:#1d4ed8;border-color:#bfdbfe}
 .card p{margin:0 0 8px;font-size:14px}
 .chip{display:inline-block;font-size:12px;padding:4px 10px;border-radius:999px;background:#f1f2f5;margin:0 6px 6px 0}
-.gal{display:grid;grid-template-columns:repeat(auto-fill,90px);gap:8px;justify-content:start}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,84px);gap:8px;justify-content:start}
 .team{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line)}
 .team:last-child{border-bottom:0;padding-bottom:0}
 .team:first-child{padding-top:0}
 .lvl{font-size:13px;color:var(--muted);margin-top:3px}
 .lvl b{color:var(--text);font-weight:600}
 .contact-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.cbtn{display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px 6px;border-radius:12px;background:var(--soft);color:var(--text);text-decoration:none;font-size:12px;font-weight:600}
-.cbtn.off{opacity:.35}
-.cico svg{width:24px;height:24px;display:block}
+.cbtn{display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px 6px;border-radius:12px;background:var(--soft);color:var(--text);text-decoration:none;font-size:12px;font-weight:600;border:0;cursor:pointer}
+.cbtn.off{opacity:.35;pointer-events:none}
+.cico svg{width:22px;height:22px;display:block}
 .sec-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.sec-btn{display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:14px;border-radius:12px;background:var(--soft);border:0;cursor:pointer;text-align:left;color:var(--text)}
-.sec-t{font-weight:700;font-size:14px}
+.sec-btn{display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:13px;border-radius:12px;background:var(--soft);border:1px solid var(--line);cursor:pointer;text-align:left;color:var(--text)}
+.sec-t{font-weight:700;font-size:13px}
 .sec-s{font-size:12px;color:var(--muted)}
 .kv{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--line);font-size:14px}
 .kv:last-child{border-bottom:0}
-.kv .k{font-weight:600;flex:0 0 45%}
+.kv .k{font-weight:600;flex:0 0 46%}
 .kv .v{text-align:right;flex:1}
 .kv .v.nc{color:var(--muted);font-style:italic}
 .group{font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;margin:14px 0 4px}
 .group:first-child{margin-top:0}
 .linkbtn{display:block;text-align:center;margin-top:12px;padding:12px;border-radius:12px;background:var(--soft);color:var(--text);font-weight:600;text-decoration:none;font-size:14px}
 .tick{display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px;cursor:pointer}
+.tick:last-child{border-bottom:0}
 .tick input{width:20px;height:20px;margin:0}
 .seg{display:flex;gap:8px;padding:0 16px 12px}
 .seg .btn{flex:1}
-.btn.on{background:var(--dark);color:#fff}
+.btn.on{background:var(--dark);color:#fff;border-color:var(--dark)}
 .back-wrap{padding:16px;margin-top:auto}
-.back{width:100%;padding:16px;border:0;border-radius:14px;background:var(--dark);color:#fff;font-weight:700;font-size:16px;cursor:pointer;display:block}
+.back{width:100%;padding:15px;border:0;border-radius:14px;background:var(--dark);color:#fff;font-weight:700;font-size:15px;cursor:pointer;display:block}
 .pad{padding-top:12px}
+
+/* News / Bulletin Feed */
+.pinned{margin:12px 16px 0;padding:12px 14px;border-radius:12px;background:#fffbeb;border:1px solid #fcd34d;border-left:4px solid #d97706;font-size:13px;font-weight:600;cursor:pointer}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:10px 16px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip-btn{white-space:nowrap;padding:7px 13px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--text);font-size:13px;font-weight:600;cursor:pointer}
+.chip-btn.on{background:var(--dark);color:#fff;border-color:var(--dark)}
+.loc-filters{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:0 16px 10px}
+.loc-filters select{width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--text);font-size:13px}
+.bcard{background:#fff;border:1px solid var(--line);border-radius:var(--r);margin:0 16px 14px;overflow:hidden}
+.bhead{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 14px}
+.bhead-left{display:flex;align-items:center;gap:10px;min-width:0}
+.blogo{width:34px;height:34px;border-radius:8px;background:var(--soft);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:12px;overflow:hidden;flex-shrink:0}
+.blogo img{width:100%;height:100%;object-fit:cover}
+.btag{font-size:11px;font-weight:700;padding:3px 8px;border-radius:999px;background:var(--soft);white-space:nowrap}
+.bmedia{position:relative;aspect-ratio:16/9;background:#111827;overflow:hidden;cursor:pointer}
+.bmedia img{width:100%;height:100%;object-fit:cover;display:block}
+.bcounter{position:absolute;top:10px;right:10px;background:rgba(0,0,0,.72);color:#fff;font-size:11px;font-weight:700;padding:3px 8px;border-radius:999px}
+.bplay{position:absolute;bottom:10px;right:10px;background:rgba(0,0,0,.78);color:#fff;font-size:12px;font-weight:700;padding:4px 9px;border-radius:999px}
+.bbody{padding:14px}
+.btitle{font-size:16px;font-weight:800;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.bsnip{font-size:13px;color:var(--muted);margin-top:6px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.bfoot{display:flex;align-items:center;justify-content:space-between;margin-top:12px;padding-top:10px;border-top:1px solid var(--line)}
+.icon-btn{background:none;border:0;padding:4px 6px;cursor:pointer;font-size:13px;font-weight:700;color:var(--text);display:inline-flex;align-items:center;gap:5px}
+.cross-card{margin:0 16px 12px;padding:14px;border-radius:var(--r);background:var(--soft);border:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:10px;cursor:pointer}
+
+/* Tour Booking */
+.mode-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.mode-card{padding:14px;border-radius:12px;border:1.5px solid var(--line);background:#fff;text-align:left;cursor:pointer}
+.mode-card.on{border-color:var(--dark);background:var(--soft)}
+.field{margin-bottom:10px}
+.field label{display:block;font-size:12px;font-weight:700;color:var(--muted);margin-bottom:4px}
+.field input,.field select,.field textarea{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--text)}
+.slot-grid{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.slot-btn{padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:#fff;font-size:13px;font-weight:600;cursor:pointer}
+.slot-btn.on{background:var(--dark);color:#fff;border-color:var(--dark)}
+.slot-btn:disabled{opacity:.4;cursor:not-allowed}
+.pass-box{border:1.5px dashed var(--dark);border-radius:14px;padding:16px;background:var(--soft);text-align:center}
+.pass-code{font-size:26px;font-weight:800;letter-spacing:.08em;margin:6px 0}
+.sticky-cta{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:520px;background:#fff;border-top:1px solid var(--line);padding:10px 16px;display:flex;gap:8px;z-index:20}
+.sticky-cta .btn{margin:0}
 
 /* Settings */
 .btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
-.btn{flex:1 1 auto;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--soft);color:var(--text);font-weight:600;font-size:14px;cursor:pointer}
+.btn{flex:1 1 auto;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--soft);color:var(--text);font-weight:600;font-size:14px;cursor:pointer;text-decoration:none;text-align:center}
+.btn.primary{background:var(--dark);color:#fff;border-color:var(--dark)}
 .btn.ghost{background:#fff}
 .sel{width:100%;padding:12px;border-radius:12px;border:1px solid var(--line);background:#fff;font-size:15px;margin-top:8px}
-.logo-preview{height:110px;display:flex;align-items:center;justify-content:center;margin-bottom:4px}
+.logo-preview{height:100px;display:flex;align-items:center;justify-content:center;margin-bottom:4px}
 .logo-preview img{height:100%;max-width:80%;object-fit:contain}
 .colour-row{display:flex;gap:12px;align-items:center;margin-top:10px}
 .colour-row input[type=color]{width:56px;height:44px;border:0;background:none;padding:0;cursor:pointer}
 .status{margin:0 16px 12px;font-size:13px;color:var(--muted)}
 .hidden-input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
 
-/* Image preview */
-.pop{position:fixed;inset:0;background:rgba(0,0,0,.8);display:flex;align-items:center;justify-content:center;padding:16px;z-index:50}
+/* Image preview lightbox */
+.pop{position:fixed;inset:0;background:rgba(0,0,0,.88);display:flex;align-items:center;justify-content:center;padding:16px;z-index:50}
 .pop-inner{width:100%;max-width:520px}
 .pop img{width:100%;max-height:72vh;object-fit:contain;background:#fff;border-radius:12px;display:block}
 .pop .back{margin-top:12px}
@@ -109,6 +154,7 @@ div.thumb{cursor:default}
 <div id="pop" class="pop" hidden>
   <div class="pop-inner">
     <img id="popImg" alt="">
+    <div id="popCaption" class="muted" style="color:#fff;text-align:center;margin-top:8px"></div>
     <button class="back" type="button" data-close>Close</button>
   </div>
 </div>
@@ -121,20 +167,16 @@ div.thumb{cursor:default}
 <input type="file" id="secFiles" accept="image/*" multiple class="hidden-input">
 
 <script>
-const DEFAULT_COLOR = '#eef0f3';
-const DEFAULT_MARK = '<svg viewBox="0 0 120 120" width="96" height="96" aria-hidden="true"><circle cx="60" cy="60" r="56" fill="#1b1d22"/><path d="M78 40c-6-6-16-7-24-4-8 3-10 12-3 16 7 4 17 5 19 13 2 9-8 12-18 9-6-2-10-6-11-8" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round"/></svg>';
+const DEFAULT_COLOR = '#ffffff';
+const DEFAULT_MARK = '<svg viewBox="0 0 120 120" width="92" height="92" aria-hidden="true"><circle cx="60" cy="60" r="56" fill="#1b1d22"/><path d="M78 40c-6-6-16-7-24-4-8 3-10 12-3 16 7 4 17 5 19 13 2 9-8 12-18 9-6-2-10-6-11-8" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round"/></svg>';
 
-const ICON = {
-  call: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>',
-  facebook: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 22v-8h2.7l.4-3.2h-3.1V8.8c0-.9.3-1.5 1.6-1.5h1.6V4.4c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.4-4 4.1v2.4H7.6V14h2.7v8z"/></svg>',
-  x: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.2 2h3.4l-7.4 8.5L23 22h-6.8l-5.3-7-6.1 7H1.4l7.9-9L1 2h7l4.8 6.4L18.2 2zm-1.2 18h1.9L7.1 3.9H5.1L17 20z"/></svg>',
-  instagram: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></svg>',
-  whatsapp: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 21l1.5-4.5A9 9 0 1 1 8 19.5L3 21z"/><path d="M9 10c0 2.5 2.5 5 5 5l1-1.5-1.8-.9-.7.7c-.8-.4-1.6-1.2-2-2l.7-.7-.9-1.8L9 10z" fill="currentColor" stroke="none"/></svg>',
-  pin: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>',
-  tour: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>',
-  globe: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2c3 3.5 3 16.5 0 20M12 2c-3 3.5-3 16.5 0 20"/></svg>',
-  mail: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="2,6 12,13 22,6"/></svg>'
-};
+/* ---------- Demo school (read from Example School Info/ next to this page) ---------- */
+const DEMO_COUNTRY = 'Botswana'; /* the demo file has no country field; its school is Gaborone, South East */
+const DEMO_FILE = 'Example School Info/example_school_gaborone.json';
+const DEMO_LOGO = 'Example School Info/ExampleSchoolLogo.jpg';
+const DEMO_ID = 'bw-example-001';
+let DEMO = null;
+let demoError = false;
 
 const COUNTRIES = [
   { name: 'Botswana', currency: 'BWP' },
@@ -143,29 +185,206 @@ const COUNTRIES = [
 const SECTORS = ['Public (Government)', 'Private', 'Parastatal', 'Trust', 'Mission', 'Community', 'Other'];
 const RELIGIONS = ['Non-denominational', 'Catholic', 'Anglican', 'Methodist', 'Presbyterian', 'Pentecostal/Apostolic', 'Seventh-day Adventist', 'Islamic', 'Hindu', 'Jewish', 'Secular', 'Other'];
 const CURRICULA = ['ZIMSEC', 'Cambridge', 'BGCSE', 'IGCSE', 'IB', 'Montessori', 'Waldorf', 'Other'];
+const NEWS_CATS = ['All', 'Videos', 'Admissions', 'Academics', 'Sports', 'Funding & Banks', 'Ministry', 'Events'];
 const SECTIONS = [
-  { key: 'academics', label: 'Academics', title: 'Academics & Curriculum' },
-  { key: 'fees', label: 'Fees', title: 'Fees & Financial Requirements' },
-  { key: 'logistics', label: 'Logistics', title: 'Logistics & Daily Routine' },
-  { key: 'environment', label: 'Environment & Safety', title: 'Environment, Safety & Extracurriculars' },
-  { key: 'admissions', label: 'Admissions', title: 'Admissions Process' }
+  { key: 'academics', label: 'Academics & Results', title: 'Academic Performance & Track Record' },
+  { key: 'boarding', label: 'Boarding & Hostels', title: 'Boarding & Accommodation' },
+  { key: 'infrastructure', label: 'Utilities & Labs', title: 'Infrastructure & Local Utilities' },
+  { key: 'fees', label: 'Fees & Levies', title: 'Detailed Fees & Hidden Costs' },
+  { key: 'extracurriculars', label: 'Sports & Culture', title: 'Extracurriculars, Sports & Culture' },
+  { key: 'logistics', label: 'Daily Logistics', title: 'Daily Logistics & Parent Convenience' },
+  { key: 'pastoral', label: 'Culture & Rules', title: 'Pastoral Care, Discipline & Appearance' },
+  { key: 'governance', label: 'Accreditations & SEN', title: 'Accreditations, Support & Pathways' },
+  { key: 'admissions', label: 'Admissions', title: 'Admissions & Trust Signals' }
 ];
 const MAX_PHOTOS = 10;
 
-let DB = { logo: '', country: 'Botswana', files: {}, logos: {}, gallery: {}, colors: {} };
+const DEFAULT_SECTION_BLUEPRINT = {
+  academics: [
+    { group: 'Exam Track Record', label: '3–5 year pass rates (ZIMSEC/BEC/Cambridge)', value: '' },
+    { group: 'Exam Track Record', label: '5+ O-Level (incl. Eng/Math) & 15+ A-Level %', value: '' },
+    { group: 'Subjects & Support', label: 'Languages (Shona, Ndebele, Setswana, French, Mandarin)', value: '' },
+    { group: 'Subjects & Support', label: 'STEM & practicals (CS, D&T, Agric, Woodwork)', value: '' },
+    { group: 'Subjects & Support', label: 'Remedial, SEN & gifted/accelerated support', value: '' }
+  ],
+  boarding: [
+    { group: 'Accommodation', label: 'Boarding type (Day, Weekly, Full Termly)', value: '' },
+    { group: 'Accommodation', label: 'Dormitory setup & matron/housemaster ratio', value: '' },
+    { group: 'Meals & Rules', label: 'Weekly menu, diets (Halal/veg/allergies) & tuckshop', value: '' },
+    { group: 'Meals & Rules', label: 'Exeat weekends, visiting days & phone policy', value: '' }
+  ],
+  infrastructure: [
+    { group: 'Utilities', label: 'Solar, generator, borehole & JoJo tank capacity', value: '' },
+    { group: 'Tech', label: 'Student Wi-Fi, lab ratios, smartboards & BYOD', value: '' },
+    { group: 'Facilities', label: 'Labs, library, pool (heated/unheated), fields & hall', value: '' }
+  ],
+  fees: [
+    { group: 'Payment & Levies', label: 'Currencies (USD/ZiG/BWP) & payment rails', value: '' },
+    { group: 'Termly & Extras', label: 'Tuition', value: '', money: true },
+    { group: 'Termly & Extras', label: 'Application, acceptance, PTA/SDC & caution deposit', value: '', money: true },
+    { group: 'Termly & Extras', label: 'Boarding, bus zones, meals, exam & book packs', value: '', money: true },
+    { group: 'Aid', label: 'Sibling, early-bird & scholarship options', value: '' }
+  ],
+  extracurriculars: [
+    { group: 'Activities', label: 'Sports offered', value: '' },
+    { group: 'Activities', label: 'Clubs, music, robotics & arts', value: '' },
+    { group: 'League', label: 'Association / tier (ATS, ISASA, CHISZ)', value: '' }
+  ],
+  logistics: [
+    { group: 'Routine', label: 'Drop-off, assembly, sports finish & aftercare', value: '' },
+    { group: 'Transport', label: 'Routes, GPS tracking & owned vs. contracted buses', value: '' },
+    { group: 'Uniforms', label: 'Estimated uniform cost & official stockists', value: '' }
+  ],
+  pastoral: [
+    { group: 'Ethos & Care', label: 'Religious affiliation & chapel attendance', value: '' },
+    { group: 'Discipline', label: 'Anti-bullying, counselor/chaplain & zero corporal punishment', value: '' },
+    { group: 'Appearance', label: 'Hair, grooming, blazer, jewelry & phone rules', value: '' },
+    { group: 'Updates', label: 'WhatsApp broadcasts, portals & open days', value: '' }
+  ],
+  governance: [
+    { group: 'Identity & Registration', label: 'Gender policy, grades, selective & MoPSE/Ministry reg', value: '' },
+    { group: 'Staff & SEN', label: 'Degree/Cambridge staff %, dyslexia/ADHD & wheelchair access', value: '' },
+    { group: 'Pathways & Heritage', label: 'Tours, SAT/IELTS, university placements & SDC/PTA', value: '' }
+  ],
+  admissions: [
+    { group: 'Intake', label: 'Live vacancy indicator & target grades/forms', value: '' },
+    { group: 'Process', label: 'Deadlines, documents, entrance test & verification date', value: '' }
+  ]
+};
+
+const SEED_BULLETINS = [
+  {
+    bulletinId: 'bul_2026_089',
+    schoolId: 'zw-001',
+    publisher: 'Harare Highlands Trust School',
+    town: 'Harare',
+    area: 'Borrowdale',
+    isPinned: true,
+    category: 'Academics',
+    publishedAt: '2026-12-20T09:00:00Z',
+    headline: '2026 Cambridge IGCSE & AS-Level Results Released',
+    summary: 'Our Form 4 and Lower 6 cohorts achieved a 96% pass rate with 42 subject distinctions across Sciences and Mathematics.',
+    body: 'Full breakdown of departmental achievements, top student awards, and commentary from the Head of Academics. Mathematics, Physics, and Computer Science led distinction counts.\n• 98% pass rate in Core Sciences\n• 14 students achieved 15+ points at A-Level\n• Scholarship interviews open for 2027 intake.',
+    media: [
+      { type: 'video', url: '', thumbnailUrl: '', durationSeconds: 48, caption: 'Headmaster addressing the 2026 graduating cohort.' },
+      { type: 'image', url: '', caption: 'Top 5 Science and Mathematics distinction winners.' }
+    ],
+    highlights: { 'Exam Board': 'Cambridge International', 'Overall Pass Rate': '96%', 'Grade A*/A Distinctions': '42' },
+    linkedProfileTab: 'academics',
+    cta: { label: 'Enquire for 2027 Intake', actionType: 'whatsapp', target: '+263770000000' }
+  },
+  {
+    bulletinId: 'bul_2026_092',
+    schoolId: 'bw-001',
+    publisher: 'Gaborone Ridge Academy',
+    town: 'Gaborone',
+    area: 'Extension 9',
+    isPinned: false,
+    category: 'Admissions',
+    publishedAt: '2026-12-18T11:30:00Z',
+    headline: '2027 Form 1 & Boarding Applications Open',
+    summary: 'Limited weekly and termly boarding places remain for Term 1 2027. Book a group open day or private hostel walkthrough.',
+    body: 'Admissions assessments run weekly through January.\n• Application fee: BWP 250 (non-refundable)\n• Bring latest report & birth certificate\n• Bursary forms available at reception.',
+    media: [{ type: 'image', url: '', caption: 'Senior wing and boarding quad in Gaborone.' }],
+    highlights: { 'Intake Year': '2027 Term 1', 'Target Forms': 'Form 1 & Lower 6', 'Deadline': '2027-01-24' },
+    linkedProfileTab: 'boarding',
+    cta: { label: 'Book Campus Tour', actionType: 'tour', target: 'bw-001' }
+  },
+  {
+    bulletinId: 'news_2026_101',
+    schoolId: '',
+    publisher: 'Ministry of Education',
+    town: 'Harare',
+    area: 'CBD',
+    isPinned: true,
+    category: 'Ministry',
+    publishedAt: '2026-12-22T08:00:00Z',
+    headline: '2027 National School Term Calendar Announced',
+    summary: 'Official term opening and closing dates for all registered primary and secondary schools across the country.',
+    body: 'The Ministry has released the approved 2027 academic calendar.\n• Term 1 opens Tuesday 12 January 2027\n• Mid-term exeat window confirmed for February\n• Boarding schools may receive Form 1 students from 10 January.',
+    media: [{ type: 'image', url: '', caption: 'Official 2027 School Calendar notice.' }],
+    highlights: { 'Publisher': 'Ministry of Education', 'Term 1 Opening': '12 Jan 2027', 'Applies To': 'All Registered Schools' },
+    linkedProfileTab: 'admissions',
+    cta: { label: 'Share Update', actionType: 'whatsapp', target: '' }
+  },
+  {
+    bulletinId: 'news_2026_105',
+    schoolId: '',
+    publisher: 'EduFinance Bank',
+    town: 'Gaborone',
+    area: 'CBD',
+    isPinned: false,
+    category: 'Funding & Banks',
+    publishedAt: '2026-12-21T10:15:00Z',
+    headline: 'Flexible 2027 School Fees Payment Plans & Loans',
+    summary: 'Zero-deposit termly fee financing for parents and guardians at partner private, mission, and trust schools.',
+    body: 'Spread Term 1 tuition, boarding, and uniform costs over 3 to 12 monthly instalments.\n• Instant pre-approval via WhatsApp\n• Direct settlement to verified school accounts\n• Special rates for multi-child families.',
+    media: [{ type: 'image', url: '', caption: 'EduFinance 2027 School Fees Support.' }],
+    highlights: { 'Partner': 'EduFinance Bank', 'Repayment': '3–12 months', 'Currency': 'USD / BWP' },
+    linkedProfileTab: 'fees',
+    cta: { label: 'Enquire on WhatsApp', actionType: 'whatsapp', target: '+26771000000' }
+  }
+];
+
+const HOLIDAY_MONTHS = [4, 8, 12];
+
+let DB = {
+  logo: '',
+  country: 'Botswana',
+  files: {},
+  logos: {},
+  gallery: {},
+  colors: {},
+  bulletins: SEED_BULLETINS,
+  bookmarks: [],
+  bookings: [],
+  tourRules: {
+    privateDays: 'Tue & Thu (08:30, 10:30, 14:00)',
+    blackoutDates: ['2026-12-26', '2027-01-01'],
+    groupCap: 15,
+    cutoffHours: 12
+  }
+};
+
 let stack = [{ v: 'home' }];
 let query = '';
 let msg = '';
 let filters = { mode: 'all', sector: [], religion: [], curriculum: [], region: [] };
 let settingsSel = { country: '', school: '', sec: 'academics' };
+let newsCat = 'All';
+let newsQuery = '';
+let newsTown = '';
+let newsArea = '';
+let tourState = {
+  step: 1,
+  schoolId: 'bw-001',
+  campuses: ['Main Campus'],
+  mode: 'private',
+  focus: ['Academics & Labs'],
+  date: '2027-01-19',
+  slot: '09:30',
+  parentName: '',
+  whatsapp: '',
+  email: '',
+  relationship: 'Parent',
+  adults: 2,
+  children: 1,
+  vehicleReg: '',
+  specialNotes: '',
+  studentName: '',
+  currentGrade: 'Grade 7',
+  targetGrade: 'Form 1',
+  enrolmentType: 'Boarding',
+  lastPass: null
+};
 
-/* ---------- Storage (IndexedDB, with graceful failure) ---------- */
+/* ---------- Storage (IndexedDB) ---------- */
 let dbPromise = null;
 function idb() {
   if (!dbPromise) {
     dbPromise = new Promise((resolve, reject) => {
       try {
-        const r = indexedDB.open('shamisai', 2);
+        const r = indexedDB.open('shamisai', 3);
         r.onupgradeneeded = () => { if (!r.result.objectStoreNames.contains('kv')) r.result.createObjectStore('kv'); };
         r.onsuccess = () => resolve(r.result);
         r.onerror = () => reject(r.error);
@@ -204,7 +423,6 @@ async function save(message) {
 }
 
 /* ---------- Helpers ---------- */
-function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1).toLowerCase(); }
 function slug(s) { return String(s).toLowerCase().replace(/[^a-z0-9]/g, ''); }
 function esc(s) {
   return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -212,19 +430,48 @@ function esc(s) {
 function initials(name) {
   return String(name).split(/\s+/).filter(Boolean).slice(0, 2).map(w => w[0].toUpperCase()).join('') || 'S';
 }
+function initialsDataUrl(name) {
+  const init = initials(name);
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512"><rect width="512" height="512" rx="48" fill="#f1f2f5"/><text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" fill="#1b1d22" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif" font-size="180" font-weight="800">${esc(init)}</text></svg>`;
+  return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+}
 function countryInfo(name) { return COUNTRIES.find(c => c.name === name) || { name, currency: '' }; }
 function fileOf(name) { return DB.files[name] || null; }
-function schoolsOf(name) { const f = fileOf(name); return f ? f.schools : []; }
+function schoolsOf(name) {
+  const f = fileOf(name);
+  const list = f ? f.schools : [];
+  if (!(DEMO && DEMO.country === name)) return list;
+  return [DEMO.school, ...list.filter(s => s.id !== DEMO.school.id)];
+}
+function allSchools() {
+  const out = [];
+  Object.keys(DB.files || {}).forEach(k => {
+    (DB.files[k].schools || []).forEach(s => out.push({ ...s, _country: k }));
+  });
+  if (DEMO && !out.some(s => s.id === DEMO.school.id)) out.push({ ...DEMO.school, _country: DEMO.country });
+  return out;
+}
 function currencyOf(name) { const f = fileOf(name); return (f && f.currency) || countryInfo(name).currency; }
 function sorted(list) { return [...list].sort((a, b) => a.name.localeCompare(b.name, undefined, { sensitivity: 'base' })); }
-function findSchool(id) { return schoolsOf(DB.country).find(s => s.id === id); }
-function logoOf(s) { return (s && (DB.logos[s.id] || s.thumbnail)) || ''; }
+function findSchool(id) {
+  return schoolsOf(DB.country).find(s => s.id === id) || allSchools().find(s => s.id === id);
+}
+function logoOf(s) { return (s && (DB.logos[s.id] || (s.id === DEMO_ID ? DEMO_LOGO : '') || s.thumbnail)) || ''; }
 function colorOf(s) { return (s && DB.colors[s.id]) || DEFAULT_COLOR; }
 function sectionLabel(key) { const sc = SECTIONS.find(x => x.key === key); return sc ? sc.title : key; }
 function pickSchool(list, id) { return list.some(s => s.id === id) ? id : (list[0] ? list[0].id : ''); }
 function money(v, cur) { return cur ? `${cur} ${v}` : String(v); }
 function activeFilterCount() {
   return filters.sector.length + filters.religion.length + filters.curriculum.length + filters.region.length;
+}
+function relDate(iso) {
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return iso || '';
+  const diffDays = Math.max(0, Math.round((Date.now() - d.getTime()) / 86400000));
+  if (diffDays === 0) return 'Today';
+  if (diffDays === 1) return '1 day ago';
+  if (diffDays < 30) return `${diffDays} days ago`;
+  return d.toISOString().slice(0, 10);
 }
 
 function norm(raw, i) {
@@ -234,18 +481,22 @@ function norm(raw, i) {
   const sections = {};
   SECTIONS.forEach(sc => {
     const r = (raw.sections && raw.sections[sc.key]) || {};
+    const rawItems = Array.isArray(r.items) ? r.items : [];
+    const items = rawItems.length
+      ? rawItems.map(it => ({
+          group: String((it && it.group) || ''),
+          label: String((it && it.label) || ''),
+          value: String(it && it.value != null ? it.value : ''),
+          money: !!(it && it.money)
+        }))
+      : (DEFAULT_SECTION_BLUEPRINT[sc.key] || []).map(x => ({ ...x }));
     sections[sc.key] = {
-      updated: String(r.updated || ''),
+      updated: String(r.updated || raw.updated || ''),
       galleryUrl: String(r.galleryUrl || ''),
-      items: Array.isArray(r.items) ? r.items.map(it => ({
-        group: String((it && it.group) || ''),
-        label: String((it && it.label) || ''),
-        value: String(it && it.value != null ? it.value : ''),
-        money: !!(it && it.money)
-      })) : []
+      items
     };
   });
-  const teams = Array.isArray(raw.teams) ? raw.teams.map((t, j) => ({
+  const teams = Array.isArray(raw.teams) ? raw.teams.map(t => ({
     name: String(t.name || 'Team'),
     category: String(t.category || 'Society'),
     byLevel: Array.isArray(t.byLevel) ? t.byLevel.map(g => ({ level: String(g.level || ''), summary: String(g.summary || '') })) : []
@@ -268,6 +519,9 @@ function norm(raw, i) {
     bookingLink: String(raw.bookingLink || ''),
     galleryUrl: String(raw.galleryUrl || ''),
     updated: String(raw.updated || ''),
+    verified: raw.verified !== false,
+    vacancy: String(raw.vacancy || '2027 Intake Open'),
+    campuses: Array.isArray(raw.campuses) && raw.campuses.length ? raw.campuses : ['Main Campus'],
     about: String(raw.about || (name ? (name + ' is a ' + type.toLowerCase() + '.') : '')),
     offerings: Array.isArray(raw.offerings) ? raw.offerings.map(String) : [],
     socials: raw.socials && typeof raw.socials === 'object' ? raw.socials : {},
@@ -277,55 +531,93 @@ function norm(raw, i) {
   };
 }
 
+function seedStarterData() {
+  if (!schoolsOf('Botswana').length) {
+    DB.files.Botswana = {
+      currency: 'BWP',
+      updated: '2026-12-20',
+      schools: [norm({
+        id: 'bw-001',
+        name: 'Gaborone Ridge Academy',
+        sector: 'Private',
+        religion: 'Anglican',
+        curriculum: ['Cambridge', 'BGCSE'],
+        type: 'Secondary & Boarding School',
+        grades: 'Form 1 to Form 5',
+        region: 'South East',
+        location: 'Gaborone',
+        adminPhone: '+26771000000',
+        vacancy: '2027 Form 1 Applications Open',
+        campuses: ['Main Campus', 'Boarding Wing'],
+        updated: '2026-12-20',
+        about: 'Co-educational day and boarding school with Cambridge and BGCSE pathways.'
+      }, 0)]
+    };
+  }
+  if (!schoolsOf('Zimbabwe').length) {
+    DB.files.Zimbabwe = {
+      currency: 'USD',
+      updated: '2026-12-20',
+      schools: [norm({
+        id: 'zw-001',
+        name: 'Harare Highlands Trust School',
+        sector: 'Trust',
+        religion: 'Non-denominational',
+        curriculum: ['Cambridge', 'ZIMSEC'],
+        type: 'Co-educational School',
+        grades: 'ECD A to Upper 6',
+        region: 'Harare',
+        location: 'Borrowdale',
+        adminPhone: '+263770000000',
+        vacancy: '2027 Intake Open',
+        campuses: ['Junior Campus', 'Senior & Boarding Campus'],
+        updated: '2026-12-20',
+        about: 'Trust-governed school offering ATS-tier sports, STEM labs, and boarding.'
+      }, 0)]
+    };
+  }
+}
+
 function parseData(text) {
   const t = String(text).replace(/^\uFEFF/, '').trim();
-  try {
-    return JSON.parse(t);
-  } catch (e) {
-    // Support ESM/CJS data modules, including named exports (e.g. BOTSWANA_SCHOOLS)
-    try {
-      const body = t
-        .replace(/^\s*export\s+default\s+/m, 'const __default = ')
-        .replace(/^\s*export\s+/gm, '')
-        .replace(/^\s*module\.exports\s*=\s*/m, 'const __default = ');
-      const val = new Function(body + '\n;return (typeof __default!=="undefined"?__default'
-        + ': typeof BOTSWANA_SCHOOLS!=="undefined"?{BOTSWANA_SCHOOLS,SCHOOLS_TALLY:typeof SCHOOLS_TALLY!=="undefined"?SCHOOLS_TALLY:undefined}'
-        + ': typeof ZIMBABWE_SCHOOLS!=="undefined"?{ZIMBABWE_SCHOOLS}'
-        + ': typeof schools!=="undefined"?{schools}'
-        + ': typeof data!=="undefined"?data'
-        + ': null);')();
-      if (val != null) return val;
-    } catch (_) {}
-    const expr = t
-      .replace(/^export\s+(default\s+)?/, '')
-      .replace(/^module\.exports\s*=\s*/, '')
-      .replace(/^(const|let|var)\s+[\w$]+\s*=\s*/, '')
-      .replace(/;\s*$/, '');
+  try { return JSON.parse(t); } catch (_) {
+    const expr = t.replace(/^export\s+(default\s+)?/, '').replace(/^module\.exports\s*=\s*/, '').replace(/^(const|let|var)\s+[\w$]+\s*=\s*/, '').replace(/;\s*$/, '');
     return new Function('return (' + expr + ');')();
   }
 }
 
-/* ---------- Filtering ---------- */
+/* ---------- Demo school loader (needs the local server; fetch is blocked on file://) ---------- */
+async function loadDemo() {
+  try {
+    const r = await fetch(encodeURI(DEMO_FILE), { cache: 'no-store' });
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    const data = parseData(await r.text());
+    const list = Array.isArray(data) ? data : (data.schools || []);
+    if (!list.length) throw new Error('No schools in demo file');
+    DEMO = { country: DEMO_COUNTRY, school: norm(list[0], 0) };
+  } catch (err) {
+    DEMO = null;
+    demoError = true;
+  }
+}
+
+/* ---------- Filtering & Navigation ---------- */
 function matchQuery(s) {
   const q = query.trim().toLowerCase();
   if (!q) return true;
-  const hay = [s.name, s.location, s.region, s.type, s.sector, s.religion, s.curriculum.join(' '), s.offerings.join(' ')].join(' ').toLowerCase();
-  return hay.includes(q);
+  return [s.name, s.location, s.region, s.type, s.sector, s.religion, s.curriculum.join(' '), s.offerings.join(' ')].join(' ').toLowerCase().includes(q);
 }
 function matchFilters(s) {
   const checks = [];
   if (filters.sector.length) checks.push(filters.sector.includes(s.sector));
   if (filters.religion.length) checks.push(filters.religion.includes(s.religion));
-  if (filters.curriculum.length) checks.push(s.curriculum.some(c => filters.curriculum.includes(c)));
+  if (filters.curriculum.length) checks.push(filters.curriculum.some(c => s.curriculum.includes(c)));
   if (filters.region.length) checks.push(filters.region.includes(s.region));
   if (!checks.length) return true;
   return filters.mode === 'any' ? checks.some(Boolean) : checks.every(Boolean);
 }
-function filteredSchools() {
-  return sorted(schoolsOf(DB.country)).filter(s => matchQuery(s) && matchFilters(s));
-}
+function filteredSchools() { return sorted(schoolsOf(DB.country)).filter(s => matchQuery(s) && matchFilters(s)); }
 
-/* ---------- Navigation ---------- */
 function go(v, id, sec) {
   msg = '';
   stack.push({ v, id, sec });
@@ -334,18 +626,16 @@ function go(v, id, sec) {
 }
 function back() {
   msg = '';
-  if (stack.length > 1) {
-    stack.pop();
-    window.scrollTo(0, 0);
-    render();
-  } else {
-    if (history.length > 1) history.back();
-    else location.href = '../index.html';
-  }
+  if (stack.length > 1) { stack.pop(); window.scrollTo(0, 0); render(); }
+  else if (history.length > 1) history.back();
 }
 function backBtn(label, action) {
-  const a = action || 'back';
-  return `<div class="back-wrap"><button class="back" type="button" data-${a}>${label || 'Back'}</button></div>`;
+  return `<div class="back-wrap"><button class="back" type="button" data-${action || 'back'}>${label || 'Back'}</button></div>`;
+}
+function hashSchool() {
+  const m = /^#school=(.+)$/.exec(location.hash || '');
+  if (!m) return '';
+  try { return decodeURIComponent(m[1]); } catch (_) { return m[1]; }
 }
 
 /* ---------- Views ---------- */
@@ -361,55 +651,40 @@ function rowHTML(s) {
 }
 function resultsHTML() {
   const all = schoolsOf(DB.country);
-  if (!all.length) return `<p class="muted center">No schools loaded for ${esc(DB.country)} yet. Load its .json file in Settings.</p>`;
+  if (!all.length) return `<p class="muted center">No schools loaded for ${esc(DB.country)} yet.</p>`;
   if (!query.trim() && activeFilterCount() === 0) return '';
   const hits = filteredSchools();
   if (!hits.length) return `<p class="muted center">No schools match your search or filters.</p>`;
   return `<p class="muted center">${hits.length} school(s)</p><div class="list">${hits.map(rowHTML).join('')}</div>`;
 }
 function homeHTML() {
-  const logo = DB.logo
-    ? `<img class="home-logo" src="${DB.logo}" alt="Logo">`
-    : `<div class="wordmark">${DEFAULT_MARK}</div>`;
+  const logo = DB.logo ? `<img class="home-logo" src="${DB.logo}" alt="Logo">` : `<div class="wordmark">${DEFAULT_MARK}</div>`;
   const nf = activeFilterCount();
   return `<section class="home">
     <div class="home-logo-wrap">${logo}</div>
-    <input id="q" class="search" type="search" placeholder="Search schools, towns or regions" autocomplete="off" enterkeyhint="search" aria-label="Search schools" value="${esc(query)}">
+    <input id="q" class="search" type="search" placeholder="Search schools, towns or regions" autocomplete="off" value="${esc(query)}">
     <div class="hbtns">
       <button class="pill" type="button" data-go="country">${esc(DB.country)} ▾</button>
       <button class="pill" type="button" data-go="filter">Filter${nf ? ' (' + nf + ')' : ''}</button>
     </div>
     <div class="links">
       <button type="button" data-go="list">List</button>
+      <button type="button" data-go="news">News (${(DB.bulletins || []).length})</button>
       <button type="button" data-go="settings">Settings</button>
     </div>
     <div id="results">${resultsHTML()}</div>
-    ${backBtn('Back to launcher')}
   </section>`;
 }
 function countryPage() {
   const rows = COUNTRIES.map(c => {
     const n = schoolsOf(c.name).length;
     const on = c.name === DB.country;
-    return `<div class="row" data-country="${esc(c.name)}">
-      <div class="row-body">
-        <div class="row-title">${esc(c.name)}${on ? ' ✓' : ''}</div>
-        <div class="row-sub">Currency: ${esc(currencyOf(c.name))} · ${n ? n + ' schools loaded' : 'No schools file loaded yet'}</div>
-      </div>
-    </div>`;
+    return `<div class="row" data-country="${esc(c.name)}"><div class="row-body"><div class="row-title">${esc(c.name)}${on ? ' ✓' : ''}</div><div class="row-sub">Currency: ${esc(currencyOf(c.name))} · ${n} schools</div></div></div>`;
   }).join('');
-  return `<section class="page">
-    <header class="topbar"><div class="brand">Choose country</div></header>
-    <div class="list">${rows}</div>
-    <p class="muted center pad">More countries can be added later.</p>
-    ${backBtn()}
-  </section>`;
+  return `<section class="page"><header class="topbar"><div class="brand">Choose country</div></header><div class="list">${rows}</div>${backBtn()}</section>`;
 }
 function filterGroup(key, title, opts) {
-  const body = opts.length
-    ? opts.map(o => `<label class="tick"><input type="checkbox" data-filter="${key}" value="${esc(o)}" ${filters[key].includes(o) ? 'checked' : ''}><span>${esc(o)}</span></label>`).join('')
-    : '<p class="muted">Nothing to filter yet.</p>';
-  return `<div class="card"><h2>${title}</h2>${body}</div>`;
+  return `<div class="card"><h2>${title}</h2>${opts.map(o => `<label class="tick"><input type="checkbox" data-filter="${key}" value="${esc(o)}" ${filters[key].includes(o) ? 'checked' : ''}><span>${esc(o)}</span></label>`).join('')}</div>`;
 }
 function filterPage() {
   const regions = [...new Set(schoolsOf(DB.country).map(s => s.region).filter(Boolean))].sort();
@@ -418,11 +693,11 @@ function filterPage() {
     <header class="topbar"><div class="brand">Filter schools</div></header>
     <div class="count muted">${count} school(s) match</div>
     <div class="seg">
-      <button class="btn ${filters.mode === 'all' ? 'on' : ''}" type="button" id="modeAll">Match all groups</button>
-      <button class="btn ${filters.mode === 'any' ? 'on' : ''}" type="button" id="modeAny">Match any group</button>
+      <button class="btn ${filters.mode === 'all' ? 'on' : ''}" type="button" id="modeAll">Match all</button>
+      <button class="btn ${filters.mode === 'any' ? 'on' : ''}" type="button" id="modeAny">Match any</button>
     </div>
     ${filterGroup('sector', 'Sector', SECTORS)}
-    ${filterGroup('religion', 'Religious affiliation', RELIGIONS)}
+    ${filterGroup('religion', 'Religion', RELIGIONS)}
     ${filterGroup('curriculum', 'Curriculum', CURRICULA)}
     ${filterGroup('region', 'Region', regions)}
     <div class="seg"><button class="btn ghost" type="button" id="clearFilters">Clear all</button></div>
@@ -430,59 +705,259 @@ function filterPage() {
   </section>`;
 }
 function listPage() {
-  const list = sorted(schoolsOf(DB.country));
-  let last = '';
-  let html = '';
+  const all = sorted(schoolsOf(DB.country));
+  const demo = all.find(s => s.id === DEMO_ID) || null;
+  const list = all.filter(s => s !== demo);
+  let last = '', html = '';
+  if (demo) html += `<div class="letter">Demo</div>${rowHTML(demo)}`;
   list.forEach(s => {
-    const L = (s.name[0] || '#').toUpperCase();
-    const k = /[A-Z]/.test(L) ? L : '#';
+    const k = /[A-Z]/.test((s.name[0] || '#').toUpperCase()) ? s.name[0].toUpperCase() : '#';
     if (k !== last) { last = k; html += `<div class="letter">${k}</div>`; }
     html += rowHTML(s);
   });
+  return `<section class="page"><header class="topbar"><div class="brand">Schools in ${esc(DB.country)}</div></header><div class="list">${html}</div>${backBtn()}</section>`;
+}
+
+/* ---------- News Feed (Business-Curated) & School-Specific Bulletin ---------- */
+function townOfItem(b) {
+  if (b.town) return b.town;
+  const sch = b.schoolId ? findSchool(b.schoolId) : null;
+  return sch ? (sch.region || sch.location || '') : '';
+}
+function areaOfItem(b) {
+  if (b.area) return b.area;
+  const sch = b.schoolId ? findSchool(b.schoolId) : null;
+  return sch ? (sch.location || '') : '';
+}
+function filteredNews() {
+  return (DB.bulletins || []).filter(b => {
+    const catOk = newsCat === 'All'
+      || (newsCat === 'Videos' && (b.media || []).some(m => m.type === 'video'))
+      || b.category === newsCat;
+    const t = townOfItem(b);
+    const a = areaOfItem(b);
+    const townOk = !newsTown || t === newsTown;
+    const areaOk = !newsArea || a === newsArea;
+    const q = newsQuery.trim().toLowerCase();
+    const qOk = !q || [b.headline, b.summary, b.category, b.publisher || '', t, a].join(' ').toLowerCase().includes(q);
+    return catOk && townOk && areaOk && qOk;
+  });
+}
+function renderBulletinCards(items, showSchoolClick) {
+  if (!items.length) return '<p class="muted center" style="padding:24px">No updates match this filter.</p>';
+  return items.map(b => {
+    const sch = b.schoolId ? findSchool(b.schoolId) : null;
+    const pubName = b.publisher || (sch ? sch.name : 'Shamisai Partner');
+    const logo = sch ? logoOf(sch) : '';
+    const media = b.media || [];
+    const first = media[0] || { type: 'image', caption: b.headline };
+    const saved = (DB.bookmarks || []).includes(b.bulletinId);
+    const imgSrc = logo || 'data:image/svg+xml,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360"><rect width="640" height="360" fill="#1f2937"/><text x="50%" y="52%" fill="#fff" font-size="24" font-family="sans-serif" text-anchor="middle">${esc(b.category)}</text></svg>`);
+    const locStr = [areaOfItem(b), townOfItem(b)].filter(Boolean).join(', ');
+    const headClick = (showSchoolClick && sch) ? `data-school="${esc(sch.id)}" style="cursor:pointer"` : '';
+    return `<article class="bcard">
+      <div class="bhead">
+        <div class="bhead-left" ${headClick}>
+          <div class="blogo">${logo ? `<img src="${logo}" alt="">` : esc(initials(pubName))}</div>
+          <div style="min-width:0">
+            <div class="row-title" style="font-size:13px">${esc(pubName)}</div>
+            <div class="muted">${esc(relDate(b.publishedAt))}${locStr ? ' · ' + esc(locStr) : ''}</div>
+          </div>
+        </div>
+        <span class="btag">${esc(b.category)}</span>
+      </div>
+      <div class="bmedia" data-bopen="${esc(b.bulletinId)}">
+        <img src="${imgSrc}" alt="">
+        ${media.length > 1 ? `<span class="bcounter">1/${media.length}</span>` : ''}
+        ${first.type === 'video' ? `<span class="bplay">▶ ${first.durationSeconds || 45}s</span>` : ''}
+      </div>
+      <div class="bbody">
+        <div class="btitle" data-bopen="${esc(b.bulletinId)}" style="cursor:pointer">${esc(b.headline)}</div>
+        <div class="bsnip">${esc(b.summary)}</div>
+        <div class="bfoot">
+          <button class="icon-btn" type="button" data-bmark="${esc(b.bulletinId)}">${saved ? '★ Saved' : '☆ Save'}</button>
+          <button class="icon-btn" type="button" data-bopen="${esc(b.bulletinId)}">Read More →</button>
+        </div>
+      </div>
+    </article>`;
+  }).join('');
+}
+function newsPage() {
+  const allItems = DB.bulletins || [];
+  const schools = allSchools();
+  const towns = [...new Set([...allItems.map(townOfItem), ...schools.map(s => s.region || s.location)].filter(Boolean))].sort();
+  const areas = [...new Set([...allItems.map(areaOfItem), ...schools.map(s => s.location)].filter(Boolean))].sort();
+  const items = filteredNews();
+  const pinned = allItems.filter(b => b.isPinned).slice(0, 2);
+  const chips = NEWS_CATS.map(c => `<button class="chip-btn ${newsCat === c ? 'on' : ''}" type="button" data-bcat="${esc(c)}">${esc(c)}</button>`).join('');
+  const pinnedHTML = pinned.map(p => `<div class="pinned" data-bopen="${esc(p.bulletinId)}">📌 ${esc(p.headline)}</div>`).join('');
+
   return `<section class="page">
-    <header class="topbar"><div class="brand">Schools in ${esc(DB.country)}</div></header>
-    <div class="count muted">${list.length} schools</div>
-    ${list.length ? `<div class="list">${html}</div>` : '<p class="muted center" style="padding:24px">No schools loaded yet.</p>'}
+    <header class="topbar">
+      <div class="brand">News</div>
+      <input id="bq" type="search" placeholder="Search news…" value="${esc(newsQuery)}" style="max-width:190px;padding:6px 10px;border:1px solid var(--line);border-radius:999px;font-size:13px">
+    </header>
+    <div class="chips">${chips}</div>
+    <div class="loc-filters">
+      <select id="nTown" aria-label="Filter by Town or City">
+        <option value="">All Towns / Cities</option>
+        ${towns.map(t => `<option value="${esc(t)}" ${newsTown === t ? 'selected' : ''}>${esc(t)}</option>`).join('')}
+      </select>
+      <select id="nArea" aria-label="Filter by Area or Neighbourhood">
+        <option value="">All Areas / Neighbourhoods</option>
+        ${areas.map(a => `<option value="${esc(a)}" ${newsArea === a ? 'selected' : ''}>${esc(a)}</option>`).join('')}
+      </select>
+    </div>
+    ${pinnedHTML}
+    <div class="pad">${renderBulletinCards(items, true)}</div>
     ${backBtn()}
   </section>`;
 }
+function schoolBulletinPage(schoolId) {
+  const sch = findSchool(schoolId);
+  if (!sch) return `<section class="page"><div class="card">School not found.</div>${backBtn()}</section>`;
+  const items = (DB.bulletins || []).filter(b => b.schoolId === sch.id);
+  const pinned = items.filter(b => b.isPinned).slice(0, 2);
+  const pinnedHTML = pinned.map(p => `<div class="pinned" data-bopen="${esc(p.bulletinId)}">📌 ${esc(p.headline)}</div>`).join('');
+  return `<section class="page" style="background:${esc(colorOf(sch))}">
+    <header class="topbar"><div class="brand">${esc(sch.name)} · Bulletin</div></header>
+    ${pinnedHTML}
+    <div class="pad">${items.length ? renderBulletinCards(items, false) : `<div class="card"><p class="muted">No bulletins posted for ${esc(sch.name)} yet.</p></div>`}</div>
+    ${backBtn('Back to ' + sch.name)}
+  </section>`;
+}
+function bulletinDetailPage(id) {
+  const b = (DB.bulletins || []).find(x => x.bulletinId === id);
+  if (!b) return `<section class="page"><div class="card">Update not found.</div>${backBtn()}</section>`;
+  const sch = b.schoolId ? findSchool(b.schoolId) : null;
+  const pubName = b.publisher || (sch ? sch.name : 'Shamisai Partner');
+  const highlights = Object.entries(b.highlights || {}).map(([k, v]) => `<div class="kv"><span class="k">${esc(k)}</span><span class="v">${esc(v)}</span></div>`).join('');
+  const fallbackImg = sch ? logoOf(sch) : '';
+  const mediaCards = (b.media || []).map((m, idx) => `<div class="chip" style="cursor:pointer" data-popcap="${esc(m.caption || '')}" data-popsrc="${esc(m.thumbnailUrl || m.url || fallbackImg || '')}">${m.type === 'video' ? '▶ Video' : '🖼 Photo'} ${idx + 1}: ${esc(m.caption || 'Media')}</div>`).join('');
+  const waText = encodeURIComponent(`${b.headline}\n${b.summary}\nSource: ${pubName}`);
+  const ctaPhone = (b.cta && b.cta.target) || (sch ? sch.adminPhone : '') || '';
+  const ctaHref = (b.cta && b.cta.actionType === 'whatsapp' && ctaPhone) ? `https://wa.me/${ctaPhone.replace(/\D/g, '')}?text=${waText}` : '';
+
+  return `<section class="page">
+    <header class="topbar"><div class="brand">${esc(b.category)}</div><span class="muted">${esc(relDate(b.publishedAt))}</span></header>
+    <div class="card pad">
+      <h1 style="font-size:20px;line-height:1.25">${esc(b.headline)}</h1>
+      <p class="muted">${esc(pubName)}${townOfItem(b) ? ' · ' + esc(townOfItem(b)) : ''}</p>
+      <p style="margin-top:10px">${esc(b.summary)}</p>
+      <div style="margin-top:8px">${mediaCards}</div>
+    </div>
+    ${highlights ? `<div class="card"><h2>Key Highlights</h2>${highlights}</div>` : ''}
+    <div class="card"><h2>Full Update</h2>${String(b.body || '').split('\n').map(line => `<p>${esc(line)}</p>`).join('')}</div>
+    ${sch ? `<div class="cross-card" data-sec="${esc(b.linkedProfileTab || 'academics')}" data-sid="${esc(sch.id)}">
+      <div><strong>Explore ${esc(sectionLabel(b.linkedProfileTab || 'academics'))} →</strong><div class="muted">Jump straight to ${esc(sch.name)}'s profile</div></div>
+    </div>` : ''}
+    <div class="sticky-cta">
+      ${ctaHref ? `<a class="btn primary" href="${esc(ctaHref)}" target="_blank" rel="noopener">${esc((b.cta && b.cta.label) || 'Enquire')}</a>` : (sch ? `<button class="btn primary" type="button" data-tour-school="${esc(sch.id)}">Book a Tour</button>` : '')}
+      <a class="btn" href="https://wa.me/?text=${waText}" target="_blank" rel="noopener">Share WhatsApp</a>
+      <button class="btn ghost" type="button" data-back>Back</button>
+    </div>
+  </section>`;
+}
+
+/* ---------- School-Specific Campus Tour Booking (4 Steps) ---------- */
+function isHolidayDate(iso) {
+  const m = Number((iso || '').split('-')[1]);
+  return HOLIDAY_MONTHS.includes(m) || (DB.tourRules.blackoutDates || []).includes(iso);
+}
+function tourPage(schoolId) {
+  const sch = findSchool(schoolId || tourState.schoolId);
+  if (!sch) return `<section class="page"><div class="card">School not found.</div>${backBtn()}</section>`;
+  const campusList = (Array.isArray(sch.campuses) && sch.campuses.length) ? sch.campuses : ['Main Campus'];
+  if (!tourState.campuses || !tourState.campuses.length) tourState.campuses = [campusList[0]];
+
+  const slots = tourState.mode === 'group'
+    ? ['Sat 09:00 (4 spots left)', 'Sat 11:30 (9 spots left)']
+    : ['08:30', '09:30', '11:00', '14:00'];
+  const focusOpts = ['Academics & Labs', 'Boarding Hostels', 'Sports Facilities', 'ECD / Junior Wing', 'Fee & Scholarship Consultation'];
+
+  let stepBody = '';
+  if (tourState.step === 1) {
+    stepBody = `<div class="card">
+      <h2>Step 1 · Tour Type & Campuses</h2>
+      <p class="muted" style="margin-bottom:10px">Booking strictly for <strong>${esc(sch.name)}</strong></p>
+      <div class="field"><label>Select Campus(es)</label>${campusList.map(c => `<label class="tick"><input type="checkbox" data-tcampus="${esc(c)}" ${tourState.campuses.includes(c) ? 'checked' : ''}><span>${esc(c)}</span></label>`).join('')}</div>
+      <div class="mode-grid">
+        <button class="mode-card ${tourState.mode === 'group' ? 'on' : ''}" type="button" data-tmode="group"><strong>Group Tour</strong><div class="muted">Open Day · Cap ${DB.tourRules.groupCap} families</div></button>
+        <button class="mode-card ${tourState.mode === 'private' ? 'on' : ''}" type="button" data-tmode="private"><strong>Private 1-on-1</strong><div class="muted">Custom route & consult</div></button>
+      </div>
+      <div class="field"><label>Focus Areas</label>${focusOpts.map(f => `<label class="tick"><input type="checkbox" data-tfocus="${esc(f)}" ${tourState.focus.includes(f) ? 'checked' : ''}><span>${esc(f)}</span></label>`).join('')}</div>
+      <button class="btn primary" type="button" data-tstep="2">Next: Date & Time →</button>
+    </div>`;
+  } else if (tourState.step === 2) {
+    const warn = isHolidayDate(tourState.date) ? `<p class="muted" style="color:#b45309">⚠ Holiday or blackout date detected. Confirm with admissions if holiday slots are open.</p>` : '';
+    stepBody = `<div class="card">
+      <h2>Step 2 · Date & Slot Awareness</h2>
+      <div class="field"><label>Preferred Date</label><input id="tDate" type="date" value="${esc(tourState.date)}"></div>
+      ${warn}
+      <div class="field"><label>Available Slots</label><div class="slot-grid">${slots.map(sl => `<button class="slot-btn ${tourState.slot === sl ? 'on' : ''}" type="button" data-tslot="${esc(sl)}">${esc(sl)}</button>`).join('')}</div></div>
+      <div class="btns"><button class="btn ghost" type="button" data-tstep="1">← Back</button><button class="btn primary" type="button" data-tstep="3">Next: Family Details →</button></div>
+    </div>`;
+  } else if (tourState.step === 3) {
+    stepBody = `<div class="card">
+      <h2>Step 3 · Family, Student & Gate Pass</h2>
+      <div class="field"><label>Parent / Guardian Full Name</label><input id="tParent" value="${esc(tourState.parentName)}" placeholder="e.g. Tendai Moyo"></div>
+      <div class="field"><label>WhatsApp Number</label><input id="tWa" value="${esc(tourState.whatsapp)}" placeholder="+263772123456"></div>
+      <div class="field"><label>Prospective Student & Target Form</label><input id="tStudent" value="${esc(tourState.studentName)}" placeholder="Child name (e.g. Grade 7 → Form 1)"></div>
+      <div class="mode-grid">
+        <div class="field"><label>Adults</label><input id="tAdults" type="number" min="1" max="6" value="${tourState.adults}"></div>
+        <div class="field"><label>Vehicle Reg (Gate)</label><input id="tReg" value="${esc(tourState.vehicleReg)}" placeholder="AFZ 4821"></div>
+      </div>
+      <div class="field"><label>Accessibility / Dietary Notes</label><input id="tNotes" value="${esc(tourState.specialNotes)}" placeholder="Wheelchair access, allergies, boarding"></div>
+      <div class="btns"><button class="btn ghost" type="button" data-tstep="2">← Back</button><button class="btn primary" type="button" id="confirmTour">Confirm & Issue Gate Pass</button></div>
+    </div>`;
+  } else {
+    const p = tourState.lastPass;
+    const passCampuses = p ? (Array.isArray(p.campuses) ? p.campuses.join(', ') : (p.campus || tourState.campuses.join(', '))) : tourState.campuses.join(', ');
+    stepBody = `<div class="card pass-box">
+      <div class="badge">Confirmed Digital Gate Pass</div>
+      <div class="pass-code">${esc(p ? p.passCode : 'WG-9482')}</div>
+      <p><strong>${esc(sch.name)}</strong></p>
+      <p class="muted">Campus(es): ${esc(passCampuses)}</p>
+      <p class="muted">${esc(p ? p.mode : tourState.mode)} · ${esc(p ? p.date : tourState.date)} · ${esc(p ? p.slot : tourState.slot)}</p>
+      <p class="muted">Vehicle: ${esc((p && p.vehicleReg) || tourState.vehicleReg || 'Not provided')}</p>
+      <div class="btns">
+        <button class="btn primary" type="button" id="dlIcs">Download .ics</button>
+        <button class="btn" type="button" data-tstep="1">Book Another</button>
+      </div>
+    </div>`;
+  }
+
+  const schoolBookings = (DB.bookings || []).filter(b => b.schoolId === sch.id);
+  const adminBookings = schoolBookings.map(b => {
+    const realIdx = DB.bookings.indexOf(b);
+    const campText = Array.isArray(b.campuses) ? b.campuses.join(', ') : (b.campus || '');
+    return `<div class="kv">
+      <span class="k">${esc(b.parentName || 'Visitor')} (${esc(b.passCode)})<div class="muted">${esc(b.date)} · ${esc(b.slot)}${campText ? ' · ' + esc(campText) : ''}</div></span>
+      <span class="v"><select data-bstatus="${realIdx}"><option ${b.status === 'Confirmed' ? 'selected' : ''}>Confirmed</option><option ${b.status === 'Checked In' ? 'selected' : ''}>Checked In</option><option ${b.status === 'No-Show' ? 'selected' : ''}>No-Show</option><option ${b.status === 'Applied' ? 'selected' : ''}>Applied</option></select></span>
+    </div>`;
+  }).join('');
+
+  return `<section class="page" style="background:${esc(colorOf(sch))}">
+    <header class="topbar"><div class="brand">${esc(sch.name)} · Tour</div><span class="muted">Step ${tourState.step}/4</span></header>
+    <div class="pad">${stepBody}</div>
+    <div class="card">
+      <h2>Admin Controls & Check-In Tracker</h2>
+      <p class="muted">Recurring private rule: ${esc(DB.tourRules.privateDays)} · Cutoff: ${esc(DB.tourRules.cutoffHours)}h</p>
+      ${adminBookings || '<p class="muted">No bookings logged for this school yet.</p>'}
+    </div>
+    ${backBtn('Back to ' + sch.name)}
+  </section>`;
+}
+
+/* ---------- School & Section Pages ---------- */
 function teamList(list, empty) {
   if (!list.length) return `<p class="muted">${empty}</p>`;
-  return list.map(t => `<div class="team">
-      <div class="thumb">${esc(initials(t.name))}</div>
-      <div class="row-body">
-        <div class="row-title">${esc(t.name)}</div>
-        <div class="row-sub">${esc(t.category)}</div>
-        ${t.byLevel.map(g => `<div class="lvl"><b>${esc(g.level)}</b> ${esc(g.summary)}</div>`).join('')}
-      </div>
-    </div>`).join('');
+  return list.map(t => `<div class="team"><div class="thumb">${esc(initials(t.name))}</div><div class="row-body"><div class="row-title">${esc(t.name)}</div><div class="row-sub">${esc(t.category)}</div>${t.byLevel.map(g => `<div class="lvl"><b>${esc(g.level)}</b> ${esc(g.summary)}</div>`).join('')}</div></div>`).join('');
 }
 function galleryHTML(list, url, attr, key) {
-  const grid = list.length
-    ? `<div class="gal">${list.map((p, i) => `<button class="thumb" type="button" ${attr}="${esc(key)}" data-idx="${i}" aria-label="Enlarge photo"><img src="${p.src}" alt=""></button>`).join('')}</div>`
-    : '<p class="muted">No photos yet.</p>';
+  const grid = list.length ? `<div class="gal">${list.map((p, i) => `<button class="thumb" type="button" ${attr}="${esc(key)}" data-idx="${i}" aria-label="Enlarge photo"><img src="${p.src}" alt=""></button>`).join('')}</div>` : '<p class="muted">No photos yet.</p>';
   const link = url ? `<a class="linkbtn" href="${esc(url)}" target="_blank" rel="noopener">View full gallery online</a>` : '';
-  return grid + link + `<p class="muted">${list.length}/${MAX_PHOTOS} photos saved on this device</p>`;
-}
-function contactGrid(s) {
-  const phone = (s.phone || '').replace(/\D/g, '');
-  const admin = (s.adminPhone || s.phone || '').replace(/\D/g, '');
-  const place = [s.name, s.location, DB.country].filter(Boolean).join(' ');
-  const tourMsg = encodeURIComponent(`Hello, I would like to book a tour of ${s.name}.`);
-  const items = [
-    { label: 'Call', href: phone ? 'tel:+' + phone : '', icon: ICON.call },
-    { label: 'WhatsApp', href: admin ? 'https://wa.me/' + admin : '', icon: ICON.whatsapp },
-    { label: 'Book tour', href: s.bookingLink || (admin ? 'https://wa.me/' + admin + '?text=' + tourMsg : ''), icon: ICON.tour },
-    { label: 'Email', href: s.email ? 'mailto:' + s.email : '', icon: ICON.mail },
-    { label: 'Website', href: s.website, icon: ICON.globe },
-    { label: 'Directions', href: 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(place), icon: ICON.pin },
-    { label: 'Facebook', href: (s.socials || {}).facebook || '', icon: ICON.facebook },
-    { label: 'X / Twitter', href: (s.socials || {}).twitter || '', icon: ICON.x },
-    { label: 'Instagram', href: (s.socials || {}).instagram || '', icon: ICON.instagram }
-  ];
-  return `<div class="contact-grid">${items.map(i => i.href
-    ? `<a class="cbtn" href="${esc(i.href)}"${i.href.startsWith('http') ? ' target="_blank" rel="noopener"' : ''} aria-label="${i.label}"><span class="cico">${i.icon}</span><span>${i.label}</span></a>`
-    : `<span class="cbtn off" aria-disabled="true"><span class="cico">${i.icon}</span><span>${i.label}</span></span>`).join('')}</div>`;
+  return grid + link + `<p class="muted">${list.length}/${MAX_PHOTOS} photos saved</p>`;
 }
 function schoolPage(s) {
   const logo = logoOf(s);
@@ -496,57 +971,49 @@ function schoolPage(s) {
       <button class="thumb" type="button" data-enl="${esc(s.id)}" aria-label="Enlarge logo">${logo ? `<img src="${logo}" alt="">` : esc(initials(s.name))}</button>
       <div class="head-text">
         <h1>${esc(s.name)}</h1>
-        <div class="muted">${esc(s.type)} · ${esc(s.sector)}</div>
-        <div class="muted">${esc(place)}</div>
+        <div class="muted">${esc(s.type)} · ${esc(place)}</div>
+        ${s.vacancy ? `<div class="badge-row"><span class="badge vac">${esc(s.vacancy)}</span></div>` : ''}
       </div>
     </div>
     <div class="card">
       <div>${tags.map(t => `<span class="chip">${esc(t)}</span>`).join('')}</div>
       <p>${esc(s.about)}</p>
       ${s.grades ? `<p class="muted">Grades: ${esc(s.grades)}</p>` : ''}
-      ${s.address ? `<p class="muted">Address: ${esc(s.address)}</p>` : ''}
-      ${s.offerings.length ? `<div>${s.offerings.map(o => `<span class="chip">${esc(o)}</span>`).join('')}</div>` : ''}
-      <p class="muted">Updated: ${esc(s.updated || 'not yet dated')}</p>
+      <p class="muted">Last updated: ${esc(s.updated || 'not yet dated')}</p>
+      <div class="btns">
+        <button class="btn primary" type="button" data-tour-school="${esc(s.id)}">Book Tour</button>
+        <button class="btn" type="button" data-sbulletin="${esc(s.id)}">Bulletin</button>
+      </div>
     </div>
-    <div class="card"><h2>Explore</h2>
+    <div class="card"><h2>Profile Sections</h2>
       <div class="sec-grid">${SECTIONS.map(sc => {
         const n = s.sections[sc.key].items.length;
-        return `<button class="sec-btn" type="button" data-sec="${sc.key}" data-sid="${esc(s.id)}">
-          <span class="sec-t">${esc(sc.label)}</span>
-          <span class="sec-s">${n ? n + ' item(s)' : 'Not yet added'}</span>
-        </button>`;
+        return `<button class="sec-btn" type="button" data-sec="${sc.key}" data-sid="${esc(s.id)}"><span class="sec-t">${esc(sc.label)}</span><span class="sec-s">${n} items</span></button>`;
       }).join('')}</div>
     </div>
-    <div class="card"><h2>School gallery</h2>${galleryHTML(gal, s.galleryUrl, 'data-gal', s.id)}</div>
+    <div class="card"><h2>Gallery</h2>${galleryHTML(gal, s.galleryUrl, 'data-gal', s.id)}</div>
     <div class="card"><h2>Clubs</h2>${teamList(clubs, 'No clubs listed yet.')}</div>
     <div class="card"><h2>Sports</h2>${teamList(sports, 'No sports teams listed yet.')}</div>
-    <div class="card"><h2>Contact</h2>${contactGrid(s)}</div>
     ${backBtn()}
   </section>`;
 }
 function sectionPage(s, key) {
-  const sc = SECTIONS.find(x => x.key === key);
-  const d = s.sections[key];
+  const sc = SECTIONS.find(x => x.key === key) || { title: key };
+  const d = s.sections[key] || { items: [] };
   const cur = currencyOf(DB.country);
-  const hasMoney = d.items.some(i => i.money);
   const groups = [];
   d.items.forEach(it => { if (!groups.includes(it.group)) groups.push(it.group); });
-  const body = d.items.length
-    ? groups.map(g => {
-        const rows = d.items.filter(it => it.group === g).map(it => {
-          const shown = it.value ? (it.money ? esc(money(it.value, cur)) : esc(it.value)) : 'Not yet confirmed';
-          return `<div class="kv"><span class="k">${esc(it.label)}</span><span class="v${it.value ? '' : ' nc'}">${shown}</span></div>`;
-        }).join('');
-        return (g ? `<div class="group">${esc(g)}</div>` : '') + rows;
-      }).join('')
-    : '<p class="muted">No information added yet.</p>';
+  const body = groups.map(g => {
+    const rows = d.items.filter(it => it.group === g).map(it => {
+      const shown = it.value ? (it.money ? esc(money(it.value, cur)) : esc(it.value)) : 'Not yet confirmed';
+      return `<div class="kv"><span class="k">${esc(it.label)}</span><span class="v${it.value ? '' : ' nc'}">${shown}</span></div>`;
+    }).join('');
+    return (g ? `<div class="group">${esc(g)}</div>` : '') + rows;
+  }).join('');
   const galKey = s.id + '|' + key;
   return `<section class="page" style="background:${esc(colorOf(s))}">
-    <header class="topbar"><div class="brand">${esc(sc.title)}</div><div class="muted">${esc(s.name)}</div></header>
-    <div class="card">
-      <p class="muted">Updated: ${esc(d.updated || s.updated || 'not yet dated')}${hasMoney ? ' · All prices in ' + esc(cur) : ''}</p>
-      ${body}
-    </div>
+    <header class="topbar"><div class="brand">${esc(sc.title)}</div><span class="muted">${esc(s.name)}</span></header>
+    <div class="card"><p class="muted">Updated: ${esc(d.updated || s.updated || 'not yet dated')}</p>${body}</div>
     <div class="card"><h2>Photos</h2>${galleryHTML(DB.gallery[galKey] || [], d.galleryUrl, 'data-gal', galKey)}</div>
     ${backBtn()}
   </section>`;
@@ -557,75 +1024,41 @@ function settingsPage() {
   const list = sorted(schoolsOf(DB.country));
   const sid = pickSchool(list, settingsSel.school);
   const sec = settingsSel.sec;
-  const schoolOpts = list.map(s => `<option value="${esc(s.id)}" ${s.id === sid ? 'selected' : ''}>${esc(s.name)}</option>`).join('');
-  const countryOpts = COUNTRIES.map(c => `<option value="${esc(c.name)}" ${c.name === cName ? 'selected' : ''}>${esc(c.name)}</option>`).join('');
-  const secOpts = SECTIONS.map(sc => `<option value="${sc.key}" ${sc.key === sec ? 'selected' : ''}>${esc(sc.label)}</option>`).join('');
   const sch = findSchool(sid);
-  const galCount = (DB.gallery[sid] || []).length;
-  const secCount = (DB.gallery[sid + '|' + sec] || []).length;
-  const logoCount = Object.keys(DB.logos).length;
-  const status = f
-    ? `${f.schools.length} schools · currency ${esc(f.currency)}${f.updated ? ' · updated ' + esc(f.updated) : ''}`
-    : 'No file loaded yet';
-  const noSchools = list.length ? '' : '<p class="muted">Load a schools file first.</p>';
   return `<section class="page">
     <header class="topbar"><div class="brand">Settings</div></header>
     <div class="pad">
       <div class="card">
-        <h2>Home page logo</h2>
+        <h2>Home logo</h2>
         <div class="logo-preview">${DB.logo ? `<img src="${DB.logo}" alt="">` : DEFAULT_MARK}</div>
-        <div class="btns">
-          <button class="btn" type="button" data-click="logoFile">Choose logo image</button>
-          ${DB.logo ? '<button class="btn ghost" type="button" id="resetLogo">Use default logo</button>' : ''}
-        </div>
+        <div class="btns"><button class="btn" type="button" data-click="logoFile">Choose logo</button>${DB.logo ? '<button class="btn ghost" type="button" id="resetLogo">Reset</button>' : ''}</div>
       </div>
       <div class="card">
         <h2>Country schools file (.json)</h2>
-        <select class="sel js-country" aria-label="Choose country">${countryOpts}</select>
-        <p class="muted">${esc(cName)}: ${status}</p>
-        <div class="btns">
-          <button class="btn" type="button" data-click="dataFile">Load ${esc(cName)} file</button>
-          ${f ? '<button class="btn ghost" type="button" id="removeFile">Remove file</button>' : ''}
-        </div>
-        <p class="muted">Loading a file adds schools and updates any with the same id. Ids must be unique across countries.</p>
+        <select class="sel js-country">${COUNTRIES.map(c => `<option value="${esc(c.name)}" ${c.name === cName ? 'selected' : ''}>${esc(c.name)}</option>`).join('')}</select>
+        <p class="muted">${f ? `${f.schools.length} schools · ${esc(f.currency)}` : 'No file loaded yet'}</p>
+        <div class="btns"><button class="btn" type="button" data-click="dataFile">Load ${esc(cName)} file</button></div>
       </div>
       <div class="card">
-        <h2>School logos</h2>
-        <p class="muted">Name each image after the school id or name, for example <b>bw-002.jpg</b>. ${logoCount} logo(s) set.</p>
+        <h2>School logos, photos & colour</h2>
+        <select class="sel js-school">${list.map(s => `<option value="${esc(s.id)}" ${s.id === sid ? 'selected' : ''}>${esc(s.name)}</option>`).join('')}</select>
         <div class="btns">
-          <button class="btn" type="button" data-click="logosFolder">Choose folder</button>
-          <button class="btn ghost" type="button" data-click="logosFiles">Select images</button>
+          <button class="btn" type="button" data-click="logosFiles">Match logos</button>
+          <button class="btn" type="button" data-click="galFiles">Add school photos</button>
         </div>
-      </div>
-      <div class="card">
-        <h2>School photos & colour</h2>
-        ${noSchools}
-        <select class="sel js-school" aria-label="Choose school">${schoolOpts}</select>
-        <p class="muted">${galCount}/${MAX_PHOTOS} school photos.</p>
-        <div class="btns">
-          <button class="btn" type="button" data-click="galFiles">Add photos</button>
-          <button class="btn ghost" type="button" id="clearGal">Clear photos</button>
-        </div>
-        <div class="colour-row">
-          <input type="color" id="colPick" value="${esc(colorOf(sch))}" aria-label="Page colour">
-          <span class="muted">Background of this school's pages</span>
-        </div>
+        <div class="colour-row"><input type="color" id="colPick" value="${esc(colorOf(sch))}"><span class="muted">School page tint</span></div>
       </div>
       <div class="card">
         <h2>Section photos</h2>
-        <select class="sel js-school" aria-label="Choose school">${schoolOpts}</select>
-        <select class="sel js-sec" aria-label="Choose section">${secOpts}</select>
-        <p class="muted">${secCount}/${MAX_PHOTOS} photos in this section.</p>
-        <div class="btns">
-          <button class="btn" type="button" data-click="secFiles">Add photos</button>
-          <button class="btn ghost" type="button" id="clearSec">Clear photos</button>
-        </div>
+        <select class="sel js-sec">${SECTIONS.map(sc => `<option value="${sc.key}" ${sc.key === sec ? 'selected' : ''}>${esc(sc.label)}</option>`).join('')}</select>
+        <div class="btns"><button class="btn" type="button" data-click="secFiles">Add section photos</button></div>
       </div>
       ${msg ? `<p class="status">${esc(msg)}</p>` : ''}
     </div>
     ${backBtn()}
   </section>`;
 }
+
 function render() {
   const cur = stack[stack.length - 1];
   let html;
@@ -633,35 +1066,40 @@ function render() {
   else if (cur.v === 'country') html = countryPage();
   else if (cur.v === 'filter') html = filterPage();
   else if (cur.v === 'list') html = listPage();
+  else if (cur.v === 'news' || cur.v === 'bulletins') html = newsPage();
+  else if (cur.v === 'school-bulletin') html = schoolBulletinPage(cur.id);
+  else if (cur.v === 'bulletin-detail') html = bulletinDetailPage(cur.id);
+  else if (cur.v === 'tour') html = tourPage(cur.id);
   else if (cur.v === 'settings') html = settingsPage();
   else {
     const s = findSchool(cur.id);
-    if (!s) html = `<section class="page"><div class="card">School not found.</div>${backBtn()}</section>`;
+    if (!s) html = (cur.id === DEMO_ID && demoError)
+      ? `<section class="page"><div class="card">Demo school data could not be loaded. Open this page through start.bat (local server) so the Example School Info folder can be read.</div>${backBtn()}</section>`
+      : `<section class="page"><div class="card">School not found.</div>${backBtn()}</section>`;
     else if (cur.v === 'section') html = sectionPage(s, cur.sec);
     else html = schoolPage(s);
   }
   document.getElementById('view').innerHTML = html;
 }
 
-/* ---------- Picture preview ---------- */
-function openPic(src) {
+/* ---------- Media & File Helpers ---------- */
+function openPic(src, caption) {
   if (!src) return;
   document.getElementById('popImg').src = src;
+  document.getElementById('popCaption').textContent = caption || '';
   document.getElementById('pop').hidden = false;
 }
 function closePop() {
   document.getElementById('pop').hidden = true;
   document.getElementById('popImg').src = '';
 }
-
-/* Resize an image to fit within max px (no cropping), returned as JPEG data URL */
 function fit(file, max, quality) {
   return new Promise((resolve, reject) => {
     const r = new FileReader();
     r.onerror = () => reject(new Error('Could not read file'));
     r.onload = () => {
       const im = new Image();
-      im.onerror = () => reject(new Error('Not a readable image: ' + file.name));
+      im.onerror = () => reject(new Error('Not a readable image'));
       im.onload = () => {
         const k = Math.min(1, max / Math.max(im.width, im.height));
         const c = document.createElement('canvas');
@@ -679,113 +1117,15 @@ function fit(file, max, quality) {
   });
 }
 
-/* ---------- Loading files & photos ---------- */
-function resolveCountryPayload(data, fallbackCountry) {
-  const c = fallbackCountry || DB.country || 'Botswana';
-  const isArr = Array.isArray(data);
-  let list = isArr ? data : (data && Array.isArray(data.schools) ? data.schools : null);
-  let country = (!isArr && data && (data.country || data.name)) ? String(data.country || data.name) : c;
-  let currency = (!isArr && data && data.currency) ? String(data.currency) : countryInfo(country).currency;
-  let updated = (!isArr && data && data.updated) ? String(data.updated) : '';
-  if (!list && data && typeof data === 'object') {
-    if (Array.isArray(data.BOTSWANA_SCHOOLS)) { list = data.BOTSWANA_SCHOOLS; country = 'Botswana'; currency = 'BWP'; }
-    else if (Array.isArray(data.ZIMBABWE_SCHOOLS)) { list = data.ZIMBABWE_SCHOOLS; country = 'Zimbabwe'; currency = countryInfo('Zimbabwe').currency; }
-    else {
-      const arrKey = Object.keys(data).find(k => /schools$/i.test(k) && Array.isArray(data[k]));
-      if (arrKey) {
-        list = data[arrKey];
-        if (/botswana/i.test(arrKey)) { country = 'Botswana'; currency = 'BWP'; }
-        if (/zimbabwe/i.test(arrKey)) { country = 'Zimbabwe'; currency = countryInfo('Zimbabwe').currency; }
-      }
-    }
-  }
-  return { list, country, currency, updated };
-}
-
-function applyCountryData(data, fallbackCountry) {
-  const { list, country, currency, updated } = resolveCountryPayload(data, fallbackCountry);
-  if (!list) throw new Error('No list of schools found in that file.');
-  DB.files[country] = {
-    currency,
-    updated,
-    schools: list.map((r, i) => norm({ ...(r || {}), updated: (r && r.updated) || updated }, i))
-  };
-  return { country, count: list.length };
-}
-
-async function loadCountryFile(file) {
-  const c = settingsSel.country || DB.country;
-  const data = parseData(await file.text());
-  const res = applyCountryData(data, c);
-  await save(`Loaded ${res.count} schools for ${res.country}.`);
-}
-
-async function loadBundledBotswana() {
-  if (schoolsOf('Botswana').length) return false;
-  // Prefer module import (works for ESM export files on localhost); fallback to fetch+parse.
-  let data = null;
-  try {
-    const mod = await import('../data/botswana_all_schools.js');
-    data = mod && (mod.BOTSWANA_SCHOOLS ? { BOTSWANA_SCHOOLS: mod.BOTSWANA_SCHOOLS, SCHOOLS_TALLY: mod.SCHOOLS_TALLY } : (mod.default || mod));
-  } catch (_) {
-    try {
-      const r = await fetch('../data/botswana_all_schools.js', { cache: 'no-store' });
-      if (r.ok) data = parseData(await r.text());
-    } catch (_) {}
-  }
-  if (!data) return false;
-  applyCountryData(data, 'Botswana');
-  await persist();
-  return true;
-}
-
-async function loadBundledZimbabwe() {
-  if (schoolsOf('Zimbabwe').length) return false;
-  let data = null;
-  try {
-    const r = await fetch('../data/zimbabwe_all_schools.js.json', { cache: 'no-store' });
-    if (r.ok) data = await r.json();
-  } catch (_) {}
-  if (!data) return false;
-  applyCountryData(data, 'Zimbabwe');
-  await persist();
-  return true;
-}
-async function addLogos(files) {
-  const list = schoolsOf(DB.country);
-  let matched = 0;
-  const miss = [];
-  for (const f of files) {
-    if (!f.type.startsWith('image/')) continue;
-    const base = slug(f.name.replace(/\.[^.]+$/, ''));
-    const s = list.find(x => slug(x.id) === base || slug(x.name) === base)
-      || (base.length >= 5 ? list.find(x => slug(x.name).includes(base)) : null);
-    if (s) {
-      DB.logos[s.id] = await fit(f, 400, 0.88);
-      matched++;
-    } else {
-      miss.push(f.name);
-    }
-  }
-  let text = `Matched ${matched} logo(s).`;
-  if (miss.length) text += ` Not matched: ${miss.slice(0, 5).join(', ')}${miss.length > 5 ? '…' : ''}`;
-  await save(text);
-}
-async function addPhotos(key, files, label) {
-  const arr = DB.gallery[key] || [];
-  const room = MAX_PHOTOS - arr.length;
-  if (room <= 0) {
-    msg = `This gallery already has ${MAX_PHOTOS} photos. Clear photos to add more.`;
-    render();
-    return;
-  }
-  const images = files.filter(f => f.type.startsWith('image/'));
-  const take = images.slice(0, room);
-  for (const f of take) arr.push({ src: await fit(f, 900, 0.8), caption: label });
-  DB.gallery[key] = arr;
-  let text = `Added ${take.length} photo(s). ${arr.length}/${MAX_PHOTOS} used.`;
-  if (images.length > take.length) text += ' Extra photos were not added (limit 10).';
-  await save(text);
+function downloadIcs(booking) {
+  const dt = (booking.date || '20270119').replace(/-/g, '');
+  const camps = Array.isArray(booking.campuses) ? booking.campuses.join(', ') : (booking.campus || '');
+  const ics = ['BEGIN:VCALENDAR','VERSION:2.0','BEGIN:VEVENT',`DTSTART:${dt}T093000`,`DTEND:${dt}T103000`,`SUMMARY:Campus Tour - ${booking.schoolName}`,`DESCRIPTION:Pass ${booking.passCode} (${booking.mode}) - Campuses: ${camps}`,'END:VEVENT','END:VCALENDAR'].join('\r\n');
+  const blob = new Blob([ics], { type: 'text/calendar' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `${booking.passCode || 'campus-tour'}.ics`;
+  a.click();
 }
 
 /* ---------- Events ---------- */
@@ -797,112 +1137,163 @@ document.addEventListener('click', async (e) => {
   if (el('[data-close]') || t.id === 'pop') { closePop(); return; }
   if (el('[data-back]')) { back(); return; }
   if ((x = el('[data-go]'))) { go(x.dataset.go); return; }
-  if ((x = el('[data-country]'))) {
-    DB.country = x.dataset.country;
-    stack = [{ v: 'home' }];
-    window.scrollTo(0, 0);
-    await save(`Showing ${DB.country}.`);
-    return;
-  }
+  if ((x = el('[data-country]'))) { DB.country = x.dataset.country; stack = [{ v: 'home' }]; await save(`Showing ${DB.country}.`); return; }
   if ((x = el('[data-click]'))) { document.getElementById(x.dataset.click).click(); return; }
-
   if ((x = el('#modeAll'))) { filters.mode = 'all'; render(); return; }
   if ((x = el('#modeAny'))) { filters.mode = 'any'; render(); return; }
   if ((x = el('#clearFilters'))) { filters = { mode: filters.mode, sector: [], religion: [], curriculum: [], region: [] }; render(); return; }
   if ((x = el('#resetLogo'))) { DB.logo = ''; await save('Default logo restored.'); return; }
-  if ((x = el('#removeFile'))) {
-    const c = settingsSel.country || DB.country;
-    delete DB.files[c];
-    await save(`Removed the ${c} schools file.`);
+  if ((x = el('[data-bcat]'))) { newsCat = x.dataset.bcat; render(); return; }
+  if ((x = el('[data-bopen]'))) { go('bulletin-detail', x.dataset.bopen); return; }
+  if ((x = el('[data-sbulletin]'))) { go('school-bulletin', x.dataset.sbulletin); return; }
+  if ((x = el('[data-bmark]'))) {
+    const id = x.dataset.bmark;
+    DB.bookmarks = (DB.bookmarks || []).includes(id) ? DB.bookmarks.filter(k => k !== id) : [...(DB.bookmarks || []), id];
+    await save('Bookmark updated.');
     return;
   }
-  if ((x = el('#clearGal'))) {
-    if (settingsSel.school) delete DB.gallery[settingsSel.school];
-    await save('School photos cleared.');
+  if ((x = el('[data-popsrc]'))) { openPic(x.dataset.popsrc, x.dataset.popcap); return; }
+  if ((x = el('[data-tour-school]'))) {
+    const sid = x.dataset.tourSchool;
+    const sch = findSchool(sid);
+    tourState.schoolId = sid;
+    tourState.campuses = (sch && Array.isArray(sch.campuses) && sch.campuses.length) ? [sch.campuses[0]] : ['Main Campus'];
+    tourState.step = 1;
+    go('tour', sid);
     return;
   }
-  if ((x = el('#clearSec'))) {
-    if (settingsSel.school) delete DB.gallery[settingsSel.school + '|' + settingsSel.sec];
-    await save('Section photos cleared.');
+  if ((x = el('[data-tmode]'))) { tourState.mode = x.dataset.tmode; render(); return; }
+  if ((x = el('[data-tslot]'))) { tourState.slot = x.dataset.tslot; render(); return; }
+  if ((x = el('[data-tstep]'))) { tourState.step = Number(x.dataset.tstep); render(); return; }
+  if (el('#confirmTour')) {
+    const sch = findSchool(tourState.schoolId) || { name: 'School' };
+    const passCode = 'WG-' + String(Math.floor(1000 + Math.random() * 9000));
+    const chosenCampuses = (tourState.campuses && tourState.campuses.length) ? [...tourState.campuses] : ['Main Campus'];
+    const booking = {
+      passCode,
+      schoolId: tourState.schoolId,
+      schoolName: sch.name,
+      campuses: chosenCampuses,
+      campus: chosenCampuses.join(', '),
+      mode: tourState.mode,
+      date: tourState.date,
+      slot: tourState.slot,
+      parentName: document.getElementById('tParent').value.trim() || 'Parent',
+      whatsapp: document.getElementById('tWa').value.trim(),
+      studentName: document.getElementById('tStudent').value.trim(),
+      adults: Number(document.getElementById('tAdults').value || 2),
+      vehicleReg: document.getElementById('tReg').value.trim(),
+      specialNotes: document.getElementById('tNotes').value.trim(),
+      status: 'Confirmed'
+    };
+    DB.bookings = [booking, ...(DB.bookings || [])];
+    tourState.lastPass = booking;
+    tourState.step = 4;
+    await save(`Gate pass ${passCode} issued.`);
+    return;
+  }
+  if (el('#dlIcs')) {
+    const p = tourState.lastPass || (DB.bookings || [])[0];
+    if (p) downloadIcs(p);
     return;
   }
   if ((x = el('[data-sec]'))) { go('section', x.dataset.sid, x.dataset.sec); return; }
   if ((x = el('[data-enl]'))) {
     const s = findSchool(x.dataset.enl);
-    if (logoOf(s)) { openPic(logoOf(s)); return; }
+    if (s) {
+      openPic(logoOf(s) || initialsDataUrl(s.name), s.name);
+      return;
+    }
   }
-  if ((x = el('[data-gal]'))) {
-    const p = (DB.gallery[x.dataset.gal] || [])[Number(x.dataset.idx)];
-    if (p) openPic(p.src);
-    return;
-  }
+  if ((x = el('[data-gal]'))) { const p = (DB.gallery[x.dataset.gal] || [])[Number(x.dataset.idx)]; if (p) openPic(p.src, p.caption); return; }
   if ((x = el('[data-school]'))) { go('school', x.dataset.school); return; }
 });
 
 document.addEventListener('input', (e) => {
-  if (e.target.id === 'q') {
-    query = e.target.value;
-    document.getElementById('results').innerHTML = resultsHTML();
-  }
+  if (e.target.id === 'q') { query = e.target.value; document.getElementById('results').innerHTML = resultsHTML(); }
+  if (e.target.id === 'bq') { newsQuery = e.target.value; render(); }
 });
 
 document.addEventListener('change', async (e) => {
   const t = e.target;
   if (t.dataset && t.dataset.filter) {
     const k = t.dataset.filter;
-    const v = t.value;
-    filters[k] = t.checked ? [...filters[k], v] : filters[k].filter(x => x !== v);
-    render();
+    filters[k] = t.checked ? [...filters[k], t.value] : filters[k].filter(x => x !== t.value);
+    render(); return;
+  }
+  if (t.dataset && t.dataset.tcampus) {
+    const c = t.dataset.tcampus;
+    tourState.campuses = t.checked
+      ? [...new Set([...(tourState.campuses || []), c])]
+      : (tourState.campuses || []).filter(x => x !== c);
     return;
   }
+  if (t.dataset && t.dataset.tfocus) {
+    tourState.focus = t.checked ? [...tourState.focus, t.dataset.tfocus] : tourState.focus.filter(x => x !== t.dataset.tfocus);
+    return;
+  }
+  if (t.dataset && t.dataset.bstatus != null) {
+    const idx = Number(t.dataset.bstatus);
+    if (DB.bookings[idx]) { DB.bookings[idx].status = t.value; await save('Visitor status updated.'); }
+    return;
+  }
+  if (t.id === 'nTown') { newsTown = t.value; render(); return; }
+  if (t.id === 'nArea') { newsArea = t.value; render(); return; }
+  if (t.id === 'tDate') { tourState.date = t.value; render(); return; }
   if (t.classList.contains('js-school')) { settingsSel.school = t.value; render(); return; }
   if (t.classList.contains('js-sec')) { settingsSel.sec = t.value; render(); return; }
   if (t.classList.contains('js-country')) { settingsSel.country = t.value; render(); return; }
-  if (t.id === 'colPick') {
-    if (settingsSel.school) {
-      DB.colors[settingsSel.school] = t.value;
-      await save('School colour saved.');
-    }
-    return;
-  }
+  if (t.id === 'colPick') { if (settingsSel.school) { DB.colors[settingsSel.school] = t.value; await save('School tint saved.'); } return; }
+
   const files = [...(t.files || [])];
   if (!files.length) return;
   try {
-    if (t.id === 'logoFile') {
-      DB.logo = await fit(files[0], 700, 0.9);
-      await save('Home logo saved.');
-    } else if (t.id === 'dataFile') {
-      await loadCountryFile(files[0]);
-    } else if (t.id === 'logosFolder' || t.id === 'logosFiles') {
-      await addLogos(files);
-    } else if (t.id === 'galFiles') {
-      const s = findSchool(settingsSel.school);
-      if (!s) { msg = 'Load a schools file first.'; render(); }
-      else await addPhotos(s.id, files, s.name);
-    } else if (t.id === 'secFiles') {
-      const s = findSchool(settingsSel.school);
-      if (!s) { msg = 'Load a schools file first.'; render(); }
-      else await addPhotos(s.id + '|' + settingsSel.sec, files, s.name + ' · ' + sectionLabel(settingsSel.sec));
+    if (t.id === 'logoFile') { DB.logo = await fit(files[0], 700, 0.9); await save('Home logo saved.'); }
+    else if (t.id === 'dataFile') {
+      const c = settingsSel.country || DB.country;
+      const data = parseData(await files[0].text());
+      const list = Array.isArray(data) ? data : (data.schools || []);
+      DB.files[c] = { currency: data.currency || countryInfo(c).currency, updated: data.updated || '', schools: list.map(norm) };
+      await save(`Loaded ${list.length} schools for ${c}.`);
+    } else if (t.id === 'logosFiles') {
+      const list = schoolsOf(DB.country);
+      let matched = 0;
+      for (const f of files) {
+        if (!f.type.startsWith('image/')) continue;
+        const base = slug(f.name.replace(/\.[^.]+$/, ''));
+        const s = list.find(x => slug(x.id) === base || slug(x.name) === base);
+        if (s) { DB.logos[s.id] = await fit(f, 400, 0.88); matched++; }
+      }
+      await save(`Matched ${matched} logo(s).`);
+    } else if (t.id === 'galFiles' || t.id === 'secFiles') {
+      const sid = settingsSel.school || (schoolsOf(DB.country)[0] && schoolsOf(DB.country)[0].id);
+      if (!sid) { msg = 'Load a schools file first.'; render(); return; }
+      const key = t.id === 'secFiles' ? `${sid}|${settingsSel.sec}` : sid;
+      const arr = DB.gallery[key] || [];
+      for (const f of files.slice(0, MAX_PHOTOS - arr.length)) {
+        if (f.type.startsWith('image/')) arr.push({ src: await fit(f, 900, 0.8), caption: sid });
+      }
+      DB.gallery[key] = arr;
+      await save(`Saved ${arr.length}/${MAX_PHOTOS} photo(s).`);
     }
-  } catch (err) {
-    msg = 'Error: ' + err.message;
-    render();
-  }
+  } catch (err) { msg = 'Error: ' + err.message; render(); }
   t.value = '';
 });
 
 /* ---------- Start ---------- */
+window.addEventListener('hashchange', () => {
+  const id = hashSchool();
+  if (id && findSchool(id)) go('school', id);
+});
 render();
 (async function init() {
   const saved = await loadSaved();
-  if (saved) DB = { ...DB, ...saved };
-  DB.files = DB.files || {};
-  DB.logos = DB.logos || {};
-  DB.gallery = DB.gallery || {};
-  DB.colors = DB.colors || {};
-  if (!COUNTRIES.some(c => c.name === DB.country)) DB.country = 'Botswana';
-  await loadBundledBotswana();
-  await loadBundledZimbabwe();
+  if (saved) DB = { ...DB, ...saved, tourRules: { ...DB.tourRules, ...(saved.tourRules || {}) } };
+  seedStarterData();
+  await loadDemo();
+  const deep = hashSchool();
+  if (deep && findSchool(deep)) stack.push({ v: 'school', id: deep });
+  await persist();
   render();
 })();
 </script>

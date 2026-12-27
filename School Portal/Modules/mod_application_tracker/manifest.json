@@ -1,0 +1,14 @@
+{
+  "id": "mod_application_tracker",
+  "name": "Application Tracker",
+  "version": "1.0.0",
+  "type": "feature",
+  "entry": "../mod_application_tracker.html",
+  "roles": ["student", "admin"],
+  "menu": { "label": "Applications", "icon": "list-check", "order": 12 },
+  "contributes": {
+    "routes": [],
+    "views": ["../mod_application_tracker.html"],
+    "settings": {}
+  }
+}

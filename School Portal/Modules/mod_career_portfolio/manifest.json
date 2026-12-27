@@ -1,0 +1,14 @@
+{
+  "id": "mod_career_portfolio",
+  "name": "Career Portfolio",
+  "version": "1.0.0",
+  "type": "feature",
+  "entry": "../mod_career_portfolio.html",
+  "roles": ["student", "admin"],
+  "menu": { "label": "Career Portfolio", "icon": "briefcase", "order": 15 },
+  "contributes": {
+    "routes": [],
+    "views": ["../mod_career_portfolio.html"],
+    "settings": {}
+  }
+}

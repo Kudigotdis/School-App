@@ -1,0 +1,30 @@
+{
+  "id": "catch-the-cats",
+  "name": "Catch The Cats",
+  "version": "1.0.0",
+  "type": "game",
+  "entry": "../Catch The Cats.html",
+  "roles": [
+    "student",
+    "admin",
+    "teacher",
+    "parent"
+  ],
+  "menu": {
+    "label": "Catch The Cats",
+    "icon": "gamepad",
+    "order": 11
+  },
+  "leaderboard": {
+    "enabled": true,
+    "metric": "score",
+    "direction": "desc"
+  },
+  "contributes": {
+    "routes": [],
+    "views": [
+      "../Catch The Cats.html"
+    ],
+    "settings": {}
+  }
+}

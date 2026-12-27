@@ -1,0 +1,1974 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Hex Checkers</title>
+  <style>
+    :root {
+      --bg-studio: #f6f7f9;
+      --surface: #ffffff;
+      --surface-subtle: #eef1f6;
+      --ink: #0f172a;
+      --muted: #5a667a;
+      --line: rgba(15, 23, 42, 0.12);
+      --accent: #0f766e;
+      --accent-soft: rgba(15, 118, 110, 0.12);
+      --p1: #dc2626;
+      --p2: #1e293b;
+      --gold: #d97706;
+      --ok: #059669;
+      --danger: #e11d48;
+      --radius-card: 16px;
+      --radius-btn: 12px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+    *::-webkit-scrollbar {
+      display: none;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      background: var(--bg-studio);
+      color: var(--ink);
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.4;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .portrait-frame {
+      position: relative;
+      width: 100vw;
+      height: 100dvh;
+      max-width: 460px;
+      background: var(--bg-studio);
+      border-left: 1px solid var(--line);
+      border-right: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    @media (min-width: 500px) and (min-height: 700px) {
+      .portrait-frame {
+        border: 1px solid var(--line);
+        border-radius: 28px;
+        height: min(96dvh, 920px);
+        box-shadow: 0 24px 64px rgba(15, 23, 42, 0.12);
+      }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-card);
+    }
+
+    .btn {
+      border: 1px solid var(--line);
+      border-radius: var(--radius-btn);
+      background: var(--surface);
+      color: var(--ink);
+      font-weight: 700;
+      font-size: 15px;
+      padding: 10px 14px;
+      cursor: pointer;
+      transition: transform 0.08s ease, background-color 0.15s ease, opacity 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn:disabled { opacity: 0.42; pointer-events: none; }
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+    .btn-dark {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: #ffffff;
+    }
+    .btn-danger {
+      background: #fff1f2;
+      border-color: #fecdd3;
+      color: #be123c;
+    }
+    .btn-sm {
+      padding: 7px 11px;
+      font-size: 13px;
+      border-radius: 10px;
+    }
+
+    /* HUD */
+    .hud {
+      padding: 12px 14px 6px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .hud-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+    }
+    .turn-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      font-size: 14px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .turn-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      background: var(--p1);
+    }
+
+    .sub-hud {
+      padding: 0 14px 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--muted);
+      flex-shrink: 0;
+    }
+    .sub-hud strong { color: var(--ink); font-weight: 700; }
+
+    /* Board Canvas */
+    .board-wrap {
+      flex: 1;
+      min-height: 0;
+      padding: 0 10px;
+      display: flex;
+      flex-direction: column;
+    }
+    .board-card {
+      flex: 1;
+      min-height: 0;
+      position: relative;
+      overflow: hidden;
+    }
+    #hexCanvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      touch-action: manipulation;
+    }
+
+    /* Status & Bottom Bar */
+    .log-strip {
+      margin: 8px 14px 6px;
+      padding: 9px 12px;
+      font-size: 13px;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      flex-shrink: 0;
+    }
+    .bottom-bar {
+      padding: 0 14px 14px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    /* Overlays */
+    .overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 40;
+      background: var(--bg-studio);
+      display: none;
+      flex-direction: column;
+    }
+    .overlay.open { display: flex; }
+
+    .title-screen {
+      padding: 22px;
+      justify-content: space-between;
+    }
+    .title-hero {
+      text-align: center;
+      margin: auto 0;
+    }
+    .title-badge {
+      width: 76px;
+      height: 76px;
+      margin: 0 auto 14px;
+      border-radius: 22px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 24px;
+      color: var(--accent);
+    }
+    .title-hero h1 {
+      margin: 0;
+      font-size: 36px;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+    }
+    .title-hero p {
+      margin: 8px auto 18px;
+      max-width: 310px;
+      font-size: 15px;
+      color: var(--muted);
+    }
+    .title-actions {
+      max-width: 310px;
+      margin: 0 auto;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .mode-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .mode-chip {
+      padding: 9px 10px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .mode-chip.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      padding: 12px;
+      text-align: center;
+    }
+    .stats-grid .lbl { font-size: 12px; color: var(--muted); }
+    .stats-grid .val { font-size: 18px; font-weight: 800; }
+
+    /* Drawer Header & Scroll Body */
+    .panel-header {
+      padding: 14px 16px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-shrink: 0;
+    }
+    .panel-header h2 {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 800;
+    }
+    .panel-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 12px 14px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    /* Accordions (NO carets or chevrons) */
+    .acc-item { overflow: hidden; }
+    .acc-trigger {
+      width: 100%;
+      background: var(--surface);
+      border: 0;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--ink);
+      cursor: pointer;
+      text-align: left;
+    }
+    .acc-meta { font-size: 13px; color: var(--muted); font-weight: 600; }
+    .acc-content { display: none; padding: 12px 16px 16px; border-top: 1px solid var(--line); }
+    .acc-item.open .acc-content { display: flex; flex-direction: column; gap: 10px; }
+
+    .field-lbl { display: block; font-size: 13px; font-weight: 700; color: var(--muted); margin-bottom: 4px; }
+    input[type="text"], input[type="number"], select, textarea {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 14px;
+      padding: 9px 11px;
+      font-family: inherit;
+    }
+    textarea {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12px;
+      min-height: 170px;
+      resize: vertical;
+    }
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .row-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+
+    .art-slots {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .art-slot {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 9px;
+      background: var(--surface-subtle);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 13px;
+    }
+    .art-slot-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-weight: 700;
+    }
+    .art-thumb {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      border: 1px solid var(--line);
+      object-fit: cover;
+      background: var(--surface);
+    }
+
+    .switch-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 15px;
+      font-weight: 600;
+    }
+    .switch-row input { width: 20px; height: 20px; accent-color: var(--accent); }
+
+    /* Modal Dialog */
+    .modal-backdrop {
+      position: absolute;
+      inset: 0;
+      z-index: 60;
+      background: rgba(15, 23, 42, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      width: 100%;
+      max-width: 360px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .lb-row {
+      padding: 11px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 14px;
+    }
+    .lb-rank { font-weight: 900; color: var(--accent); min-width: 28px; }
+
+    .toast {
+      position: absolute;
+      left: 50%;
+      bottom: 78px;
+      transform: translateX(-50%) translateY(10px);
+      background: var(--ink);
+      color: #ffffff;
+      padding: 8px 15px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.18s ease, transform 0.18s ease;
+      z-index: 80;
+      white-space: nowrap;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  
+/* injected: portal hub header + portrait guard */
+.portal-hdr{position:sticky;top:0;z-index:999;height:62px;background:#fff;color:#2d1a12;display:flex;align-items:center;gap:8px;padding:0 14px;box-shadow:0 1px 6px rgba(0,0,0,.2);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+.portal-hdr-l{display:flex;align-items:center;gap:4px;flex-shrink:0}
+.portal-back,.portal-hub{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#2d1a12;text-decoration:none;border:none;background:none;font:inherit;cursor:pointer}
+.portal-back:hover,.portal-hub:hover{background:#f1ece7}
+.portal-back svg,.portal-hub svg{width:24px;height:24px}
+.portal-badge{width:44px;height:44px;display:flex;align-items:center;justify-content:center;flex-shrink:0;text-decoration:none}
+.portal-badge img{width:100%;height:100%;object-fit:contain}
+.portal-hdr-name{margin-left:auto;font-weight:700;font-size:15px;color:#2d1a12;text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+#portalPortraitGuard{display:none;position:fixed;inset:0;z-index:99999;background:rgba(45,26,18,.96);color:#fff;align-items:center;justify-content:center;text-align:center;padding:24px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+#portalPortraitGuard .pg-card{max-width:320px}
+#portalPortraitGuard h2{font-size:20px;margin-bottom:8px}
+#portalPortraitGuard p{font-size:14px;line-height:1.5;color:rgba(255,255,255,.85)}
+@media (orientation: landscape) and (max-height: 520px){#portalPortraitGuard{display:flex}}
+body{overflow-x:hidden}
+</style>
+</head>
+<body>
+<header class="portal-hdr">
+  <div class="portal-hdr-l">
+    <button class="portal-back" id="portalBackBtn" aria-label="Back" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg></button>
+    <button class="portal-hub" id="portalHubBtn" aria-label="Hub" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg></button>
+  <button class="portal-hub" id="portalLbBtn" aria-label="Leaderboard" type="button" title="Leaderboard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 21h8"/><path d="M12 17v4"/><path d="M7 4h10v4a5 5 0 01-10 0V4z"/><path d="M7 8H5a2 2 0 010-4h2"/><path d="M17 8h2a2 2 0 000-4h-2"/></svg></button>
+
+    <a class="portal-badge" href="../../0-School_Portal_Main.html" aria-label="Go to main app"><img src="../../../Assets/logos/Ethan_School_Logo.webp" alt="Ethan logo" onerror="this.style.display='none'"></a>
+  </div>
+  <div class="portal-hdr-name">Hex Checkers</div>
+</header>
+<div id="portalPortraitGuard" aria-live="polite"><div class="pg-card"><h2>Portrait mode recommended</h2><p>This game is designed for mobile portrait view. Please rotate your device for the best experience.</p></div></div>
+  <div class="portrait-frame">
+    <!-- Top HUD -->
+    <header class="hud">
+      <div class="hud-group">
+        <button id="btnTitle" class="btn btn-sm" type="button">Title</button>
+        <div class="turn-pill">
+          <span id="turnDot" class="turn-dot"></span>
+          <span id="turnText">Red Turn</span>
+        </div>
+      </div>
+      <div class="hud-group">
+        <button id="btnAudio" class="btn btn-sm" type="button">Audio</button>
+        <button id="btnLbTop" class="btn btn-sm" type="button">Board</button>
+        <button id="btnGearTop" class="btn btn-sm" type="button">Gear</button>
+      </div>
+    </header>
+
+    <!-- Sub HUD -->
+    <div class="sub-hud">
+      <span>Red Cap: <strong id="capP1">0</strong> · Dark Cap: <strong id="capP2">0</strong></span>
+      <span id="aiHudLabel">AI: Tactical</span>
+    </div>
+
+    <!-- Hex Board -->
+    <main class="board-wrap">
+      <div class="card board-card">
+        <canvas id="hexCanvas"></canvas>
+      </div>
+    </main>
+
+    <!-- Move Log -->
+    <div id="moveLog" class="card log-strip">Tap a piece to select. Capture chains continue automatically.</div>
+
+    <!-- Bottom Bar -->
+    <footer class="bottom-bar">
+      <button id="btnUndo" class="btn btn-sm" type="button">Undo</button>
+      <button id="btnRestart" class="btn btn-sm btn-dark" type="button">Restart</button>
+      <button id="btnHint" class="btn btn-sm" type="button">Hint</button>
+      <button id="btnModeQuick" class="btn btn-sm" type="button">1P AI</button>
+    </footer>
+
+    <div id="toast" class="toast"></div>
+
+    <!-- TITLE SCREEN -->
+    <section id="titleScreen" class="overlay title-screen open">
+      <div style="display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--muted);">
+        <span id="titleBoardTag" class="card" style="padding:5px 10px;font-weight:700;">37-Hex Draughts</span>
+        <span id="titleRecord" class="card" style="padding:5px 10px;font-weight:700;color:var(--ink);">0W · 0L</span>
+      </div>
+
+      <div class="title-hero">
+        <div class="title-badge">H6</div>
+        <h1>Hex Checkers</h1>
+        <p>Axial hexagonal draughts with multi-jump chains, king promotion, custom folders, JSON AI, and local memory.</p>
+
+        <div class="title-actions">
+          <div class="mode-row">
+            <button id="modeAiBtn" class="mode-chip active" type="button">1P vs AI</button>
+            <button id="modePvpBtn" class="mode-chip" type="button">2P Pass &amp; Play</button>
+          </div>
+          <button id="btnPlay" class="btn btn-primary" type="button" style="padding:14px;font-size:17px;">Play</button>
+          <button id="btnResume" class="btn btn-dark" type="button" style="display:none;">Resume Saved Game</button>
+          <button id="btnTitleBoard" class="btn" type="button">Leaderboard</button>
+          <button id="btnTitleSettings" class="btn" type="button">Settings</button>
+          <button id="btnDownloadTitle" class="btn" type="button">Download HTML</button>
+        </div>
+      </div>
+
+      <div class="card stats-grid">
+        <div>
+          <div class="lbl">Wins</div>
+          <div id="statWins" class="val" style="color:var(--ok);">0</div>
+        </div>
+        <div>
+          <div class="lbl">Losses</div>
+          <div id="statLosses" class="val" style="color:var(--danger);">0</div>
+        </div>
+        <div>
+          <div class="lbl">Captures</div>
+          <div id="statCaps" class="val" style="color:var(--gold);">0</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SETTINGS DRAWER -->
+    <aside id="settingsDrawer" class="overlay">
+      <div class="panel-header">
+        <h2>Settings</h2>
+        <div style="display:flex;gap:8px;">
+          <button id="btnDownloadSettings" class="btn btn-primary btn-sm" type="button">Download HTML</button>
+          <button id="btnCloseSettings" class="btn btn-dark btn-sm" type="button">Done</button>
+        </div>
+      </div>
+      <div class="panel-body">
+        <!-- 1. Music Folder -->
+        <div class="card acc-item open">
+          <button class="acc-trigger" type="button">
+            <span>Music Folder</span>
+            <span id="musicBadge" class="acc-meta">Synth</span>
+          </button>
+          <div class="acc-content">
+            <label class="field-lbl" for="musicFolderInput">Load Audio Folder</label>
+            <input id="musicFolderInput" type="file" webkitdirectory directory multiple accept="audio/*" />
+            <select id="playlistSelect">
+              <option value="">Built-in Ambient Synth</option>
+            </select>
+            <div class="row-3">
+              <button id="btnAudioPlayPause" class="btn btn-sm btn-primary" type="button">Play</button>
+              <button id="btnAudioNext" class="btn btn-sm" type="button">Next</button>
+              <button id="btnAudioMute" class="btn btn-sm" type="button">Mute</button>
+            </div>
+            <div>
+              <label class="field-lbl" for="volumeSlider">Volume: <span id="volumeVal">70%</span></label>
+              <input id="volumeSlider" type="range" min="0" max="100" value="70" style="width:100%;accent-color:var(--accent);" />
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. Artwork Folder & Slot Overrides -->
+        <div class="card acc-item">
+          <button class="acc-trigger" type="button">
+            <span>Artwork Folder &amp; Slots</span>
+            <span id="artBadge" class="acc-meta">Default</span>
+          </button>
+          <div class="acc-content">
+            <label class="field-lbl" for="artFolderInput">Auto-match folder (tile_light, tile_dark, p1_piece, p1_king, p2_piece, p2_king)</label>
+            <input id="artFolderInput" type="file" webkitdirectory directory multiple accept="image/*" />
+            <div id="artSlotsGrid" class="art-slots"></div>
+            <button id="btnClearAllArt" class="btn btn-sm btn-danger" type="button">Clear All Artwork</button>
+          </div>
+        </div>
+
+        <!-- 3. Opponent AI .json -->
+        <div class="card acc-item">
+          <button class="acc-trigger" type="button">
+            <span>Opponent AI (.json)</span>
+            <span id="aiBadge" class="acc-meta">Tactical</span>
+          </button>
+          <div class="acc-content">
+            <div class="row-2">
+              <select id="aiPresetSelect">
+                <option value="casual">Casual</option>
+                <option value="tactical" selected>Tactical</option>
+                <option value="aggressive">Aggressive</option>
+              </select>
+              <label class="btn btn-sm" style="cursor:pointer;">
+                Upload .json
+                <input id="aiJsonUpload" type="file" accept=".json,application/json" style="display:none;" />
+              </label>
+            </div>
+            <textarea id="aiJsonEditor" spellcheck="false"></textarea>
+            <div class="row-2">
+              <button id="btnApplyAi" class="btn btn-sm btn-primary" type="button">Apply &amp; Validate</button>
+              <button id="btnExportAi" class="btn btn-sm" type="button">Export .json</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4. Rules & Memory -->
+        <div class="card acc-item">
+          <button class="acc-trigger" type="button">
+            <span>Rules &amp; Memory</span>
+            <span id="rulesMetaBadge" class="acc-meta">r=3 · 9pc</span>
+          </button>
+          <div class="acc-content">
+            <div class="switch-row">
+              <span>Mandatory Captures</span>
+              <input id="ruleMandatory" type="checkbox" checked />
+            </div>
+            <div class="switch-row">
+              <span>Allow Undo</span>
+              <input id="ruleUndo" type="checkbox" checked />
+            </div>
+            <div class="switch-row">
+              <span>Auto-Save Memory</span>
+              <input id="ruleAutosave" type="checkbox" checked />
+            </div>
+            <div>
+              <label class="field-lbl" for="rulePiecesPerSide">Pieces Per Side (Min 5, Default 9 · Resets Match)</label>
+              <input id="rulePiecesPerSide" type="number" min="5" max="19" step="1" value="9" />
+            </div>
+            <div>
+              <label class="field-lbl" for="ruleRadius">Board Radius (Resets Match)</label>
+              <select id="ruleRadius">
+                <option value="3" selected>Radius 3 (37 Hexes)</option>
+                <option value="4">Radius 4 (61 Hexes)</option>
+              </select>
+            </div>
+            <div class="row-2">
+              <button id="btnResetMemory" class="btn btn-sm btn-danger" type="button">Reset Memory</button>
+              <button id="btnClearLbSettings" class="btn btn-sm" type="button">Clear Board</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- LEADERBOARD MODAL -->
+    <section id="leaderboardOverlay" class="overlay">
+      <div class="panel-header">
+        <h2>Leaderboard</h2>
+        <button id="btnCloseLb" class="btn btn-dark btn-sm" type="button">Close</button>
+      </div>
+      <div class="panel-body">
+        <form id="lbAddForm" class="card" style="padding:12px;display:flex;gap:8px;">
+          <input id="lbManualName" type="text" maxlength="20" placeholder="Enter player name" />
+          <button class="btn btn-primary btn-sm" type="submit">Add</button>
+        </form>
+        <div id="lbList" style="display:flex;flex-direction:column;gap:8px;"></div>
+        <div class="row-3">
+          <button id="btnExportLb" class="btn btn-sm" type="button">Export JSON</button>
+          <label class="btn btn-sm" style="cursor:pointer;">
+            Import JSON
+            <input id="importLbInput" type="file" accept=".json,application/json" style="display:none;" />
+          </label>
+          <button id="btnClearLb" class="btn btn-sm btn-danger" type="button">Clear</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- GAME OVER MODAL -->
+    <div id="endModal" class="modal-backdrop">
+      <div class="card modal-card">
+        <div style="text-align:center;">
+          <div id="endBadge" style="font-size:12px;font-weight:800;text-transform:uppercase;color:var(--accent);">Result</div>
+          <h3 id="endTitle" style="margin:4px 0;font-size:24px;font-weight:900;">Victory</h3>
+          <p id="endSummary" style="margin:0;font-size:14px;color:var(--muted);">Moves: 0 · Captures: 0</p>
+        </div>
+        <div>
+          <label class="field-lbl" for="endPlayerName">Save Name to Leaderboard</label>
+          <div style="display:flex;gap:8px;">
+            <input id="endPlayerName" type="text" maxlength="20" placeholder="Your name" />
+            <button id="btnSaveEndScore" class="btn btn-primary btn-sm" type="button">Save</button>
+          </div>
+        </div>
+        <div class="row-2">
+          <button id="btnPlayAgain" class="btn btn-dark" type="button">Play Again</button>
+          <button id="btnEndToTitle" class="btn" type="button">Title</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const STORAGE = {
+        SAVE: 'hex_chk_save_v1',
+        STATS: 'hex_chk_stats_v1',
+        LB: 'hex_chk_lb_v1',
+        AI: 'hex_chk_ai_v1',
+        RULES: 'hex_chk_rules_v1'
+      };
+
+      const MIN_PIECES_PER_SIDE = 5;
+      const DEFAULT_PIECES_PER_SIDE = 9;
+
+      const ART_SLOTS = [
+        { key: 'tile_light', label: 'Light Hex' },
+        { key: 'tile_dark', label: 'Dark Hex' },
+        { key: 'p1_piece', label: 'Red Piece' },
+        { key: 'p1_king', label: 'Red King' },
+        { key: 'p2_piece', label: 'Dark Piece' },
+        { key: 'p2_king', label: 'Dark King' }
+      ];
+
+      const AXIAL_DIRS = [
+        { q: 1, r: 0 },
+        { q: 1, r: -1 },
+        { q: 0, r: -1 },
+        { q: -1, r: 0 },
+        { q: -1, r: 1 },
+        { q: 0, r: 1 }
+      ];
+
+      const AI_PRESETS = {
+        casual: {
+          name: 'Casual',
+          aiDepth: 1,
+          captureWeight: 1.4,
+          kingWeight: 2.0,
+          centerWeight: 0.25,
+          randomness: 0.35,
+          mandatoryCaptures: false
+        },
+        tactical: {
+          name: 'Tactical',
+          aiDepth: 2,
+          captureWeight: 2.4,
+          kingWeight: 3.0,
+          centerWeight: 0.55,
+          randomness: 0.08,
+          mandatoryCaptures: true
+        },
+        aggressive: {
+          name: 'Aggressive',
+          aiDepth: 2,
+          captureWeight: 3.6,
+          kingWeight: 3.5,
+          centerWeight: 0.8,
+          randomness: 0.02,
+          mandatoryCaptures: true
+        }
+      };
+
+      const state = {
+        rules: {
+          mode: 'ai', // ai | pvp
+          radius: 3,
+          piecesPerSide: DEFAULT_PIECES_PER_SIDE,
+          mandatoryCaptures: true,
+          allowUndo: true,
+          autosave: true,
+          muted: false,
+          volume: 0.7,
+          lastName: ''
+        },
+        stats: { wins: 0, losses: 0, totalCaptures: 0 },
+        leaderboard: [],
+        ai: structuredClone(AI_PRESETS.tactical),
+        art: {
+          tile_light: null,
+          tile_dark: null,
+          p1_piece: null,
+          p1_king: null,
+          p2_piece: null,
+          p2_king: null
+        },
+        audio: {
+          tracks: [],
+          index: 0,
+          el: new Audio(),
+          ctx: null,
+          synthTimer: null,
+          playingCustom: false
+        },
+        game: {
+          radius: 3,
+          piecesPerSide: DEFAULT_PIECES_PER_SIDE,
+          pieces: new Map(), // "q,r" -> { owner: 'p1'|'p2', king: boolean }
+          turn: 'p1',
+          selected: null, // "q,r"
+          chainKey: null,
+          capP1: 0,
+          capP2: 0,
+          moves: 0,
+          history: [],
+          over: false,
+          winner: null,
+          lastLog: 'Tap a piece to select. Capture chains continue automatically.'
+        },
+        layout: { size: 28, cx: 0, cy: 0, coords: [], map: new Map() },
+        aiTimer: null
+      };
+
+      const $ = (id) => document.getElementById(id);
+      const canvas = $('hexCanvas');
+      const ctx = canvas.getContext('2d');
+
+      function keyOf(q, r) { return `${q},${r}`; }
+      function parseKey(k) { const [q, r] = k.split(',').map(Number); return { q, r }; }
+
+      function normalizePiecesPerSide(val) {
+        const n = parseInt(val, 10);
+        if (!Number.isFinite(n)) return DEFAULT_PIECES_PER_SIDE;
+        return Math.max(MIN_PIECES_PER_SIDE, Math.min(19, n));
+      }
+
+      function toast(msg) {
+        const el = $('toast');
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(toast._t);
+        toast._t = setTimeout(() => el.classList.remove('show'), 1900);
+      }
+
+      function sanitizeAi(raw) {
+        const b = AI_PRESETS.tactical;
+        return {
+          name: typeof raw.name === 'string' && raw.name.trim() ? raw.name.trim().slice(0, 28) : b.name,
+          aiDepth: Math.max(1, Math.min(3, parseInt(raw.aiDepth, 10) || b.aiDepth)),
+          captureWeight: Math.max(0.1, Math.min(10, Number(raw.captureWeight) || b.captureWeight)),
+          kingWeight: Math.max(0.5, Math.min(10, Number(raw.kingWeight) || b.kingWeight)),
+          centerWeight: Math.max(0, Math.min(5, Number(raw.centerWeight) || b.centerWeight)),
+          randomness: Math.max(0, Math.min(1, Number.isFinite(Number(raw.randomness)) ? Number(raw.randomness) : b.randomness)),
+          mandatoryCaptures: typeof raw.mandatoryCaptures === 'boolean' ? raw.mandatoryCaptures : b.mandatoryCaptures
+        };
+      }
+
+      // ============================================================
+      // STORAGE & MEMORY
+      // ============================================================
+      function loadStorage() {
+        try { Object.assign(state.rules, JSON.parse(localStorage.getItem(STORAGE.RULES) || 'null') || {}); } catch (e) {}
+        state.rules.piecesPerSide = normalizePiecesPerSide(state.rules.piecesPerSide);
+        try { Object.assign(state.stats, JSON.parse(localStorage.getItem(STORAGE.STATS) || 'null') || {}); } catch (e) {}
+        try {
+          const lb = JSON.parse(localStorage.getItem(STORAGE.LB) || '[]');
+          if (Array.isArray(lb)) state.leaderboard = lb;
+        } catch (e) {}
+        try {
+          const ai = JSON.parse(localStorage.getItem(STORAGE.AI) || 'null');
+          if (ai) state.ai = sanitizeAi(ai);
+        } catch (e) {}
+      }
+
+      function saveStorage() {
+        try {
+          localStorage.setItem(STORAGE.RULES, JSON.stringify(state.rules));
+          localStorage.setItem(STORAGE.STATS, JSON.stringify(state.stats));
+          localStorage.setItem(STORAGE.LB, JSON.stringify(state.leaderboard));
+          localStorage.setItem(STORAGE.AI, JSON.stringify(state.ai));
+        } catch (e) {}
+      }
+
+      function saveGameMemory() {
+        if (!state.rules.autosave || state.game.over) return;
+        try {
+          localStorage.setItem(STORAGE.SAVE, JSON.stringify({
+            radius: state.game.radius,
+            piecesPerSide: state.game.piecesPerSide,
+            pieces: Array.from(state.game.pieces.entries()),
+            turn: state.game.turn,
+            chainKey: state.game.chainKey,
+            capP1: state.game.capP1,
+            capP2: state.game.capP2,
+            moves: state.game.moves,
+            lastLog: state.game.lastLog
+          }));
+        } catch (e) {}
+      }
+
+      function hasSavedGame() {
+        try {
+          const s = JSON.parse(localStorage.getItem(STORAGE.SAVE) || 'null');
+          return Boolean(s && Array.isArray(s.pieces) && s.pieces.length > 0);
+        } catch (e) { return false; }
+      }
+
+      function resumeGameMemory() {
+        try {
+          const s = JSON.parse(localStorage.getItem(STORAGE.SAVE) || 'null');
+          if (!s) return;
+          clearTimeout(state.aiTimer);
+          const piecesPerSide = normalizePiecesPerSide(s.piecesPerSide ?? state.rules.piecesPerSide);
+          state.rules.piecesPerSide = piecesPerSide;
+          state.game = {
+            radius: Number(s.radius) || state.rules.radius,
+            piecesPerSide,
+            pieces: new Map(s.pieces),
+            turn: s.turn || 'p1',
+            selected: null,
+            chainKey: s.chainKey || null,
+            capP1: Number(s.capP1) || 0,
+            capP2: Number(s.capP2) || 0,
+            moves: Number(s.moves) || 0,
+            history: [],
+            over: false,
+            winner: null,
+            lastLog: s.lastLog || 'Resumed saved match.'
+          };
+          buildAxialCoords(state.game.radius);
+          $('titleScreen').classList.remove('open');
+          computeLayout();
+          drawBoard();
+          syncUI();
+          maybeAiTurn();
+        } catch (e) { toast('Unable to resume save'); }
+      }
+
+      function downloadStandaloneHtml() {
+        try {
+          const html = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+          const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = 'Hex_Checkers.html';
+          a.click();
+          URL.revokeObjectURL(url);
+          toast('Downloaded Hex_Checkers.html');
+        } catch (e) {
+          toast('Download failed in this browser');
+        }
+      }
+
+      // ============================================================
+      // AUDIO ENGINE (SYNTH SFX + AMBIENT FALLBACK + FOLDER PLAYLIST)
+      // ============================================================
+      function ensureAudio() {
+        if (!state.audio.ctx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (AC) state.audio.ctx = new AC();
+        }
+        if (state.audio.ctx && state.audio.ctx.state === 'suspended') {
+          state.audio.ctx.resume().catch(() => {});
+        }
+      }
+
+      function sfx(kind) {
+        if (state.rules.muted) return;
+        ensureAudio();
+        const ac = state.audio.ctx;
+        if (!ac) return;
+        const map = {
+          select: [520, 0.05, 'sine'],
+          move: [380, 0.07, 'sine'],
+          capture: [640, 0.11, 'triangle'],
+          king: [820, 0.18, 'triangle'],
+          win: [740, 0.28, 'sine'],
+          undo: [280, 0.08, 'sine']
+        };
+        const [freq, dur, type] = map[kind] || [440, 0.06, 'sine'];
+        try {
+          const osc = ac.createOscillator();
+          const gain = ac.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, ac.currentTime);
+          gain.gain.setValueAtTime(0.06 * state.rules.volume, ac.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.0001, ac.currentTime + dur);
+          osc.connect(gain);
+          gain.connect(ac.destination);
+          osc.start();
+          osc.stop(ac.currentTime + dur);
+        } catch (e) {}
+      }
+
+      function startSynthAmbient() {
+        clearInterval(state.audio.synthTimer);
+        const notes = [293.66, 329.63, 392.0, 440.0, 392.0, 329.63];
+        let i = 0;
+        state.audio.synthTimer = setInterval(() => {
+          if (state.rules.muted || state.audio.playingCustom || !state.audio.ctx) return;
+          try {
+            const osc = state.audio.ctx.createOscillator();
+            const gain = state.audio.ctx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(notes[i % notes.length], state.audio.ctx.currentTime);
+            gain.gain.setValueAtTime(0.02 * state.rules.volume, state.audio.ctx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.0001, state.audio.ctx.currentTime + 0.25);
+            osc.connect(gain);
+            gain.connect(state.audio.ctx.destination);
+            osc.start();
+            osc.stop(state.audio.ctx.currentTime + 0.26);
+            i++;
+          } catch (e) {}
+        }, 780);
+      }
+
+      function playTrack(idx) {
+        if (!state.audio.tracks.length) {
+          state.audio.playingCustom = false;
+          startSynthAmbient();
+          return;
+        }
+        state.audio.index = ((idx % state.audio.tracks.length) + state.audio.tracks.length) % state.audio.tracks.length;
+        const tr = state.audio.tracks[state.audio.index];
+        state.audio.el.src = tr.url;
+        state.audio.el.volume = state.rules.volume;
+        state.audio.el.muted = state.rules.muted;
+        $('playlistSelect').value = String(state.audio.index);
+        state.audio.el.play().then(() => {
+          state.audio.playingCustom = true;
+          $('musicBadge').textContent = `${state.audio.index + 1}/${state.audio.tracks.length}`;
+          $('btnAudioPlayPause').textContent = 'Pause';
+        }).catch(() => {
+          state.audio.playingCustom = false;
+        });
+      }
+
+      state.audio.el.addEventListener('ended', () => playTrack(state.audio.index + 1));
+
+      // ============================================================
+      // ARTWORK SLOTS
+      // ============================================================
+      function loadArtFile(slotKey, file) {
+        if (!file || !(slotKey in state.art)) return;
+        const url = URL.createObjectURL(file);
+        const img = new Image();
+        img.onload = () => {
+          state.art[slotKey] = img;
+          renderArtSlotsUI();
+          drawBoard();
+        };
+        img.src = url;
+      }
+
+      function clearArtSlot(slotKey) {
+        state.art[slotKey] = null;
+        renderArtSlotsUI();
+        drawBoard();
+      }
+
+      function renderArtSlotsUI() {
+        const grid = $('artSlotsGrid');
+        grid.innerHTML = '';
+        let customCount = 0;
+        for (const s of ART_SLOTS) {
+          const img = state.art[s.key];
+          if (img) customCount++;
+          const div = document.createElement('div');
+          div.className = 'art-slot';
+          div.innerHTML = `
+            <div class="art-slot-top">
+              <span>${s.label}</span>
+              ${img ? `<img class="art-thumb" src="${img.src}" alt="" />` : ''}
+            </div>
+            <div style="display:flex;gap:4px;">
+              <label class="btn btn-sm" style="flex:1;padding:5px;font-size:11px;cursor:pointer;">
+                Pick
+                <input type="file" accept="image/*" style="display:none;" />
+              </label>
+              <button type="button" class="btn btn-sm btn-danger" style="padding:5px 8px;font-size:11px;">X</button>
+            </div>
+          `;
+          const inp = div.querySelector('input[type="file"]');
+          const clr = div.querySelector('button');
+          inp.addEventListener('change', () => inp.files[0] && loadArtFile(s.key, inp.files[0]));
+          clr.addEventListener('click', () => clearArtSlot(s.key));
+          grid.appendChild(div);
+        }
+        $('artBadge').textContent = customCount ? `${customCount}/6` : 'Default';
+      }
+
+      // ============================================================
+      // AXIAL HEX DRAUGHTS ENGINE
+      // ============================================================
+      function buildAxialCoords(radius) {
+        const coords = [];
+        const map = new Map();
+        for (let q = -radius; q <= radius; q++) {
+          const r1 = Math.max(-radius, -q - radius);
+          const r2 = Math.min(radius, -q + radius);
+          for (let r = r1; r <= r2; r++) {
+            const k = keyOf(q, r);
+            coords.push({ q, r, key: k });
+            map.set(k, { q, r });
+          }
+        }
+        state.layout.coords = coords;
+        state.layout.map = map;
+      }
+
+      function initPieces(radius, piecesPerSide) {
+        const count = normalizePiecesPerSide(piecesPerSide);
+        const pieces = new Map();
+
+        // Outer 2 rows on each side: Dark (p2) at r <= -(radius - 1), Red (p1) at r >= (radius - 1)
+        const p2OuterTwoRows = state.layout.coords
+          .filter(({ r }) => r <= -(radius - 1))
+          .sort((a, b) => (a.r - b.r) || (a.q - b.q));
+
+        const p1OuterTwoRows = state.layout.coords
+          .filter(({ r }) => r >= (radius - 1))
+          .sort((a, b) => (b.r - a.r) || (a.q - b.q));
+
+        const p2Count = Math.min(count, p2OuterTwoRows.length);
+        const p1Count = Math.min(count, p1OuterTwoRows.length);
+
+        for (let i = 0; i < p2Count; i++) {
+          pieces.set(p2OuterTwoRows[i].key, { owner: 'p2', king: false });
+        }
+        for (let i = 0; i < p1Count; i++) {
+          pieces.set(p1OuterTwoRows[i].key, { owner: 'p1', king: false });
+        }
+
+        return {
+          pieces,
+          placedPerSide: Math.min(p1Count, p2Count),
+          maxPerSide: Math.min(p1OuterTwoRows.length, p2OuterTwoRows.length)
+        };
+      }
+
+      function clonePieces(map) {
+        const out = new Map();
+        for (const [k, v] of map.entries()) out.set(k, { ...v });
+        return out;
+      }
+
+      function getPieceMoves(pieces, key, radius, capturesOnly) {
+        const p = pieces.get(key);
+        if (!p) return [];
+        const { q, r } = parseKey(key);
+        const jumps = [];
+        const steps = [];
+
+        for (const d of AXIAL_DIRS) {
+          const forwardOk = p.king || (p.owner === 'p1' ? d.r < 0 : d.r > 0);
+          const stepKey = keyOf(q + d.q, r + d.r);
+          const jumpKey = keyOf(q + d.q * 2, r + d.r * 2);
+
+          if (state.layout.map.has(jumpKey) && !pieces.has(jumpKey)) {
+            const mid = pieces.get(stepKey);
+            if (mid && mid.owner !== p.owner) {
+              jumps.push({ from: key, to: jumpKey, capture: stepKey });
+            }
+          }
+
+          if (forwardOk && state.layout.map.has(stepKey) && !pieces.has(stepKey)) {
+            steps.push({ from: key, to: stepKey, capture: null });
+          }
+        }
+
+        if (jumps.length) return jumps;
+        return capturesOnly ? [] : steps;
+      }
+
+      function getLegalMoves(pieces, owner, radius, mandatory, chainKey) {
+        if (chainKey) {
+          return getPieceMoves(pieces, chainKey, radius, true);
+        }
+        const jumps = [];
+        const steps = [];
+        for (const [k, p] of pieces.entries()) {
+          if (p.owner !== owner) continue;
+          const ms = getPieceMoves(pieces, k, radius, false);
+          for (const m of ms) {
+            if (m.capture) jumps.push(m);
+            else steps.push(m);
+          }
+        }
+        if (mandatory && jumps.length) return jumps;
+        return jumps.concat(steps);
+      }
+
+      function startNewGame() {
+        clearTimeout(state.aiTimer);
+        const radius = state.rules.radius;
+        const requested = normalizePiecesPerSide(state.rules.piecesPerSide);
+        state.rules.piecesPerSide = requested;
+        buildAxialCoords(radius);
+        const { pieces, placedPerSide, maxPerSide } = initPieces(radius, requested);
+        state.game = {
+          radius,
+          piecesPerSide: placedPerSide,
+          pieces,
+          turn: 'p1',
+          selected: null,
+          chainKey: null,
+          capP1: 0,
+          capP2: 0,
+          moves: 0,
+          history: [],
+          over: false,
+          winner: null,
+          lastLog: placedPerSide < requested
+            ? `New match with ${placedPerSide} pieces per side (max ${maxPerSide} in outer 2 rows). Red moves first.`
+            : `New match with ${placedPerSide} pieces per side. Red moves first.`
+        };
+        localStorage.removeItem(STORAGE.SAVE);
+        $('endModal').classList.remove('open');
+        $('titleScreen').classList.remove('open');
+        computeLayout();
+        drawBoard();
+        saveGameMemory();
+        syncUI();
+        maybeAiTurn();
+      }
+
+      function applyMove(move, recordHistory) {
+        const g = state.game;
+        if (recordHistory && state.rules.allowUndo) {
+          g.history.push({
+            pieces: clonePieces(g.pieces),
+            turn: g.turn,
+            chainKey: g.chainKey,
+            capP1: g.capP1,
+            capP2: g.capP2,
+            moves: g.moves,
+            lastLog: g.lastLog
+          });
+        }
+
+        const piece = g.pieces.get(move.from);
+        g.pieces.delete(move.from);
+        g.pieces.set(move.to, piece);
+
+        let didCapture = false;
+        if (move.capture) {
+          g.pieces.delete(move.capture);
+          if (piece.owner === 'p1') g.capP1 += 1;
+          else g.capP2 += 1;
+          didCapture = true;
+          sfx('capture');
+        } else {
+          sfx('move');
+        }
+
+        const { r: toR } = parseKey(move.to);
+        let crowned = false;
+        if (!piece.king && ((piece.owner === 'p1' && toR === -g.radius) || (piece.owner === 'p2' && toR === g.radius))) {
+          piece.king = true;
+          crowned = true;
+          sfx('king');
+        }
+
+        g.moves += 1;
+        g.lastLog = `${piece.owner === 'p1' ? 'Red' : 'Dark'} ${move.from} → ${move.to}${didCapture ? ' ×' : ''}${crowned ? ' ★' : ''}`;
+
+        if (didCapture && !crowned) {
+          const more = getPieceMoves(g.pieces, move.to, g.radius, true);
+          if (more.length) {
+            g.chainKey = move.to;
+            g.selected = move.to;
+            saveGameMemory();
+            drawBoard();
+            syncUI();
+            if (state.rules.mode === 'ai' && g.turn === 'p2') scheduleAiTurn();
+            return;
+          }
+        }
+
+        g.chainKey = null;
+        g.selected = null;
+        g.turn = g.turn === 'p1' ? 'p2' : 'p1';
+
+        checkEnd();
+        saveGameMemory();
+        drawBoard();
+        syncUI();
+        maybeAiTurn();
+      }
+
+      function checkEnd() {
+        const g = state.game;
+        let c1 = 0, c2 = 0;
+        for (const p of g.pieces.values()) {
+          if (p.owner === 'p1') c1++;
+          else c2++;
+        }
+        const moves = getLegalMoves(g.pieces, g.turn, g.radius, state.rules.mandatoryCaptures, null);
+        if (c1 === 0 || (g.turn === 'p1' && moves.length === 0)) endMatch('p2');
+        else if (c2 === 0 || (g.turn === 'p2' && moves.length === 0)) endMatch('p1');
+        else if (g.moves >= 240) endMatch('draw');
+      }
+
+      function endMatch(winner) {
+        const g = state.game;
+        g.over = true;
+        g.winner = winner;
+        localStorage.removeItem(STORAGE.SAVE);
+
+        state.stats.totalCaptures += g.capP1 + g.capP2;
+        if (winner === 'p1') {
+          state.stats.wins += 1;
+          sfx('win');
+          $('endBadge').textContent = 'Victory';
+          $('endTitle').textContent = 'Red Wins!';
+        } else if (winner === 'p2') {
+          state.stats.losses += 1;
+          $('endBadge').textContent = 'Defeat';
+          $('endTitle').textContent = 'Dark Wins!';
+        } else {
+          $('endBadge').textContent = 'Draw';
+          $('endTitle').textContent = 'Draw Match';
+        }
+        saveStorage();
+
+        $('endSummary').textContent = `Moves: ${g.moves} · Red Caps: ${g.capP1} · Dark Caps: ${g.capP2}`;
+        $('endPlayerName').value = state.rules.lastName || '';
+        $('endModal').classList.add('open');
+      }
+
+      function undoMove() {
+        if (!state.rules.allowUndo) return toast('Undo disabled');
+        clearTimeout(state.aiTimer);
+        const snap = state.game.history.pop();
+        if (!snap) return toast('Nothing to undo');
+        Object.assign(state.game, snap, { selected: null, over: false, winner: null });
+        sfx('undo');
+        saveGameMemory();
+        drawBoard();
+        syncUI();
+      }
+
+      // ============================================================
+      // AI OPPONENT (JSON DRIVEN)
+      // ============================================================
+      function scoreBoard(pieces, aiSide) {
+        let s = 0;
+        for (const [k, p] of pieces.entries()) {
+          const { q, r } = parseKey(k);
+          const dist = Math.max(Math.abs(q), Math.abs(r), Math.abs(-q - r));
+          const centerBonus = (state.game.radius - dist) * state.ai.centerWeight;
+          const val = (p.king ? state.ai.kingWeight : 1.0) + centerBonus;
+          s += p.owner === aiSide ? val : -val;
+        }
+        return s;
+      }
+
+      function chooseAiMove() {
+        const g = state.game;
+        const legal = getLegalMoves(g.pieces, g.turn, g.radius, state.ai.mandatoryCaptures, g.chainKey);
+        if (!legal.length) return null;
+        if (Math.random() < state.ai.randomness) {
+          return legal[Math.floor(Math.random() * legal.length)];
+        }
+
+        let best = legal[0];
+        let bestScore = -Infinity;
+        for (const m of legal) {
+          const b2 = clonePieces(g.pieces);
+          const piece = b2.get(m.from);
+          b2.delete(m.from);
+          b2.set(m.to, piece);
+          let val = 0;
+          if (m.capture) {
+            b2.delete(m.capture);
+            val += state.ai.captureWeight;
+          }
+          const { r: toR } = parseKey(m.to);
+          if (!piece.king && ((piece.owner === 'p1' && toR === -g.radius) || (piece.owner === 'p2' && toR === g.radius))) {
+            piece.king = true;
+            val += state.ai.kingWeight * 0.6;
+          }
+          val += scoreBoard(b2, g.turn);
+          if (state.ai.aiDepth >= 2) {
+            const opp = g.turn === 'p1' ? 'p2' : 'p1';
+            const oppMoves = getLegalMoves(b2, opp, g.radius, state.ai.mandatoryCaptures, null);
+            const oppCaps = oppMoves.filter((om) => om.capture).length;
+            val -= oppCaps * state.ai.captureWeight * 0.55;
+          }
+          if (val > bestScore) { bestScore = val; best = m; }
+        }
+        return best;
+      }
+
+      function scheduleAiTurn() {
+        clearTimeout(state.aiTimer);
+        state.aiTimer = setTimeout(() => {
+          const m = chooseAiMove();
+          if (m) applyMove(m, true);
+        }, 320);
+      }
+
+      function maybeAiTurn() {
+        if (state.rules.mode === 'ai' && !state.game.over && state.game.turn === 'p2') {
+          scheduleAiTurn();
+        }
+      }
+
+      // ============================================================
+      // HEX CANVAS RENDER & HIT TEST
+      // ============================================================
+      function axialToPixel(q, r, size, cx, cy) {
+        return {
+          x: cx + size * Math.sqrt(3) * (q + r / 2),
+          y: cy + size * 1.5 * r
+        };
+      }
+
+      function computeLayout() {
+        const rect = canvas.parentElement.getBoundingClientRect();
+        const dpr = window.devicePixelRatio || 1;
+        canvas.width = Math.max(1, Math.floor(rect.width * dpr));
+        canvas.height = Math.max(1, Math.floor(rect.height * dpr));
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        const span = state.game.radius * 2 + 1.4;
+        const size = Math.max(14, Math.min(rect.width / (Math.sqrt(3) * span), rect.height / (1.85 * span)));
+        state.layout.size = size;
+        state.layout.cx = rect.width / 2;
+        state.layout.cy = rect.height / 2;
+      }
+
+      function drawHexPath(x, y, r) {
+        ctx.beginPath();
+        for (let i = 0; i < 6; i++) {
+          const ang = (Math.PI / 180) * (60 * i - 30);
+          const px = x + r * Math.cos(ang);
+          const py = y + r * Math.sin(ang);
+          if (i === 0) ctx.moveTo(px, py);
+          else ctx.lineTo(px, py);
+        }
+        ctx.closePath();
+      }
+
+      function drawBoard() {
+        const rect = canvas.parentElement.getBoundingClientRect();
+        ctx.clearRect(0, 0, rect.width, rect.height);
+
+        const g = state.game;
+        const { size, cx, cy, coords } = state.layout;
+        const legal = g.over ? [] : getLegalMoves(g.pieces, g.turn, g.radius, state.rules.mandatoryCaptures, g.chainKey);
+        const targets = g.selected ? legal.filter((m) => m.from === g.selected) : [];
+
+        const tones = ['#eef2f6', '#dfe6ee', '#cbd5e1'];
+
+        for (const { q, r, key } of coords) {
+          const { x, y } = axialToPixel(q, r, size, cx, cy);
+          const toneIdx = ((q - r) % 3 + 3) % 3;
+          const isLightTone = toneIdx === 0;
+          const customTile = isLightTone ? state.art.tile_light : state.art.tile_dark;
+
+          drawHexPath(x, y, size * 0.94);
+          if (customTile) {
+            ctx.save();
+            ctx.clip();
+            ctx.drawImage(customTile, x - size, y - size, size * 2, size * 2);
+            ctx.restore();
+          } else {
+            ctx.fillStyle = tones[toneIdx];
+            ctx.fill();
+          }
+          ctx.strokeStyle = 'rgba(15, 23, 42, 0.16)';
+          ctx.lineWidth = 1.2;
+          ctx.stroke();
+
+          if (g.selected === key || g.chainKey === key) {
+            drawHexPath(x, y, size * 0.88);
+            ctx.strokeStyle = g.chainKey === key ? '#d97706' : '#0f766e';
+            ctx.lineWidth = 3;
+            ctx.stroke();
+          }
+
+          const target = targets.find((m) => m.to === key);
+          if (target) {
+            ctx.beginPath();
+            ctx.arc(x, y, size * 0.28, 0, Math.PI * 2);
+            ctx.fillStyle = target.capture ? '#e11d48' : '#059669';
+            ctx.fill();
+          }
+
+          const piece = g.pieces.get(key);
+          if (piece) {
+            const artKey = `${piece.owner}_${piece.king ? 'king' : 'piece'}`;
+            const artImg = state.art[artKey];
+            if (artImg) {
+              const pr = size * 0.72;
+              ctx.save();
+              ctx.beginPath();
+              ctx.arc(x, y, pr, 0, Math.PI * 2);
+              ctx.clip();
+              ctx.drawImage(artImg, x - pr, y - pr, pr * 2, pr * 2);
+              ctx.restore();
+            } else {
+              ctx.beginPath();
+              ctx.arc(x, y, size * 0.64, 0, Math.PI * 2);
+              ctx.fillStyle = piece.owner === 'p1' ? '#dc2626' : '#1e293b';
+              ctx.fill();
+              ctx.lineWidth = 2.5;
+              ctx.strokeStyle = piece.king ? '#fbbf24' : '#ffffff';
+              ctx.stroke();
+              if (piece.king) {
+                ctx.fillStyle = '#fef08a';
+                ctx.font = `900 ${Math.max(11, Math.round(size * 0.56))}px Inter, sans-serif`;
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.fillText('K', x, y + 1);
+              }
+            }
+          }
+        }
+      }
+
+      canvas.addEventListener('click', (e) => {
+        const g = state.game;
+        if (g.over) return;
+        if (state.rules.mode === 'ai' && g.turn === 'p2') return;
+
+        const rect = canvas.getBoundingClientRect();
+        const px = e.clientX - rect.left;
+        const py = e.clientY - rect.top;
+        const { size, cx, cy, coords } = state.layout;
+
+        let hitKey = null;
+        let bestD = size * 0.96;
+        for (const { q, r, key } of coords) {
+          const pos = axialToPixel(q, r, size, cx, cy);
+          const d = Math.hypot(px - pos.x, py - pos.y);
+          if (d <= bestD) { bestD = d; hitKey = key; }
+        }
+        if (!hitKey) return;
+
+        const legal = getLegalMoves(g.pieces, g.turn, g.radius, state.rules.mandatoryCaptures, g.chainKey);
+        if (g.selected) {
+          const move = legal.find((m) => m.from === g.selected && m.to === hitKey);
+          if (move) { applyMove(move, true); return; }
+        }
+
+        const piece = g.pieces.get(hitKey);
+        if (piece && piece.owner === g.turn) {
+          if (g.chainKey && g.chainKey !== hitKey) return toast('Finish multi-jump chain');
+          const hasM = legal.some((m) => m.from === hitKey);
+          if (!hasM) return toast(state.rules.mandatoryCaptures ? 'Mandatory capture applies' : 'No legal moves');
+          g.selected = hitKey;
+          sfx('select');
+          drawBoard();
+        }
+      });
+
+      // ============================================================
+      // UI & LEADERBOARD
+      // ============================================================
+      function syncUI() {
+        const g = state.game;
+        $('turnDot').style.background = g.turn === 'p1' ? 'var(--p1)' : 'var(--p2)';
+        $('turnText').textContent = `${g.turn === 'p1' ? 'Red' : 'Dark'} Turn`;
+        $('capP1').textContent = String(g.capP1);
+        $('capP2').textContent = String(g.capP2);
+        $('aiHudLabel').textContent = state.rules.mode === 'ai' ? `AI: ${state.ai.name}` : '2P Local';
+        $('moveLog').textContent = g.lastLog;
+        $('btnUndo').disabled = !state.rules.allowUndo || g.history.length === 0;
+        $('btnAudio').textContent = state.rules.muted ? 'Muted' : 'Audio';
+        $('btnModeQuick').textContent = state.rules.mode === 'ai' ? '1P AI' : '2P';
+
+        const hexCount = state.rules.radius === 4 ? 61 : 37;
+        $('titleBoardTag').textContent = `${hexCount}-Hex Draughts`;
+        $('titleRecord').textContent = `${state.stats.wins}W · ${state.stats.losses}L`;
+        $('statWins').textContent = String(state.stats.wins);
+        $('statLosses').textContent = String(state.stats.losses);
+        $('statCaps').textContent = String(state.stats.totalCaptures);
+        $('btnResume').style.display = hasSavedGame() ? 'inline-flex' : 'none';
+
+        $('modeAiBtn').classList.toggle('active', state.rules.mode === 'ai');
+        $('modePvpBtn').classList.toggle('active', state.rules.mode === 'pvp');
+
+        $('aiBadge').textContent = state.ai.name;
+        $('aiJsonEditor').value = JSON.stringify(state.ai, null, 2);
+
+        $('rulesMetaBadge').textContent = `r=${state.rules.radius} · ${state.rules.piecesPerSide}pc`;
+        $('ruleMandatory').checked = state.rules.mandatoryCaptures;
+        $('ruleUndo').checked = state.rules.allowUndo;
+        $('ruleAutosave').checked = state.rules.autosave;
+        $('rulePiecesPerSide').value = String(state.rules.piecesPerSide);
+        $('ruleRadius').value = String(state.rules.radius);
+        $('volumeSlider').value = String(Math.round(state.rules.volume * 100));
+        $('volumeVal').textContent = `${Math.round(state.rules.volume * 100)}%`;
+      }
+
+      function renderLeaderboard() {
+        const list = $('lbList');
+        if (!state.leaderboard.length) {
+          list.innerHTML = '<div class="card lb-row" style="justify-content:center;color:var(--muted);">No leaderboard entries yet.</div>';
+          return;
+        }
+        const rows = [...state.leaderboard].sort((a, b) => b.captures - a.captures);
+        list.innerHTML = rows.map((r, i) => `
+          <div class="card lb-row">
+            <div style="display:flex;align-items:center;gap:10px;min-width:0;">
+              <span class="lb-rank">#${i + 1}</span>
+              <div style="min-width:0;">
+                <div style="font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(r.name)}</div>
+                <div style="font-size:12px;color:var(--muted);">${escapeHtml(r.result)} · ${escapeHtml(r.ai)}</div>
+              </div>
+            </div>
+            <div style="font-weight:900;color:var(--accent);white-space:nowrap;">${r.captures} caps</div>
+          </div>
+        `).join('');
+      }
+
+      function escapeHtml(s) {
+        return String(s).replace(/[&<>"']/g, (m) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+      }
+
+      // ============================================================
+      // EVENTS
+      // ============================================================
+      function wireEvents() {
+        $('modeAiBtn').addEventListener('click', () => { state.rules.mode = 'ai'; saveStorage(); syncUI(); });
+        $('modePvpBtn').addEventListener('click', () => { state.rules.mode = 'pvp'; saveStorage(); syncUI(); });
+        $('btnPlay').addEventListener('click', () => { ensureAudio(); startSynthAmbient(); startNewGame(); });
+        $('btnResume').addEventListener('click', () => { ensureAudio(); startSynthAmbient(); resumeGameMemory(); });
+        $('btnTitle').addEventListener('click', () => { syncUI(); $('titleScreen').classList.add('open'); });
+
+        $('btnDownloadTitle').addEventListener('click', downloadStandaloneHtml);
+        $('btnDownloadSettings').addEventListener('click', downloadStandaloneHtml);
+
+        $('btnGearTop').addEventListener('click', () => $('settingsDrawer').classList.add('open'));
+        $('btnTitleSettings').addEventListener('click', () => $('settingsDrawer').classList.add('open'));
+        $('btnCloseSettings').addEventListener('click', () => $('settingsDrawer').classList.remove('open'));
+
+        $('btnLbTop').addEventListener('click', () => { renderLeaderboard(); $('leaderboardOverlay').classList.add('open'); });
+        $('btnTitleBoard').addEventListener('click', () => { renderLeaderboard(); $('leaderboardOverlay').classList.add('open'); });
+        $('btnCloseLb').addEventListener('click', () => $('leaderboardOverlay').classList.remove('open'));
+
+        $('btnUndo').addEventListener('click', undoMove);
+        $('btnRestart').addEventListener('click', startNewGame);
+        $('btnHint').addEventListener('click', () => {
+          const legal = getLegalMoves(state.game.pieces, state.game.turn, state.game.radius, state.rules.mandatoryCaptures, state.game.chainKey);
+          if (!legal.length) return toast('No legal moves');
+          state.game.selected = legal[0].from;
+          drawBoard();
+          toast(`Hint: ${legal[0].from} → ${legal[0].to}`);
+        });
+        $('btnModeQuick').addEventListener('click', () => {
+          state.rules.mode = state.rules.mode === 'ai' ? 'pvp' : 'ai';
+          saveStorage();
+          syncUI();
+          maybeAiTurn();
+        });
+
+        $('btnAudio').addEventListener('click', () => {
+          state.rules.muted = !state.rules.muted;
+          state.audio.el.muted = state.rules.muted;
+          saveStorage();
+          syncUI();
+        });
+
+        document.querySelectorAll('.acc-trigger').forEach((btn) => {
+          btn.addEventListener('click', () => btn.parentElement.classList.toggle('open'));
+        });
+
+        // Music Folder
+        $('musicFolderInput').addEventListener('change', (e) => {
+          const files = Array.from(e.target.files || []).filter((f) => f.type.startsWith('audio/') || /\.(mp3|ogg|wav|m4a)$/i.test(f.name));
+          if (!files.length) return toast('No audio files found');
+          state.audio.tracks = files.map((f) => ({ name: f.name, url: URL.createObjectURL(f) }));
+          const sel = $('playlistSelect');
+          sel.innerHTML = state.audio.tracks.map((t, i) => `<option value="${i}">${escapeHtml(t.name)}</option>`).join('');
+          playTrack(0);
+          toast(`Loaded ${files.length} tracks`);
+        });
+        $('playlistSelect').addEventListener('change', (e) => {
+          if (e.target.value !== '') playTrack(Number(e.target.value));
+        });
+        $('btnAudioPlayPause').addEventListener('click', () => {
+          ensureAudio();
+          if (!state.audio.tracks.length) {
+            state.rules.muted = false;
+            startSynthAmbient();
+            return toast('Ambient synth active');
+          }
+          if (state.audio.el.paused) {
+            playTrack(state.audio.index);
+          } else {
+            state.audio.el.pause();
+            $('btnAudioPlayPause').textContent = 'Play';
+          }
+        });
+        $('btnAudioNext').addEventListener('click', () => playTrack(state.audio.index + 1));
+        $('btnAudioMute').addEventListener('click', () => {
+          state.rules.muted = !state.rules.muted;
+          state.audio.el.muted = state.rules.muted;
+          saveStorage();
+          syncUI();
+        });
+        $('volumeSlider').addEventListener('input', (e) => {
+          state.rules.volume = Number(e.target.value) / 100;
+          state.audio.el.volume = state.rules.volume;
+          saveStorage();
+          syncUI();
+        });
+
+        // Artwork Folder
+        $('artFolderInput').addEventListener('change', (e) => {
+          const files = Array.from(e.target.files || []);
+          let matched = 0;
+          for (const f of files) {
+            const base = f.name.toLowerCase().replace(/\.[^.]+$/, '');
+            if (base in state.art) { loadArtFile(base, f); matched++; }
+          }
+          toast(matched ? `Matched ${matched} artwork slots` : 'No matching slot filenames');
+        });
+        $('btnClearAllArt').addEventListener('click', () => {
+          for (const k of Object.keys(state.art)) state.art[k] = null;
+          renderArtSlotsUI();
+          drawBoard();
+          toast('Artwork cleared');
+        });
+
+        // AI JSON
+        $('aiPresetSelect').addEventListener('change', (e) => {
+          const preset = AI_PRESETS[e.target.value];
+          if (!preset) return;
+          state.ai = structuredClone(preset);
+          state.rules.mandatoryCaptures = state.ai.mandatoryCaptures;
+          saveStorage();
+          syncUI();
+          toast(`AI: ${state.ai.name}`);
+        });
+        $('aiJsonUpload').addEventListener('change', (e) => {
+          const f = e.target.files && e.target.files[0];
+          if (!f) return;
+          const reader = new FileReader();
+          reader.onload = () => {
+            try {
+              state.ai = sanitizeAi(JSON.parse(String(reader.result)));
+              state.rules.mandatoryCaptures = state.ai.mandatoryCaptures;
+              saveStorage();
+              syncUI();
+              toast(`Loaded ${state.ai.name}`);
+            } catch (err) { toast('Invalid AI JSON'); }
+          };
+          reader.readAsText(f);
+        });
+        $('btnApplyAi').addEventListener('click', () => {
+          try {
+            state.ai = sanitizeAi(JSON.parse($('aiJsonEditor').value));
+            state.rules.mandatoryCaptures = state.ai.mandatoryCaptures;
+            saveStorage();
+            syncUI();
+            toast('AI validated & applied');
+          } catch (err) { toast('JSON syntax error'); }
+        });
+        $('btnExportAi').addEventListener('click', () => {
+          const blob = new Blob([JSON.stringify(state.ai, null, 2)], { type: 'application/json' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = 'hex-checkers-ai.json';
+          a.click();
+          URL.revokeObjectURL(url);
+        });
+
+        // Rules & Memory
+        $('ruleMandatory').addEventListener('change', (e) => {
+          state.rules.mandatoryCaptures = e.target.checked;
+          state.ai.mandatoryCaptures = e.target.checked;
+          saveStorage();
+          drawBoard();
+        });
+        $('ruleUndo').addEventListener('change', (e) => { state.rules.allowUndo = e.target.checked; saveStorage(); syncUI(); });
+        $('ruleAutosave').addEventListener('change', (e) => { state.rules.autosave = e.target.checked; saveStorage(); });
+        $('rulePiecesPerSide').addEventListener('change', (e) => {
+          const count = normalizePiecesPerSide(e.target.value);
+          state.rules.piecesPerSide = count;
+          e.target.value = String(count);
+          saveStorage();
+          startNewGame();
+          toast(`Pieces per side: ${count}`);
+        });
+        $('ruleRadius').addEventListener('change', (e) => {
+          state.rules.radius = Number(e.target.value);
+          saveStorage();
+          startNewGame();
+        });
+        $('btnResetMemory').addEventListener('click', () => {
+          localStorage.removeItem(STORAGE.SAVE);
+          state.stats = { wins: 0, losses: 0, totalCaptures: 0 };
+          saveStorage();
+          syncUI();
+          toast('Memory reset');
+        });
+
+        // Leaderboard
+        function clearLeaderboard() {
+          state.leaderboard = [];
+          saveStorage();
+          renderLeaderboard();
+          toast('Leaderboard cleared');
+        }
+        $('btnClearLb').addEventListener('click', clearLeaderboard);
+        $('btnClearLbSettings').addEventListener('click', clearLeaderboard);
+
+        $('lbAddForm').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const name = ($('lbManualName').value || '').trim().slice(0, 20);
+          if (!name) return toast('Enter a name');
+          state.leaderboard.push({ name, captures: state.game.capP1, result: 'manual', ai: state.ai.name, date: Date.now() });
+          $('lbManualName').value = '';
+          saveStorage();
+          renderLeaderboard();
+          toast('Added to Leaderboard');
+        });
+
+        $('btnSaveEndScore').addEventListener('click', () => {
+          const name = ($('endPlayerName').value || 'Player').trim().slice(0, 20);
+          state.rules.lastName = name;
+          state.leaderboard.push({
+            name,
+            captures: state.game.capP1,
+            result: state.game.winner || 'done',
+            ai: state.ai.name,
+            date: Date.now()
+          });
+          saveStorage();
+          toast('Saved to Leaderboard');
+        });
+        $('btnPlayAgain').addEventListener('click', startNewGame);
+        $('btnEndToTitle').addEventListener('click', () => {
+          $('endModal').classList.remove('open');
+          $('titleScreen').classList.add('open');
+          syncUI();
+        });
+
+        $('btnExportLb').addEventListener('click', () => {
+          const blob = new Blob([JSON.stringify({ stats: state.stats, leaderboard: state.leaderboard }, null, 2)], { type: 'application/json' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = 'hex-checkers-leaderboard.json';
+          a.click();
+          URL.revokeObjectURL(url);
+        });
+        $('importLbInput').addEventListener('change', (e) => {
+          const f = e.target.files && e.target.files[0];
+          if (!f) return;
+          const reader = new FileReader();
+          reader.onload = () => {
+            try {
+              const data = JSON.parse(String(reader.result));
+              if (Array.isArray(data.leaderboard)) state.leaderboard = data.leaderboard.concat(state.leaderboard);
+              saveStorage();
+              renderLeaderboard();
+              toast('Leaderboard imported');
+            } catch (err) { toast('Invalid JSON'); }
+          };
+          reader.readAsText(f);
+        });
+
+        window.addEventListener('resize', () => {
+          computeLayout();
+          drawBoard();
+        });
+      }
+
+      loadStorage();
+      wireEvents();
+      renderArtSlotsUI();
+      buildAxialCoords(state.rules.radius);
+      const initial = initPieces(state.rules.radius, state.rules.piecesPerSide);
+      state.game.radius = state.rules.radius;
+      state.game.piecesPerSide = initial.placedPerSide;
+      state.game.pieces = initial.pieces;
+      computeLayout();
+      drawBoard();
+      syncUI();
+    })();
+  </script>
+
+<script src="../leaderboard.js"></script>
+<script>
+/* PortalHubNav+Leaderboard bootstrap */
+(function(){
+  var back=document.getElementById('portalBackBtn');
+  function hubTarget(){ return '../../0-School_Portal_Main.html#hub'; }
+  if(back) back.addEventListener('click', function(){ if(history.length>1) history.back(); else location.href=hubTarget(); });
+  var hub=document.getElementById('portalHubBtn');
+  if(hub) hub.addEventListener('click', function(){ location.href=hubTarget(); });
+  try {
+    if(window.PortalLeaderboard) window.PortalLeaderboard.init({ gameId: "hex-checkers", gameName: "Hex Checkers", metric:'score', direction:'desc' });
+  } catch(e) {}
+})();
+</script>
+
+<script>
+window.__portalSubmitScore = async function(score, meta){ try { if(window.PortalLeaderboard) return await window.PortalLeaderboard.submitScore({ score: score, meta: meta||{} }); } catch(e){} };
+</script>
+
+<div id="portalLbOverlay" style="display:none;position:fixed;inset:0;z-index:100000;background:rgba(0,0,0,.55);padding:72px 12px 20px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif">
+  <div style="max-width:520px;margin:0 auto;background:#fbf6ee;color:#2a1b13;border-radius:16px;padding:16px;max-height:calc(100vh - 92px);overflow:auto">
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px">
+      <h2 style="margin:0;font-size:18px;color:#2d1a12">Leaderboard</h2>
+      <button id="portalLbClose" type="button" style="border:none;background:#efe4d6;color:#4b2e21;border-radius:8px;padding:8px 10px;font:inherit;font-weight:700;cursor:pointer">Close</button>
+    </div>
+    <p id="portalLbMeta" style="margin:0 0 10px;font-size:13px;color:#8b7163;line-height:1.4">Your best scores on this device. School-wide sync can be connected later.</p>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px">
+      <select id="portalLbScope" style="flex:1;min-width:120px;padding:10px;border:1.5px solid #eadfd2;border-radius:10px;background:#fff;color:#2a1b13;font:inherit">
+        <option value="school">Top scores</option><option value="class">My class</option><option value="personal">My scores</option>
+      </select>
+      <select id="portalLbPeriod" style="flex:1;min-width:120px;padding:10px;border:1.5px solid #eadfd2;border-radius:10px;background:#fff;color:#2a1b13;font:inherit">
+        <option value="all">All time</option><option value="weekly">This week</option><option value="daily">Today</option>
+      </select>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px">
+      <button id="portalLbRefresh" type="button" style="border:none;background:#4b2e21;color:#fff;border-radius:10px;padding:10px 14px;font:inherit;font-weight:700;cursor:pointer">Refresh</button>
+      <button id="portalLbSubmit" type="button" style="border:none;background:#fff;color:#4b2e21;box-shadow:inset 0 0 0 1.5px #4b2e21;border-radius:10px;padding:10px 14px;font:inherit;font-weight:700;cursor:pointer">Save score</button>
+    </div>
+    <div id="portalLbList" style="display:flex;flex-direction:column;gap:8px"></div>
+  </div>
+</div>
+<script>
+(function(){
+  function esc(s){ return String(s==null?'':s).replace(/[&<>"]/g,function(c){return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c];}); }
+  var btn=document.getElementById('portalLbBtn'), ov=document.getElementById('portalLbOverlay');
+  if(!btn||!ov) return;
+  var close=document.getElementById('portalLbClose'), refresh=document.getElementById('portalLbRefresh'), submit=document.getElementById('portalLbSubmit');
+  var scopeSel=document.getElementById('portalLbScope'), periodSel=document.getElementById('portalLbPeriod');
+  var list=document.getElementById('portalLbList'), meta=document.getElementById('portalLbMeta');
+  function guessScore(){
+    var cands=[window.score, window.gameScore, window.points, window.currentScore, window.totalScore];
+    for(var i=0;i<cands.length;i++){ if(typeof cands[i]==='number' && isFinite(cands[i])) return cands[i]; }
+    try{ var el=document.querySelector('[id*=score],[class*=score],[data-score]'); if(el){ var n=parseFloat(String(el.textContent||'').replace(/[^0-9.\-]/g,'')); if(isFinite(n)) return n; } }catch(e){}
+    return null;
+  }
+  async function render(){
+    if(!window.PortalLeaderboard){ list.innerHTML='<div style="color:#8b7163;font-size:13px">Leaderboard unavailable.</div>'; return; }
+    var q={scope:scopeSel.value, period:periodSel.value, limit:10};
+    var res=await PortalLeaderboard.getLeaderboard(q);
+    var mine=await PortalLeaderboard.getMyBest({period:q.period});
+    meta.textContent=(mine.best?('Your best: '+mine.best.score+'. '):'No saved score yet. ')+'Source: '+(res.adapter||'local')+'. Compete with classmates when school sync is enabled.';
+    if(!res.items.length){ list.innerHTML='<div style="color:#8b7163;font-size:13px;padding:8px 0">No scores yet. Play, then tap Save score.</div>'; return; }
+    list.innerHTML=res.items.map(function(r,i){
+      return '<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;background:#fff;border:1px solid #eadfd2;border-radius:12px">'
+        +'<div style="display:flex;align-items:center;gap:10px;min-width:0"><div style="width:28px;height:28px;border-radius:50%;background:#efe4d6;color:#4b2e21;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:12px;flex-shrink:0">'+(i+1)+'</div><div style="min-width:0"><b style="display:block;font-size:14px;color:#2d1a12;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+esc(r.displayName||'Player')+'</b><small style="display:block;font-size:12px;color:#8b7163">'+esc(r.classId||r.role||'student')+' · '+new Date(r.playedAt).toLocaleDateString()+'</small></div></div>'
+        +'<div style="font-weight:800;color:#2d1a12;font-size:16px">'+esc(r.score)+'</div></div>';
+    }).join('');
+  }
+  btn.addEventListener('click', function(){ ov.style.display='block'; render(); });
+  close.addEventListener('click', function(){ ov.style.display='none'; });
+  refresh.addEventListener('click', render);
+  scopeSel.addEventListener('change', render);
+  periodSel.addEventListener('change', render);
+  submit.addEventListener('click', async function(){
+    var s = guessScore();
+    if(s==null){ var v = prompt('Enter your score to save to the leaderboard:'); if(v==null) return; s=parseFloat(v); }
+    if(!isFinite(s)) { alert('Could not detect a valid score.'); return; }
+    var res = await window.__portalSubmitScore(s, {source:'manual'});
+    if(res && res.ok) { await render(); alert(res.isBest ? 'Saved! New personal best: '+s : 'Score saved: '+s); }
+    else { alert('Score could not be saved.'); }
+  });
+})();
+</script>
+</body>
+</html>

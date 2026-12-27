@@ -1,0 +1,30 @@
+{
+  "id": "hex-checkers",
+  "name": "Hex Checkers",
+  "version": "1.0.0",
+  "type": "game",
+  "entry": "../Hex Checkers.html",
+  "roles": [
+    "student",
+    "admin",
+    "teacher",
+    "parent"
+  ],
+  "menu": {
+    "label": "Hex Checkers",
+    "icon": "gamepad",
+    "order": 19
+  },
+  "leaderboard": {
+    "enabled": true,
+    "metric": "score",
+    "direction": "desc"
+  },
+  "contributes": {
+    "routes": [],
+    "views": [
+      "../Hex Checkers.html"
+    ],
+    "settings": {}
+  }
+}

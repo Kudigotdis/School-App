@@ -1,0 +1,76 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/schemas/dataset-envelope.schema.json",
+  "title": "School Pathways dataset envelope",
+  "type": "object",
+  "required": [
+    "dataset",
+    "schemaVersion",
+    "dataVersion",
+    "country",
+    "language",
+    "lastUpdated",
+    "verificationStatus",
+    "isIllustrative",
+    "records"
+  ],
+  "properties": {
+    "dataset": {
+      "type": "string",
+      "minLength": 1
+    },
+    "schemaVersion": {
+      "type": "string"
+    },
+    "dataVersion": {
+      "type": "string"
+    },
+    "country": {
+      "type": "string",
+      "minLength": 2,
+      "maxLength": 2
+    },
+    "academicYear": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "language": {
+      "type": "string"
+    },
+    "lastUpdated": {
+      "type": "string",
+      "format": "date"
+    },
+    "source": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "uri"
+    },
+    "verificationStatus": {
+      "enum": [
+        "starter_unverified",
+        "pending_review",
+        "verified",
+        "expired",
+        "rejected"
+      ]
+    },
+    "isIllustrative": {
+      "type": "boolean"
+    },
+    "notes": {
+      "type": "string"
+    },
+    "records": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    }
+  },
+  "additionalProperties": true
+}

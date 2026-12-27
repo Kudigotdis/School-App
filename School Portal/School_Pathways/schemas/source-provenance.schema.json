@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Source provenance",
+  "type": "object",
+  "required": [
+    "sourceName",
+    "sourceUrl",
+    "country",
+    "checkedAt",
+    "verificationStatus"
+  ],
+  "properties": {
+    "sourceName": {
+      "type": "string"
+    },
+    "sourceUrl": {
+      "type": "string",
+      "format": "uri"
+    },
+    "country": {
+      "type": "string"
+    },
+    "institutionId": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "checkedAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "validFrom": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date"
+    },
+    "validUntil": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date"
+    },
+    "verificationStatus": {
+      "enum": [
+        "pending_review",
+        "verified",
+        "expired",
+        "rejected"
+      ]
+    },
+    "verifiedBy": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "notes": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": false
+}

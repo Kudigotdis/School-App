@@ -1,0 +1,30 @@
+{
+  "id": "flippies",
+  "name": "Flippies",
+  "version": "1.0.0",
+  "type": "game",
+  "entry": "../Flippies.html",
+  "roles": [
+    "student",
+    "admin",
+    "teacher",
+    "parent"
+  ],
+  "menu": {
+    "label": "Flippies",
+    "icon": "gamepad",
+    "order": 18
+  },
+  "leaderboard": {
+    "enabled": true,
+    "metric": "score",
+    "direction": "desc"
+  },
+  "contributes": {
+    "routes": [],
+    "views": [
+      "../Flippies.html"
+    ],
+    "settings": {}
+  }
+}

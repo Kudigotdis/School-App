@@ -1,0 +1,495 @@
+{
+  "schemaVersion": "1.0.0",
+  "hub": "HUB/Categories.html",
+  "leaderboard": {
+    "enabled": true,
+    "defaultScope": "school",
+    "periods": [
+      "daily",
+      "weekly",
+      "all"
+    ]
+  },
+  "games": [
+    {
+      "id": "blocktris",
+      "name": "Blocktris",
+      "type": "game",
+      "category": "Other Games",
+      "path": "HUB/Other Games/Blocktris.html",
+      "entry": "HUB/Other Games/Blocktris.html",
+      "manifest": "HUB/Other Games/blocktris/manifest.json",
+      "roles": [
+        "student",
+        "admin",
+        "teacher",
+        "parent"
+      ],
+      "menu": {
+        "label": "Blocktris",
+        "icon": "gamepad",
+        "order": 10
+      },
+      "leaderboard": {
+        "enabled": true,
+        "metric": "score",
+        "direction": "desc",
+        "scope": [
+          "personal",
+          "class",
+          "school"
+        ]
+      },
+      "orientation": "portrait",
+      "enabled": true
+    },
+    {
+      "id": "catch-the-cats",
+      "name": "Catch The Cats",
+      "type": "game",
+      "category": "Other Games",
+      "path": "HUB/Other Games/Catch The Cats.html",
+      "entry": "HUB/Other Games/Catch The Cats.html",
+      "manifest": "HUB/Other Games/catch-the-cats/manifest.json",
+      "roles": [
+        "student",
+        "admin",
+        "teacher",
+        "parent"
+      ],
+      "menu": {
+        "label": "Catch The Cats",
+        "icon": "gamepad",
+        "order": 11
+      },
+      "leaderboard": {
+        "enabled": true,
+        "metric": "score",
+        "direction": "desc",
+        "scope": [
+          "personal",
+          "class",
+          "school"
+        ]
+      },
+      "orientation": "portrait",
+      "enabled": true
+    },
+    {
+      "id": "checkers",
+      "name": "Checkers",
+      "type": "game",
+      "category": "Other Games",
+      "path": "HUB/Other Games/Checkers.html",
+      "entry": "HUB/Other Games/Checkers.html",
+      "manifest": "HUB/Other Games/checkers/manifest.json",
+      "roles": [
+        "student",
+        "admin",
+        "teacher",
+        "parent"
+      ],
+      "menu": {
+        "label": "Checkers",
+        "icon": "gamepad",
+        "order": 12
+      },
+      "leaderboard": {
+        "enabled": true,
+        "metric": "score",
+        "direction": "desc",
+        "scope": [
+          "personal",
+          "class",
+          "school"
+        ]
+      },
+      "orientation": "portrait",
+      "enabled": true
+    },
+    {
+      "id": "chroma-drop",
+      "name": "Chroma Drop",
+      "type": "game",
+      "category": "Other Games",
+      "path": "HUB/Other Games/chroma_drop.html",
+      "entry": "HUB/Other Games/chroma_drop.html",
+      "manifest": "HUB/Other Games/chroma-drop/manifest.json",
+      "roles": [
+        "student",
+        "admin",
+        "teacher",
+        "parent"
+      ],
+      "menu": {
+        "label": "Chroma Drop",
+        "icon": "gamepad",
+        "order": 13
+      },
+      "leaderboard": {
+        "enabled": true,
+        "metric": "score",
+        "direction": "desc",
+        "scope": [
+          "personal",
+          "class",
+          "school"
+        ]
+      },
+      "orientation": "portrait",
+      "enabled": true
+    },
+    {
+      "id": "colour-rings",
+      "name": "Colour Rings",
+      "type": "game",
+      "category": "Other Games",
+      "path": "HUB/Other Games/Colour Rings.html",
+      "entry": "HUB/Other Games/Colour Rings.html",
+      "manifest": "HUB/Other Games/colour-rings/manifest.json",
+      "roles": [
+        "student",
+        "admin",
+        "teacher",
+        "parent"
+      ],
+      "menu": {
+        "label": "Colour Rings",
+        "icon": "gamepad",
+        "order": 14
+      },
+      "leaderboard": {
+        "enabled": true,
+        "metric": "score",
+        "direction": "desc",
+        "scope": [
+          "personal",
+          "class",
+          "school"
+        ]
+      },
+      "orientation": "portrait",
+      "enabled": true
+    },
+    {
+      "id": "colourama",
+      "name": "Colourama",
+      "type": "game",
+      "category": "Other Games",
+      "path": "HUB/Other Games/Colourama.html",
+      "entry": "HUB/Other Games/Colourama.html",
+      "manifest": "HUB/Other Games/colourama/manifest.json",
+      "roles": [
+        "student",
+        "admin",
+        "teacher",
+        "parent"
+      ],
+      "menu": {
+        "label": "Colourama",
+        "icon": "gamepad",
+        "order": 15
+      },
+      "leaderboard": {
+        "enabled": true,
+        "metric": "score",
+        "direction": "desc",
+        "scope": [
+          "personal",
+          "class",
+          "school"
+        ]
+      },
+      "orientation": "portrait",
+      "enabled": true
+    },
+    {
+      "id": "connect-4-classic",
+      "name": "Connect 4 Classic",
+      "type": "game",
+      "category": "Other Games",
+      "path": "HUB/Other Games/connect_4_classic.html",
+      "entry": "HUB/Other Games/connect_4_classic.html",
+      "manifest": "HUB/Other Games/connect-4-classic/manifest.json",
+      "roles": [
+        "student",
+        "admin",
+        "teacher",
+        "parent"
+      ],
+      "menu": {
+        "label": "Connect 4 Classic",
+        "icon": "gamepad",
+        "order": 16
+      },
+      "leaderboard": {
+        "enabled": true,
+        "metric": "score",
+        "direction": "desc",
+        "scope": [
+          "personal",
+          "class",
+          "school"
+        ]
+      },
+      "orientation": "portrait",
+      "enabled": true
+    },
+    {
+      "id": "double-drop",
+      "name": "Double Drop",
+      "type": "game",
+      "category": "Other Games",
+      "path": "HUB/Other Games/Double Drop.html",
+      "entry": "HUB/Other Games/Double Drop.html",
+      "manifest": "HUB/Other Games/double-drop/manifest.json",
+      "roles": [
+        "student",
+        "admin",
+        "teacher",
+        "parent"
+      ],
+      "menu": {
+        "label": "Double Drop",
+        "icon": "gamepad",
+        "order": 17
+      },
+      "leaderboard": {
+        "enabled": true,
+        "metric": "score",
+        "direction": "desc",
+        "scope": [
+          "personal",
+          "class",
+          "school"
+        ]
+      },
+      "orientation": "portrait",
+      "enabled": true
+    },
+    {
+      "id": "flippies",
+      "name": "Flippies",
+      "type": "game",
+      "category": "Other Games",
+      "path": "HUB/Other Games/Flippies.html",
+      "entry": "HUB/Other Games/Flippies.html",
+      "manifest": "HUB/Other Games/flippies/manifest.json",
+      "roles": [
+        "student",
+        "admin",
+        "teacher",
+        "parent"
+      ],
+      "menu": {
+        "label": "Flippies",
+        "icon": "gamepad",
+        "order": 18
+      },
+      "leaderboard": {
+        "enabled": true,
+        "metric": "score",
+        "direction": "desc",
+        "scope": [
+          "personal",
+          "class",
+          "school"
+        ]
+      },
+      "orientation": "portrait",
+      "enabled": true
+    },
+    {
+      "id": "hex-checkers",
+      "name": "Hex Checkers",
+      "type": "game",
+      "category": "Other Games",
+      "path": "HUB/Other Games/Hex Checkers.html",
+      "entry": "HUB/Other Games/Hex Checkers.html",
+      "manifest": "HUB/Other Games/hex-checkers/manifest.json",
+      "roles": [
+        "student",
+        "admin",
+        "teacher",
+        "parent"
+      ],
+      "menu": {
+        "label": "Hex Checkers",
+        "icon": "gamepad",
+        "order": 19
+      },
+      "leaderboard": {
+        "enabled": true,
+        "metric": "score",
+        "direction": "desc",
+        "scope": [
+          "personal",
+          "class",
+          "school"
+        ]
+      },
+      "orientation": "portrait",
+      "enabled": true
+    },
+    {
+      "id": "line-slide",
+      "name": "Line Slide",
+      "type": "game",
+      "category": "Other Games",
+      "path": "HUB/Other Games/Line Slide.html",
+      "entry": "HUB/Other Games/Line Slide.html",
+      "manifest": "HUB/Other Games/line-slide/manifest.json",
+      "roles": [
+        "student",
+        "admin",
+        "teacher",
+        "parent"
+      ],
+      "menu": {
+        "label": "Line Slide",
+        "icon": "gamepad",
+        "order": 20
+      },
+      "leaderboard": {
+        "enabled": true,
+        "metric": "score",
+        "direction": "desc",
+        "scope": [
+          "personal",
+          "class",
+          "school"
+        ]
+      },
+      "orientation": "portrait",
+      "enabled": true
+    },
+    {
+      "id": "line-the-lines",
+      "name": "LineTheLines",
+      "type": "game",
+      "category": "Other Games",
+      "path": "HUB/Other Games/LineTheLines.html",
+      "entry": "HUB/Other Games/LineTheLines.html",
+      "manifest": "HUB/Other Games/line-the-lines/manifest.json",
+      "roles": [
+        "student",
+        "admin",
+        "teacher",
+        "parent"
+      ],
+      "menu": {
+        "label": "LineTheLines",
+        "icon": "gamepad",
+        "order": 21
+      },
+      "leaderboard": {
+        "enabled": true,
+        "metric": "score",
+        "direction": "desc",
+        "scope": [
+          "personal",
+          "class",
+          "school"
+        ]
+      },
+      "orientation": "portrait",
+      "enabled": true
+    },
+    {
+      "id": "quad-shift",
+      "name": "Quad Shift",
+      "type": "game",
+      "category": "Other Games",
+      "path": "HUB/Other Games/Quad Shift.html",
+      "entry": "HUB/Other Games/Quad Shift.html",
+      "manifest": "HUB/Other Games/quad-shift/manifest.json",
+      "roles": [
+        "student",
+        "admin",
+        "teacher",
+        "parent"
+      ],
+      "menu": {
+        "label": "Quad Shift",
+        "icon": "gamepad",
+        "order": 22
+      },
+      "leaderboard": {
+        "enabled": true,
+        "metric": "score",
+        "direction": "desc",
+        "scope": [
+          "personal",
+          "class",
+          "school"
+        ]
+      },
+      "orientation": "portrait",
+      "enabled": true
+    },
+    {
+      "id": "totem-pile",
+      "name": "Totem Pile",
+      "type": "game",
+      "category": "Other Games",
+      "path": "HUB/Other Games/Totem Pile.html",
+      "entry": "HUB/Other Games/Totem Pile.html",
+      "manifest": "HUB/Other Games/totem-pile/manifest.json",
+      "roles": [
+        "student",
+        "admin",
+        "teacher",
+        "parent"
+      ],
+      "menu": {
+        "label": "Totem Pile",
+        "icon": "gamepad",
+        "order": 23
+      },
+      "leaderboard": {
+        "enabled": true,
+        "metric": "score",
+        "direction": "desc",
+        "scope": [
+          "personal",
+          "class",
+          "school"
+        ]
+      },
+      "orientation": "portrait",
+      "enabled": true
+    },
+    {
+      "id": "two-shapes",
+      "name": "Two Shapes",
+      "type": "game",
+      "category": "Other Games",
+      "path": "HUB/Other Games/Two Shapes.html",
+      "entry": "HUB/Other Games/Two Shapes.html",
+      "manifest": "HUB/Other Games/two-shapes/manifest.json",
+      "roles": [
+        "student",
+        "admin",
+        "teacher",
+        "parent"
+      ],
+      "menu": {
+        "label": "Two Shapes",
+        "icon": "gamepad",
+        "order": 24
+      },
+      "leaderboard": {
+        "enabled": true,
+        "metric": "score",
+        "direction": "desc",
+        "scope": [
+          "personal",
+          "class",
+          "school"
+        ]
+      },
+      "orientation": "portrait",
+      "enabled": true
+    }
+  ]
+}

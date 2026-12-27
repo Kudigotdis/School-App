@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Learner module progress",
+  "type": "object",
+  "required": [
+    "id",
+    "moduleId",
+    "learnerLocalId",
+    "status",
+    "createdAt",
+    "updatedAt"
+  ],
+  "properties": {
+    "id": {
+      "type": "string"
+    },
+    "moduleId": {
+      "type": "string"
+    },
+    "learnerLocalId": {
+      "type": "string"
+    },
+    "status": {
+      "enum": [
+        "not_started",
+        "in_progress",
+        "completed",
+        "paused"
+      ]
+    },
+    "country": {
+      "type": "string"
+    },
+    "language": {
+      "type": "string"
+    },
+    "payload": {
+      "type": "object"
+    },
+    "createdAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "updatedAt": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,754 @@
+{
+  "currency": "BWP",
+  "updated": "2026-12-26",
+  "schools": [
+    {
+      "id": "bw-example-001",
+      "name": "Example School",
+      "sector": "Private",
+      "religion": "Non-denominational",
+      "curriculum": [
+        "Montessori",
+        "Cambridge",
+        "IGCSE",
+        "BGCSE"
+      ],
+      "type": "Creche, Primary & Secondary School",
+      "grades": "Creche (6 months) to Form 6 (A-Level)",
+      "region": "South East",
+      "location": "Gaborone",
+      "neighbourhood": "Phakalane",
+      "address": "Plot 48215, Mokolodi Crescent, Phakalane Estates, Gaborone, Botswana",
+      "phone": "+267 397 4820",
+      "adminPhone": "+267 71 482 090",
+      "email": "admissions@exampleschool.ac.bw",
+      "website": "https://www.exampleschool.ac.bw",
+      "bookingLink": "https://www.exampleschool.ac.bw/tours",
+      "galleryUrl": "https://www.exampleschool.ac.bw/gallery",
+      "updated": "2026-12-26",
+      "verified": true,
+      "vacancy": "2027 Intake Open — Limited Boarding & Reception Places",
+      "campuses": [
+        "Early Years & Creche Village (Phakalane)",
+        "Primary School Campus (Phakalane)",
+        "Senior Secondary & Sixth Form Campus (Phakalane)",
+        "Mokolodi Boarding House"
+      ],
+      "about": "Founded in 2004, Example School is a premier co-educational, non-denominational day and boarding institution in Phakalane, Gaborone. Spanning four purpose-built wings—Creche & Early Years, Primary, Secondary, and Sixth Form—we nurture learners from 6 months through Form 6 (A-Level) with a seamless pathway blending Montessori foundations, Cambridge Primary, IGCSE, AS/A-Level, and BGCSE. Led by Headmaster Dr. Kgosi Moeng, our 18-hectare campus combines high academic standards, solar-backed digital classrooms, championship sports facilities, and holistic pastoral care.",
+      "offerings": [
+        "Creche (6 months – 3 years)",
+        "Pre-Primary / Reception (3 – 5 years)",
+        "Primary School (Standard 1 – Standard 7)",
+        "Junior Secondary (Form 1 – Form 3)",
+        "Senior Secondary & IGCSE/BGCSE (Form 4 – Form 5)",
+        "Sixth Form / AS & A-Level (Lower 6 – Upper 6)",
+        "Weekly & Full Termly Boarding (Standard 5 – Form 6)",
+        "Aftercare & Homework Club (Creche – Standard 7)",
+        "School Bus Transport (12 Greater Gaborone Routes)",
+        "Learning Support & Gifted Extension Centre"
+      ],
+      "socials": {
+        "facebook": "https://facebook.com/exampleschoolgaborone",
+        "instagram": "https://instagram.com/exampleschoolbw",
+        "youtube": "https://youtube.com/@exampleschoolgaborone",
+        "linkedin": "https://linkedin.com/school/example-school-gaborone",
+        "whatsapp": "+26771482090"
+      },
+      "leadership": [
+        {
+          "role": "Headmaster / Principal",
+          "name": "Dr. Kgosi Moeng",
+          "qualifications": "PhD Education Leadership (University of Botswana), MEd (Wits)",
+          "email": "headmaster@exampleschool.ac.bw"
+        },
+        {
+          "role": "Deputy Head (Academics & Curriculum)",
+          "name": "Mrs. Neo Sebina",
+          "qualifications": "MEd Curriculum Studies, Cambridge Examiner",
+          "email": "academics@exampleschool.ac.bw"
+        },
+        {
+          "role": "Head of Secondary & Sixth Form",
+          "name": "Mr. David Ndlovu",
+          "qualifications": "BSc (Hons) Physics, PGCE (Cambridge)",
+          "email": "secondary@exampleschool.ac.bw"
+        },
+        {
+          "role": "Head of Primary School",
+          "name": "Mrs. Lorato Kgosi",
+          "qualifications": "BEd Primary Education, Dip. Remedial Education",
+          "email": "primary@exampleschool.ac.bw"
+        },
+        {
+          "role": "Director of Creche & Early Years",
+          "name": "Ms. Mpho Tlhaping",
+          "qualifications": "BA Early Childhood Development, AMI Montessori Diploma",
+          "email": "creche@exampleschool.ac.bw"
+        },
+        {
+          "role": "Director of Sports & Activities",
+          "name": "Coach Thabo Motsumi",
+          "qualifications": "BSc Sport Science, World Rugby Level 2",
+          "email": "sports@exampleschool.ac.bw"
+        },
+        {
+          "role": "Admissions & Enrolment Officer",
+          "name": "Ms. Gorata Modise",
+          "qualifications": "BA Communication & Marketing",
+          "email": "admissions@exampleschool.ac.bw"
+        },
+        {
+          "role": "School Bursar / Finance Manager",
+          "name": "Mr. Kabelo Phiri",
+          "qualifications": "BAcc, ACCA Fellow",
+          "email": "bursar@exampleschool.ac.bw"
+        }
+      ],
+      "calendar2027": {
+        "term1": {
+          "name": "Term 1 (2027)",
+          "staffReturn": "2027-01-08",
+          "boardersReturn": "2027-01-11",
+          "starts": "2027-01-12",
+          "halfTerm": "2027-02-22 to 2027-02-26",
+          "ends": "2027-04-09",
+          "openDay": "2027-02-13"
+        },
+        "term2": {
+          "name": "Term 2 (2027)",
+          "boardersReturn": "2027-05-03",
+          "starts": "2027-05-04",
+          "halfTerm": "2027-06-21 to 2027-06-25",
+          "ends": "2027-08-06",
+          "sportsDay": "2027-07-17"
+        },
+        "term3": {
+          "name": "Term 3 (2027)",
+          "boardersReturn": "2027-09-06",
+          "starts": "2027-09-07",
+          "halfTerm": "2027-10-18 to 2027-10-22",
+          "ends": "2027-12-03",
+          "prizeGiving": "2027-11-26"
+        },
+        "keyEvents": [
+          "2027-01-12: First Day of School & Creche Settling-in Morning",
+          "2027-02-13: Whole-School Open Day & Campus Tours (08:30–13:00)",
+          "2027-03-20: Inter-House Swimming Gala",
+          "2027-05-15: Annual Cultural & Heritage Day",
+          "2027-06-12: Science, Robotics & Innovation Expo",
+          "2027-07-17: Annual Athletics & Sports Day",
+          "2027-09-30: Botswana Independence Day Assembly (Public Holiday)",
+          "2027-11-12: Creche & Primary Nativity / End-of-Year Concert",
+          "2027-11-26: Secondary Speech & Prize-Giving Evening"
+        ]
+      },
+      "teams": [
+        {
+          "name": "Robotics & AI Coding Club",
+          "category": "STEM Club",
+          "byLevel": [
+            {
+              "level": "Primary (Std 3–7)",
+              "summary": "LEGO Spike Prime & Scratch coding every Tuesday 14:30–15:30"
+            },
+            {
+              "level": "Secondary (Form 1–6)",
+              "summary": "Python, Arduino, drone programming & First Tech Challenge squad"
+            }
+          ]
+        },
+        {
+          "name": "Debate, Public Speaking & MUN",
+          "category": "Academic Society",
+          "byLevel": [
+            {
+              "level": "Primary (Std 4–7)",
+              "summary": "Junior speech & spelling bee society"
+            },
+            {
+              "level": "Secondary (Form 1–6)",
+              "summary": "National Schools Debate League & Model United Nations delegation"
+            }
+          ]
+        },
+        {
+          "name": "Choir, Marimba & Orchestra",
+          "category": "Arts & Culture Club",
+          "byLevel": [
+            {
+              "level": "Creche & Reception",
+              "summary": "Rhythm, movement & percussion circle"
+            },
+            {
+              "level": "Primary (Std 1–7)",
+              "summary": "Junior choir, recorder ensemble & Setswana marimba band"
+            },
+            {
+              "level": "Secondary (Form 1–6)",
+              "summary": "Senior chamber choir, jazz band & annual musical theatre"
+            }
+          ]
+        },
+        {
+          "name": "Environmental & Eco-Warriors",
+          "category": "Service Club",
+          "byLevel": [
+            {
+              "level": "All Levels",
+              "summary": "Organic vegetable garden, recycling drives & Mokolodi conservation trips"
+            }
+          ]
+        },
+        {
+          "name": "Chess Academy",
+          "category": "Mind Sport Club",
+          "byLevel": [
+            {
+              "level": "Primary & Secondary",
+              "summary": "Coached by FIDE Master; competes in Botswana Chess Federation schools league"
+            }
+          ]
+        },
+        {
+          "name": "Swimming Squad",
+          "category": "Sport",
+          "byLevel": [
+            {
+              "level": "Primary (Std 1–7)",
+              "summary": "Learn-to-swim through competitive development in 25m heated pool"
+            },
+            {
+              "level": "Secondary (Form 1–6)",
+              "summary": "1st Team gala squad, water polo & BSSA national qualifiers"
+            }
+          ]
+        },
+        {
+          "name": "Football (Soccer) Academy",
+          "category": "Sport",
+          "byLevel": [
+            {
+              "level": "Primary (Std 1–7)",
+              "summary": "Boys & girls U9, U11, U13 squads on floodlit turf"
+            },
+            {
+              "level": "Secondary (Form 1–6)",
+              "summary": "U15, U17 & 1st XI competitive ISAZ/CHISZ/BSSA fixtures"
+            }
+          ]
+        },
+        {
+          "name": "Rugby Union",
+          "category": "Sport",
+          "byLevel": [
+            {
+              "level": "Primary (Std 4–7)",
+              "summary": "Tag & junior contact rugby fundamentals"
+            },
+            {
+              "level": "Secondary (Form 1–6)",
+              "summary": "U14, U16 & 1st XV teams competing across Gaborone & regional tours"
+            }
+          ]
+        },
+        {
+          "name": "Netball & Basketball",
+          "category": "Sport",
+          "byLevel": [
+            {
+              "level": "Primary (Std 3–7)",
+              "summary": "Mini-netball & mini-basketball skills clinics"
+            },
+            {
+              "level": "Secondary (Form 1–6)",
+              "summary": "Competitive girls netball & boys/girls basketball indoor court leagues"
+            }
+          ]
+        },
+        {
+          "name": "Tennis & Athletics",
+          "category": "Sport",
+          "byLevel": [
+            {
+              "level": "Primary & Secondary",
+              "summary": "4 all-weather tennis courts & 400m athletics track (track & field)"
+            }
+          ]
+        },
+        {
+          "name": "Cricket & Field Hockey",
+          "category": "Sport",
+          "byLevel": [
+            {
+              "level": "Primary & Secondary",
+              "summary": "Turf cricket nets, hardball squads & Astro-turf hockey"
+            }
+          ]
+        }
+      ],
+      "sections": {
+        "academics": {
+          "updated": "2026-12-26",
+          "galleryUrl": "https://www.exampleschool.ac.bw/gallery/academics",
+          "items": [
+            {
+              "group": "Head & Leadership",
+              "label": "Headmaster / Principal",
+              "value": "Dr. Kgosi Moeng (PhD Ed. Leadership)"
+            },
+            {
+              "group": "Head & Leadership",
+              "label": "Deputy Head (Academics)",
+              "value": "Mrs. Neo Sebina (MEd Curriculum, Cambridge Examiner)"
+            },
+            {
+              "group": "Head & Leadership",
+              "label": "Division Heads",
+              "value": "Creche: Ms. Mpho Tlhaping · Primary: Mrs. Lorato Kgosi · Secondary: Mr. David Ndlovu"
+            },
+            {
+              "group": "Head & Leadership",
+              "label": "Key Teaching Faculty",
+              "value": "Mr. Samuel Banda (Maths HOD), Dr. Keabetswe Letsididi (Chemistry), Ms. Zanele Dube (English), Mr. Pierre Laurent (French), Ms. Lin Wei (Mandarin), Mrs. Boitumelo Setlhare (Setswana), Mr. Tshepo Kgafela (Computer Science)"
+            },
+            {
+              "group": "Curriculum Pathways",
+              "label": "Creche & Early Years",
+              "value": "Montessori & EYFS play-based curriculum (Sensory, Language, Numeracy, Practical Life)"
+            },
+            {
+              "group": "Curriculum Pathways",
+              "label": "Primary (Std 1–7)",
+              "value": "Cambridge Primary (English, Maths, Science, Global Perspectives) integrated with Botswana Primary curriculum"
+            },
+            {
+              "group": "Curriculum Pathways",
+              "label": "Secondary (Form 1–5)",
+              "value": "Cambridge Lower Secondary leading to IGCSE and BGCSE dual certification options"
+            },
+            {
+              "group": "Curriculum Pathways",
+              "label": "Sixth Form (L6–U6)",
+              "value": "Cambridge International AS & A-Level (Sciences, Humanities, Business, Art, Computing)"
+            },
+            {
+              "group": "Exam Track Record",
+              "label": "5-Year IGCSE Pass Rate (2022–2026)",
+              "value": "97.4% (5+ credits including English & Mathematics: 91.2%)"
+            },
+            {
+              "group": "Exam Track Record",
+              "label": "2026 A-Level Results",
+              "value": "98% pass rate · 19 students achieved 15+ points · 46 A*/A subject distinctions"
+            },
+            {
+              "group": "Exam Track Record",
+              "label": "BGCSE Track Record",
+              "value": "94.6% pass rate (36+ points achieved by 68% of candidates)"
+            },
+            {
+              "group": "Subjects & Support",
+              "label": "Languages Offered",
+              "value": "English (First), Setswana, French, Mandarin Chinese, isiNdebele (after-school)"
+            },
+            {
+              "group": "Subjects & Support",
+              "label": "STEM & Practicals",
+              "value": "Physics, Chemistry, Biology, Computer Science, Robotics, Design & Technology, Agriculture, Food & Nutrition, Art & Design"
+            },
+            {
+              "group": "Subjects & Support",
+              "label": "Remedial, SEN & Gifted Support",
+              "value": "Dedicated Learning Support Centre with 3 SEN specialists, speech therapy referral, Individualized Education Plans (IEPs), and Olympiad acceleration track"
+            },
+            {
+              "group": "Class Sizes",
+              "label": "Teacher-to-Student Ratios",
+              "value": "Creche 1:6 · Reception 1:10 · Primary max 20/class · Secondary max 22/class · A-Level max 14/class"
+            }
+          ]
+        },
+        "boarding": {
+          "updated": "2026-12-26",
+          "galleryUrl": "https://www.exampleschool.ac.bw/gallery/boarding",
+          "items": [
+            {
+              "group": "Accommodation",
+              "label": "Boarding Options",
+              "value": "Day, Weekly Boarding (Mon–Fri), and Full Termly Boarding (Standard 5 to Form 6)"
+            },
+            {
+              "group": "Accommodation",
+              "label": "Dormitory Setup",
+              "value": "Mokolodi House (Girls) & Kalahari House (Boys); 4-bed cubicles for Juniors, 2-bed study rooms for Seniors & A-Level"
+            },
+            {
+              "group": "Accommodation",
+              "label": "Matron & Supervision Ratio",
+              "value": "1:18 live-in Housemaster/Housemistress & qualified nursing matron on duty 24/7"
+            },
+            {
+              "group": "Meals & Rules",
+              "label": "Menu & Dietary Support",
+              "value": "3 hot balanced meals + 2 snacks daily; Halal, Vegetarian, Gluten-Free & allergy-safe kitchens; cashless tuckshop"
+            },
+            {
+              "group": "Meals & Rules",
+              "label": "Exeat & Visiting Days",
+              "value": "Scheduled exeat weekends twice per term; Sunday family visiting 11:00–16:00"
+            },
+            {
+              "group": "Meals & Rules",
+              "label": "Phone & Study Policy",
+              "value": "Supervised prep 18:30–20:00; phones collected nightly at 21:00 for Junior/Mid boarders (A-Level permitted laptops for study)"
+            }
+          ]
+        },
+        "infrastructure": {
+          "updated": "2026-12-26",
+          "galleryUrl": "https://www.exampleschool.ac.bw/gallery/facilities",
+          "items": [
+            {
+              "group": "Utilities & Backup",
+              "label": "Power Reliability",
+              "value": "250 kVA solar micro-grid + 300 kVA automatic standby diesel generator (100% uninterrupted classrooms & hostels)"
+            },
+            {
+              "group": "Utilities & Backup",
+              "label": "Water Security",
+              "value": "2 licensed boreholes, RO drinking-water filtration plant, and 120,000L JoJo storage tanks"
+            },
+            {
+              "group": "Technology",
+              "label": "Connectivity & Devices",
+              "value": "500 Mbps fibre Wi-Fi across campus; 3 PC/Mac labs (1:1 ratio); interactive smartboards in all classrooms; BYOD laptop policy from Form 1"
+            },
+            {
+              "group": "Facilities",
+              "label": "Academic & Arts Spaces",
+              "value": "4 science labs, MakerSpace/Robotics hub, 18,000-volume library, 650-seat auditorium, soundproof music rooms, art studio"
+            },
+            {
+              "group": "Facilities",
+              "label": "Sports & Early Years",
+              "value": "25m heated swimming pool, 400m athletics track, 4 tennis courts, 2 rugby/football fields, indoor basketball/netball hall, shaded sensory playground & nap rooms for Creche"
+            },
+            {
+              "group": "Safety & Health",
+              "label": "Security & Medical",
+              "value": "24/7 CCTV perimeter, biometric gate access, full-time Registered Nurse (SRN) & sickbay with ambulance response retainer"
+            }
+          ]
+        },
+        "fees": {
+          "updated": "2026-12-26",
+          "galleryUrl": "",
+          "items": [
+            {
+              "group": "Payment & Levies",
+              "label": "Accepted Currencies & Rails",
+              "value": "BWP (preferred); EFT, FNB/Absa/Stanbic Pay, Swipe/POS, Debit Order, and Orange Money / Smega"
+            },
+            {
+              "group": "2027 Termly Tuition (3 Terms/Year)",
+              "label": "Creche (6m–3y) · Full Day",
+              "value": "9,500",
+              "money": true
+            },
+            {
+              "group": "2027 Termly Tuition (3 Terms/Year)",
+              "label": "Pre-Primary / Reception (3–5y)",
+              "value": "11,200",
+              "money": true
+            },
+            {
+              "group": "2027 Termly Tuition (3 Terms/Year)",
+              "label": "Primary (Standard 1–7)",
+              "value": "14,800",
+              "money": true
+            },
+            {
+              "group": "2027 Termly Tuition (3 Terms/Year)",
+              "label": "Junior Secondary (Form 1–3)",
+              "value": "18,500",
+              "money": true
+            },
+            {
+              "group": "2027 Termly Tuition (3 Terms/Year)",
+              "label": "Senior Secondary (Form 4–5)",
+              "value": "21,000",
+              "money": true
+            },
+            {
+              "group": "2027 Termly Tuition (3 Terms/Year)",
+              "label": "Sixth Form (AS / A-Level)",
+              "value": "24,500",
+              "money": true
+            },
+            {
+              "group": "2027 Monthly Payment Plan (10 Months)",
+              "label": "Creche · Monthly (Feb–Nov)",
+              "value": "2,950",
+              "money": true
+            },
+            {
+              "group": "2027 Monthly Payment Plan (10 Months)",
+              "label": "Reception · Monthly (Feb–Nov)",
+              "value": "3,480",
+              "money": true
+            },
+            {
+              "group": "2027 Monthly Payment Plan (10 Months)",
+              "label": "Primary · Monthly (Feb–Nov)",
+              "value": "4,590",
+              "money": true
+            },
+            {
+              "group": "2027 Monthly Payment Plan (10 Months)",
+              "label": "Junior Secondary · Monthly (Feb–Nov)",
+              "value": "5,735",
+              "money": true
+            },
+            {
+              "group": "2027 Monthly Payment Plan (10 Months)",
+              "label": "Senior Secondary · Monthly (Feb–Nov)",
+              "value": "6,510",
+              "money": true
+            },
+            {
+              "group": "2027 Monthly Payment Plan (10 Months)",
+              "label": "Sixth Form · Monthly (Feb–Nov)",
+              "value": "7,595",
+              "money": true
+            },
+            {
+              "group": "2027 Monthly Plan Terms",
+              "label": "Admin & Debit Order",
+              "value": "Monthly plans spread annual tuition across 10 equal instalments (includes 3.5% admin fee) via mandatory signed debit order"
+            },
+            {
+              "group": "Discounts & Upfront Annual Savings",
+              "label": "Full Year Upfront (Paid by 15 Jan 2027)",
+              "value": "8% discount on annual tuition (e.g., Primary drops from BWP 44,400 to BWP 40,848)"
+            },
+            {
+              "group": "Discounts & Upfront Annual Savings",
+              "label": "Early-Bird Termly Payment",
+              "value": "3% discount if paid 14 days prior to term opening"
+            },
+            {
+              "group": "Discounts & Upfront Annual Savings",
+              "label": "Sibling Discount",
+              "value": "2nd child: 10% off tuition · 3rd child: 15% off tuition · 4th+ child: 20% off tuition"
+            },
+            {
+              "group": "Discounts & Upfront Annual Savings",
+              "label": "Scholarships & Bursaries",
+              "value": "Merit scholarships (25%–50% tuition) for Academics, Sports & Music; corporate group discounts (5%) for partner employers"
+            },
+            {
+              "group": "Once-Off & Admissions Fees",
+              "label": "Application & Assessment Fee",
+              "value": "450",
+              "money": true
+            },
+            {
+              "group": "Once-Off & Admissions Fees",
+              "label": "Registration / Acceptance Fee (New Pupils)",
+              "value": "3,500",
+              "money": true
+            },
+            {
+              "group": "Once-Off & Admissions Fees",
+              "label": "Refundable Caution Deposit",
+              "value": "2,500",
+              "money": true
+            },
+            {
+              "group": "Boarding, Meals & Extras (Per Term)",
+              "label": "Weekly Boarding (Mon–Fri, incl. meals)",
+              "value": "12,000",
+              "money": true
+            },
+            {
+              "group": "Boarding, Meals & Extras (Per Term)",
+              "label": "Full Termly Boarding (incl. weekends)",
+              "value": "15,500",
+              "money": true
+            },
+            {
+              "group": "Boarding, Meals & Extras (Per Term)",
+              "label": "School Bus Transport (Zone A / Zone B)",
+              "value": "2,200 / 3,100",
+              "money": true
+            },
+            {
+              "group": "Boarding, Meals & Extras (Per Term)",
+              "label": "Day Scholar Hot Lunch Plan",
+              "value": "1,850",
+              "money": true
+            },
+            {
+              "group": "Boarding, Meals & Extras (Per Term)",
+              "label": "Aftercare (until 17:30, Creche–Std 7)",
+              "value": "1,400",
+              "money": true
+            },
+            {
+              "group": "Boarding, Meals & Extras (Per Term)",
+              "label": "Capital Development / PTA Levy (Annual)",
+              "value": "1,200",
+              "money": true
+            },
+            {
+              "group": "Boarding, Meals & Extras (Per Term)",
+              "label": "Books & Digital Portal Pack (Est. Annual)",
+              "value": "1,600 – 3,800",
+              "money": true
+            },
+            {
+              "group": "Boarding, Meals & Extras (Per Term)",
+              "label": "Cambridge / BGCSE Exam Fees",
+              "value": "Billed separately in Term 2/3 per registered subject"
+            }
+          ]
+        },
+        "extracurriculars": {
+          "updated": "2026-12-26",
+          "galleryUrl": "https://www.exampleschool.ac.bw/gallery/sports",
+          "items": [
+            {
+              "group": "Sports Offered",
+              "label": "Core & Competitive Sports",
+              "value": "Swimming, Football (Soccer), Rugby, Netball, Basketball, Athletics, Tennis, Cricket, Field Hockey, Cross Country, Badminton, Martial Arts (Karate)"
+            },
+            {
+              "group": "Clubs & Societies",
+              "label": "Academic, STEM & Arts",
+              "value": "Robotics & AI Coding, Debate & MUN, Chess Academy, Choir & Marimba, Drama & Musical Theatre, Art & Pottery, Eco-Warriors, Photography, Young Entrepreneurs, First Aid / St John"
+            },
+            {
+              "group": "League & Association",
+              "label": "Affiliations",
+              "value": "Botswana Schools Sports Association (BSSA), Gaborone Independent Schools League (GISL), Regional CHISZ/ISASA invitationals"
+            },
+            {
+              "group": "Creche Enrichment",
+              "label": "Early Years Mini-Clubs",
+              "value": "Little Tumblers movement, Playball, Kids Yoga, Sensory Art & Mini-Chefs"
+            }
+          ]
+        },
+        "logistics": {
+          "updated": "2026-12-26",
+          "galleryUrl": "",
+          "items": [
+            {
+              "group": "Daily Routine",
+              "label": "Creche Hours",
+              "value": "Drop-off 06:45–08:00 · Core program 08:00–13:00 · Extended day / nap & aftercare until 17:30"
+            },
+            {
+              "group": "Daily Routine",
+              "label": "Primary & Secondary Hours",
+              "value": "Drop-off 07:00 · Assembly 07:30 · Lessons end 13:30 (Primary) / 14:15 (Secondary) · Sports & Clubs 14:30–16:15 · Aftercare until 17:30"
+            },
+            {
+              "group": "School Calendar (2027)",
+              "label": "Term 1",
+              "value": "12 Jan – 9 Apr 2027 (Half-term: 22–26 Feb)"
+            },
+            {
+              "group": "School Calendar (2027)",
+              "label": "Term 2",
+              "value": "4 May – 6 Aug 2027 (Half-term: 21–25 Jun)"
+            },
+            {
+              "group": "School Calendar (2027)",
+              "label": "Term 3",
+              "value": "7 Sep – 3 Dec 2027 (Half-term: 18–22 Oct)"
+            },
+            {
+              "group": "Transport",
+              "label": "Bus Fleet & Routes",
+              "value": "12 school-owned GPS-tracked minibuses with chaperones covering Phakalane, Block 6–10, Extension 9/11, Village, Mogoditshane, Tlokweng & Gaborone North"
+            },
+            {
+              "group": "Uniforms",
+              "label": "Estimated Cost & Stockists",
+              "value": "BWP 1,900 – 3,400 full starter set; official stockists: Gaborone Uniform Centre (Main Mall) & On-Campus Uniform Shop (Tue & Thu 13:00–16:30)"
+            }
+          ]
+        },
+        "pastoral": {
+          "updated": "2026-12-26",
+          "galleryUrl": "",
+          "items": [
+            {
+              "group": "Ethos & Care",
+              "label": "Religious Ethos",
+              "value": "Non-denominational; respects all faiths; weekly values & character assembly"
+            },
+            {
+              "group": "Discipline & Wellbeing",
+              "label": "Support & Child Protection",
+              "value": "Strict zero corporal punishment policy; restorative discipline; 2 full-time School Counsellors (Primary & Secondary) and anti-bullying charter"
+            },
+            {
+              "group": "Appearance & Conduct",
+              "label": "Uniform & Grooming",
+              "value": "Blazer & tie required for Secondary Terms 2–3; neat natural hair/braids tied back; minimal stud earrings; smartwatches & phones off in class"
+            },
+            {
+              "group": "Parent Communication",
+              "label": "Channels",
+              "value": "Dedicated Parent Portal app, termly digital report cards, class WhatsApp broadcast groups & 2 parent-teacher consultation evenings per term"
+            }
+          ]
+        },
+        "governance": {
+          "updated": "2026-12-26",
+          "galleryUrl": "",
+          "items": [
+            {
+              "group": "Identity & Registration",
+              "label": "Accreditation & Registration",
+              "value": "Registered with Botswana Ministry of Education & Skills Development (Reg. No. MESD/PR/2004/089); Cambridge International Centre BW084"
+            },
+            {
+              "group": "Staff & SEN",
+              "label": "Faculty Qualifications",
+              "value": "100% degree-qualified teachers in Primary & Secondary; 85% Cambridge-trained; wheelchair ramps & lifts across all modern wings"
+            },
+            {
+              "group": "Pathways & Heritage",
+              "label": "University Placements",
+              "value": "Dedicated careers advisor for UB, BIUST, UCT, Wits, UK, US & Canada applications; SAT/IELTS prep workshops; active PTA & Alumni network"
+            }
+          ]
+        },
+        "admissions": {
+          "updated": "2026-12-26",
+          "galleryUrl": "",
+          "items": [
+            {
+              "group": "Intake Status",
+              "label": "2027 Vacancy Indicator",
+              "value": "Open for Creche, Reception, Std 1–6, Form 1–4 & Lower 6 (limited spaces in Boarding)"
+            },
+            {
+              "group": "Application Process",
+              "label": "Required Documents",
+              "value": "Completed application form, certified birth certificate/Omang/passport, last 2 school reports, immunisation card (Creche/Primary), 2 passport photos & BWP 450 assessment fee"
+            },
+            {
+              "group": "Application Process",
+              "label": "Assessments & Deadlines",
+              "value": "Rolling weekly English/Maths readiness assessments for Primary–Secondary (play-based observation for Creche); priority deadline 15 January 2027"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

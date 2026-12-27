@@ -1,0 +1,855 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<title>Scholarship &amp; Funding Finder</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--brown:#4b2e21;--brown-d:#2d1a12;--brown-l:#7a5340;--tan:#dcbc8f;--cream:#fbf6ee;--ink:#2a1b13;--muted:#8b7163;--line:#eadfd2;--danger:#b23b2e;--ok:#2f6b3a;--warn:#a8701a}
+[hidden]{display:none!important}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--brown);color:#fff;min-height:100vh;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
+input,select,textarea{font:inherit;color:var(--ink)}
+.hdr{position:sticky;top:0;z-index:30;height:62px;background:#fff;color:var(--brown-d);display:flex;align-items:center;gap:8px;padding:0 14px;box-shadow:0 1px 6px rgba(0,0,0,.2)}
+.back{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--brown-d);font-size:22px;line-height:1}
+.hdr-name{margin-left:auto;font-weight:700;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.main{max-width:560px;margin:0 auto;padding:16px 12px 40px}
+.pagetitle{font-family:Georgia,"Times New Roman",serif;font-size:23px;font-weight:700;color:#fff;margin:4px 2px 4px}
+.lede{font-size:13px;color:rgba(255,255,255,.78);line-height:1.5;margin:0 2px 14px}
+.sec{background:var(--cream);color:var(--ink);border-radius:16px;padding:16px;margin-bottom:12px}
+.sec h2{font-size:16px;color:var(--brown-d);margin-bottom:4px}
+.hint{font-size:13px;color:var(--muted);line-height:1.5;margin-bottom:12px}
+.btn{display:inline-block;padding:11px 16px;border-radius:10px;background:var(--brown);color:#fff;font-weight:600;font-size:14px;text-align:center}
+.btn.small{padding:8px 12px;font-size:13px;border-radius:8px}
+.btn.ghost{background:#fff;color:var(--brown);box-shadow:inset 0 0 0 1.5px var(--brown)}
+.btn.tan{background:var(--tan);color:var(--brown-d)}
+.btn.danger{background:var(--danger)}
+.btn.full{display:block;width:100%;margin-top:8px}
+.btn-row{display:flex;gap:8px;flex-wrap:wrap}
+.field{margin-bottom:12px}
+.field>label{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:700;margin-bottom:5px}
+.field input,.field select,.field textarea{width:100%;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:#fff;outline:none;font-size:15px}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--brown)}
+.field textarea{resize:vertical;min-height:70px}
+.card{background:#fff;border-radius:14px;padding:14px;margin-bottom:10px;border:1px solid var(--line)}
+.card h3{font-size:15px;color:var(--brown-d);margin-bottom:4px}
+.card .sub{font-size:12px;color:var(--muted);line-height:1.45;margin-top:2px}
+.card p{font-size:13px;line-height:1.55;color:#4a3a30;margin-top:6px}
+.tag{display:inline-block;font-size:11px;background:#efe4d6;color:var(--brown);padding:2px 8px;border-radius:20px;margin:2px 4px 2px 0}
+.tag.demo{background:#fbe8d2;color:var(--warn);font-weight:700}
+.tag.ok{background:#e1f0df;color:var(--ok)}
+.tag.warn{background:#fbe8d2;color:var(--warn)}
+.tag.bad{background:#fbe3df;color:var(--danger)}
+.note{background:#fff;border-left:3px solid var(--tan);padding:10px 12px;border-radius:8px;font-size:12px;line-height:1.5;color:#5e4b3f;margin:8px 0}
+.note.warn{border-left-color:var(--warn)}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{padding:7px 14px;border-radius:20px;font-size:13px;font-weight:600;background:#efe4d6;color:var(--brown);white-space:nowrap;display:inline-block}
+.chip.on{background:var(--brown);color:#fff}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.gcard{background:#fff;border-radius:14px;padding:14px;border:1px solid var(--line);text-align:left;cursor:pointer;width:100%}
+.gcard .ic{font-size:22px;margin-bottom:6px}
+.gcard .ttl{font-size:13px;font-weight:700;color:var(--brown-d);line-height:1.3}
+.gcard .dsc{font-size:11px;color:var(--muted);margin-top:2px;line-height:1.35}
+.row2{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px solid var(--line);font-size:13px}
+.row2:last-child{border-bottom:none}
+.row2 span{color:var(--muted);flex-shrink:0}
+.row2 b{text-align:right;font-weight:600}
+.check-row{display:flex;align-items:flex-start;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
+.check-row:last-child{border-bottom:none}
+.check-row .grow{flex:1;min-width:0}
+.check-row b{font-size:13px;display:block}
+.check{width:22px;height:22px;border-radius:6px;border:2px solid var(--line);display:flex;align-items:center;justify-content:center;flex-shrink:0;color:#fff;font-size:13px;font-weight:700;background:#fff;cursor:pointer}
+.check.on{background:var(--ok);border-color:var(--ok)}
+.stat-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.stat{flex:1;min-width:80px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px;text-align:center}
+.stat b{display:block;font-size:18px;color:var(--brown-d)}
+.stat span{font-size:10px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.empty{text-align:center;color:rgba(255,255,255,.85);padding:24px 16px;font-size:14px;line-height:1.5}
+.empty .em{font-size:36px;margin-bottom:8px}
+.toast{position:fixed;top:74px;left:50%;transform:translate(-50%,-6px);background:var(--brown-d);color:#fff;padding:10px 16px;border-radius:10px;font-size:14px;z-index:200;opacity:0;transition:opacity .25s,transform .25s;pointer-events:none;max-width:90%;text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.toast.error{background:#7b241c}
+.toast.success{background:#2f6b3a}
+
+/* --- injected: main-app header + portrait guard --- */
+.hdr-l{display:flex;align-items:center;gap:4px;flex-shrink:0}
+.badge{width:44px;height:44px;display:flex;align-items:center;justify-content:center;flex-shrink:0;text-decoration:none}
+.badge img{width:100%;height:100%;object-fit:contain}
+.hdr-name{margin-left:auto;font-weight:700;font-size:15px;color:var(--brown-d);text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.back svg{width:24px;height:24px}
+#portraitGuard{display:none;position:fixed;inset:0;z-index:9999;background:rgba(45,26,18,.96);color:#fff;align-items:center;justify-content:center;text-align:center;padding:24px}
+#portraitGuard .pg-card{max-width:320px}
+#portraitGuard h2{font-size:20px;margin-bottom:8px}
+#portraitGuard p{font-size:14px;line-height:1.5;color:rgba(255,255,255,.85)}
+@media (orientation: landscape) and (max-height: 520px){#portraitGuard{display:flex}}
+</style>
+</head>
+<body data-module-id="mod_funding_hub">
+<header class="hdr">
+  <div class="hdr-l">
+    <button class="back" id="backBtn" aria-label="Back" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg></button>
+    <a class="badge" href="../0-School_Portal_Main.html" aria-label="Go to main app"><img src="../../Assets/logos/Ethan_School_Logo.webp" alt="Ethan logo" onerror="this.style.display='none'"></a>
+  </div>
+  <div class="hdr-name">Scholarship &amp;amp; Funding Finder</div>
+</header>
+
+<div id="portraitGuard" aria-live="polite">
+  <div class="pg-card">
+    <h2>Portrait mode recommended</h2>
+    <p>This School Portal module is designed for mobile portrait view. Please rotate your device for the best experience.</p>
+  </div>
+</div>
+<main class="main" id="main" data-state="loading">
+  <div class="sec"><div class="note">Loading…</div></div>
+</main>
+<div class="toast" id="toast"></div>
+
+<script>
+(function () {
+  "use strict";
+  var $ = function (id) { return document.getElementById(id); };
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  function toast(msg, type) {
+    var t = $("toast");
+    if (!t) return;
+    t.textContent = msg;
+    t.className = "toast show" + (type === "success" ? " success" : type === "error" ? " error" : "");
+    clearTimeout(toast._t);
+    toast._t = setTimeout(function () { t.classList.remove("show"); }, 2600);
+  }
+
+  var dbPromise = null;
+  function openDB() {
+    if (dbPromise) return dbPromise;
+    dbPromise = new Promise(function (res, rej) {
+      try {
+        var r = indexedDB.open("ethan_pathways_v1", 1);
+        r.onupgradeneeded = function () { try { r.result.createObjectStore("kv"); } catch (e) {} };
+        r.onsuccess = function () { res(r.result); };
+        r.onerror = function () { rej(r.error || new Error("idb")); };
+        r.onblocked = function () { rej(new Error("idb blocked")); };
+      } catch (e) { rej(e); }
+    });
+    return dbPromise;
+  }
+  function tx(mode, fn) {
+    return openDB().then(function (db) {
+      return new Promise(function (res, rej) {
+        try {
+          var t = db.transaction("kv", mode);
+          var req = fn(t.objectStore("kv"));
+          t.oncomplete = function () { res(req ? req.result : undefined); };
+          t.onerror = function () { rej(t.error || new Error("tx")); };
+        } catch (e) { rej(e); }
+      });
+    });
+  }
+  var store = {
+    get: function (k) { return tx("readonly", function (s) { return s.get(k); }); },
+    put: function (k, v) { return tx("readwrite", function (s) { return s.put(v, k); }); }
+  };
+
+  var COUNTRIES = [{ code: "BW", label: "Botswana" }, { code: "ZA", label: "South Africa" }, { code: "ZW", label: "Zimbabwe" }, { code: "INT", label: "International" }];
+  function countryLabel(c) { for (var i = 0; i < COUNTRIES.length; i++) if (COUNTRIES[i].code === c) return COUNTRIES[i].label; return c || ""; }
+  var CATEGORIES = ["Academic Scholarships", "Need-Based Bursaries", "Government Funding", "Corporate Sponsorship", "University Funding", "TVET & Technical Training", "Apprenticeships", "International Scholarships", "Special Assistance", "Skills & Certificates", "Other Opportunities"];
+  var LEVELS = ["School", "TVET", "Undergraduate", "Postgraduate", "Any"];
+  var STAGES = ["Interested", "Eligibility Checked", "Preparing", "Documents Ready", "Ready to Submit", "Submitted", "Under Review", "Interview", "Awarded", "Unsuccessful", "Withdrawn"];
+  var DOCS = [
+    { id: "id", label: "Identity document", hint: "Certified copy of ID or passport." },
+    { id: "birth", label: "Birth certificate", hint: "If required by the provider." },
+    { id: "citizen", label: "Proof of citizenship or residency", hint: "Passport, ID or residence permit." },
+    { id: "results", label: "Academic results", hint: "Latest school or tertiary results." },
+    { id: "transcript", label: "School transcript", hint: "Full academic record." },
+    { id: "admission", label: "Admission letter", hint: "From the institution you plan to attend." },
+    { id: "income", label: "Proof of household income", hint: "Payslips or affidavit." },
+    { id: "parent", label: "Parent or guardian information", hint: "Where required." },
+    { id: "refs", label: "Reference letters", hint: "From a teacher, mentor or community leader." },
+    { id: "motivation", label: "Motivation letter", hint: "Why you need funding and what you aim to achieve." },
+    { id: "statement", label: "Personal statement", hint: "About your background and goals." },
+    { id: "disability", label: "Disability support documentation", hint: "Voluntary, only if relevant." }
+  ];
+  var DOC_STATES = ["Not Started", "Requested", "Received", "Uploaded", "Verified", "N/A"];
+
+  var DEMO_OPPS = [
+    { id: "d01", name: "National Merit Scholarship", provider: "Demo Ministry of Education", country: "BW", cat: "Academic Scholarships", level: "Undergraduate", funding: "Full", amount: "Full tuition + P3,000 books", deadline: "2025-09-30", status: "Open", req: ["Botswana citizen", "5 A-levels at B+ or better", "Under 25"], cov: ["Tuition", "Books"] },
+    { id: "d02", name: "STEM Excellence Award", provider: "Demo Science Foundation", country: "BW", cat: "Academic Scholarships", level: "Undergraduate", funding: "Partial", amount: "P25,000 per year", deadline: "2025-10-15", status: "Open", req: ["Botswana citizen", "Excellent Maths and Science results", "Enrolled in a STEM degree"], cov: ["Tuition", "Equipment"] },
+    { id: "d03", name: "Rural Learners Bursary", provider: "Demo Rural Education Trust", country: "BW", cat: "Need-Based Bursaries", level: "Any", funding: "Partial", amount: "Up to P12,000 per year", deadline: "2025-08-31", status: "Open", req: ["Botswana citizen", "Household income under P6,000 per month", "Enrolled at a recognised institution"], cov: ["Tuition", "Transport"] },
+    { id: "d04", name: "Community Service Bursary", provider: "Demo District Council", country: "BW", cat: "Need-Based Bursaries", level: "TVET", funding: "Partial", amount: "P8,000 per year", deadline: "2025-11-30", status: "Open", req: ["Botswana citizen", "Enrolled in a TVET programme", "Demonstrated community involvement"], cov: ["Tuition"] },
+    { id: "d05", name: "Government TVET Grant", provider: "Demo Ministry of Youth", country: "BW", cat: "Government Funding", level: "TVET", funding: "Full", amount: "Full tuition at participating colleges", deadline: "", status: "Continuous", req: ["Botswana citizen", "Enrolled at an accredited TVET college", "Under 35"], cov: ["Tuition", "Registration"] },
+    { id: "d06", name: "Mining Skills Sponsorship", provider: "Demo Mining Company", country: "BW", cat: "Corporate Sponsorship", level: "TVET", funding: "Full", amount: "Tuition + accommodation", deadline: "2025-09-15", status: "Open", req: ["Botswana citizen", "Enrolled in a relevant technical programme", "Under 30"], cov: ["Tuition", "Accommodation"] },
+    { id: "d07", name: "Bank Future Leaders Bursary", provider: "Demo Bank", country: "ZA", cat: "Corporate Sponsorship", level: "Undergraduate", funding: "Partial", amount: "R50,000 per year", deadline: "2025-10-31", status: "Open", req: ["South African citizen", "Enrolled in a commerce or related field", "Strong academic record"], cov: ["Tuition", "Books"] },
+    { id: "d08", name: "Vice Chancellor Scholarship", provider: "Demo University of Gaborone", country: "BW", cat: "University Funding", level: "Undergraduate", funding: "Full", amount: "Tuition + residence", deadline: "2025-09-20", status: "Open", req: ["Admitted to Demo University", "Top academic performance", "Botswana citizen"], cov: ["Tuition", "Accommodation"] },
+    { id: "d09", name: "Manufacturing Apprenticeship", provider: "Demo Manufacturing Ltd", country: "BW", cat: "Apprenticeships", level: "TVET", funding: "Full", amount: "Stipend plus paid training", deadline: "", status: "Continuous", req: ["Botswana citizen", "Minimum age 18", "Interest in manufacturing"], cov: ["Stipend", "Training"] },
+    { id: "d10", name: "International Study Award", provider: "Demo International Foundation", country: "INT", cat: "International Scholarships", level: "Undergraduate", funding: "Partial", amount: "$8,000 per year", deadline: "2026-01-15", status: "Open", req: ["Strong academic record", "Admission to a partner institution", "English proficiency"], cov: ["Tuition", "Living"] },
+    { id: "d11", name: "Disability Support Bursary", provider: "Demo Disability Trust", country: "BW", cat: "Special Assistance", level: "Any", funding: "Partial", amount: "Up to P15,000 per year plus accommodation", deadline: "2025-12-31", status: "Open", req: ["Botswana citizen", "Documented disability support need", "Enrolled at a recognised institution"], cov: ["Tuition", "Accommodation"] },
+    { id: "d12", name: "Coding Skills Grant", provider: "Demo Tech Hub", country: "BW", cat: "Skills & Certificates", level: "Any", funding: "Partial", amount: "Course fee waiver", deadline: "", status: "Continuous", req: ["Botswana resident", "18 or older", "Basic computer literacy"], cov: ["Course fees"] },
+    { id: "d13", name: "Youth Entrepreneurship Prize", provider: "Demo Youth Award", country: "BW", cat: "Other Opportunities", level: "Any", funding: "Partial", amount: "P10,000 seed capital plus mentorship", deadline: "2025-11-15", status: "Open", req: ["Botswana citizen", "Aged 18 to 30", "Submitted business idea"], cov: ["Seed capital", "Mentorship"] },
+    { id: "d14", name: "Teacher Training Scholarship", provider: "Demo Teachers College", country: "BW", cat: "University Funding", level: "Undergraduate", funding: "Full", amount: "Full tuition", deadline: "2025-10-01", status: "Open", req: ["Botswana citizen", "Enrolled in a teaching qualification", "Strong grades"], cov: ["Tuition"] },
+    { id: "d15", name: "Agriculture Bursary", provider: "Demo Agri Group", country: "ZA", cat: "Corporate Sponsorship", level: "TVET", funding: "Partial", amount: "R25,000 per year", deadline: "2025-09-30", status: "Open", req: ["South African citizen", "Enrolled in an agriculture programme", "Under 35"], cov: ["Tuition"] },
+    { id: "d16", name: "Engineering Scholarship", provider: "Demo Engineering Institute", country: "BW", cat: "Academic Scholarships", level: "Undergraduate", funding: "Full", amount: "Full tuition plus P5,000 yearly allowance", deadline: "2025-09-25", status: "Open", req: ["Botswana citizen", "Strong Mathematics results", "Enrolled in an engineering degree"], cov: ["Tuition", "Allowance"] },
+    { id: "d17", name: "Nursing Bursary", provider: "Demo Health Department", country: "BW", cat: "Government Funding", level: "Undergraduate", funding: "Full", amount: "Tuition plus monthly stipend", deadline: "2025-08-15", status: "Open", req: ["Botswana citizen", "Enrolled in a nursing qualification", "Minimum grade requirement"], cov: ["Tuition", "Stipend"] },
+    { id: "d18", name: "Conservation Scholarship", provider: "Demo Wildlife Trust", country: "BW", cat: "Special Assistance", level: "Undergraduate", funding: "Partial", amount: "P30,000 per year", deadline: "2025-10-20", status: "Open", req: ["Botswana citizen", "Enrolled in environmental or conservation field"], cov: ["Tuition", "Books"] },
+    { id: "d19", name: "Exam Rewrite Support", provider: "Demo Education Fund", country: "BW", cat: "Need-Based Bursaries", level: "School", funding: "Partial", amount: "Registration plus study materials", deadline: "2025-09-10", status: "Open", req: ["Botswana learner", "Registered for examination rewrite", "Demonstrated financial need"], cov: ["Registration", "Materials"] },
+    { id: "d20", name: "Postgraduate Study Abroad", provider: "Demo Global Trust", country: "INT", cat: "International Scholarships", level: "Postgraduate", funding: "Full", amount: "Tuition plus living allowance", deadline: "2025-12-15", status: "Open", req: ["First-class honours degree", "Admission to a partner institution", "Research proposal required"], cov: ["Tuition", "Living"] },
+    { id: "d21", name: "Local Business Sponsorship", provider: "Demo Retail Co", country: "BW", cat: "Corporate Sponsorship", level: "TVET", funding: "Partial", amount: "P15,000 towards fees", deadline: "2025-10-10", status: "Open", req: ["Botswana citizen", "Enrolled in a vocational course", "Local residency"], cov: ["Tuition"] },
+    { id: "d22", name: "University Access Bursary", provider: "Demo University of Cape Town", country: "ZA", cat: "University Funding", level: "Undergraduate", funding: "Partial", amount: "R40,000 towards fees", deadline: "2025-09-30", status: "Open", req: ["South African citizen", "Accepted at Demo UCT", "Household income under threshold"], cov: ["Tuition"] },
+    { id: "d23", name: "TVET Skills Bursary", provider: "Demo Skills Council", country: "BW", cat: "TVET & Technical Training", level: "TVET", funding: "Partial", amount: "P20,000 per year", deadline: "2025-10-30", status: "Open", req: ["Botswana citizen", "Enrolled in an accredited TVET programme"], cov: ["Tuition", "Equipment"] },
+    { id: "d24", name: "Teaching Certificate Grant", provider: "Demo Skills Council", country: "BW", cat: "Skills & Certificates", level: "Any", funding: "Partial", amount: "Course fees covered", deadline: "", status: "Continuous", req: ["Botswana resident", "18 or older", "Interest in teaching"], cov: ["Course fees"] }
+  ];
+
+  var GUIDE = [
+    { q: "What is a scholarship?", a: "An award based on achievement — academic, sport, or leadership. You usually do not repay it." },
+    { q: "What is a bursary?", a: "Usually based on financial need. It may cover tuition, accommodation, or both." },
+    { q: "What is sponsorship?", a: "A company or organisation pays for part of your studies in exchange for goodwill, future employment, or training." },
+    { q: "What is a student loan?", a: "Borrowed money that must be repaid, usually after graduation. Read the terms carefully." },
+    { q: "What is an apprenticeship?", a: "Structured learning that combines work with training. You usually earn while you learn." },
+    { q: "What does fully funded mean?", a: "The award covers tuition and usually accommodation, transport, books and a stipend." },
+    { q: "What is partial funding?", a: "The award covers some costs only. You must cover the rest yourself or from other sources." },
+    { q: "How do I avoid scams?", a: "Never pay a fee to apply. Verify through the official provider's website. Ignore unsolicited messages claiming you have won funding you did not apply for." }
+  ];
+  var SCAMS = [
+    "Requests for an application fee, processing fee, or \"registration\" payment.",
+    "Asking for your password, bank PIN, or one-time code.",
+    "Fake scholarship websites that charge for access to their list.",
+    "Messages claiming you have already won money you never applied for.",
+    "Offers that ask you to share your ID number or bank account in a DM.",
+    "Urgent messages telling you to act within hours or lose funding.",
+    "Unverified social media accounts pretending to represent a real funder."
+  ];
+
+  var S = {
+    view: "home",
+    demo: true,
+    country: "BW",
+    saved: [],
+    apps: [],
+    docs: {},
+    letter: { why: "", goals: "", need: "" },
+    calc: { tuition: "", reg: "", accom: "", transport: "", food: "", books: "", equip: "", other: "", bursary: "", scholarship: "", family: "", personal: "" },
+    profile: { citizenship: "", level: "", income: "", age: "" },
+    eligTicks: {},
+    selectedOpp: null,
+    editAppId: null,
+    filter: { q: "", cat: "All", level: "All", country: "All", status: "All" }
+  };
+
+  function num(v) { var n = parseFloat(v); return isNaN(n) ? 0 : n; }
+  function allOpps() { return S.demo ? DEMO_OPPS : []; }
+  function findOpp(id) {
+    var arr = allOpps();
+    for (var i = 0; i < arr.length; i++) if (arr[i].id === id) return arr[i];
+    return null;
+  }
+  function findApp(id) {
+    for (var i = 0; i < S.apps.length; i++) if (S.apps[i].id === id) return S.apps[i];
+    return null;
+  }
+  function daysUntil(dateStr) {
+    if (!dateStr) return null;
+    var d = new Date(dateStr + "T12:00:00");
+    if (isNaN(d)) return null;
+    var today = new Date(); today.setHours(0, 0, 0, 0);
+    return Math.round((d - today) / 86400000);
+  }
+  function oppStatus(o) {
+    if (o.status === "Continuous") return "Continuous Applications";
+    if (o.status === "Closed") return "Closed";
+    var d = daysUntil(o.deadline);
+    if (d === null) return o.status || "Open";
+    if (d < 0) return "Closed";
+    if (d <= 14) return "Closing Soon";
+    return "Open";
+  }
+  function statusClass(s) {
+    if (s === "Open" || s === "Continuous Applications") return "ok";
+    if (s === "Closing Soon") return "warn";
+    if (s === "Closed") return "bad";
+    return "";
+  }
+  function fmtDate(s) {
+    if (!s) return "";
+    var d = new Date(s + "T12:00:00");
+    return isNaN(d) ? s : d.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
+  }
+  function isSaved(id) { return S.saved.indexOf(id) >= 0; }
+
+  function render() {
+    var main = $("main");
+    if (!main) return;
+    var backBtn = $("backBtn");
+    if (backBtn) backBtn.innerHTML = "‹";
+    var html;
+    if (S.view === "browse") html = renderBrowse();
+    else if (S.view === "detail") html = renderDetail();
+    else if (S.view === "saved") html = renderSaved();
+    else if (S.view === "apps") html = renderApps();
+    else if (S.view === "elig") html = renderElig();
+    else if (S.view === "calc") html = renderCalc();
+    else if (S.view === "docs") html = renderDocs();
+    else if (S.view === "letter") html = renderLetter();
+    else if (S.view === "guide") html = renderGuide();
+    else if (S.view === "settings") html = renderSettings();
+    else html = renderHome();
+    main.innerHTML = html;
+    main.setAttribute("data-state", "ready");
+  }
+
+  function renderHome() {
+    var total = allOpps().length;
+    var dueSoon = 0;
+    for (var i = 0; i < allOpps().length; i++) {
+      var o = allOpps()[i];
+      var d = daysUntil(o.deadline);
+      if (d !== null && d >= 0 && d <= 14) dueSoon++;
+    }
+    var demoChip = S.demo ? '<span class="tag demo">DEMO MODE ON</span>' : '<span class="tag">Verified only</span>';
+    return '<h1 class="pagetitle">Scholarship &amp; Funding Finder</h1>' +
+      '<p class="lede">Discover funding opportunities, check eligibility, plan applications, and track deadlines. ' + demoChip + '</p>' +
+      '<div class="sec">' +
+      '<h2>Overview</h2>' +
+      '<div class="stat-row">' +
+      '<div class="stat"><b>' + total + '</b><span>Available</span></div>' +
+      '<div class="stat"><b>' + S.saved.length + '</b><span>Saved</span></div>' +
+      '<div class="stat"><b>' + S.apps.length + '</b><span>Applications</span></div>' +
+      '<div class="stat"><b>' + dueSoon + '</b><span>Due soon</span></div>' +
+      '</div>' +
+      '</div>' +
+      '<div class="sec">' +
+      '<h2>Find Funding</h2>' +
+      '<div class="grid">' +
+      '<button class="gcard" data-a="go" data-v="browse"><div class="ic">🔍</div><div class="ttl">Browse opportunities</div><div class="dsc">Search and filter all funding</div></button>' +
+      '<button class="gcard" data-a="go" data-v="saved"><div class="ic">⭐</div><div class="ttl">My saved</div><div class="dsc">' + S.saved.length + ' saved</div></button>' +
+      '<button class="gcard" data-a="go" data-v="apps"><div class="ic">📋</div><div class="ttl">My applications</div><div class="dsc">' + S.apps.length + ' tracked</div></button>' +
+      '<button class="gcard" data-a="go" data-v="elig"><div class="ic">✅</div><div class="ttl">Eligibility checker</div><div class="dsc">Compare your profile</div></button>' +
+      '<button class="gcard" data-a="go" data-v="calc"><div class="ic">🧮</div><div class="ttl">Funding calculator</div><div class="dsc">Costs minus funding</div></button>' +
+      '<button class="gcard" data-a="go" data-v="docs"><div class="ic">📄</div><div class="ttl">Document checklist</div><div class="dsc">Common requirements</div></button>' +
+      '<button class="gcard" data-a="go" data-v="letter"><div class="ic">✍️</div><div class="ttl">Motivation letter</div><div class="dsc">Guided draft</div></button>' +
+      '<button class="gcard" data-a="go" data-v="guide"><div class="ic">📚</div><div class="ttl">Funding guide</div><div class="dsc">Learn and stay safe</div></button>' +
+      '</div>' +
+      '</div>' +
+      '<div class="sec">' +
+      '<div class="btn-row">' +
+      '<button class="btn ghost" data-a="go" data-v="settings">Settings</button>' +
+      '</div>' +
+      '</div>' +
+      '<div class="sec">' +
+      '<div class="note warn"><b>Important:</b> never pay a fee to apply for a bursary or scholarship. Real funders do not charge applicants. Demo opportunities are marked <b>DEMO</b> — they are not real.</div>' +
+      '</div>';
+  }
+
+  function renderBrowse() {
+    var all = allOpps();
+    var filtered = all.filter(function (o) {
+      if (S.filter.cat !== "All" && o.cat !== S.filter.cat) return false;
+      if (S.filter.level !== "All" && o.level !== S.filter.level) return false;
+      if (S.filter.country !== "All" && o.country !== S.filter.country) return false;
+      if (S.filter.status !== "All" && oppStatus(o) !== S.filter.status) return false;
+      if (S.filter.q) {
+        var q = S.filter.q.toLowerCase();
+        if (String(o.name).toLowerCase().indexOf(q) < 0 && String(o.provider).toLowerCase().indexOf(q) < 0) return false;
+      }
+      return true;
+    });
+    var catChips = '<button class="chip' + (S.filter.cat === "All" ? " on" : "") + '" data-a="fcat" data-v="All">All categories</button>' +
+      CATEGORIES.map(function (c) {
+        return '<button class="chip' + (S.filter.cat === c ? " on" : "") + '" data-a="fcat" data-v="' + esc(c) + '">' + esc(c) + '</button>';
+      }).join("");
+    var levelChips = '<button class="chip' + (S.filter.level === "All" ? " on" : "") + '" data-a="flevel" data-v="All">All levels</button>' +
+      LEVELS.map(function (c) {
+        return '<button class="chip' + (S.filter.level === c ? " on" : "") + '" data-a="flevel" data-v="' + esc(c) + '">' + esc(c) + '</button>';
+      }).join("");
+    var countryChips = '<button class="chip' + (S.filter.country === "All" ? " on" : "") + '" data-a="fcountry" data-v="All">All countries</button>' +
+      COUNTRIES.map(function (c) {
+        return '<button class="chip' + (S.filter.country === c.code ? " on" : "") + '" data-a="fcountry" data-v="' + esc(c.code) + '">' + esc(c.label) + '</button>';
+      }).join("");
+    var cards = filtered.map(function (o) {
+      var st = oppStatus(o);
+      var d = daysUntil(o.deadline);
+      var dl = o.deadline ? fmtDate(o.deadline) + (d !== null ? " (" + (d < 0 ? Math.abs(d) + "d ago" : d === 0 ? "today" : d + "d left") + ")" : "") : "Continuous";
+      var savedTag = isSaved(o.id) ? '<span class="tag ok">Saved</span>' : "";
+      var demoTag = o.isDemo === false ? "" : '<span class="tag demo">DEMO</span>';
+      return '<div class="card">' +
+        '<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;flex-wrap:wrap">' +
+        '<h3>' + esc(o.name) + '</h3>' +
+        '</div>' +
+        '<div class="sub">' + esc(o.provider) + ' · ' + esc(countryLabel(o.country)) + '</div>' +
+        '<div style="margin-top:6px">' + demoTag + '<span class="tag">' + esc(o.cat) + '</span><span class="tag">' + esc(o.level) + '</span><span class="tag ' + statusClass(st) + '">' + esc(st) + '</span>' + savedTag + '</div>' +
+        '<div class="row2" style="margin-top:6px"><span>Amount</span><b>' + esc(o.amount) + '</b></div>' +
+        '<div class="row2"><span>Deadline</span><b>' + esc(dl) + '</b></div>' +
+        '<div class="btn-row" style="margin-top:8px">' +
+        '<button class="btn small" data-a="opp" data-v="' + esc(o.id) + '">View details</button>' +
+        '<button class="btn small ghost" data-a="save" data-v="' + esc(o.id) + '">' + (isSaved(o.id) ? "Unsave" : "Save") + '</button>' +
+        '</div>' +
+        '</div>';
+    }).join("");
+    if (!filtered.length) {
+      if (!S.demo) cards = '<div class="empty"><div class="em">🔍</div><div>No verified opportunities available yet.</div><div style="margin-top:8px"><button class="btn ghost" data-a="go" data-v="settings">Turn on Demo Mode</button></div></div>';
+      else cards = '<div class="note">No opportunities match these filters.</div>';
+    }
+    return '<h1 class="pagetitle">Browse opportunities</h1>' +
+      '<p class="lede">' + filtered.length + ' of ' + all.length + ' shown. ' + (S.demo ? '<span class="tag demo">DEMO</span>' : '') + '</p>' +
+      '<div class="sec">' +
+      '<div class="field"><label for="fq">Search</label>' +
+      '<input id="fq" placeholder="Name or provider..." value="' + esc(S.filter.q) + '"></div>' +
+      '<div class="chips">' + catChips + '</div>' +
+      '<div class="chips">' + levelChips + '</div>' +
+      '<div class="chips">' + countryChips + '</div>' +
+      '<button class="btn small ghost" data-a="clearfilters">Clear all filters</button>' +
+      '</div>' +
+      '<div>' + cards + '</div>';
+  }
+
+  function renderDetail() {
+    var o = findOpp(S.selectedOpp);
+    if (!o) { S.view = "browse"; return renderBrowse(); }
+    var st = oppStatus(o);
+    var d = daysUntil(o.deadline);
+    var covTags = o.cov.map(function (c) { return '<span class="tag ok">' + esc(c) + '</span>'; }).join("");
+    var reqRows = o.req.map(function (r, i) {
+      var key = o.id + ":" + i;
+      var on = !!S.eligTicks[key];
+      return '<div class="check-row">' +
+        '<button class="check' + (on ? " on" : "") + '" data-a="eligtoggle" data-v="' + esc(key) + '">' + (on ? "✓" : "") + '</button>' +
+        '<div class="grow"><b>' + esc(r) + '</b></div>' +
+        '</div>';
+    }).join("");
+    var ticked = 0;
+    for (var i = 0; i < o.req.length; i++) if (S.eligTicks[o.id + ":" + i]) ticked++;
+    var inApps = false;
+    for (var j = 0; j < S.apps.length; j++) if (S.apps[j].oppId === o.id) inApps = true;
+    return '<h1 class="pagetitle">' + esc(o.name) + '</h1>' +
+      '<p class="lede">' + esc(o.provider) + ' · ' + esc(countryLabel(o.country)) + '</p>' +
+      '<div class="sec">' +
+      '<div>' + (o.isDemo === false ? "" : '<span class="tag demo">DEMO</span>') + '<span class="tag">' + esc(o.cat) + '</span><span class="tag">' + esc(o.level) + '</span><span class="tag ' + statusClass(st) + '">' + esc(st) + '</span></div>' +
+      '<div class="row2" style="margin-top:8px"><span>Amount</span><b>' + esc(o.amount) + '</b></div>' +
+      '<div class="row2"><span>Funding type</span><b>' + esc(o.funding) + '</b></div>' +
+      '<div class="row2"><span>Deadline</span><b>' + (o.deadline ? esc(fmtDate(o.deadline)) + (d !== null ? " (" + (d < 0 ? Math.abs(d) + "d ago" : d === 0 ? "today" : d + "d left") + ")" : "") : "Continuous") + '</b></div>' +
+      '</div>' +
+      '<div class="sec">' +
+      '<h2>Coverage</h2>' +
+      '<div>' + covTags + '</div>' +
+      '<div class="note">"Full" means tuition plus all listed coverage. "Partial" means some costs are covered — check what you must pay yourself.</div>' +
+      '</div>' +
+      '<div class="sec">' +
+      '<h2>Requirements</h2>' +
+      '<p class="hint">Tick each requirement you personally meet. This is self-assessment, not a guarantee.</p>' +
+      reqRows +
+      '<div class="note" style="margin-top:8px"><b>' + ticked + ' of ' + o.req.length + '</b> ticked.</div>' +
+      '</div>' +
+      '<div class="sec">' +
+      '<div class="btn-row">' +
+      '<button class="btn" data-a="save" data-v="' + esc(o.id) + '">' + (isSaved(o.id) ? "Unsave" : "Save") + '</button>' +
+      '<button class="btn ghost" data-a="startapp" data-v="' + esc(o.id) + '">' + (inApps ? "Open in apps" : "Start application") + '</button>' +
+      '<button class="btn ghost" data-a="back">Back to list</button>' +
+      '</div>' +
+      '</div>';
+  }
+
+  function renderSaved() {
+    var ids = S.saved;
+    var cards = ids.map(function (id) {
+      var o = findOpp(id);
+      if (!o) return "";
+      var st = oppStatus(o);
+      return '<div class="card">' +
+        '<h3>' + esc(o.name) + '</h3>' +
+        '<div class="sub">' + esc(o.provider) + ' · ' + esc(countryLabel(o.country)) + '</div>' +
+        '<div style="margin-top:6px">' + (o.isDemo === false ? "" : '<span class="tag demo">DEMO</span>') + '<span class="tag">' + esc(o.cat) + '</span><span class="tag ' + statusClass(st) + '">' + esc(st) + '</span></div>' +
+        '<div class="row2" style="margin-top:6px"><span>Amount</span><b>' + esc(o.amount) + '</b></div>' +
+        '<div class="btn-row" style="margin-top:8px">' +
+        '<button class="btn small" data-a="opp" data-v="' + esc(o.id) + '">View</button>' +
+        '<button class="btn small ghost" data-a="save" data-v="' + esc(o.id) + '">Unsave</button>' +
+        '</div>' +
+        '</div>';
+    }).join("");
+    var body = cards || '<div class="empty"><div class="em">⭐</div><div>No saved opportunities yet.</div><div style="margin-top:8px"><button class="btn ghost" data-a="go" data-v="browse">Browse opportunities</button></div></div>';
+    return '<h1 class="pagetitle">My saved opportunities</h1>' +
+      '<p class="lede">' + S.saved.length + ' saved. Tap an opportunity to see details.</p>' +
+      body;
+  }
+
+  function renderApps() {
+    var cards = S.apps.map(function (a) {
+      var o = findOpp(a.oppId);
+      var stageIdx = STAGES.indexOf(a.stage);
+      var pct = Math.round((stageIdx + 1) / STAGES.length * 100);
+      return '<div class="card">' +
+        '<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;flex-wrap:wrap">' +
+        '<h3>' + esc(a.oppName) + '</h3>' +
+        '<span class="tag">' + esc(a.stage) + '</span>' +
+        '</div>' +
+        '<div class="row2"><span>Stage</span><b>' + (stageIdx + 1) + ' of ' + STAGES.length + '</b></div>' +
+        '<div style="height:6px;border-radius:4px;background:#efe4d6;overflow:hidden;margin:6px 0"><div style="height:100%;background:var(--brown);width:' + pct + '%"></div></div>' +
+        '<div class="field" style="margin-top:8px"><label>Update stage</label>' +
+        '<select data-a="appstage" data-v="' + esc(a.id) + '">' +
+        STAGES.map(function (s) { return '<option' + (s === a.stage ? " selected" : "") + '>' + esc(s) + '</option>'; }).join("") +
+        '</select></div>' +
+        (a.notes ? '<div class="note">' + esc(a.notes) + '</div>' : "") +
+        '<div class="btn-row" style="margin-top:8px">' +
+        (o ? '<button class="btn small" data-a="opp" data-v="' + esc(o.id) + '">View opportunity</button>' : "") +
+        '<button class="btn small danger" data-a="appdel" data-v="' + esc(a.id) + '">Delete</button>' +
+        '</div>' +
+        '</div>';
+    }).join("");
+    var body = cards || '<div class="empty"><div class="em">📋</div><div>No applications tracked yet.</div><div style="margin-top:8px"><button class="btn ghost" data-a="go" data-v="browse">Browse opportunities</button></div></div>';
+    return '<h1 class="pagetitle">My applications</h1>' +
+      '<p class="lede">' + S.apps.length + ' tracked. Update the stage as you progress. This is a personal tracker — it does not submit anything to providers.</p>' +
+      '<div class="note warn"><b>Reminder:</b> this tool tracks your progress only. Real applications must be submitted through the provider\'s official channel.</div>' +
+      body;
+  }
+
+  function renderElig() {
+    var p = S.profile;
+    return '<h1 class="pagetitle">Eligibility checker</h1>' +
+      '<p class="lede">Fill in your profile, then open any opportunity and tick the requirements you meet. This is a self-assessment, not a decision by the funder.</p>' +
+      '<div class="sec">' +
+      '<h2>Your profile</h2>' +
+      '<div class="field"><label for="eCit">Country of citizenship</label>' +
+      '<select id="eCit">' +
+      '<option value="">Select...</option>' +
+      COUNTRIES.map(function (c) { return '<option value="' + esc(c.code) + '"' + (p.citizenship === c.code ? " selected" : "") + '>' + esc(c.label) + '</option>'; }).join("") +
+      '</select></div>' +
+      '<div class="field"><label for="eLevel">Current education level</label>' +
+      '<select id="eLevel">' +
+      '<option value="">Select...</option>' +
+      LEVELS.map(function (l) { return '<option' + (p.level === l ? " selected" : "") + '>' + esc(l) + '</option>'; }).join("") +
+      '</select></div>' +
+      '<div class="field"><label for="eIncome">Monthly household income band</label>' +
+      '<select id="eIncome">' +
+      '<option value="">Select...</option>' +
+      '<option value="under2000"' + (p.income === "under2000" ? " selected" : "") + '>Under P2,000</option>' +
+      '<option value="2000-6000"' + (p.income === "2000-6000" ? " selected" : "") + '>P2,000 to P6,000</option>' +
+      '<option value="6000-15000"' + (p.income === "6000-15000" ? " selected" : "") + '>P6,000 to P15,000</option>' +
+      '<option value="over15000"' + (p.income === "over15000" ? " selected" : "") + '>Over P15,000</option>' +
+      '</select></div>' +
+      '<div class="field"><label for="eAge">Age</label>' +
+      '<input id="eAge" type="number" min="10" max="99" value="' + esc(p.age) + '"></div>' +
+      '<div class="btn-row">' +
+      '<button class="btn" data-a="saveelig">Save profile</button>' +
+      '<button class="btn ghost" data-a="go" data-v="browse">Browse and check</button>' +
+      '</div>' +
+      '</div>' +
+      '<div class="sec">' +
+      '<div class="note">Your profile stays on this device. It is only used to help you compare against opportunity requirements.</div>' +
+      '</div>';
+  }
+
+  function calcNumbers() {
+    var c = S.calc;
+    var costs = num(c.tuition) + num(c.reg) + num(c.accom) + num(c.transport) + num(c.food) + num(c.books) + num(c.equip) + num(c.other);
+    var funds = num(c.bursary) + num(c.scholarship) + num(c.family) + num(c.personal);
+    var gap = Math.max(0, costs - funds);
+    var pct = costs > 0 ? Math.min(100, Math.round(funds / costs * 100)) : 0;
+    return { costs: costs, funds: funds, gap: gap, pct: pct };
+  }
+
+  function renderCalc() {
+    var c = S.calc;
+    var n = calcNumbers();
+    return '<h1 class="pagetitle">Funding calculator</h1>' +
+      '<p class="lede">Enter your own costs and funding. The calculator does simple arithmetic — it does not predict anything.</p>' +
+      '<div class="sec">' +
+      '<h2>Costs</h2>' +
+      '<div class="field"><label for="c_tuition">Tuition</label><input id="c_tuition" type="number" min="0" step="0.01" value="' + esc(c.tuition) + '"></div>' +
+      '<div class="field"><label for="c_reg">Registration</label><input id="c_reg" type="number" min="0" step="0.01" value="' + esc(c.reg) + '"></div>' +
+      '<div class="field"><label for="c_accom">Accommodation</label><input id="c_accom" type="number" min="0" step="0.01" value="' + esc(c.accom) + '"></div>' +
+      '<div class="field"><label for="c_transport">Transport</label><input id="c_transport" type="number" min="0" step="0.01" value="' + esc(c.transport) + '"></div>' +
+      '<div class="field"><label for="c_food">Food</label><input id="c_food" type="number" min="0" step="0.01" value="' + esc(c.food) + '"></div>' +
+      '<div class="field"><label for="c_books">Books</label><input id="c_books" type="number" min="0" step="0.01" value="' + esc(c.books) + '"></div>' +
+      '<div class="field"><label for="c_equip">Equipment</label><input id="c_equip" type="number" min="0" step="0.01" value="' + esc(c.equip) + '"></div>' +
+      '<div class="field"><label for="c_other">Other</label><input id="c_other" type="number" min="0" step="0.01" value="' + esc(c.other) + '"></div>' +
+      '</div>' +
+      '<div class="sec">' +
+      '<h2>Funding</h2>' +
+      '<div class="field"><label for="f_bursary">Bursary (confirmed)</label><input id="f_bursary" type="number" min="0" step="0.01" value="' + esc(c.bursary) + '"></div>' +
+      '<div class="field"><label for="f_scholarship">Scholarship (confirmed)</label><input id="f_scholarship" type="number" min="0" step="0.01" value="' + esc(c.scholarship) + '"></div>' +
+      '<div class="field"><label for="f_family">Family contribution</label><input id="f_family" type="number" min="0" step="0.01" value="' + esc(c.family) + '"></div>' +
+      '<div class="field"><label for="f_personal">Personal savings</label><input id="f_personal" type="number" min="0" step="0.01" value="' + esc(c.personal) + '"></div>' +
+      '</div>' +
+      '<div class="sec">' +
+      '<h2>Result</h2>' +
+      '<div class="row2"><span>Total costs</span><b>' + n.costs.toFixed(2) + '</b></div>' +
+      '<div class="row2"><span>Total funding</span><b>' + n.funds.toFixed(2) + '</b></div>' +
+      '<div class="row2"><span>Funding gap</span><b>' + n.gap.toFixed(2) + '</b></div>' +
+      '<div class="row2"><span>Percentage covered</span><b>' + n.pct + '%</b></div>' +
+      '<div class="note">Enter only funding you have actually confirmed. Do not count applications still pending.</div>' +
+      '</div>';
+  }
+
+  function renderDocs() {
+    var rows = DOCS.map(function (d) {
+      var st = S.docs[d.id] || "Not Started";
+      var btn = '<button class="btn small ghost" data-a="docstate" data-v="' + esc(d.id) + '">' + esc(st) + '</button>';
+      return '<div class="check-row">' +
+        '<div class="grow"><b>' + esc(d.label) + '</b><div class="sub">' + esc(d.hint) + '</div></div>' +
+        btn +
+        '</div>';
+    }).join("");
+    return '<h1 class="pagetitle">Document checklist</h1>' +
+      '<p class="lede">A general checklist. Not every provider requires every document — check the opportunity details.</p>' +
+      '<div class="sec">' +
+      rows +
+      '</div>' +
+      '<div class="sec">' +
+      '<div class="note">Tap a document\'s status to cycle through: Not Started → Requested → Received → Uploaded → Verified → N/A.</div>' +
+      '</div>';
+  }
+
+  function renderLetter() {
+    var l = S.letter;
+    var draft = makeLetterDraft();
+    return '<h1 class="pagetitle">Motivation letter assistant</h1>' +
+      '<p class="lede">Answer three short prompts. A structured draft appears below. Edit as needed — do not invent hardships you have not experienced.</p>' +
+      '<div class="sec">' +
+      '<div class="field"><label for="l_why">Why do you want to study this course or programme?</label>' +
+      '<textarea id="l_why" data-a="letter" data-v="why" placeholder="I want to study ... because ...">' + esc(l.why) + '</textarea></div>' +
+      '<div class="field"><label for="l_goals">What do you want to achieve?</label>' +
+      '<textarea id="l_goals" data-a="letter" data-v="goals" placeholder="In five years I hope to ...">' + esc(l.goals) + '</textarea></div>' +
+      '<div class="field"><label for="l_need">Why do you need financial assistance?</label>' +
+      '<textarea id="l_need" data-a="letter" data-v="need" placeholder="My family cannot afford ...">' + esc(l.need) + '</textarea></div>' +
+      '</div>' +
+      '<div class="sec">' +
+      '<h2>Your draft</h2>' +
+      (draft ? '<div class="note" style="white-space:pre-wrap">' + esc(draft) + '</div>' : '<div class="note">Fill in the prompts above and your draft appears here.</div>') +
+      '</div>';
+  }
+
+  function makeLetterDraft() {
+    var l = S.letter;
+    if (!l.why && !l.goals && !l.need) return "";
+    var out = "";
+    out += "Dear Selection Committee,\n\n";
+    if (l.why) out += l.why.trim() + "\n\n";
+    if (l.goals) out += l.goals.trim() + "\n\n";
+    if (l.need) out += l.need.trim() + "\n\n";
+    out += "I would be grateful for the opportunity to be considered for this funding.\n\nYours sincerely,\n[Your name]";
+    return out;
+  }
+
+  function renderGuide() {
+    var qa = GUIDE.map(function (g) {
+      return '<div class="card"><h3>' + esc(g.q) + '</h3><p>' + esc(g.a) + '</p></div>';
+    }).join("");
+    var scam = SCAMS.map(function (s) {
+      return '<div class="note warn">' + esc(s) + '</div>';
+    }).join("");
+    return '<h1 class="pagetitle">Funding guide</h1>' +
+      '<p class="lede">Short explanations of how funding works and how to stay safe.</p>' +
+      qa +
+      '<div class="sec">' +
+      '<h2>How to spot a funding scam</h2>' +
+      scam +
+      '<div class="note">If you receive a suspicious message, verify by contacting the provider directly on their official number or website.</div>' +
+      '</div>';
+  }
+
+  function renderSettings() {
+    return '<h1 class="pagetitle">Settings</h1>' +
+      '<div class="sec">' +
+      '<h2>Demo Mode</h2>' +
+      '<p class="hint">Demo Mode shows sample opportunities marked DEMO so you can explore the full interface. Demo records are separate from any real saved data.</p>' +
+      '<div class="btn-row">' +
+      '<button class="btn" data-a="demo" data-v="on">' + (S.demo ? "✓ Demo ON" : "Turn Demo ON") + '</button>' +
+      '<button class="btn ghost" data-a="demo" data-v="off">' + (!S.demo ? "✓ Demo OFF" : "Turn Demo OFF") + '</button>' +
+      '</div>' +
+      '<button class="btn small danger" data-a="resetdemo" style="margin-top:8px">Reset all saved data</button>' +
+      '</div>' +
+      '<div class="sec">' +
+      '<h2>Default country</h2>' +
+      '<div class="field"><label for="sCountry">Country</label>' +
+      '<select id="sCountry" data-a="country">' +
+      COUNTRIES.map(function (c) { return '<option value="' + esc(c.code) + '"' + (S.country === c.code ? " selected" : "") + '>' + esc(c.label) + '</option>'; }).join("") +
+      '</select></div>' +
+      '</div>';
+  }
+
+  function act(a, v) {
+    if (a === "back") {
+      if (S.view !== "home") { S.view = "home"; S.editAppId = null; return render(); }
+      if (history.length > 1) history.back();
+      else location.href = "../pathways.html";
+      return;
+    }
+    if (a === "go") { S.view = v; return render(); }
+    if (a === "opp") { S.selectedOpp = v; S.view = "detail"; return render(); }
+    if (a === "fcat") { S.filter.cat = v; return render(); }
+    if (a === "flevel") { S.filter.level = v; return render(); }
+    if (a === "fcountry") { S.filter.country = v; return render(); }
+    if (a === "clearfilters") { S.filter = { q: "", cat: "All", level: "All", country: "All", status: "All" }; return render(); }
+    if (a === "save") {
+      var idx = S.saved.indexOf(v);
+      if (idx >= 0) S.saved.splice(idx, 1);
+      else S.saved.push(v);
+      try { store.put("funding_saved", S.saved).catch(function () {}); } catch (e) {}
+      return render();
+    }
+    if (a === "eligtoggle") {
+      S.eligTicks[v] = !S.eligTicks[v];
+      try { store.put("funding_elig_ticks", S.eligTicks).catch(function () {}); } catch (e) {}
+      return render();
+    }
+    if (a === "saveelig") {
+      S.profile = {
+        citizenship: ($("eCit") ? $("eCit").value : ""),
+        level: ($("eLevel") ? $("eLevel").value : ""),
+        income: ($("eIncome") ? $("eIncome").value : ""),
+        age: ($("eAge") ? $("eAge").value : "")
+      };
+      try { store.put("funding_profile", S.profile).catch(function () {}); } catch (e) {}
+      toast("Profile saved", "success");
+      return render();
+    }
+    if (a === "startapp") {
+      for (var i = 0; i < S.apps.length; i++) if (S.apps[i].oppId === v) { S.view = "apps"; return render(); }
+      var o = findOpp(v);
+      if (!o) return;
+      var rec = { id: "app_" + Date.now().toString(36), oppId: o.id, oppName: o.name, stage: "Interested", notes: "", created: Date.now() };
+      S.apps.push(rec);
+      try { store.put("funding_apps", S.apps).catch(function () {}); } catch (e) {}
+      toast("Application tracked", "success");
+      S.view = "apps";
+      return render();
+    }
+    if (a === "appdel") {
+      if (!confirm("Delete this application?")) return;
+      S.apps = S.apps.filter(function (x) { return x.id !== v; });
+      try { store.put("funding_apps", S.apps).catch(function () {}); } catch (e) {}
+      return render();
+    }
+    if (a === "docstate") {
+      var cur = S.docs[v] || "Not Started";
+      var i2 = DOC_STATES.indexOf(cur);
+      var next = DOC_STATES[(i2 + 1) % DOC_STATES.length];
+      S.docs[v] = next;
+      try { store.put("funding_docs", S.docs).catch(function () {}); } catch (e) {}
+      return render();
+    }
+    if (a === "demo") { S.demo = (v === "on"); try { store.put("funding_demo", S.demo).catch(function () {}); } catch (e) {} toast(S.demo ? "Demo Mode ON" : "Demo Mode OFF", "success"); return render(); }
+    if (a === "resetdemo") {
+      if (!confirm("Reset all saved Funding Hub data (saved opportunities, applications, docs, letter)?")) return;
+      S.saved = []; S.apps = []; S.docs = {}; S.letter = { why: "", goals: "", need: "" }; S.eligTicks = {};
+      try {
+        store.put("funding_saved", S.saved).catch(function () {});
+        store.put("funding_apps", S.apps).catch(function () {});
+        store.put("funding_docs", S.docs).catch(function () {});
+        store.put("funding_letter", S.letter).catch(function () {});
+        store.put("funding_elig_ticks", S.eligTicks).catch(function () {});
+      } catch (e) {}
+      toast("Data reset", "success");
+      return render();
+    }
+  }
+
+  document.addEventListener("click", function (e) {
+    var el = e.target && e.target.closest ? e.target.closest("[data-a]") : null;
+    if (el) {
+      var tag = el.tagName;
+      if (tag === "SELECT" || tag === "INPUT") return;
+      act(el.getAttribute("data-a"), el.getAttribute("data-v"));
+    }
+  });
+  document.addEventListener("change", function (e) {
+    var t = e.target;
+    if (!t) return;
+    if (t.getAttribute && t.getAttribute("data-a") === "appstage") {
+      var app = findApp(t.getAttribute("data-v"));
+      if (app) {
+        app.stage = t.value;
+        try { store.put("funding_apps", S.apps).catch(function () {}); } catch (er) {}
+        render();
+      }
+      return;
+    }
+    if (t.id === "sCountry") {
+      S.country = t.value;
+      try { store.put("funding_country", S.country).catch(function () {}); } catch (er) {}
+      render();
+      return;
+    }
+  });
+  document.addEventListener("input", function (e) {
+    var t = e.target;
+    if (!t) return;
+    if (t.id === "fq") { S.filter.q = t.value; return render(); }
+    if (t.getAttribute && t.getAttribute("data-a") === "letter") {
+      S.letter[t.getAttribute("data-v")] = t.value;
+      try { store.put("funding_letter", S.letter).catch(function () {}); } catch (er) {}
+      // Re-render draft only
+      var draft = makeLetterDraft();
+      var secs = document.querySelectorAll(".sec");
+      if (secs.length) {
+        var draftHost = secs[secs.length - 1];
+        var existing = draftHost.querySelector(".note");
+        if (existing) existing.textContent = draft || "Fill in the prompts above and your draft appears here.";
+      }
+      return;
+    }
+    if (t.id && t.id.indexOf("c_") === 0) {
+      S.calc[t.id.slice(2)] = t.value;
+      var n = calcNumbers();
+      var rows = document.querySelectorAll(".row2 b");
+      if (rows.length >= 4) {
+        rows[rows.length - 4].textContent = n.costs.toFixed(2);
+        rows[rows.length - 3].textContent = n.funds.toFixed(2);
+        rows[rows.length - 2].textContent = n.gap.toFixed(2);
+        rows[rows.length - 1].textContent = n.pct + "%";
+      }
+      try { store.put("funding_calc", S.calc).catch(function () {}); } catch (er) {}
+      return;
+    }
+    if (t.id && t.id.indexOf("f_") === 0) {
+      S.calc[t.id.slice(2)] = t.value;
+      var n2 = calcNumbers();
+      var rows2 = document.querySelectorAll(".row2 b");
+      if (rows2.length >= 4) {
+        rows2[rows2.length - 4].textContent = n2.costs.toFixed(2);
+        rows2[rows2.length - 3].textContent = n2.funds.toFixed(2);
+        rows2[rows2.length - 2].textContent = n2.gap.toFixed(2);
+        rows2[rows2.length - 1].textContent = n2.pct + "%";
+      }
+      try { store.put("funding_calc", S.calc).catch(function () {}); } catch (er) {}
+      return;
+    }
+  });
+
+  window.addEventListener("error", function (e) {
+    var main = $("main");
+    if (main && main.getAttribute("data-state") !== "ready") {
+      main.innerHTML = '<div class="sec"><h2>Could not load</h2><div class="note">' + esc(e.message || "Script error") + '</div></div>';
+      main.setAttribute("data-state", "error");
+    }
+  });
+
+  render();
+
+  try {
+    store.get("funding_saved").then(function (v) { if (Array.isArray(v)) { S.saved = v; render(); } }).catch(function () {});
+    store.get("funding_apps").then(function (v) { if (Array.isArray(v)) { S.apps = v; render(); } }).catch(function () {});
+    store.get("funding_docs").then(function (v) { if (v && typeof v === "object") { S.docs = v; render(); } }).catch(function () {});
+    store.get("funding_letter").then(function (v) { if (v && typeof v === "object") { S.letter = v; render(); } }).catch(function () {});
+    store.get("funding_calc").then(function (v) { if (v && typeof v === "object") { S.calc = v; render(); } }).catch(function () {});
+    store.get("funding_profile").then(function (v) { if (v && typeof v === "object") { S.profile = v; render(); } }).catch(function () {});
+    store.get("funding_elig_ticks").then(function (v) { if (v && typeof v === "object") { S.eligTicks = v; render(); } }).catch(function () {});
+    store.get("funding_demo").then(function (v) { if (typeof v === "boolean") { S.demo = v; render(); } }).catch(function () {});
+    store.get("funding_country").then(function (v) { if (typeof v === "string") { S.country = v; render(); } }).catch(function () {});
+  } catch (e) {}
+})();
+</script>
+
+<script>
+/* PortalMainNavInit */
+(function(){
+  var b=document.getElementById('backBtn');
+  if(b){ b.addEventListener('click', function(){ if(history.length>1) history.back(); else location.href='../0-School_Portal_Main.html'; }); }
+  // portrait guard is CSS-driven; this ensures it doesn't block when not landscape-phone
+})();
+</script>
+</body>
+</html>

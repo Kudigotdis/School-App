@@ -1,0 +1,14 @@
+{
+  "id": "mod_bursary_finder",
+  "name": "Bursary Finder",
+  "version": "1.0.0",
+  "type": "feature",
+  "entry": "../mod_bursary_finder.html",
+  "roles": ["student", "admin"],
+  "menu": { "label": "Bursary Finder", "icon": "search-dollar", "order": 14 },
+  "contributes": {
+    "routes": [],
+    "views": ["../mod_bursary_finder.html"],
+    "settings": {}
+  }
+}

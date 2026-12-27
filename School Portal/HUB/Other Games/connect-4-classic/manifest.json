@@ -1,0 +1,30 @@
+{
+  "id": "connect-4-classic",
+  "name": "Connect 4 Classic",
+  "version": "1.0.0",
+  "type": "game",
+  "entry": "../connect_4_classic.html",
+  "roles": [
+    "student",
+    "admin",
+    "teacher",
+    "parent"
+  ],
+  "menu": {
+    "label": "Connect 4 Classic",
+    "icon": "gamepad",
+    "order": 16
+  },
+  "leaderboard": {
+    "enabled": true,
+    "metric": "score",
+    "direction": "desc"
+  },
+  "contributes": {
+    "routes": [],
+    "views": [
+      "../connect_4_classic.html"
+    ],
+    "settings": {}
+  }
+}

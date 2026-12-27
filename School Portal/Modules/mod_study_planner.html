@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<title>Personal Study Planner</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--brown:#4b2e21;--brown-d:#2d1a12;--brown-l:#7a5340;--tan:#dcbc8f;--cream:#fbf6ee;--ink:#2a1b13;--muted:#8b7163;--line:#eadfd2;--danger:#b23b2e;--ok:#2f6b3a;--warn:#a8701a}
+[hidden]{display:none!important}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--brown);color:#fff;min-height:100vh;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
+input,select,textarea{font:inherit;color:var(--ink)}
+.hdr{position:sticky;top:0;z-index:30;height:62px;background:#fff;color:var(--brown-d);display:flex;align-items:center;gap:8px;padding:0 14px;box-shadow:0 1px 6px rgba(0,0,0,.2)}
+.back{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--brown-d);font-size:22px;line-height:1}
+.hdr-name{margin-left:auto;font-weight:700;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.main{max-width:560px;margin:0 auto;padding:16px 12px 40px}
+.pagetitle{font-family:Georgia,"Times New Roman",serif;font-size:23px;font-weight:700;color:#fff;margin:4px 2px 4px}
+.lede{font-size:13px;color:rgba(255,255,255,.78);line-height:1.5;margin:0 2px 14px}
+.sec{background:var(--cream);color:var(--ink);border-radius:16px;padding:16px;margin-bottom:12px}
+.sec h2{font-size:16px;color:var(--brown-d);margin-bottom:4px}
+.hint{font-size:13px;color:var(--muted);line-height:1.5;margin-bottom:12px}
+.btn{display:inline-block;padding:11px 16px;border-radius:10px;background:var(--brown);color:#fff;font-weight:600;font-size:14px;text-align:center}
+.btn.small{padding:8px 12px;font-size:13px;border-radius:8px}
+.btn.ghost{background:#fff;color:var(--brown);box-shadow:inset 0 0 0 1.5px var(--brown)}
+.btn.tan{background:var(--tan);color:var(--brown-d)}
+.btn.danger{background:var(--danger)}
+.btn.full{display:block;width:100%;margin-top:8px}
+.btn-row{display:flex;gap:8px;flex-wrap:wrap}
+.field{margin-bottom:12px}
+.field>label{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:700;margin-bottom:5px}
+.field input,.field select,.field textarea{width:100%;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:#fff;outline:none;font-size:15px}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--brown)}
+.field textarea{resize:vertical;min-height:70px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;padding:2px 0 8px}
+.chip{padding:7px 12px;border-radius:20px;font-size:12px;font-weight:600;background:#efe4d6;color:var(--brown);white-space:nowrap;display:inline-block;cursor:pointer}
+.chip.on{background:var(--brown);color:#fff}
+.session{background:#fff;border-radius:14px;padding:14px;margin-bottom:10px;border:1px solid var(--line)}
+.session.weak{border-left:4px solid var(--warn)}
+.session.done{opacity:.6}
+.session h3{font-size:14px;color:var(--brown-d);margin-bottom:4px}
+.session .sub{font-size:12px;color:var(--muted);line-height:1.4;margin-top:2px}
+.session .meta{font-size:11px;color:var(--muted);margin-top:6px}
+.tag{display:inline-block;font-size:11px;background:#efe4d6;color:var(--brown);padding:2px 8px;border-radius:20px;margin:2px 4px 2px 0}
+.tag.demo{background:#fbe8d2;color:var(--warn);font-weight:700}
+.tag.ok{background:#e1f0df;color:var(--ok)}
+.tag.warn{background:#fbe8d2;color:var(--warn)}
+.tag.bad{background:#fbe3df;color:var(--danger)}
+.note{background:#fff;border-left:3px solid var(--tan);padding:10px 12px;border-radius:8px;font-size:12px;line-height:1.5;color:#5e4b3f;margin:8px 0}
+.note.warn{border-left-color:var(--warn)}
+.row2{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px solid var(--line);font-size:13px}
+.row2:last-child{border-bottom:none}
+.row2 span{color:var(--muted);flex-shrink:0}
+.row2 b{text-align:right;font-weight:600}
+.prog{height:6px;border-radius:4px;background:#efe4d6;overflow:hidden;margin:6px 0}
+.prog i{display:block;height:100%;background:var(--brown)}
+.stat-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.stat{flex:1;min-width:70px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px;text-align:center}
+.stat b{display:block;font-size:18px;color:var(--brown-d)}
+.stat span{font-size:10px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.empty{text-align:center;color:rgba(255,255,255,.85);padding:24px 16px;font-size:14px;line-height:1.5}
+.empty .em{font-size:36px;margin-bottom:8px}
+.timer{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:36px;font-weight:700;color:var(--brown-d);text-align:center;padding:10px 0}
+.rate-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.rate-btn{flex:1;min-width:70px;padding:10px 8px;border-radius:10px;background:#fff;box-shadow:inset 0 0 0 1.5px var(--line);font-weight:600;font-size:13px;text-align:center}
+.rate-btn:hover{background:var(--cream)}
+.rate-btn.again{color:var(--danger)}
+.rate-btn.difficult{color:var(--warn)}
+.rate-btn.good{color:var(--brown-d)}
+.rate-btn.easy{color:var(--ok)}
+.toast{position:fixed;top:74px;left:50%;transform:translate(-50%,-6px);background:var(--brown-d);color:#fff;padding:10px 16px;border-radius:10px;font-size:14px;z-index:200;opacity:0;transition:opacity .25s,transform .25s;pointer-events:none;max-width:90%;text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.toast.error{background:#7b241c}
+.toast.success{background:#2f6b3a}
+
+/* --- injected: main-app header + portrait guard --- */
+.hdr-l{display:flex;align-items:center;gap:4px;flex-shrink:0}
+.badge{width:44px;height:44px;display:flex;align-items:center;justify-content:center;flex-shrink:0;text-decoration:none}
+.badge img{width:100%;height:100%;object-fit:contain}
+.hdr-name{margin-left:auto;font-weight:700;font-size:15px;color:var(--brown-d);text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.back svg{width:24px;height:24px}
+#portraitGuard{display:none;position:fixed;inset:0;z-index:9999;background:rgba(45,26,18,.96);color:#fff;align-items:center;justify-content:center;text-align:center;padding:24px}
+#portraitGuard .pg-card{max-width:320px}
+#portraitGuard h2{font-size:20px;margin-bottom:8px}
+#portraitGuard p{font-size:14px;line-height:1.5;color:rgba(255,255,255,.85)}
+@media (orientation: landscape) and (max-height: 520px){#portraitGuard{display:flex}}
+</style>
+</head>
+<body data-module-id="mod_study_planner">
+<header class="hdr">
+  <div class="hdr-l">
+    <button class="back" id="backBtn" aria-label="Back" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg></button>
+    <a class="badge" href="../0-School_Portal_Main.html" aria-label="Go to main app"><img src="../../Assets/logos/Ethan_School_Logo.webp" alt="Ethan logo" onerror="this.style.display='none'"></a>
+  </div>
+  <div class="hdr-name">Personal Study Planner</div>
+</header>
+
+<div id="portraitGuard" aria-live="polite">
+  <div class="pg-card">
+    <h2>Portrait mode recommended</h2>
+    <p>This School Portal module is designed for mobile portrait view. Please rotate your device for the best experience.</p>
+  </div>
+</div>
+<main class="main" id="main" data-state="loading">
+  <div class="sec"><div class="note">Loading…</div></div>
+</main>
+<div class="toast" id="toast"></div>
+
+<script>
+(function () {
+  "use strict";
+  var $ = function (id) { return document.getElementById(id); };
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  function toast(msg, type) {
+    var t = $("toast"); if (!t) return;
+    t.textContent = msg;
+    t.className = "toast show" + (type === "success" ? " success" : type === "error" ? " error" : "");
+    clearTimeout(toast._t); toast._t = setTimeout(function () { t.classList.remove("show"); }, 2600);
+  }
+
+  var dbPromise = null;
+  function openDB() {
+    if (dbPromise) return dbPromise;
+    dbPromise = new Promise(function (res, rej) {
+      try {
+        var r = indexedDB.open("ethan_pathways_v1", 1);
+        r.onupgradeneeded = function () { try { r.result.createObjectStore("kv"); } catch (e) {} };
+        r.onsuccess = function () { res(r.result); };
+        r.onerror = function () { rej(r.error || new Error("idb")); };
+        r.onblocked = function () { rej(new Error("idb blocked")); };
+      } catch (e) { rej(e); }
+    });
+    return dbPromise;
+  }
+  function tx(mode, fn) {
+    return openDB().then(function (db) {
+      return new Promise(function (res, rej) {
+        try {
+          var t = db.transaction("kv", mode);
+          var req = fn(t.objectStore("kv"));
+          t.oncomplete = function () { res(req ? req.result : undefined); };
+          t.onerror = function () { rej(t.error || new Error("tx")); };
+        } catch (e) { rej(e); }
+      });
+    });
+  }
+  var store = {
+    get: function (k) { return tx("readonly", function (s) { return s.get(k); }); },
+    put: function (k, v) { return tx("readwrite", function (s) { return s.put(v, k); }); }
+  };
+
+  function toISO(d) { return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10); }
+  function todayISO() { return toISO(new Date()); }
+  function isoPlus(iso, days) {
+    var d = new Date(iso + "T12:00:00");
+    d.setDate(d.getDate() + days);
+    return toISO(d);
+  }
+  function fmtDate(iso) {
+    var d = new Date(iso + "T12:00:00");
+    return d.toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short" });
+  }
+  function daysUntil(iso) {
+    if (!iso) return null;
+    var d = new Date(iso + "T12:00:00");
+    var today = new Date(); today.setHours(0, 0, 0, 0);
+    return Math.round((d - today) / 86400000);
+  }
+  function fmtSec(s) {
+    if (s < 0) s = 0;
+    var m = Math.floor(s / 60), r = s % 60;
+    return (m < 10 ? "0" : "") + m + ":" + (r < 10 ? "0" : "") + r;
+  }
+
+  var COUNTRY_LABELS = { BW: "Botswana", ZW: "Zimbabwe", ZA: "South Africa" };
+  var SUBJECT_NAMES = { maths: "Mathematics", english: "English", science: "Science" };
+  var TOPIC_NAMES = {
+    m1: "Fractions", m2: "Decimals", m3: "Percentages", m4: "Algebra",
+    e1: "Grammar", e2: "Vocabulary", e3: "Comprehension", e4: "Writing",
+    s1: "Cells", s2: "Forces", s3: "Matter", s4: "Energy"
+  };
+  var SUBJECT_TOPICS = {
+    maths: ["m1", "m2", "m3", "m4"],
+    english: ["e1", "e2", "e3", "e4"],
+    science: ["s1", "s2", "s3", "s4"]
+  };
+  var DAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+  var METHODS = ["Active Recall", "Practice Questions", "Worked Examples", "Spaced Repetition", "Teach-Back"];
+
+  var S = {
+    view: "home",
+    demo: true,
+    profile: { country: "BW", grade: "", subjects: [], examDate: "", availableDays: ["Mon", "Tue", "Wed", "Thu", "Fri"], hoursPerDay: 2 },
+    plan: {},
+    completed: {},
+    reviews: {},
+    weakTopics: [],
+    streak: { current: 0, best: 0, lastDate: "" },
+    activeSession: null,
+    timer: { active: false, elapsed: 0, total: 0, intervalId: null },
+    planWeek: ""
+  };
+
+  function sessionById(id) {
+    for (var iso in S.plan) {
+      var arr = S.plan[iso] || [];
+      for (var i = 0; i < arr.length; i++) if (arr[i].id === id) return { session: arr[i], date: iso };
+    }
+    return null;
+  }
+  function isCompleted(id) { return !!S.completed[id]; }
+  function markCompleted(id) {
+    S.completed[id] = { ts: Date.now() };
+    try { store.put("study_completed", S.completed).catch(function () {}); } catch (e) {}
+  }
+  function unmarkCompleted(id) {
+    delete S.completed[id];
+    try { store.put("study_completed", S.completed).catch(function () {}); } catch (e) {}
+  }
+  function updateStreak() {
+    var today = todayISO();
+    if (S.streak.lastDate === today) return;
+    var yesterday = isoPlus(today, -1);
+    if (S.streak.lastDate === yesterday) S.streak.current++;
+    else S.streak.current = 1;
+    S.streak.lastDate = today;
+    if (S.streak.current > S.streak.best) S.streak.best = S.streak.current;
+    try { store.put("study_streak", S.streak).catch(function () {}); } catch (e) {}
+  }
+  function weekStart() {
+    var d = new Date();
+    var dow = (d.getDay() + 6) % 7;
+    d.setDate(d.getDate() - dow);
+    return toISO(d);
+  }
+  function currentWeek() {
+    var start = weekStart();
+    var out = [];
+    for (var i = 0; i < 7; i++) out.push(isoPlus(start, i));
+    return out;
+  }
+  function sessionsForDate(iso) {
+    var all = [];
+    for (var wk in S.plan) {
+      var arr = S.plan[wk] || [];
+      for (var i = 0; i < arr.length; i++) if (arr[i].date === iso) all.push(arr[i]);
+    }
+    return all;
+  }
+
+  function generateWeek() {
+    var p = S.profile;
+    if (!p.examDate) { toast("Set your exam date first", "error"); return null; }
+    var subjects = (p.subjects && p.subjects.length) ? p.subjects : ["maths", "english", "science"];
+    var availableDays = (p.availableDays && p.availableDays.length) ? p.availableDays : ["Mon", "Tue", "Wed", "Thu", "Fri"];
+    var minutesPerDay = (Number(p.hoursPerDay) || 2) * 60;
+    var weak = S.weakTopics || [];
+    var week = currentWeek();
+    var plan = {};
+    var rotationIdx = 0;
+    var weakIdx = 0;
+
+    week.forEach(function (iso) {
+      var d = new Date(iso + "T12:00:00");
+      var dow = DAYS[d.getDay()];
+      if (availableDays.indexOf(dow) < 0) return;
+      var sessions = [];
+      var budget = minutesPerDay;
+      var maxWeak = Math.floor(budget * 0.4);
+      var weakUsed = 0;
+
+      while (weakUsed < maxWeak && weak.length > 0 && budget >= 25) {
+        var w = weak[weakIdx % weak.length];
+        weakIdx++;
+        var wdur = Math.min(30, budget, maxWeak - weakUsed);
+        if (wdur < 25) break;
+        sessions.push({
+          id: "s_" + Date.now().toString(36) + "_" + sessions.length,
+          date: iso,
+          subject: w.subject || "maths",
+          subjectId: w.subjectId || "maths",
+          topic: w.topic || "Topic",
+          topicId: w.topicId || "",
+          method: (w.latestPct !== null && w.latestPct < 40) ? "Worked Examples" : "Practice Questions",
+          minutes: wdur,
+          objective: "Improve " + (w.topic || "this topic"),
+          isWeak: true,
+          done: false
+        });
+        weakUsed += wdur;
+        budget -= wdur;
+      }
+
+      while (budget >= 25 && subjects.length > 0) {
+        var sid = subjects[rotationIdx % subjects.length];
+        rotationIdx++;
+        var topics = SUBJECT_TOPICS[sid] || [];
+        var tpick = topics[rotationIdx % Math.max(1, topics.length)] || "";
+        var tname = TOPIC_NAMES[tpick] || "Review";
+        var sdur = Math.min(30, budget);
+        sessions.push({
+          id: "s_" + Date.now().toString(36) + "_" + sessions.length,
+          date: iso,
+          subject: SUBJECT_NAMES[sid] || sid,
+          subjectId: sid,
+          topic: tname,
+          topicId: tpick,
+          method: "Active Recall",
+          minutes: sdur,
+          objective: "Review " + (SUBJECT_NAMES[sid] || sid),
+          isWeak: false,
+          done: false
+        });
+        budget -= sdur;
+      }
+
+      plan[iso] = sessions;
+    });
+
+    return plan;
+  }
+
+  function render() {
+    var main = $("main");
+    if (!main) return;
+    var backBtn = $("backBtn");
+    if (backBtn) backBtn.innerHTML = "‹";
+    var html;
+    if (S.view === "onboarding") html = renderOnboarding();
+    else if (S.view === "week") html = renderWeek();
+    else if (S.view === "session") html = renderSession();
+    else if (S.view === "reviews") html = renderReviews();
+    else if (S.view === "settings") html = renderSettings();
+    else html = renderHome();
+    main.innerHTML = html;
+    main.setAttribute("data-state", "ready");
+  }
+
+  function renderHome() {
+    var today = todayISO();
+    var todays = sessionsForDate(today);
+    var done = todays.filter(function (s) { return isCompleted(s.id); }).length;
+    var week = currentWeek();
+    var totalWeek = 0, doneWeek = 0, minsWeek = 0;
+    week.forEach(function (iso) {
+      var arr = sessionsForDate(iso);
+      totalWeek += arr.length;
+      arr.forEach(function (s) {
+        if (isCompleted(s.id)) { doneWeek++; minsWeek += (Number(s.minutes) || 0); }
+      });
+    });
+    var examDays = S.profile.examDate ? daysUntil(S.profile.examDate) : null;
+    var hasPlan = Object.keys(S.plan).length > 0;
+
+    var demoChip = S.demo ? '<span class="tag demo">DEMO MODE ON</span>' : '<span class="tag">Local data only</span>';
+    var todaysHtml;
+    if (todays.length === 0) {
+      todaysHtml = '<div class="note">No sessions today. ' + (hasPlan ? 'Rest day, or add something in Week view.' : 'Generate a plan to get started.') + '</div>';
+    } else {
+      todaysHtml = todays.map(function (s) {
+        var c = isCompleted(s.id);
+        return '<div class="session' + (s.isWeak ? " weak" : "") + (c ? " done" : "") + '">' +
+          '<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;flex-wrap:wrap">' +
+          '<h3>' + esc(s.subject) + ' · ' + esc(s.topic) + '</h3>' +
+          (c ? '<span class="tag ok">Done</span>' : (s.isWeak ? '<span class="tag warn">Weak topic</span>' : '<span class="tag">' + esc(s.method) + '</span>')) +
+          '</div>' +
+          '<div class="sub">' + esc(s.objective) + '</div>' +
+          '<div class="meta">' + s.minutes + ' min · ' + esc(s.method) + '</div>' +
+          '<div class="btn-row" style="margin-top:8px">' +
+          (c ? '<button class="btn small ghost" data-a="uncomplete" data-v="' + esc(s.id) + '">Undo</button>' : '<button class="btn small" data-a="startsession" data-v="' + esc(s.id) + '">Start session</button>') +
+          '</div>' +
+          '</div>';
+      }).join("");
+    }
+
+    return '<h1 class="pagetitle">Personal Study Planner</h1>' +
+      '<p class="lede">Turn your weak topics into a realistic weekly plan. ' + demoChip + '</p>' +
+      '<div class="sec">' +
+      '<h2>Overview</h2>' +
+      '<div class="stat-row">' +
+      '<div class="stat"><b>' + done + '/' + todays.length + '</b><span>Today</span></div>' +
+      '<div class="stat"><b>' + doneWeek + '/' + totalWeek + '</b><span>This week</span></div>' +
+      '<div class="stat"><b>' + minsWeek + '</b><span>Minutes</span></div>' +
+      '<div class="stat"><b>' + (S.streak.current || 0) + '</b><span>Streak</span></div>' +
+      '</div>' +
+      (examDays !== null ? '<div class="note" style="margin-top:10px"><b>Exam countdown:</b> ' + (examDays < 0 ? Math.abs(examDays) + ' days ago' : examDays === 0 ? 'Today' : examDays + ' days to go') + ' · ' + esc(fmtDate(S.profile.examDate)) + '</div>' : '') +
+      '</div>' +
+      '<div class="sec">' +
+      '<h2>Today\'s plan</h2>' +
+      todaysHtml +
+      '</div>' +
+      '<div class="sec">' +
+      '<h2>Plan</h2>' +
+      '<div class="btn-row">' +
+      '<button class="btn" data-a="genplan">' + (hasPlan ? 'Regenerate plan' : 'Generate my week') + '</button>' +
+      '<button class="btn ghost" data-a="go" data-v="week">Week view</button>' +
+      '</div>' +
+      (S.weakTopics.length ? '<div class="note" style="margin-top:8px"><b>' + S.weakTopics.length + ' weak topic' + (S.weakTopics.length === 1 ? "" : "s") + '</b> from the Exam Heatmap will be scheduled first.</div>' : '<div class="note" style="margin-top:8px">No weak topics yet. Run a diagnostic in the Exam Heatmap to unlock personalised scheduling.</div>') +
+      '</div>' +
+      '<div class="sec">' +
+      '<h2>Other</h2>' +
+      '<div class="btn-row">' +
+      '<button class="btn ghost small" data-a="go" data-v="reviews">Reviews due (' + dueReviews().length + ')</button>' +
+      '<button class="btn ghost small" data-a="go" data-v="onboarding">Edit profile</button>' +
+      '<button class="btn ghost small" data-a="go" data-v="settings">Settings</button>' +
+      '</div>' +
+      '</div>';
+  }
+
+  function dueReviews() {
+    var today = todayISO();
+    var out = [];
+    for (var tid in S.reviews) {
+      var r = S.reviews[tid];
+      if (r.nextDate && r.nextDate <= today) out.push({ topicId: tid, review: r });
+    }
+    return out;
+  }
+
+  function renderOnboarding() {
+    var p = S.profile;
+    var dayChips = DAYS.map(function (d) {
+      var on = (p.availableDays || []).indexOf(d) >= 0;
+      return '<button class="chip' + (on ? " on" : "") + '" data-a="toggleday" data-v="' + d + '">' + d + '</button>';
+    }).join("");
+    var subjChips = Object.keys(SUBJECT_NAMES).map(function (sid) {
+      var on = (p.subjects || []).indexOf(sid) >= 0;
+      return '<button class="chip' + (on ? " on" : "") + '" data-a="togglesubj" data-v="' + sid + '">' + esc(SUBJECT_NAMES[sid]) + '</button>';
+    }).join("");
+    return '<h1 class="pagetitle">Study profile</h1>' +
+      '<p class="lede">A few details help the planner build a realistic week for you.</p>' +
+      '<div class="sec">' +
+      '<div class="field"><label for="pCountry">Country</label>' +
+      '<select id="pCountry">' +
+      Object.keys(COUNTRY_LABELS).map(function (c) { return '<option value="' + esc(c) + '"' + (p.country === c ? " selected" : "") + '>' + esc(COUNTRY_LABELS[c]) + '</option>'; }).join("") +
+      '</select></div>' +
+      '<div class="field"><label for="pGrade">Grade or form</label>' +
+      '<input id="pGrade" placeholder="e.g. Form 4 / Standard 7" value="' + esc(p.grade) + '"></div>' +
+      '<div class="field"><label for="pExamDate">Next exam date</label>' +
+      '<input type="date" id="pExamDate" value="' + esc(p.examDate) + '"></div>' +
+      '<div class="field"><label for="pHours">Hours available per day</label>' +
+      '<input type="number" id="pHours" min="1" max="10" step="0.5" value="' + esc(p.hoursPerDay) + '"></div>' +
+      '</div>' +
+      '<div class="sec">' +
+      '<h2>Subjects to schedule</h2>' +
+      '<div style="display:flex;flex-wrap:wrap;gap:6px">' + subjChips + '</div>' +
+      '</div>' +
+      '<div class="sec">' +
+      '<h2>Study days</h2>' +
+      '<div style="display:flex;flex-wrap:wrap;gap:6px">' + dayChips + '</div>' +
+      '</div>' +
+      '<div class="sec">' +
+      '<div class="btn-row">' +
+      '<button class="btn" data-a="saveprofile">Save profile</button>' +
+      '<button class="btn ghost" data-a="go" data-v="home">Cancel</button>' +
+      '</div>' +
+      '</div>';
+  }
+
+  function renderWeek() {
+    var week = currentWeek();
+    var today = todayISO();
+    var blocks = week.map(function (iso) {
+      var sessions = sessionsForDate(iso);
+      var isToday = iso === today;
+      var rows = sessions.map(function (s) {
+        var c = isCompleted(s.id);
+        return '<div class="session' + (s.isWeak ? " weak" : "") + (c ? " done" : "") + '">' +
+          '<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;flex-wrap:wrap">' +
+          '<h3>' + esc(s.subject) + ' · ' + esc(s.topic) + '</h3>' +
+          (c ? '<span class="tag ok">Done</span>' : (s.isWeak ? '<span class="tag warn">Weak</span>' : '<span class="tag">' + esc(s.method) + '</span>')) +
+          '</div>' +
+          '<div class="sub">' + esc(s.objective) + '</div>' +
+          '<div class="meta">' + s.minutes + ' min</div>' +
+          '<div class="btn-row" style="margin-top:6px">' +
+          (c ? '<button class="btn small ghost" data-a="uncomplete" data-v="' + esc(s.id) + '">Undo</button>' : '<button class="btn small" data-a="startsession" data-v="' + esc(s.id) + '">Start</button>') +
+          '<button class="btn small danger" data-a="delsession" data-v="' + esc(s.id) + '">✕</button>' +
+          '</div>' +
+          '</div>';
+      }).join("");
+      return '<div class="sec">' +
+        '<h2>' + esc(fmtDate(iso)) + (isToday ? ' · Today' : '') + '</h2>' +
+        (rows || '<div class="hint">No sessions scheduled.</div>') +
+        '</div>';
+    }).join("");
+    return '<h1 class="pagetitle">This week</h1>' +
+      '<p class="lede">Your planned sessions for the current week.</p>' +
+      blocks +
+      '<div class="sec">' +
+      '<div class="btn-row">' +
+      '<button class="btn ghost" data-a="go" data-v="home">Back</button>' +
+      '</div>' +
+      '</div>';
+  }
+
+  function renderSession() {
+    var s = S.activeSession;
+    if (!s) { S.view = "home"; return renderHome(); }
+    var found = sessionById(s.id);
+    if (!found) { S.view = "home"; return renderHome(); }
+    var c = isCompleted(s.id);
+    var remaining = S.timer.total > 0 ? Math.max(0, S.timer.total - S.timer.elapsed) : s.minutes * 60;
+    return '<h1 class="pagetitle">' + esc(s.subject) + ' · ' + esc(s.topic) + '</h1>' +
+      '<p class="lede">' + esc(s.objective) + '</p>' +
+      '<div class="sec">' +
+      '<div class="timer" id="sessionTimer">' + fmtSec(S.timer.active ? remaining : (S.timer.total - S.timer.elapsed)) + '</div>' +
+      '<div class="prog"><i style="width:' + (S.timer.total ? Math.min(100, Math.round(S.timer.elapsed / S.timer.total * 100)) : 0) + '%"></i></div>' +
+      '<div class="btn-row" style="justify-content:center;margin-top:8px">' +
+      (S.timer.active ? '<button class="btn ghost" data-a="pausetimer">Pause</button>' : '<button class="btn" data-a="starttimer">' + (S.timer.elapsed > 0 ? 'Resume' : 'Start') + '</button>') +
+      '<button class="btn ghost" data-a="resettimer">Reset</button>' +
+      '</div>' +
+      '</div>' +
+      '<div class="sec">' +
+      '<h2>About this session</h2>' +
+      '<div class="row2"><span>Method</span><b>' + esc(s.method) + '</b></div>' +
+      '<div class="row2"><span>Duration</span><b>' + s.minutes + ' min</b></div>' +
+      (s.isWeak ? '<div class="note warn" style="margin-top:8px"><b>Weak topic from Exam Heatmap.</b> This session is prioritised to close an identified gap.</div>' : '') +
+      '</div>' +
+      '<div class="sec">' +
+      '<h2>Finish</h2>' +
+      (c ? '<div class="note">Session already marked done.</div>' :
+        '<p class="hint">When you finish, rate how the topic felt. That helps schedule spaced reviews.</p>' +
+        '<div class="rate-row">' +
+        '<button class="rate-btn again" data-a="complete" data-v="again">Again</button>' +
+        '<button class="rate-btn difficult" data-a="complete" data-v="difficult">Difficult</button>' +
+        '<button class="rate-btn good" data-a="complete" data-v="good">Good</button>' +
+        '<button class="rate-btn easy" data-a="complete" data-v="easy">Easy</button>' +
+        '</div>') +
+      '<div class="btn-row" style="margin-top:8px">' +
+      '<button class="btn ghost" data-a="go" data-v="home">Back</button>' +
+      '</div>' +
+      '</div>';
+  }
+
+  function renderReviews() {
+    var due = dueReviews();
+    var upcoming = [];
+    var today = todayISO();
+    for (var tid in S.reviews) {
+      var r = S.reviews[tid];
+      if (r.nextDate && r.nextDate > today) upcoming.push({ topicId: tid, review: r });
+    }
+    upcoming.sort(function (a, b) { return (a.review.nextDate || "").localeCompare(b.review.nextDate || ""); });
+    var dueRows = due.map(function (d) {
+      return '<div class="row2"><span>' + esc(TOPIC_NAMES[d.topicId] || d.topicId) + '</span><b>Due ' + esc(d.review.nextDate) + '</b></div>';
+    }).join("");
+    var upcomingRows = upcoming.map(function (u) {
+      return '<div class="row2"><span>' + esc(TOPIC_NAMES[u.topicId] || u.topicId) + '</span><b>' + esc(u.review.nextDate) + '</b></div>';
+    }).join("");
+    return '<h1 class="pagetitle">Spaced reviews</h1>' +
+      '<p class="lede">Topics you have completed reappear at increasing intervals. Rate honestly — that is what drives the schedule.</p>' +
+      '<div class="sec">' +
+      '<h2>Due now</h2>' +
+      (dueRows || '<div class="note">Nothing due right now.</div>') +
+      '</div>' +
+      '<div class="sec">' +
+      '<h2>Upcoming</h2>' +
+      (upcomingRows || '<div class="note">No upcoming reviews yet.</div>') +
+      '</div>' +
+      '<div class="sec">' +
+      '<div class="btn-row">' +
+      '<button class="btn ghost" data-a="go" data-v="home">Back</button>' +
+      '</div>' +
+      '</div>';
+  }
+
+  function renderSettings() {
+    return '<h1 class="pagetitle">Settings</h1>' +
+      '<div class="sec">' +
+      '<h2>Demo Mode</h2>' +
+      '<p class="hint">Demo Mode shows sample content. Turning it off keeps your real progress but hides sample data.</p>' +
+      '<div class="btn-row">' +
+      '<button class="btn' + (S.demo ? "" : " ghost") + '" data-a="demo" data-v="on">' + (S.demo ? "✓ Demo ON" : "Demo ON") + '</button>' +
+      '<button class="btn' + (S.demo ? " ghost" : "") + '" data-a="demo" data-v="off">' + (!S.demo ? "✓ Demo OFF" : "Demo OFF") + '</button>' +
+      '</div>' +
+      '</div>' +
+      '<div class="sec">' +
+      '<h2>Reset</h2>' +
+      '<p class="hint">Clears plan, sessions, reviews, and streak. Profile is kept.</p>' +
+      '<button class="btn danger small" data-a="resetplan">Reset plan and progress</button>' +
+      '</div>';
+  }
+
+  function startTimer(sessionMinutes) {
+    if (!S.timer.total) S.timer.total = sessionMinutes * 60;
+    S.timer.active = true;
+    clearInterval(S.timer.intervalId);
+    S.timer.intervalId = setInterval(function () {
+      if (!S.timer.active) return;
+      S.timer.elapsed++;
+      var el = $("sessionTimer");
+      if (el) el.textContent = fmtSec(Math.max(0, S.timer.total - S.timer.elapsed));
+      if (S.timer.elapsed >= S.timer.total) {
+        S.timer.active = false;
+        clearInterval(S.timer.intervalId);
+        toast("Session timer finished — rate how it felt", "success");
+        render();
+      }
+    }, 1000);
+  }
+
+  function act(a, v) {
+    if (a === "back") {
+      if (S.view === "session") {
+        S.timer.active = false; clearInterval(S.timer.intervalId);
+        S.activeSession = null;
+        S.timer = { active: false, elapsed: 0, total: 0, intervalId: null };
+        S.view = "home";
+        return render();
+      }
+      if (S.view !== "home") { S.view = "home"; return render(); }
+      if (history.length > 1) history.back();
+      else location.href = "../pathways.html";
+      return;
+    }
+    if (a === "go") { S.view = v; return render(); }
+    if (a === "toggleday") {
+      var arr = S.profile.availableDays || [];
+      var idx = arr.indexOf(v);
+      if (idx >= 0) arr.splice(idx, 1); else arr.push(v);
+      S.profile.availableDays = arr;
+      return render();
+    }
+    if (a === "togglesubj") {
+      var arr2 = S.profile.subjects || [];
+      var idx2 = arr2.indexOf(v);
+      if (idx2 >= 0) arr2.splice(idx2, 1); else arr2.push(v);
+      S.profile.subjects = arr2;
+      return render();
+    }
+    if (a === "saveprofile") {
+      S.profile = {
+        country: ($("pCountry") && $("pCountry").value) || "BW",
+        grade: ($("pGrade") && $("pGrade").value || "").trim(),
+        subjects: S.profile.subjects || [],
+        examDate: ($("pExamDate") && $("pExamDate").value) || "",
+        availableDays: S.profile.availableDays || [],
+        hoursPerDay: Number($("pHours") && $("pHours").value) || 2
+      };
+      try { store.put("study_profile", S.profile).catch(function () {}); } catch (e) {}
+      toast("Profile saved", "success");
+      S.view = "home";
+      return render();
+    }
+    if (a === "genplan") {
+      var plan = generateWeek();
+      if (!plan) return;
+      S.plan = plan;
+      try { store.put("study_plan", S.plan).catch(function () {}); } catch (e) {}
+      toast("Week plan generated", "success");
+      return render();
+    }
+    if (a === "startsession") {
+      var found = sessionById(v);
+      if (!found) return;
+      S.activeSession = found.session;
+      S.timer = { active: false, elapsed: 0, total: 0, intervalId: null };
+      S.view = "session";
+      return render();
+    }
+    if (a === "starttimer") {
+      if (S.activeSession) startTimer(S.activeSession.minutes);
+      return render();
+    }
+    if (a === "pausetimer") {
+      S.timer.active = false;
+      clearInterval(S.timer.intervalId);
+      return render();
+    }
+    if (a === "resettimer") {
+      S.timer = { active: false, elapsed: 0, total: 0, intervalId: null };
+      return render();
+    }
+    if (a === "complete") {
+      if (!S.activeSession) return;
+      var sid = S.activeSession.id;
+      markCompleted(sid);
+      updateStreak();
+      // Spaced repetition
+      var topicId = S.activeSession.topicId;
+      if (topicId) {
+        var intervals = { again: 1, difficult: 3, good: 7, easy: 14 };
+        var nextDate = isoPlus(todayISO(), intervals[v] || 3);
+        S.reviews[topicId] = { lastDate: todayISO(), rating: v, nextDate: nextDate, topic: S.activeSession.topic };
+        try { store.put("study_reviews", S.reviews).catch(function () {}); } catch (e) {}
+      }
+      S.timer.active = false;
+      clearInterval(S.timer.intervalId);
+      S.timer = { active: false, elapsed: 0, total: 0, intervalId: null };
+      S.activeSession = null;
+      S.view = "home";
+      toast("Session marked done", "success");
+      return render();
+    }
+    if (a === "uncomplete") {
+      unmarkCompleted(v);
+      return render();
+    }
+    if (a === "delsession") {
+      for (var wk in S.plan) {
+        S.plan[wk] = (S.plan[wk] || []).filter(function (s) { return s.id !== v; });
+      }
+      try { store.put("study_plan", S.plan).catch(function () {}); } catch (e) {}
+      return render();
+    }
+    if (a === "demo") { S.demo = (v === "on"); try { store.put("study_demo", S.demo).catch(function () {}); } catch (e) {} toast(S.demo ? "Demo Mode ON" : "Demo Mode OFF", "success"); return render(); }
+    if (a === "resetplan") {
+      if (!confirm("Reset plan, sessions, reviews, and streak?")) return;
+      S.plan = {}; S.completed = {}; S.reviews = {}; S.streak = { current: 0, best: 0, lastDate: "" };
+      try {
+        store.put("study_plan", S.plan).catch(function () {});
+        store.put("study_completed", S.completed).catch(function () {});
+        store.put("study_reviews", S.reviews).catch(function () {});
+        store.put("study_streak", S.streak).catch(function () {});
+      } catch (e) {}
+      toast("Plan reset", "success");
+      return render();
+    }
+  }
+
+  document.addEventListener("click", function (e) {
+    var el = e.target && e.target.closest ? e.target.closest("[data-a]") : null;
+    if (el) act(el.getAttribute("data-a"), el.getAttribute("data-v"));
+  });
+
+  window.addEventListener("error", function (e) {
+    var main = $("main");
+    if (main && main.getAttribute("data-state") !== "ready") {
+      main.innerHTML = '<div class="sec"><h2>Could not load</h2><div class="note">' + esc(e.message || "Script error") + '</div></div>';
+      main.setAttribute("data-state", "error");
+    }
+  });
+
+  render();
+
+  try {
+    store.get("study_profile").then(function (v) {
+      if (v && typeof v === "object") {
+        for (var k in v) S.profile[k] = v[k];
+        if (!S.profile.examDate && !S.profile.grade) {
+          S.view = "onboarding";
+        }
+        render();
+      }
+    }).catch(function () {});
+    store.get("study_plan").then(function (v) { if (v && typeof v === "object") { S.plan = v; render(); } }).catch(function () {});
+    store.get("study_completed").then(function (v) { if (v && typeof v === "object") { S.completed = v; render(); } }).catch(function () {});
+    store.get("study_reviews").then(function (v) { if (v && typeof v === "object") { S.reviews = v; render(); } }).catch(function () {});
+    store.get("study_streak").then(function (v) { if (v && typeof v === "object") { S.streak = v; render(); } }).catch(function () {});
+    store.get("study_demo").then(function (v) { if (typeof v === "boolean") { S.demo = v; render(); } }).catch(function () {});
+    store.get("exam_weak_topics").then(function (v) { if (Array.isArray(v)) { S.weakTopics = v; render(); } }).catch(function () {});
+  } catch (e) {}
+})();
+</script>
+
+<script>
+/* PortalMainNavInit */
+(function(){
+  var b=document.getElementById('backBtn');
+  if(b){ b.addEventListener('click', function(){ if(history.length>1) history.back(); else location.href='../0-School_Portal_Main.html'; }); }
+  // portrait guard is CSS-driven; this ensures it doesn't block when not landscape-phone
+})();
+</script>
+</body>
+</html>

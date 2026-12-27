@@ -1,0 +1,14 @@
+{
+  "dataset": "tax_rules",
+  "schemaVersion": "1.0.0",
+  "dataVersion": "0.1.0",
+  "country": "BW",
+  "academicYear": null,
+  "language": "en",
+  "lastUpdated": "2026-12-23",
+  "source": null,
+  "verificationStatus": "starter_unverified",
+  "isIllustrative": true,
+  "notes": "Intentionally empty. Tax is jurisdiction- and tax-year-specific. Add official source, effectiveFrom, effectiveTo, thresholds, rates, currency, and checkedAt.",
+  "records": []
+}

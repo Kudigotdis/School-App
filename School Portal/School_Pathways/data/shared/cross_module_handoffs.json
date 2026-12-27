@@ -1,0 +1,92 @@
+{
+  "handoffs": [
+    {
+      "from": "mod_aps_sim",
+      "to": "mod_passion_match",
+      "event": "subject_profile_ready",
+      "payload": [
+        "country",
+        "grade",
+        "selectedSubjects",
+        "eligibilityResults"
+      ]
+    },
+    {
+      "from": "mod_passion_match",
+      "to": "mod_skill_roadmap",
+      "event": "career_selected",
+      "payload": [
+        "careerRoleId",
+        "interestTags"
+      ]
+    },
+    {
+      "from": "mod_skill_roadmap",
+      "to": "mod_cv_builder",
+      "event": "evidence_task_completed",
+      "payload": [
+        "careerRoleId",
+        "portfolioTaskId",
+        "evidenceSummary"
+      ]
+    },
+    {
+      "from": "mod_exam_heatmap",
+      "to": "mod_math_drills",
+      "event": "weak_topic_selected",
+      "payload": [
+        "subjectId",
+        "topicId",
+        "errorTags"
+      ]
+    },
+    {
+      "from": "mod_read_packs",
+      "to": "mod_phonics_reader",
+      "event": "decoding_support_requested",
+      "payload": [
+        "language",
+        "readingLevel",
+        "phonicsPackId"
+      ]
+    },
+    {
+      "from": "mod_textbook_vault",
+      "to": "mod_explain_decks",
+      "event": "resource_to_revision",
+      "payload": [
+        "resourceId",
+        "chapterId",
+        "topicId"
+      ]
+    },
+    {
+      "from": "mod_parent_brief",
+      "to": "mod_parent_sync",
+      "event": "family_plan_started",
+      "payload": [
+        "learnerLocalId",
+        "milestoneTemplateIds"
+      ]
+    },
+    {
+      "from": "mod_funding_hub",
+      "to": "mod_parent_sync",
+      "event": "funding_checklist_created",
+      "payload": [
+        "opportunityId",
+        "requiredDocumentTypes"
+      ]
+    },
+    {
+      "from": "mod_limbo_planner",
+      "to": "mod_funding_hub",
+      "event": "funding_path_selected",
+      "payload": [
+        "country",
+        "qualificationLevel",
+        "targetIntake"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<title>Game Leaderboards</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--brown:#4b2e21;--brown-d:#2d1a12;--tan:#dcbc8f;--cream:#fbf6ee;--ink:#2a1b13;--muted:#8b7163;--line:#eadfd2;--ok:#2f6b3a}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--brown);color:#fff;min-height:100vh;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+.hdr{position:sticky;top:0;z-index:30;height:62px;background:#fff;color:var(--brown-d);display:flex;align-items:center;gap:8px;padding:0 14px;box-shadow:0 1px 6px rgba(0,0,0,.2)}
+.hdr-l{display:flex;align-items:center;gap:4px;flex-shrink:0}
+.back,.hub-btn{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--brown-d);border:none;background:none;font:inherit;cursor:pointer}
+.back svg,.hub-btn svg{width:24px;height:24px}
+.badge{width:44px;height:44px;display:flex;align-items:center;justify-content:center;flex-shrink:0;text-decoration:none}
+.badge img{width:100%;height:100%;object-fit:contain}
+.hdr-name{margin-left:auto;font-weight:700;font-size:15px;color:var(--brown-d);text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.main{max-width:560px;margin:0 auto;padding:16px 12px 40px}
+.pagetitle{font-family:Georgia,"Times New Roman",serif;font-size:24px;font-weight:700;color:#fff;margin:4px 2px 4px}
+.lede{font-size:13px;color:rgba(255,255,255,.78);line-height:1.5;margin:0 2px 14px}
+.sec{background:var(--cream);color:var(--ink);border-radius:16px;padding:16px;margin-bottom:12px}
+.sec h2{font-size:16px;color:var(--brown-d);margin-bottom:4px}
+.hint{font-size:13px;color:var(--muted);line-height:1.5;margin-bottom:12px}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+select,button{font:inherit}
+select{flex:1;min-width:140px;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+.btn{display:inline-block;padding:10px 14px;border-radius:10px;background:var(--brown);color:#fff;font-weight:600;font-size:14px;border:none;cursor:pointer}
+.btn.ghost{background:#fff;color:var(--brown);box-shadow:inset 0 0 0 1.5px var(--brown)}
+.list{display:flex;flex-direction:column;gap:8px}
+.item{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;background:#fff;border:1px solid var(--line);border-radius:12px}
+.rank{width:28px;height:28px;border-radius:50%;background:#efe4d6;color:var(--brown);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:12px;flex-shrink:0}
+.who b{display:block;font-size:14px;color:var(--brown-d)}
+.who small{display:block;font-size:12px;color:var(--muted)}
+.score{font-weight:800;color:var(--brown-d);font-size:16px}
+.empty{font-size:13px;color:var(--muted);padding:10px 0}
+#portraitGuard{display:none;position:fixed;inset:0;z-index:9999;background:rgba(45,26,18,.96);color:#fff;align-items:center;justify-content:center;text-align:center;padding:24px}
+#portraitGuard .pg-card{max-width:320px}
+#portraitGuard h2{font-size:20px;margin-bottom:8px}
+#portraitGuard p{font-size:14px;line-height:1.5;color:rgba(255,255,255,.85)}
+@media (orientation: landscape) and (max-height: 520px){#portraitGuard{display:flex}}
+</style>
+</head>
+<body>
+<header class="hdr">
+  <div class="hdr-l">
+    <button class="back" id="backBtn" aria-label="Back" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg></button>
+    <button class="hub-btn" id="hubBtn" type="button" aria-label="Hub"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg></button>
+    <a class="badge" href="../0-School_Portal_Main.html" aria-label="Go to main app"><img src="../../Assets/logos/Ethan_School_Logo.webp" alt="Ethan logo" onerror="this.style.display='none'"></a>
+  </div>
+  <div class="hdr-name">Leaderboards</div>
+</header>
+<div id="portraitGuard" aria-live="polite"><div class="pg-card"><h2>Portrait mode recommended</h2><p>This School Portal page is designed for mobile portrait view. Please rotate your device for the best experience.</p></div></div>
+<main class="main">
+  <h1 class="pagetitle">Game Leaderboards</h1>
+  <p class="lede">Compete with other students. Scores are saved on this device now (local-first) and the system is ready for a school sync adapter when enabled.</p>
+  <section class="sec">
+    <h2>Filter</h2>
+    <p class="hint">Choose a game and scope. "School" shows top players on this device's saved records; when a remote adapter is connected it will show school-wide results.</p>
+    <div class="row">
+      <select id="gameSel"></select>
+      <select id="scopeSel"><option value="school">School / Top</option><option value="class">My Class</option><option value="personal">My Scores</option></select>
+      <select id="periodSel"><option value="all">All time</option><option value="weekly">This week</option><option value="daily">Today</option></select>
+    </div>
+    <button class="btn" id="refreshBtn" type="button">Refresh</button>
+  </section>
+  <section class="sec">
+    <h2 id="boardTitle">Top Scores</h2>
+    <p class="hint" id="boardHint">Loading…</p>
+    <div class="list" id="boardList"></div>
+  </section>
+</main>
+<script src="./leaderboard.js"></script>
+<script>
+(function(){
+  function hubTarget(){ return '../0-School_Portal_Main.html#hub'; }
+  document.getElementById('backBtn').addEventListener('click', function(){ if(history.length>1) history.back(); else location.href=hubTarget(); });
+  document.getElementById('hubBtn').addEventListener('click', function(){ location.href=hubTarget(); });
+  var gameSel=document.getElementById('gameSel'), scopeSel=document.getElementById('scopeSel'), periodSel=document.getElementById('periodSel');
+  var list=document.getElementById('boardList'), hint=document.getElementById('boardHint'), title=document.getElementById('boardTitle');
+  async function loadGames(){
+    try{
+      var res = await fetch('./Other Games/games.registry.json', {cache:'no-store'});
+      var reg = await res.json();
+      var games = (reg.games||[]).filter(function(g){return g.enabled!==false;});
+      gameSel.innerHTML = games.map(function(g){ return '<option value="'+g.id+'">'+g.name+'</option>'; }).join('') || '<option value="">No games</option>';
+    }catch(e){ gameSel.innerHTML='<option value="">Could not load games</option>'; }
+  }
+  async function render(){
+    var gameId = gameSel.value;
+    if(!gameId){ list.innerHTML='<div class="empty">No game selected.</div>'; return; }
+    var name = gameSel.options[gameSel.selectedIndex] ? gameSel.options[gameSel.selectedIndex].text : gameId;
+    PortalLeaderboard.init({gameId:gameId, gameName:name});
+    var q = {scope: scopeSel.value, period: periodSel.value, limit: 10};
+    var res = await PortalLeaderboard.getLeaderboard(q);
+    var mine = await PortalLeaderboard.getMyBest({period: q.period});
+    title.textContent = name + ' — ' + ({school:'Top Scores', class:'My Class', personal:'My Scores'}[q.scope] || 'Scores');
+    hint.textContent = (mine.best ? ('Your best: ' + mine.best.score + '. ') : 'No score yet for you. ') + 'Scope: ' + q.scope + ' · Period: ' + q.period + ' · Source: ' + (res.adapter||'local') + '.';
+    if(!res.items.length){ list.innerHTML='<div class="empty">No scores yet. Play this game to create the first record.</div>'; return; }
+    list.innerHTML = res.items.map(function(r,i){
+      return '<div class="item"><div style="display:flex;align-items:center;gap:10px;min-width:0"><div class="rank">'+(i+1)+'</div><div class="who"><b>'+escapeHtml(r.displayName||'Player')+'</b><small>'+escapeHtml(r.classId||r.role||'student')+' · '+new Date(r.playedAt).toLocaleDateString()+'</small></div></div><div class="score">'+escapeHtml(String(r.score))+'</div></div>';
+    }).join('');
+  }
+  function escapeHtml(s){ return String(s).replace(/[&<>"]/g,function(c){return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c];}); }
+  document.getElementById('refreshBtn').addEventListener('click', render);
+  gameSel.addEventListener('change', render); scopeSel.addEventListener('change', render); periodSel.addEventListener('change', render);
+  loadGames().then(render);
+})();
+</script>
+</body>
+</html>

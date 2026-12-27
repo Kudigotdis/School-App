@@ -223,6 +223,7 @@ const ROLE_NAME = { guest:'Guest', student:'Student', parent:'Parent / Guardian'
    APP_DIR to that subfolder name followed by a slash — e.g. 'apps/'.
    ------------------------------------------------------------ */
 const APP_DIR = '';
+var HUB_GAME_TILES = [];
 
 const APPS = [
   ['1_Dictionary_App.html',                 '📖', 'Dictionary',        'Words, meanings, synonyms, grammar'],
@@ -366,10 +367,12 @@ async function loadAll() {
   const logo = await tx('readonly', s => s.get('logo'));
   if (logo) setLogo(logo);
   S.user = (await tx('readonly', s => s.get('session'))) || null;
+  try { if (S.user) localStorage.setItem('portal.session', JSON.stringify(S.user)); else localStorage.removeItem('portal.session'); } catch(_){}
 }
 
 async function saveSession() {
   await tx('readwrite', s => (S.user ? s.put(S.user, 'session') : s.delete('session')));
+  try { if (S.user) localStorage.setItem('portal.session', JSON.stringify(S.user)); else localStorage.removeItem('portal.session'); } catch(_){}
 }
 
 /* ============================================================
@@ -1135,6 +1138,7 @@ function viewHub(){
       bucket: lifeHubIds.includes(id) ? 'life' : 'info'
     });
   }
+  for (const t of HUB_GAME_TILES) tiles.push(t);
 
   const filter = S.hubFilter || 'all';
   const visible = filter === 'all' ? tiles : tiles.filter(t => t.bucket === filter);
@@ -1696,6 +1700,50 @@ async function loadBundledSchoolData() {
     render();
   })().catch(() => { /* bundled data is optional */ });
 })();
+</script>
+<script src="0-School_Portal_Main.loader.js" defer></script>
+
+<script>
+/* Portal registry hook (config-driven). Uses app.modules.json via PortalLoader. */
+(function(){
+  window.PortalRegistry = {
+    async listForRole(role){ if(!window.PortalLoader) return {dashboards:[],modules:[]}; return window.PortalLoader.getVisibleForRole(role); },
+    async openById(id, role){
+      if(!window.PortalLoader) return null;
+      var ctx = await window.PortalLoader.getVisibleForRole(role);
+      var all = (ctx.dashboards||[]).concat(ctx.modules||[]).concat(ctx.allModules||[]);
+      var found = all.find(function(x){ return x && x.id === id; });
+      if(found && found.entry){ location.href = found.entry; return found; }
+      return null;
+    }
+  };
+})();
+</script>
+
+<script>
+/* Config-driven HUB games loader (a:'app' tiles so registry paths launch correctly). */
+async function loadHubGames(){
+  try{
+    const r = await fetch('./HUB/Other Games/games.registry.json', {cache:'no-store'});
+    if(!r.ok) return;
+    const reg = await r.json();
+    HUB_GAME_TILES = (reg.games||[]).filter(g=>g && g.enabled!==false).map(g=>({
+      a:'app',
+      v:(g.entry||g.path||'').replace(/^\.\//,''),
+      icon:'🎮',
+      title:g.name || g.id,
+      desc:'Game · ' + (g.category||'Other Games') + (g.leaderboard && g.leaderboard.enabled ? ' · Leaderboard' : ''),
+      bucket:'learn'
+    }));
+    if(reg.leaderboard && reg.leaderboard.enabled!==false){
+      HUB_GAME_TILES.unshift({a:'app', v:'HUB/leaderboard.html', icon:'🏆', title:'Leaderboards', desc:'Top scores and compete', bucket:'learn'});
+    }
+    if(typeof S!=='undefined' && S.stack && S.stack[0] && S.stack[0].v==='hub') render();
+  }catch(e){ /* no-op */ }
+}
+if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', loadHubGames); else loadHubGames();
+window.addEventListener('hashchange', function(){ if(location.hash==='#hub') goTab('hub'); });
+if(location.hash==='#hub') { if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', function(){ goTab('hub'); }); else goTab('hub'); }
 </script>
 </body>
 </html>

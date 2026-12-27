@@ -1,0 +1,14 @@
+{
+  "id": "mod_goal_tracker",
+  "name": "Goal Tracker",
+  "version": "1.0.0",
+  "type": "feature",
+  "entry": "../mod_goal_tracker.html",
+  "roles": ["student", "admin"],
+  "menu": { "label": "Goals", "icon": "bullseye", "order": 21 },
+  "contributes": {
+    "routes": [],
+    "views": ["../mod_goal_tracker.html"],
+    "settings": {}
+  }
+}

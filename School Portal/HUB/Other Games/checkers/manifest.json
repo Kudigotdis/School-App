@@ -1,0 +1,30 @@
+{
+  "id": "checkers",
+  "name": "Checkers",
+  "version": "1.0.0",
+  "type": "game",
+  "entry": "../Checkers.html",
+  "roles": [
+    "student",
+    "admin",
+    "teacher",
+    "parent"
+  ],
+  "menu": {
+    "label": "Checkers",
+    "icon": "gamepad",
+    "order": 12
+  },
+  "leaderboard": {
+    "enabled": true,
+    "metric": "score",
+    "direction": "desc"
+  },
+  "contributes": {
+    "routes": [],
+    "views": [
+      "../Checkers.html"
+    ],
+    "settings": {}
+  }
+}

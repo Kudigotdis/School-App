@@ -1,0 +1,1882 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Checkers</title>
+  <style>
+    :root {
+      --bg-studio: #f6f7f9;
+      --bg-app: #ffffff;
+      --surface: #f8fafc;
+      --surface-2: #eef2f6;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #64748b;
+      --accent: #0f172a;
+      --primary: #2563eb;
+      --primary-ink: #ffffff;
+      --danger: #dc2626;
+      --ok: #059669;
+      --gold: #d97706;
+      --sq-light: #f1f5f9;
+      --sq-dark: #334155;
+      --p-player: #ef4444;
+      --p-ai: #111827;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+    *::-webkit-scrollbar {
+      display: none;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      background: var(--bg-studio);
+      color: var(--text);
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 16px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .portrait-shell {
+      position: relative;
+      width: 100vw;
+      height: 100dvh;
+      max-width: 450px;
+      background: var(--bg-app);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 24px 64px rgba(15, 23, 42, 0.12);
+    }
+
+    @media (min-width: 500px) and (min-height: 700px) {
+      .portrait-shell {
+        border-radius: 28px;
+        height: min(96dvh, 800px);
+        aspect-ratio: 9 / 16;
+        max-width: none;
+      }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+    }
+
+    .btn {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--bg-app);
+      color: var(--text);
+      font-weight: 600;
+      font-size: 15px;
+      padding: 10px 14px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.09s ease, background-color 0.15s ease, border-color 0.15s ease;
+    }
+    .btn:active {
+      transform: scale(0.97);
+    }
+    .btn:disabled {
+      opacity: 0.42;
+      pointer-events: none;
+    }
+    .btn-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--primary-ink);
+    }
+    .btn-danger {
+      background: #fef2f2;
+      border-color: #fecaca;
+      color: var(--danger);
+    }
+    .btn-sm {
+      padding: 7px 10px;
+      font-size: 13px;
+      border-radius: 10px;
+    }
+
+    /* Collapsible accordions without carets/chevrons */
+    .acc-body {
+      display: none;
+      padding: 0 12px 12px;
+      border-top: 1px solid var(--border);
+    }
+    .acc-item.open .acc-body {
+      display: block;
+    }
+    .acc-head {
+      width: 100%;
+      background: transparent;
+      border: 0;
+      padding: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text);
+      cursor: pointer;
+      text-align: left;
+    }
+
+    /* Top HUD */
+    header.hud {
+      padding: 10px 12px 6px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      z-index: 10;
+      background: var(--bg-app);
+    }
+    .hud-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .hud-stats {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 10px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .turn-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      border: 1px solid var(--border);
+      background: var(--surface);
+    }
+    .turn-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      background: var(--p-player);
+    }
+
+    /* Board */
+    main.board-wrap {
+      flex: 1;
+      min-height: 0;
+      padding: 8px 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      position: relative;
+    }
+    .board-frame {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      max-height: 100%;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      display: grid;
+      grid-template-columns: repeat(8, 1fr);
+      grid-template-rows: repeat(8, 1fr);
+      position: relative;
+      user-select: none;
+      touch-action: none;
+    }
+    .sq {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-size: cover;
+      background-position: center;
+    }
+    .sq.light {
+      background-color: var(--sq-light);
+    }
+    .sq.dark {
+      background-color: var(--sq-dark);
+    }
+    .sq.selected::after {
+      content: "";
+      position: absolute;
+      inset: 3px;
+      border-radius: 10px;
+      border: 3px solid #facc15;
+      pointer-events: none;
+    }
+    .sq.hint-move::before {
+      content: "";
+      width: 30%;
+      height: 30%;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.85);
+      box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.55);
+      pointer-events: none;
+      z-index: 3;
+    }
+    .sq.hint-capture::before {
+      content: "";
+      position: absolute;
+      inset: 6%;
+      border-radius: 12px;
+      border: 3px solid #fb7185;
+      background: rgba(244, 63, 94, 0.22);
+      pointer-events: none;
+      z-index: 3;
+    }
+
+    .piece {
+      width: 78%;
+      height: 78%;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      z-index: 2;
+      box-shadow: 0 4px 0 rgba(0, 0, 0, 0.35), inset 0 2px 3px rgba(255, 255, 255, 0.35);
+      transition: transform 0.14s ease;
+      background-size: cover;
+      background-position: center;
+      cursor: grab;
+    }
+    .piece.player {
+      background-color: var(--p-player);
+      border: 2px solid rgba(255, 255, 255, 0.7);
+    }
+    .piece.ai {
+      background-color: var(--p-ai);
+      border: 2px solid rgba(255, 255, 255, 0.5);
+    }
+    .piece.king .crown {
+      display: flex;
+    }
+    .crown {
+      display: none;
+      width: 56%;
+      height: 56%;
+      align-items: center;
+      justify-content: center;
+      color: #fde047;
+      filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.7));
+    }
+
+    .drag-ghost {
+      position: fixed;
+      width: 56px;
+      height: 56px;
+      border-radius: 999px;
+      pointer-events: none;
+      z-index: 95;
+      transform: translate(-50%, -50%) scale(1.12);
+      display: none;
+      background-size: cover;
+      background-position: center;
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.35);
+    }
+
+    /* Footer bar */
+    footer.bar {
+      padding: 6px 12px 12px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      background: var(--bg-app);
+    }
+
+    /* Overlays */
+    .overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 40;
+      background: var(--bg-app);
+      display: none;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .overlay.open {
+      display: flex;
+    }
+    .scroll-area {
+      flex: 1;
+      overflow-y: auto;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .modal-backdrop {
+      position: absolute;
+      inset: 0;
+      z-index: 60;
+      background: rgba(15, 23, 42, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .toast {
+      position: absolute;
+      left: 50%;
+      bottom: 76px;
+      transform: translateX(-50%) translateY(8px);
+      background: var(--accent);
+      color: #ffffff;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.18s ease, transform 0.18s ease;
+      z-index: 80;
+      white-space: nowrap;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    label.field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    input[type="text"], input[type="number"], select, textarea {
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--bg-app);
+      color: var(--text);
+      padding: 8px 10px;
+      font-size: 14px;
+      font-family: inherit;
+    }
+    textarea {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      resize: vertical;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .row-between {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .track-item {
+      padding: 7px 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-app);
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+    }
+    .track-item.active {
+      border-color: var(--primary);
+      background: #eff6ff;
+      font-weight: 700;
+    }
+  
+/* injected: portal hub header + portrait guard */
+.portal-hdr{position:sticky;top:0;z-index:999;height:62px;background:#fff;color:#2d1a12;display:flex;align-items:center;gap:8px;padding:0 14px;box-shadow:0 1px 6px rgba(0,0,0,.2);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+.portal-hdr-l{display:flex;align-items:center;gap:4px;flex-shrink:0}
+.portal-back,.portal-hub{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#2d1a12;text-decoration:none;border:none;background:none;font:inherit;cursor:pointer}
+.portal-back:hover,.portal-hub:hover{background:#f1ece7}
+.portal-back svg,.portal-hub svg{width:24px;height:24px}
+.portal-badge{width:44px;height:44px;display:flex;align-items:center;justify-content:center;flex-shrink:0;text-decoration:none}
+.portal-badge img{width:100%;height:100%;object-fit:contain}
+.portal-hdr-name{margin-left:auto;font-weight:700;font-size:15px;color:#2d1a12;text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+#portalPortraitGuard{display:none;position:fixed;inset:0;z-index:99999;background:rgba(45,26,18,.96);color:#fff;align-items:center;justify-content:center;text-align:center;padding:24px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+#portalPortraitGuard .pg-card{max-width:320px}
+#portalPortraitGuard h2{font-size:20px;margin-bottom:8px}
+#portalPortraitGuard p{font-size:14px;line-height:1.5;color:rgba(255,255,255,.85)}
+@media (orientation: landscape) and (max-height: 520px){#portalPortraitGuard{display:flex}}
+body{overflow-x:hidden}
+</style>
+</head>
+<body>
+<header class="portal-hdr">
+  <div class="portal-hdr-l">
+    <button class="portal-back" id="portalBackBtn" aria-label="Back" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg></button>
+    <button class="portal-hub" id="portalHubBtn" aria-label="Hub" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg></button>
+  <button class="portal-hub" id="portalLbBtn" aria-label="Leaderboard" type="button" title="Leaderboard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 21h8"/><path d="M12 17v4"/><path d="M7 4h10v4a5 5 0 01-10 0V4z"/><path d="M7 8H5a2 2 0 010-4h2"/><path d="M17 8h2a2 2 0 000-4h-2"/></svg></button>
+
+    <a class="portal-badge" href="../../0-School_Portal_Main.html" aria-label="Go to main app"><img src="../../../Assets/logos/Ethan_School_Logo.webp" alt="Ethan logo" onerror="this.style.display='none'"></a>
+  </div>
+  <div class="portal-hdr-name">Checkers</div>
+</header>
+<div id="portalPortraitGuard" aria-live="polite"><div class="pg-card"><h2>Portrait mode recommended</h2><p>This game is designed for mobile portrait view. Please rotate your device for the best experience.</p></div></div>
+  <div id="shell" class="portrait-shell">
+    <!-- Top HUD -->
+    <header class="hud">
+      <div class="hud-row">
+        <div class="card hud-stats">
+          <span>Captures: <strong id="hudCaptures">0</strong></span>
+          <span>·</span>
+          <span>Streak: <strong id="hudStreak">0</strong></span>
+        </div>
+        <div style="display:flex;gap:6px;">
+          <button id="btnHudLb" class="btn btn-sm">Board</button>
+          <button id="btnHudSettings" class="btn btn-sm">Settings</button>
+        </div>
+      </div>
+      <div class="hud-row">
+        <div class="turn-pill">
+          <span id="turnDot" class="turn-dot"></span>
+          <span id="turnLabel">Your Turn</span>
+        </div>
+        <span id="chainBadge" style="font-size:12px;font-weight:700;color:var(--gold);display:none;">Multi-Jump Active</span>
+      </div>
+    </header>
+
+    <!-- Main 8x8 Board -->
+    <main class="board-wrap">
+      <div id="board" class="board-frame" role="grid" aria-label="Checkers board"></div>
+      <div id="statusLine" style="font-size:13px;color:var(--muted);font-weight:600;min-height:18px;">
+        Tap or drag a piece to move
+      </div>
+    </main>
+
+    <!-- Bottom Controls -->
+    <footer class="bar">
+      <button id="btnUndo" class="btn">Undo</button>
+      <button id="btnRestart" class="btn">Restart</button>
+      <button id="btnTitle" class="btn">Title</button>
+    </footer>
+
+    <!-- Drag Ghost -->
+    <div id="dragGhost" class="drag-ghost"></div>
+
+    <!-- Toast -->
+    <div id="toast" class="toast"></div>
+
+    <!-- TITLE SCREEN OVERLAY -->
+    <section id="titleOverlay" class="overlay open" style="padding:24px;justify-content:space-between;">
+      <div class="row-between" style="font-size:13px;color:var(--muted);font-weight:600;">
+        <span>9:16 Portrait</span>
+        <span id="titleRecord">0W · 0L</span>
+      </div>
+
+      <div style="text-align:center;display:flex;flex-direction:column;gap:14px;margin:auto 0;">
+        <div style="margin:0 auto;width:76px;height:76px;border-radius:22px;background:var(--surface);border:1px solid var(--border);display:grid;grid-template-columns:1fr 1fr;padding:10px;gap:6px;">
+          <span style="border-radius:999px;background:var(--p-player);"></span>
+          <span style="border-radius:999px;background:var(--p-ai);border:2px solid #facc15;"></span>
+          <span style="border-radius:999px;background:var(--sq-dark);"></span>
+          <span style="border-radius:999px;background:var(--p-player);border:2px solid #facc15;"></span>
+        </div>
+        <h1 style="margin:0;font-size:34px;font-weight:800;letter-spacing:-0.02em;">Checkers</h1>
+        <p style="margin:0;font-size:15px;color:var(--muted);line-height:1.45;">
+          Classic 8×8 Draughts with multi-jump chains, custom artwork &amp; music folders, and JSON opponent AI.
+        </p>
+
+        <div style="display:flex;flex-direction:column;gap:10px;max-width:300px;width:100%;margin:8px auto 0;">
+          <button id="btnResume" class="btn btn-primary" style="padding:14px;font-size:16px;display:none;">Resume Game</button>
+          <button id="btnPlay" class="btn btn-primary" style="padding:14px;font-size:16px;">Play</button>
+          <button id="btnTitleLb" class="btn" style="padding:12px;">Leaderboard</button>
+          <button id="btnTitleSettings" class="btn" style="padding:12px;">Settings</button>
+        </div>
+      </div>
+
+      <div class="card" style="padding:12px;display:grid;grid-template-columns:repeat(3,1fr);text-align:center;font-size:13px;">
+        <div>
+          <div style="color:var(--muted);">Streak</div>
+          <div id="titleStreak" style="font-size:18px;font-weight:800;color:var(--ok);">0</div>
+        </div>
+        <div>
+          <div style="color:var(--muted);">Captures</div>
+          <div id="titleCaptures" style="font-size:18px;font-weight:800;">0</div>
+        </div>
+        <div>
+          <div style="color:var(--muted);">AI</div>
+          <div id="titleAi" style="font-size:14px;font-weight:700;color:var(--primary);margin-top:2px;">Tactical</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SETTINGS DRAWER -->
+    <aside id="settingsOverlay" class="overlay">
+      <div class="row-between" style="padding:12px 14px;border-bottom:1px solid var(--border);">
+        <h2 style="margin:0;font-size:18px;font-weight:800;">Settings</h2>
+        <button id="btnCloseSettings" class="btn btn-sm btn-primary">Done</button>
+      </div>
+
+      <div class="scroll-area">
+        <!-- 1. Music Folder -->
+        <div class="acc-item card open">
+          <button type="button" class="acc-head">
+            <span>Music Folder</span>
+            <span id="musicStatus" style="font-size:12px;color:var(--muted);">Synth</span>
+          </button>
+          <div class="acc-body" style="padding-top:10px;display:flex;flex-direction:column;gap:8px;">
+            <label class="field">
+              <span>Load local audio folder</span>
+              <input id="musicFolderInput" type="file" webkitdirectory directory multiple accept="audio/*" />
+            </label>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <button id="btnMusicToggle" class="btn btn-sm btn-primary">Play / Pause</button>
+              <button id="btnMusicNext" class="btn btn-sm">Next</button>
+              <button id="btnMuteSfx" class="btn btn-sm">SFX: On</button>
+            </div>
+            <label class="field">
+              <span>Volume</span>
+              <input id="musicVolume" type="range" min="0" max="1" step="0.05" value="0.45" />
+            </label>
+            <div id="trackList" style="display:flex;flex-direction:column;gap:4px;max-height:120px;overflow-y:auto;"></div>
+          </div>
+        </div>
+
+        <!-- 2. Artwork Folder -->
+        <div class="acc-item card">
+          <button type="button" class="acc-head">
+            <span>Artwork Folder</span>
+            <span id="artStatus" style="font-size:12px;color:var(--muted);">Default</span>
+          </button>
+          <div class="acc-body" style="padding-top:10px;display:flex;flex-direction:column;gap:8px;">
+            <label class="field">
+              <span>Load artwork folder (light, dark, player, ai, player-king, ai-king)</span>
+              <input id="artFolderInput" type="file" webkitdirectory directory multiple accept="image/*" />
+            </label>
+            <div class="grid-2">
+              <label class="field"><span>Light Square</span><input data-art="light" class="art-slot" type="file" accept="image/*" /></label>
+              <label class="field"><span>Dark Square</span><input data-art="dark" class="art-slot" type="file" accept="image/*" /></label>
+              <label class="field"><span>Player Piece</span><input data-art="player" class="art-slot" type="file" accept="image/*" /></label>
+              <label class="field"><span>AI Piece</span><input data-art="ai" class="art-slot" type="file" accept="image/*" /></label>
+              <label class="field"><span>Player King</span><input data-art="playerKing" class="art-slot" type="file" accept="image/*" /></label>
+              <label class="field"><span>AI King</span><input data-art="aiKing" class="art-slot" type="file" accept="image/*" /></label>
+            </div>
+            <button id="btnResetArt" class="btn btn-sm">Clear Artwork Overrides</button>
+          </div>
+        </div>
+
+        <!-- 3. Opponent AI (.json) -->
+        <div class="acc-item card">
+          <button type="button" class="acc-head">
+            <span>Opponent AI (.json)</span>
+            <span id="aiBadge" style="font-size:12px;color:var(--primary);">Tactical</span>
+          </button>
+          <div class="acc-body" style="padding-top:10px;display:flex;flex-direction:column;gap:8px;">
+            <div class="grid-2">
+              <label class="field">
+                <span>Preset</span>
+                <select id="aiPresetSelect">
+                  <option value="casual">Casual</option>
+                  <option value="tactical" selected>Tactical</option>
+                  <option value="aggressive">Aggressive</option>
+                </select>
+              </label>
+              <label class="field">
+                <span>Upload .json</span>
+                <input id="aiJsonUpload" type="file" accept=".json,application/json" />
+              </label>
+            </div>
+            <div class="grid-2">
+              <label class="field"><span>Depth</span><input id="aiDepth" type="number" min="1" max="5" value="2" /></label>
+              <label class="field"><span>Capture Weight</span><input id="aiCaptureW" type="number" step="0.1" value="1.5" /></label>
+              <label class="field"><span>King Bias</span><input id="aiKingBias" type="number" step="0.1" value="1.4" /></label>
+              <label class="field"><span>Center Bias</span><input id="aiCenterBias" type="number" step="0.05" value="0.25" /></label>
+              <label class="field"><span>Mistake Rate</span><input id="aiMistake" type="number" step="0.05" min="0" max="1" value="0.15" /></label>
+              <label class="field"><span>Think Delay (ms)</span><input id="aiDelay" type="number" step="50" min="0" max="2000" value="320" /></label>
+            </div>
+            <label class="field">
+              <span>Live JSON Editor</span>
+              <textarea id="aiJsonEditor" rows="7" spellcheck="false"></textarea>
+            </label>
+            <div class="grid-2">
+              <button id="btnApplyAi" class="btn btn-sm btn-primary">Apply AI</button>
+              <button id="btnExportAi" class="btn btn-sm">Export .json</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4. Game Rules & Mode -->
+        <div class="acc-item card">
+          <button type="button" class="acc-head">
+            <span>Game Rules &amp; Mode</span>
+            <span style="font-size:12px;color:var(--muted);">Memory</span>
+          </button>
+          <div class="acc-body" style="padding-top:10px;display:flex;flex-direction:column;gap:10px;">
+            <label class="field">
+              <span>Your Side</span>
+              <select id="sideSelect">
+                <option value="red">Red / Light (Moves First)</option>
+                <option value="black">Black / Dark (Second)</option>
+              </select>
+            </label>
+            <label class="row-between" style="font-size:14px;font-weight:600;cursor:pointer;">
+              <span>Forced Capture (Mandatory Jumps)</span>
+              <input id="forcedCaptureToggle" type="checkbox" checked />
+            </label>
+            <label class="row-between" style="font-size:14px;font-weight:600;cursor:pointer;">
+              <span>Allow Undo</span>
+              <input id="allowUndoToggle" type="checkbox" checked />
+            </label>
+            <button id="btnResetMemory" class="btn btn-sm btn-danger">Reset Memory &amp; Stats</button>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- LEADERBOARD OVERLAY -->
+    <section id="lbOverlay" class="overlay">
+      <div class="row-between" style="padding:12px 14px;border-bottom:1px solid var(--border);">
+        <h2 style="margin:0;font-size:18px;font-weight:800;">Leaderboard</h2>
+        <button id="btnCloseLb" class="btn btn-sm btn-primary">Close</button>
+      </div>
+      <div class="scroll-area">
+        <div class="card" style="padding:10px;display:grid;grid-template-columns:repeat(4,1fr);text-align:center;font-size:12px;">
+          <div><div style="color:var(--muted);">Played</div><strong id="stPlayed" style="font-size:16px;">0</strong></div>
+          <div><div style="color:var(--muted);">Wins</div><strong id="stWins" style="font-size:16px;color:var(--ok);">0</strong></div>
+          <div><div style="color:var(--muted);">Losses</div><strong id="stLosses" style="font-size:16px;color:var(--danger);">0</strong></div>
+          <div><div style="color:var(--muted);">Draws</div><strong id="stDraws" style="font-size:16px;">0</strong></div>
+        </div>
+
+        <div class="card" style="padding:10px;display:flex;flex-direction:column;gap:8px;">
+          <div style="font-size:13px;font-weight:700;">Add Entry Manually</div>
+          <div style="display:flex;gap:6px;">
+            <input id="manualName" type="text" maxlength="20" placeholder="Player name" />
+            <input id="manualScore" type="number" min="0" value="100" style="width:86px;" />
+            <button id="btnAddManual" class="btn btn-sm btn-primary">Add</button>
+          </div>
+        </div>
+
+        <div id="lbList" style="display:flex;flex-direction:column;gap:6px;"></div>
+      </div>
+      <div style="padding:10px 12px;border-top:1px solid var(--border);display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;">
+        <button id="btnExportLb" class="btn btn-sm">Export JSON</button>
+        <label class="btn btn-sm" style="cursor:pointer;">
+          Import JSON
+          <input id="importLbInput" type="file" accept=".json,application/json" style="display:none;" />
+        </label>
+        <button id="btnClearLb" class="btn btn-sm btn-danger">Clear</button>
+      </div>
+    </section>
+
+    <!-- GAME OVER MODAL -->
+    <div id="endModal" class="modal-backdrop">
+      <div class="card" style="width:100%;max-width:340px;padding:18px;background:var(--bg-app);display:flex;flex-direction:column;gap:12px;">
+        <div style="text-align:center;">
+          <div id="endTag" style="font-size:12px;font-weight:800;letter-spacing:0.06em;color:var(--ok);">GAME OVER</div>
+          <h3 id="endTitle" style="margin:4px 0;font-size:24px;font-weight:800;">You Win!</h3>
+          <p id="endDetail" style="margin:0;font-size:13px;color:var(--muted);">Captures: 0</p>
+        </div>
+
+        <label class="field">
+          <span>Save to Leaderboard (Your Name)</span>
+          <div style="display:flex;gap:6px;">
+            <input id="endNameInput" type="text" maxlength="20" placeholder="Enter your name" />
+            <button id="btnSaveEndScore" class="btn btn-sm btn-primary">Save</button>
+          </div>
+        </label>
+
+        <div class="grid-2">
+          <button id="btnEndRestart" class="btn btn-primary">Play Again</button>
+          <button id="btnEndTitle" class="btn">Title</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const STORAGE = {
+        SAVE: 'chk_save_v1',
+        STATS: 'chk_stats_v1',
+        LB: 'chk_lb_v1',
+        AI: 'chk_ai_v1',
+        RULES: 'chk_rules_v1'
+      };
+
+      const AI_PRESETS = {
+        casual: {
+          preset: 'casual',
+          name: 'Casual',
+          depth: 1,
+          captureWeight: 1.1,
+          kingBias: 1.1,
+          centerBias: 0.1,
+          mistakeRate: 0.45,
+          thinkDelayMs: 280
+        },
+        tactical: {
+          preset: 'tactical',
+          name: 'Tactical',
+          depth: 2,
+          captureWeight: 1.5,
+          kingBias: 1.4,
+          centerBias: 0.25,
+          mistakeRate: 0.15,
+          thinkDelayMs: 320
+        },
+        aggressive: {
+          preset: 'aggressive',
+          name: 'Aggressive',
+          depth: 3,
+          captureWeight: 2.2,
+          kingBias: 1.8,
+          centerBias: 0.4,
+          mistakeRate: 0.04,
+          thinkDelayMs: 360
+        }
+      };
+
+      const CROWN_SVG = `<svg class="crown" viewBox="0 0 24 24" fill="currentColor"><path d="M3 18h18v2H3v-2zm0-2l2-9 5 4 2-6 2 6 5-4 2 9H3z"/></svg>`;
+
+      const state = {
+        rules: {
+          playerSide: 'red', // 'red' (light/first) | 'black' (dark/second)
+          forcedCapture: true,
+          allowUndo: true,
+          sfxMuted: false,
+          lastName: ''
+        },
+        stats: {
+          played: 0,
+          wins: 0,
+          losses: 0,
+          draws: 0,
+          streak: 0,
+          totalCaptures: 0
+        },
+        leaderboard: [],
+        ai: structuredClone(AI_PRESETS.tactical),
+        game: {
+          board: [],
+          turn: 'red', // 'red' | 'black'
+          selected: null, // { r, c }
+          chainPiece: null, // { r, c } during multi-jump
+          capturesPlayer: 0,
+          capturesAi: 0,
+          movesSinceCapture: 0,
+          history: [],
+          over: false,
+          winner: null
+        },
+        art: {
+          light: null,
+          dark: null,
+          player: null,
+          ai: null,
+          playerKing: null,
+          aiKing: null
+        },
+        audio: {
+          tracks: [],
+          idx: 0,
+          el: new Audio(),
+          ctx: null,
+          synthTimer: null,
+          playingCustom: false,
+          volume: 0.45
+        },
+        drag: {
+          active: false,
+          from: null,
+          piece: null
+        },
+        aiTimer: null
+      };
+
+      const $ = (id) => document.getElementById(id);
+
+      function toast(msg) {
+        const el = $('toast');
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(toast._t);
+        toast._t = setTimeout(() => el.classList.remove('show'), 2000);
+      }
+
+      // ============================================================
+      // PERSISTENCE
+      // ============================================================
+      function sanitizeAi(raw) {
+        const base = AI_PRESETS.tactical;
+        return {
+          preset: ['casual', 'tactical', 'aggressive'].includes(raw.preset) ? raw.preset : 'tactical',
+          name: typeof raw.name === 'string' && raw.name.trim() ? raw.name.trim().slice(0, 24) : base.name,
+          depth: Math.max(1, Math.min(4, parseInt(raw.depth, 10) || base.depth)),
+          captureWeight: Number.isFinite(Number(raw.captureWeight)) ? Number(raw.captureWeight) : base.captureWeight,
+          kingBias: Number.isFinite(Number(raw.kingBias)) ? Number(raw.kingBias) : base.kingBias,
+          centerBias: Number.isFinite(Number(raw.centerBias)) ? Number(raw.centerBias) : base.centerBias,
+          mistakeRate: Math.max(0, Math.min(1, Number(raw.mistakeRate) || 0)),
+          thinkDelayMs: Math.max(0, Math.min(2000, parseInt(raw.thinkDelayMs, 10) || base.thinkDelayMs))
+        };
+      }
+
+      function loadStorage() {
+        try { Object.assign(state.rules, JSON.parse(localStorage.getItem(STORAGE.RULES) || 'null') || {}); } catch (e) {}
+        try { Object.assign(state.stats, JSON.parse(localStorage.getItem(STORAGE.STATS) || 'null') || {}); } catch (e) {}
+        try {
+          const lb = JSON.parse(localStorage.getItem(STORAGE.LB) || '[]');
+          if (Array.isArray(lb)) state.leaderboard = lb;
+        } catch (e) {}
+        try {
+          const ai = JSON.parse(localStorage.getItem(STORAGE.AI) || 'null');
+          if (ai) state.ai = sanitizeAi(ai);
+        } catch (e) {}
+      }
+
+      function saveStorage() {
+        try {
+          localStorage.setItem(STORAGE.RULES, JSON.stringify(state.rules));
+          localStorage.setItem(STORAGE.STATS, JSON.stringify(state.stats));
+          localStorage.setItem(STORAGE.LB, JSON.stringify(state.leaderboard));
+          localStorage.setItem(STORAGE.AI, JSON.stringify(state.ai));
+          if (!state.game.over) {
+            localStorage.setItem(STORAGE.SAVE, JSON.stringify(state.game));
+          } else {
+            localStorage.removeItem(STORAGE.SAVE);
+          }
+        } catch (e) {}
+      }
+
+      function hasSavedGame() {
+        try {
+          const raw = JSON.parse(localStorage.getItem(STORAGE.SAVE) || 'null');
+          return raw && Array.isArray(raw.board) && raw.board.length === 8 && !raw.over;
+        } catch (e) {
+          return false;
+        }
+      }
+
+      // ============================================================
+      // AUDIO ENGINE (CUSTOM FOLDER + WEB AUDIO SYNTH)
+      // ============================================================
+      function ensureAudio() {
+        if (!state.audio.ctx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (AC) state.audio.ctx = new AC();
+        }
+        if (state.audio.ctx && state.audio.ctx.state === 'suspended') {
+          state.audio.ctx.resume().catch(() => {});
+        }
+      }
+
+      function sfx(freq, dur = 0.08, type = 'sine', gain = 0.06) {
+        if (state.rules.sfxMuted) return;
+        ensureAudio();
+        const ac = state.audio.ctx;
+        if (!ac) return;
+        try {
+          const osc = ac.createOscillator();
+          const g = ac.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, ac.currentTime);
+          g.gain.setValueAtTime(gain, ac.currentTime);
+          g.gain.exponentialRampToValueAtTime(0.0001, ac.currentTime + dur);
+          osc.connect(g);
+          g.connect(ac.destination);
+          osc.start();
+          osc.stop(ac.currentTime + dur);
+        } catch (e) {}
+      }
+
+      function startSynth() {
+        stopSynth();
+        const notes = [293.66, 369.99, 440, 587.33, 440, 369.99];
+        let i = 0;
+        state.audio.synthTimer = setInterval(() => {
+          if (state.rules.sfxMuted || state.audio.playingCustom || state.audio.volume <= 0) return;
+          sfx(notes[i % notes.length], 0.22, 'triangle', state.audio.volume * 0.035);
+          i++;
+        }, 720);
+      }
+
+      function stopSynth() {
+        if (state.audio.synthTimer) {
+          clearInterval(state.audio.synthTimer);
+          state.audio.synthTimer = null;
+        }
+      }
+
+      function playTrack(idx) {
+        if (!state.audio.tracks.length) {
+          state.audio.playingCustom = false;
+          startSynth();
+          return;
+        }
+        state.audio.idx = ((idx % state.audio.tracks.length) + state.audio.tracks.length) % state.audio.tracks.length;
+        const t = state.audio.tracks[state.audio.idx];
+        state.audio.el.src = t.url;
+        state.audio.el.volume = state.audio.volume;
+        state.audio.el.play().then(() => {
+          state.audio.playingCustom = true;
+          stopSynth();
+          $('musicStatus').textContent = `${state.audio.idx + 1}/${state.audio.tracks.length}`;
+          renderTracks();
+        }).catch(() => {
+          state.audio.playingCustom = false;
+          startSynth();
+        });
+      }
+
+      state.audio.el.addEventListener('ended', () => playTrack(state.audio.idx + 1));
+
+      function renderTracks() {
+        const box = $('trackList');
+        if (!state.audio.tracks.length) {
+          box.innerHTML = '<div style="font-size:12px;color:var(--muted);">No folder loaded — using Web Audio synth</div>';
+          return;
+        }
+        box.innerHTML = state.audio.tracks.map((t, i) => `
+          <div class="track-item ${i === state.audio.idx ? 'active' : ''}" data-idx="${i}">
+            <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${escapeHtml(t.name)}</span>
+            <span style="font-size:11px;color:var(--muted);">${i === state.audio.idx && !state.audio.el.paused ? 'Playing' : ''}</span>
+          </div>
+        `).join('');
+        box.querySelectorAll('.track-item').forEach((el) => {
+          el.addEventListener('click', () => playTrack(Number(el.dataset.idx)));
+        });
+      }
+
+      // ============================================================
+      // ARTWORK OVERRIDES
+      // ============================================================
+      function setArtSlot(slot, file) {
+        if (!file) return;
+        state.art[slot] = URL.createObjectURL(file);
+        const count = Object.values(state.art).filter(Boolean).length;
+        $('artStatus').textContent = count ? `${count} Custom` : 'Default';
+        renderBoard();
+      }
+
+      function clearArt() {
+        state.art = { light: null, dark: null, player: null, ai: null, playerKing: null, aiKing: null };
+        $('artStatus').textContent = 'Default';
+        renderBoard();
+        toast('Artwork overrides cleared');
+      }
+
+      // ============================================================
+      // CHECKERS RULES & ENGINE
+      // ============================================================
+      function createInitialBoard() {
+        const b = Array.from({ length: 8 }, () => Array(8).fill(null));
+        for (let r = 0; r < 8; r++) {
+          for (let c = 0; c < 8; c++) {
+            if ((r + c) % 2 === 1) {
+              if (r < 3) b[r][c] = { color: 'black', king: false };
+              else if (r > 4) b[r][c] = { color: 'red', king: false };
+            }
+          }
+        }
+        return b;
+      }
+
+      function cloneBoard(b) {
+        return b.map((row) => row.map((cell) => (cell ? { ...cell } : null)));
+      }
+
+      function inBounds(r, c) {
+        return r >= 0 && c >= 0 && r < 8 && c < 8;
+      }
+
+      function getPieceMoves(board, r, c, onlyJumps = false) {
+        const p = board[r][c];
+        if (!p) return [];
+        const dirs = [];
+        if (p.color === 'red' || p.king) dirs.push([-1, -1], [-1, 1]);
+        if (p.color === 'black' || p.king) dirs.push([1, -1], [1, 1]);
+
+        const jumps = [];
+        const steps = [];
+
+        for (const [dr, dc] of dirs) {
+          const mr = r + dr;
+          const mc = c + dc;
+          const jr = r + dr * 2;
+          const jc = c + dc * 2;
+          if (inBounds(mr, mc) && inBounds(jr, jc)) {
+            const mid = board[mr][mc];
+            if (mid && mid.color !== p.color && !board[jr][jc]) {
+              jumps.push({ from: { r, c }, to: { r: jr, c: jc }, capture: { r: mr, c: mc } });
+            }
+          }
+          if (!onlyJumps && inBounds(mr, mc) && !board[mr][mc]) {
+            steps.push({ from: { r, c }, to: { r: mr, c: mc }, capture: null });
+          }
+        }
+        return jumps.length ? jumps : (onlyJumps ? [] : steps);
+      }
+
+      function getAllLegalMoves(board, color, chainPiece = null) {
+        if (chainPiece) {
+          return getPieceMoves(board, chainPiece.r, chainPiece.c, true);
+        }
+        const jumps = [];
+        const steps = [];
+        for (let r = 0; r < 8; r++) {
+          for (let c = 0; c < 8; c++) {
+            const p = board[r][c];
+            if (!p || p.color !== color) continue;
+            const m = getPieceMoves(board, r, c, false);
+            for (const mv of m) {
+              if (mv.capture) jumps.push(mv);
+              else steps.push(mv);
+            }
+          }
+        }
+        if (jumps.length && state.rules.forcedCapture) return jumps;
+        return jumps.concat(steps);
+      }
+
+      function aiColor() {
+        return state.rules.playerSide === 'red' ? 'black' : 'red';
+      }
+
+      function startNewGame() {
+        clearTimeout(state.aiTimer);
+        state.game = {
+          board: createInitialBoard(),
+          turn: 'red',
+          selected: null,
+          chainPiece: null,
+          capturesPlayer: 0,
+          capturesAi: 0,
+          movesSinceCapture: 0,
+          history: [],
+          over: false,
+          winner: null
+        };
+        $('endModal').classList.remove('open');
+        saveStorage();
+        renderAll();
+        maybeTriggerAi();
+      }
+
+      function resumeSavedGame() {
+        try {
+          const raw = JSON.parse(localStorage.getItem(STORAGE.SAVE) || 'null');
+          if (!raw) return startNewGame();
+          clearTimeout(state.aiTimer);
+          state.game = raw;
+          $('endModal').classList.remove('open');
+          renderAll();
+          maybeTriggerAi();
+        } catch (e) {
+          startNewGame();
+        }
+      }
+
+      function applyMove(mv) {
+        const g = state.game;
+        const isPlayerTurn = g.turn === state.rules.playerSide;
+
+        if (isPlayerTurn && state.rules.allowUndo && !g.chainPiece) {
+          g.history.push({
+            board: cloneBoard(g.board),
+            turn: g.turn,
+            capturesPlayer: g.capturesPlayer,
+            capturesAi: g.capturesAi,
+            movesSinceCapture: g.movesSinceCapture
+          });
+        }
+
+        const piece = g.board[mv.from.r][mv.from.c];
+        g.board[mv.from.r][mv.from.c] = null;
+        g.board[mv.to.r][mv.to.c] = piece;
+
+        let captured = false;
+        if (mv.capture) {
+          g.board[mv.capture.r][mv.capture.c] = null;
+          captured = true;
+          g.movesSinceCapture = 0;
+          if (isPlayerTurn) {
+            g.capturesPlayer += 1;
+            state.stats.totalCaptures += 1;
+          } else {
+            g.capturesAi += 1;
+          }
+          sfx(640, 0.11, 'square', 0.05);
+        } else {
+          g.movesSinceCapture += 1;
+          sfx(420, 0.07, 'sine', 0.05);
+        }
+
+        // King promotion
+        let promoted = false;
+        if (!piece.king && ((piece.color === 'red' && mv.to.r === 0) || (piece.color === 'black' && mv.to.r === 7))) {
+          piece.king = true;
+          promoted = true;
+          sfx(880, 0.18, 'triangle', 0.07);
+        }
+
+        // Multi-jump check
+        if (captured && !promoted) {
+          const nextJumps = getPieceMoves(g.board, mv.to.r, mv.to.c, true);
+          if (nextJumps.length) {
+            g.chainPiece = { r: mv.to.r, c: mv.to.c };
+            g.selected = { r: mv.to.r, c: mv.to.c };
+            saveStorage();
+            renderAll();
+            if (!isPlayerTurn) {
+              state.aiTimer = setTimeout(() => {
+                const pick = nextJumps[Math.floor(Math.random() * nextJumps.length)];
+                applyMove(pick);
+              }, Math.max(160, state.ai.thinkDelayMs * 0.7));
+            }
+            return;
+          }
+        }
+
+        g.chainPiece = null;
+        g.selected = null;
+        g.turn = g.turn === 'red' ? 'black' : 'red';
+
+        // Check win / loss / draw
+        const nextMoves = getAllLegalMoves(g.board, g.turn, null);
+        if (!nextMoves.length) {
+          finishGame(g.turn === aiColor() ? 'player' : 'ai');
+          return;
+        }
+        if (g.movesSinceCapture >= 80) {
+          finishGame('draw');
+          return;
+        }
+
+        saveStorage();
+        renderAll();
+        maybeTriggerAi();
+      }
+
+      function finishGame(winner) {
+        const g = state.game;
+        g.over = true;
+        g.winner = winner;
+        state.stats.played += 1;
+
+        if (winner === 'player') {
+          state.stats.wins += 1;
+          state.stats.streak += 1;
+          sfx(784, 0.22, 'triangle', 0.07);
+          $('endTag').textContent = 'VICTORY';
+          $('endTag').style.color = 'var(--ok)';
+          $('endTitle').textContent = 'You Win!';
+        } else if (winner === 'ai') {
+          state.stats.losses += 1;
+          state.stats.streak = 0;
+          sfx(190, 0.26, 'sawtooth', 0.06);
+          $('endTag').textContent = 'DEFEAT';
+          $('endTag').style.color = 'var(--danger)';
+          $('endTitle').textContent = 'AI Wins';
+        } else {
+          state.stats.draws += 1;
+          $('endTag').textContent = 'DRAW';
+          $('endTag').style.color = 'var(--gold)';
+          $('endTitle').textContent = 'Draw Game';
+        }
+
+        $('endDetail').textContent = `Captures: ${g.capturesPlayer} vs ${g.capturesAi} · AI: ${state.ai.name}`;
+        $('endNameInput').value = state.rules.lastName || '';
+        saveStorage();
+        renderAll();
+        $('endModal').classList.add('open');
+      }
+
+      // ============================================================
+      // MINIMAX / HEURISTIC AI
+      // ============================================================
+      function evaluateBoard(board, aiSide) {
+        let score = 0;
+        for (let r = 0; r < 8; r++) {
+          for (let c = 0; c < 8; c++) {
+            const p = board[r][c];
+            if (!p) continue;
+            let val = p.king ? 1.8 * state.ai.kingBias : 1.0;
+            const centerDist = Math.abs(3.5 - r) + Math.abs(3.5 - c);
+            val += (7 - centerDist) * 0.04 * state.ai.centerBias;
+            if (p.color === aiSide) score += val;
+            else score -= val;
+          }
+        }
+        return score;
+      }
+
+      function minimax(board, depth, isMax, aiSide, alpha, beta) {
+        const side = isMax ? aiSide : (aiSide === 'red' ? 'black' : 'red');
+        const moves = getAllLegalMoves(board, side, null);
+        if (depth === 0 || !moves.length) {
+          return evaluateBoard(board, aiSide);
+        }
+
+        if (isMax) {
+          let best = -Infinity;
+          for (const mv of moves) {
+            const nb = cloneBoard(board);
+            const piece = nb[mv.from.r][mv.from.c];
+            nb[mv.from.r][mv.from.c] = null;
+            nb[mv.to.r][mv.to.c] = piece;
+            let capBonus = 0;
+            if (mv.capture) {
+              nb[mv.capture.r][mv.capture.c] = null;
+              capBonus = 0.6 * state.ai.captureWeight;
+            }
+            if (!piece.king && ((piece.color === 'red' && mv.to.r === 0) || (piece.color === 'black' && mv.to.r === 7))) {
+              piece.king = true;
+            }
+            const val = capBonus + minimax(nb, depth - 1, false, aiSide, alpha, beta);
+            if (val > best) best = val;
+            if (best > alpha) alpha = best;
+            if (beta <= alpha) break;
+          }
+          return best;
+        } else {
+          let best = Infinity;
+          for (const mv of moves) {
+            const nb = cloneBoard(board);
+            const piece = nb[mv.from.r][mv.from.c];
+            nb[mv.from.r][mv.from.c] = null;
+            nb[mv.to.r][mv.to.c] = piece;
+            let capPen = 0;
+            if (mv.capture) {
+              nb[mv.capture.r][mv.capture.c] = null;
+              capPen = 0.6 * state.ai.captureWeight;
+            }
+            if (!piece.king && ((piece.color === 'red' && mv.to.r === 0) || (piece.color === 'black' && mv.to.r === 7))) {
+              piece.king = true;
+            }
+            const val = -capPen + minimax(nb, depth - 1, true, aiSide, alpha, beta);
+            if (val < best) best = val;
+            if (best < beta) beta = val;
+            if (beta <= alpha) break;
+          }
+          return best;
+        }
+      }
+
+      function maybeTriggerAi() {
+        const g = state.game;
+        if (g.over || g.turn !== aiColor()) return;
+        clearTimeout(state.aiTimer);
+        state.aiTimer = setTimeout(() => {
+          const moves = getAllLegalMoves(g.board, aiColor(), g.chainPiece);
+          if (!moves.length) return;
+
+          let chosen;
+          if (Math.random() < state.ai.mistakeRate) {
+            chosen = moves[Math.floor(Math.random() * moves.length)];
+          } else {
+            let bestScore = -Infinity;
+            const scored = moves.map((mv) => {
+              const nb = cloneBoard(g.board);
+              const piece = nb[mv.from.r][mv.from.c];
+              nb[mv.from.r][mv.from.c] = null;
+              nb[mv.to.r][mv.to.c] = piece;
+              let capBonus = 0;
+              if (mv.capture) {
+                nb[mv.capture.r][mv.capture.c] = null;
+                capBonus = 1.2 * state.ai.captureWeight;
+              }
+              if (!piece.king && ((piece.color === 'red' && mv.to.r === 0) || (piece.color === 'black' && mv.to.r === 7))) {
+                piece.king = true;
+              }
+              const s = capBonus + minimax(nb, state.ai.depth - 1, false, aiColor(), -Infinity, Infinity);
+              return { mv, s };
+            });
+            scored.sort((a, b) => b.s - a.s);
+            bestScore = scored[0].s;
+            const top = scored.filter((x) => Math.abs(x.s - bestScore) < 0.05);
+            chosen = top[Math.floor(Math.random() * top.length)].mv;
+          }
+          applyMove(chosen);
+        }, state.ai.thinkDelayMs);
+      }
+
+      function undoPlayerTurn() {
+        if (!state.rules.allowUndo) return toast('Undo disabled in rules');
+        const snap = state.game.history.pop();
+        if (!snap) return toast('Nothing to undo');
+        clearTimeout(state.aiTimer);
+        state.game.board = snap.board;
+        state.game.turn = snap.turn;
+        state.game.capturesPlayer = snap.capturesPlayer;
+        state.game.capturesAi = snap.capturesAi;
+        state.game.movesSinceCapture = snap.movesSinceCapture;
+        state.game.selected = null;
+        state.game.chainPiece = null;
+        state.game.over = false;
+        saveStorage();
+        renderAll();
+        toast('Undid last turn');
+      }
+
+      // ============================================================
+      // RENDERING & POINTER DRAG/TAP
+      // ============================================================
+      function pieceArtUrl(color, king) {
+        const isPlayer = color === state.rules.playerSide;
+        if (isPlayer) return king ? (state.art.playerKing || state.art.player) : state.art.player;
+        return king ? (state.art.aiKing || state.art.ai) : state.art.ai;
+      }
+
+      function renderBoard() {
+        const boardEl = $('board');
+        boardEl.innerHTML = '';
+        const g = state.game;
+        const isPlayerTurn = !g.over && g.turn === state.rules.playerSide;
+        const legalMoves = isPlayerTurn ? getAllLegalMoves(g.board, g.turn, g.chainPiece) : [];
+
+        const selectedMoves = g.selected
+          ? legalMoves.filter((m) => m.from.r === g.selected.r && m.from.c === g.selected.c)
+          : [];
+
+        for (let r = 0; r < 8; r++) {
+          for (let c = 0; c < 8; c++) {
+            const isLight = (r + c) % 2 === 0;
+            const sq = document.createElement('div');
+            sq.className = `sq ${isLight ? 'light' : 'dark'}`;
+            sq.dataset.r = String(r);
+            sq.dataset.c = String(c);
+
+            const sqArt = isLight ? state.art.light : state.art.dark;
+            if (sqArt) sq.style.backgroundImage = `url("${sqArt}")`;
+
+            if (g.selected && g.selected.r === r && g.selected.c === c) {
+              sq.classList.add('selected');
+            }
+            const matchMove = selectedMoves.find((m) => m.to.r === r && m.to.c === c);
+            if (matchMove) {
+              sq.classList.add(matchMove.capture ? 'hint-capture' : 'hint-move');
+            }
+
+            const p = g.board[r][c];
+            if (p) {
+              const pieceEl = document.createElement('div');
+              const isPlayer = p.color === state.rules.playerSide;
+              pieceEl.className = `piece ${isPlayer ? 'player' : 'ai'} ${p.king ? 'king' : ''}`;
+              const pArt = pieceArtUrl(p.color, p.king);
+              if (pArt) pieceEl.style.backgroundImage = `url("${pArt}")`;
+              pieceEl.innerHTML = CROWN_SVG;
+
+              if (isPlayer && isPlayerTurn) {
+                pieceEl.addEventListener('pointerdown', (e) => {
+                  e.stopPropagation();
+                  ensureAudio();
+                  startSynth();
+                  if (g.chainPiece && (g.chainPiece.r !== r || g.chainPiece.c !== c)) {
+                    return toast('Finish your multi-jump chain');
+                  }
+                  g.selected = { r, c };
+                  sfx(540, 0.05, 'sine', 0.04);
+                  renderBoard();
+
+                  state.drag.active = true;
+                  state.drag.from = { r, c };
+                  const ghost = $('dragGhost');
+                  ghost.className = `drag-ghost ${isPlayer ? 'player' : 'ai'}`;
+                  ghost.style.backgroundColor = isPlayer ? 'var(--p-player)' : 'var(--p-ai)';
+                  if (pArt) ghost.style.backgroundImage = `url("${pArt}")`;
+                  ghost.style.left = `${e.clientX}px`;
+                  ghost.style.top = `${e.clientY}px`;
+                  ghost.style.display = 'block';
+                });
+              }
+              sq.appendChild(pieceEl);
+            }
+
+            sq.addEventListener('click', () => {
+              if (!isPlayerTurn) return;
+              if (g.selected) {
+                const mv = selectedMoves.find((m) => m.to.r === r && m.to.c === c);
+                if (mv) {
+                  applyMove(mv);
+                  return;
+                }
+              }
+              if (p && p.color === state.rules.playerSide) {
+                if (g.chainPiece && (g.chainPiece.r !== r || g.chainPiece.c !== c)) {
+                  return toast('Finish your multi-jump chain');
+                }
+                g.selected = { r, c };
+                sfx(540, 0.05, 'sine', 0.04);
+                renderBoard();
+              }
+            });
+
+            boardEl.appendChild(sq);
+          }
+        }
+      }
+
+      window.addEventListener('pointermove', (e) => {
+        if (!state.drag.active) return;
+        const ghost = $('dragGhost');
+        ghost.style.left = `${e.clientX}px`;
+        ghost.style.top = `${e.clientY}px`;
+      });
+
+      window.addEventListener('pointerup', (e) => {
+        if (!state.drag.active) return;
+        state.drag.active = false;
+        $('dragGhost').style.display = 'none';
+        const from = state.drag.from;
+        state.drag.from = null;
+        if (!from) return;
+
+        const target = document.elementFromPoint(e.clientX, e.clientY);
+        const sq = target && target.closest ? target.closest('.sq') : null;
+        if (!sq) return;
+        const tr = Number(sq.dataset.r);
+        const tc = Number(sq.dataset.c);
+        if (tr === from.r && tc === from.c) return;
+
+        const legal = getAllLegalMoves(state.game.board, state.game.turn, state.game.chainPiece);
+        const mv = legal.find((m) => m.from.r === from.r && m.from.c === from.c && m.to.r === tr && m.to.c === tc);
+        if (mv) applyMove(mv);
+      });
+
+      function renderHudAndTitle() {
+        const g = state.game;
+        $('hudCaptures').textContent = String(g.capturesPlayer);
+        $('hudStreak').textContent = String(state.stats.streak);
+
+        const isPlayerTurn = g.turn === state.rules.playerSide;
+        $('turnDot').style.background = g.turn === 'red' ? 'var(--p-player)' : 'var(--p-ai)';
+        $('turnLabel').textContent = g.over ? 'Finished' : (isPlayerTurn ? 'Your Turn' : `${state.ai.name} Thinking`);
+        $('chainBadge').style.display = g.chainPiece ? 'inline-block' : 'none';
+        $('btnUndo').disabled = !state.rules.allowUndo || g.history.length === 0 || g.over;
+
+        $('titleRecord').textContent = `${state.stats.wins}W · ${state.stats.losses}L`;
+        $('titleStreak').textContent = String(state.stats.streak);
+        $('titleCaptures').textContent = String(state.stats.totalCaptures);
+        $('titleAi').textContent = state.ai.name;
+        $('btnResume').style.display = hasSavedGame() ? 'inline-flex' : 'none';
+
+        $('stPlayed').textContent = String(state.stats.played);
+        $('stWins').textContent = String(state.stats.wins);
+        $('stLosses').textContent = String(state.stats.losses);
+        $('stDraws').textContent = String(state.stats.draws);
+
+        $('aiBadge').textContent = state.ai.name;
+        $('aiPresetSelect').value = state.ai.preset;
+        $('aiDepth').value = String(state.ai.depth);
+        $('aiCaptureW').value = String(state.ai.captureWeight);
+        $('aiKingBias').value = String(state.ai.kingBias);
+        $('aiCenterBias').value = String(state.ai.centerBias);
+        $('aiMistake').value = String(state.ai.mistakeRate);
+        $('aiDelay').value = String(state.ai.thinkDelayMs);
+        $('aiJsonEditor').value = JSON.stringify(state.ai, null, 2);
+
+        $('sideSelect').value = state.rules.playerSide;
+        $('forcedCaptureToggle').checked = state.rules.forcedCapture;
+        $('allowUndoToggle').checked = state.rules.allowUndo;
+        $('btnMuteSfx').textContent = state.rules.sfxMuted ? 'SFX: Off' : 'SFX: On';
+      }
+
+      function renderLeaderboard() {
+        const list = $('lbList');
+        if (!state.leaderboard.length) {
+          list.innerHTML = '<div class="card" style="padding:18px;text-align:center;font-size:13px;color:var(--muted);">No leaderboard entries yet.</div>';
+          return;
+        }
+        const sorted = [...state.leaderboard].sort((a, b) => (b.wins - a.wins) || (b.score - a.score));
+        list.innerHTML = sorted.map((e, i) => `
+          <div class="card row-between" style="padding:10px 12px;font-size:13px;">
+            <div style="min-width:0;">
+              <div style="font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">#${i + 1} ${escapeHtml(e.name)}</div>
+              <div style="font-size:11px;color:var(--muted);">${escapeHtml(e.aiPreset || 'Tactical')} · ${new Date(e.date).toLocaleDateString()}</div>
+            </div>
+            <div style="text-align:right;flex-shrink:0;">
+              <div style="font-weight:800;color:var(--primary);">${e.score} pts</div>
+              <div style="font-size:11px;color:var(--muted);">${e.wins}W</div>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      function renderAll() {
+        renderHudAndTitle();
+        renderBoard();
+      }
+
+      function escapeHtml(s) {
+        return String(s).replace(/[&<>"']/g, (m) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+      }
+
+      // ============================================================
+      // EVENTS
+      // ============================================================
+      function wireEvents() {
+        // Title
+        $('btnPlay').addEventListener('click', () => {
+          ensureAudio();
+          startSynth();
+          $('titleOverlay').classList.remove('open');
+          startNewGame();
+        });
+        $('btnResume').addEventListener('click', () => {
+          ensureAudio();
+          startSynth();
+          $('titleOverlay').classList.remove('open');
+          resumeSavedGame();
+        });
+        $('btnTitle').addEventListener('click', () => {
+          renderHudAndTitle();
+          $('titleOverlay').classList.add('open');
+        });
+
+        $('btnTitleSettings').addEventListener('click', () => $('settingsOverlay').classList.add('open'));
+        $('btnHudSettings').addEventListener('click', () => $('settingsOverlay').classList.add('open'));
+        $('btnCloseSettings').addEventListener('click', () => $('settingsOverlay').classList.remove('open'));
+
+        $('btnTitleLb').addEventListener('click', () => { renderLeaderboard(); $('lbOverlay').classList.add('open'); });
+        $('btnHudLb').addEventListener('click', () => { renderLeaderboard(); $('lbOverlay').classList.add('open'); });
+        $('btnCloseLb').addEventListener('click', () => $('lbOverlay').classList.remove('open'));
+
+        // Gameplay
+        $('btnUndo').addEventListener('click', undoPlayerTurn);
+        $('btnRestart').addEventListener('click', startNewGame);
+
+        // Accordions
+        document.querySelectorAll('.acc-head').forEach((h) => {
+          h.addEventListener('click', () => h.parentElement.classList.toggle('open'));
+        });
+
+        // Music folder
+        $('musicFolderInput').addEventListener('change', (e) => {
+          const files = Array.from(e.target.files || []).filter((f) => f.type.startsWith('audio/') || /\.(mp3|ogg|wav|m4a)$/i.test(f.name));
+          if (!files.length) return toast('No audio files found');
+          state.audio.tracks = files.map((f) => ({ name: f.name, url: URL.createObjectURL(f) }));
+          renderTracks();
+          playTrack(0);
+          toast(`Loaded ${files.length} tracks`);
+        });
+        $('btnMusicToggle').addEventListener('click', () => {
+          ensureAudio();
+          if (!state.audio.tracks.length) {
+            state.rules.sfxMuted = !state.rules.sfxMuted;
+            if (!state.rules.sfxMuted) startSynth();
+            saveStorage();
+            renderHudAndTitle();
+            return;
+          }
+          if (state.audio.el.paused) playTrack(state.audio.idx);
+          else {
+            state.audio.el.pause();
+            renderTracks();
+          }
+        });
+        $('btnMusicNext').addEventListener('click', () => playTrack(state.audio.idx + 1));
+        $('btnMuteSfx').addEventListener('click', () => {
+          state.rules.sfxMuted = !state.rules.sfxMuted;
+          saveStorage();
+          renderHudAndTitle();
+        });
+        $('musicVolume').addEventListener('input', (e) => {
+          state.audio.volume = Number(e.target.value);
+          state.audio.el.volume = state.audio.volume;
+        });
+
+        // Artwork folder & slots
+        $('artFolderInput').addEventListener('change', (e) => {
+          const files = Array.from(e.target.files || []);
+          let hits = 0;
+          const map = {
+            light: 'light',
+            dark: 'dark',
+            player: 'player',
+            ai: 'ai',
+            'player-king': 'playerKing',
+            player_king: 'playerKing',
+            'ai-king': 'aiKing',
+            ai_king: 'aiKing'
+          };
+          for (const f of files) {
+            const base = f.name.toLowerCase().replace(/\.[^.]+$/, '');
+            if (map[base]) {
+              setArtSlot(map[base], f);
+              hits++;
+            }
+          }
+          toast(hits ? `Matched ${hits} artwork files` : 'No matching artwork filenames');
+        });
+        document.querySelectorAll('.art-slot').forEach((inp) => {
+          inp.addEventListener('change', (e) => e.target.files[0] && setArtSlot(inp.dataset.art, e.target.files[0]));
+        });
+        $('btnResetArt').addEventListener('click', clearArt);
+
+        // AI JSON
+        $('aiPresetSelect').addEventListener('change', (e) => {
+          const p = AI_PRESETS[e.target.value];
+          if (!p) return;
+          state.ai = structuredClone(p);
+          saveStorage();
+          renderHudAndTitle();
+          toast(`AI preset: ${state.ai.name}`);
+        });
+        $('aiJsonUpload').addEventListener('change', (e) => {
+          const f = e.target.files && e.target.files[0];
+          if (!f) return;
+          const reader = new FileReader();
+          reader.onload = () => {
+            try {
+              state.ai = sanitizeAi(JSON.parse(String(reader.result)));
+              saveStorage();
+              renderHudAndTitle();
+              toast(`Loaded AI: ${state.ai.name}`);
+            } catch (err) {
+              toast('Invalid AI JSON');
+            }
+          };
+          reader.readAsText(f);
+        });
+        $('btnApplyAi').addEventListener('click', () => {
+          try {
+            const fromEditor = JSON.parse($('aiJsonEditor').value);
+            state.ai = sanitizeAi({
+              ...fromEditor,
+              depth: $('aiDepth').value,
+              captureWeight: $('aiCaptureW').value,
+              kingBias: $('aiKingBias').value,
+              centerBias: $('aiCenterBias').value,
+              mistakeRate: $('aiMistake').value,
+              thinkDelayMs: $('aiDelay').value
+            });
+            saveStorage();
+            renderHudAndTitle();
+            toast('AI config applied');
+          } catch (err) {
+            toast('JSON syntax error');
+          }
+        });
+        $('btnExportAi').addEventListener('click', () => {
+          const blob = new Blob([JSON.stringify(state.ai, null, 2)], { type: 'application/json' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = `checkers-ai-${state.ai.preset}.json`;
+          a.click();
+          URL.revokeObjectURL(url);
+        });
+
+        // Rules
+        $('sideSelect').addEventListener('change', (e) => {
+          state.rules.playerSide = e.target.value;
+          saveStorage();
+          startNewGame();
+          toast(`Side set to ${e.target.value}`);
+        });
+        $('forcedCaptureToggle').addEventListener('change', (e) => {
+          state.rules.forcedCapture = e.target.checked;
+          saveStorage();
+          renderBoard();
+        });
+        $('allowUndoToggle').addEventListener('change', (e) => {
+          state.rules.allowUndo = e.target.checked;
+          saveStorage();
+          renderHudAndTitle();
+        });
+        $('btnResetMemory').addEventListener('click', () => {
+          localStorage.removeItem(STORAGE.SAVE);
+          localStorage.removeItem(STORAGE.STATS);
+          state.stats = { played: 0, wins: 0, losses: 0, draws: 0, streak: 0, totalCaptures: 0 };
+          saveStorage();
+          startNewGame();
+          toast('Memory & stats reset');
+        });
+
+        // Leaderboard & End modal
+        function pushLbEntry(name, score, wins) {
+          const clean = (name || 'Player').trim().slice(0, 20);
+          state.rules.lastName = clean;
+          state.leaderboard.push({
+            name: clean,
+            score: Math.max(0, Number(score) || 0),
+            wins: Math.max(0, Number(wins) || 0),
+            aiPreset: state.ai.name,
+            date: Date.now()
+          });
+          saveStorage();
+          renderLeaderboard();
+        }
+
+        $('btnSaveEndScore').addEventListener('click', () => {
+          const score = state.game.capturesPlayer * 100 + (state.game.winner === 'player' ? 300 : 50);
+          pushLbEntry($('endNameInput').value, score, state.game.winner === 'player' ? 1 : 0);
+          toast('Saved to leaderboard');
+        });
+        $('btnAddManual').addEventListener('click', () => {
+          pushLbEntry($('manualName').value, $('manualScore').value, 1);
+          $('manualName').value = '';
+          toast('Entry added');
+        });
+        $('btnEndRestart').addEventListener('click', startNewGame);
+        $('btnEndTitle').addEventListener('click', () => {
+          $('endModal').classList.remove('open');
+          renderHudAndTitle();
+          $('titleOverlay').classList.add('open');
+        });
+
+        $('btnExportLb').addEventListener('click', () => {
+          const blob = new Blob([JSON.stringify({ stats: state.stats, leaderboard: state.leaderboard }, null, 2)], { type: 'application/json' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = 'checkers-leaderboard.json';
+          a.click();
+          URL.revokeObjectURL(url);
+        });
+        $('importLbInput').addEventListener('change', (e) => {
+          const f = e.target.files && e.target.files[0];
+          if (!f) return;
+          const reader = new FileReader();
+          reader.onload = () => {
+            try {
+              const data = JSON.parse(String(reader.result));
+              if (Array.isArray(data.leaderboard)) state.leaderboard = data.leaderboard.concat(state.leaderboard);
+              if (data.stats) Object.assign(state.stats, data.stats);
+              saveStorage();
+              renderLeaderboard();
+              renderHudAndTitle();
+              toast('Leaderboard imported');
+            } catch (err) {
+              toast('Invalid JSON');
+            }
+          };
+          reader.readAsText(f);
+        });
+        $('btnClearLb').addEventListener('click', () => {
+          state.leaderboard = [];
+          saveStorage();
+          renderLeaderboard();
+          toast('Leaderboard cleared');
+        });
+      }
+
+      loadStorage();
+      wireEvents();
+      renderTracks();
+      state.game.board = createInitialBoard();
+      renderAll();
+    })();
+  </script>
+
+<script src="../leaderboard.js"></script>
+<script>
+/* PortalHubNav+Leaderboard bootstrap */
+(function(){
+  var back=document.getElementById('portalBackBtn');
+  function hubTarget(){ return '../../0-School_Portal_Main.html#hub'; }
+  if(back) back.addEventListener('click', function(){ if(history.length>1) history.back(); else location.href=hubTarget(); });
+  var hub=document.getElementById('portalHubBtn');
+  if(hub) hub.addEventListener('click', function(){ location.href=hubTarget(); });
+  try {
+    if(window.PortalLeaderboard) window.PortalLeaderboard.init({ gameId: "checkers", gameName: "Checkers", metric:'score', direction:'desc' });
+  } catch(e) {}
+})();
+</script>
+
+<script>
+window.__portalSubmitScore = async function(score, meta){ try { if(window.PortalLeaderboard) return await window.PortalLeaderboard.submitScore({ score: score, meta: meta||{} }); } catch(e){} };
+</script>
+
+<div id="portalLbOverlay" style="display:none;position:fixed;inset:0;z-index:100000;background:rgba(0,0,0,.55);padding:72px 12px 20px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif">
+  <div style="max-width:520px;margin:0 auto;background:#fbf6ee;color:#2a1b13;border-radius:16px;padding:16px;max-height:calc(100vh - 92px);overflow:auto">
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px">
+      <h2 style="margin:0;font-size:18px;color:#2d1a12">Leaderboard</h2>
+      <button id="portalLbClose" type="button" style="border:none;background:#efe4d6;color:#4b2e21;border-radius:8px;padding:8px 10px;font:inherit;font-weight:700;cursor:pointer">Close</button>
+    </div>
+    <p id="portalLbMeta" style="margin:0 0 10px;font-size:13px;color:#8b7163;line-height:1.4">Your best scores on this device. School-wide sync can be connected later.</p>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px">
+      <select id="portalLbScope" style="flex:1;min-width:120px;padding:10px;border:1.5px solid #eadfd2;border-radius:10px;background:#fff;color:#2a1b13;font:inherit">
+        <option value="school">Top scores</option><option value="class">My class</option><option value="personal">My scores</option>
+      </select>
+      <select id="portalLbPeriod" style="flex:1;min-width:120px;padding:10px;border:1.5px solid #eadfd2;border-radius:10px;background:#fff;color:#2a1b13;font:inherit">
+        <option value="all">All time</option><option value="weekly">This week</option><option value="daily">Today</option>
+      </select>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px">
+      <button id="portalLbRefresh" type="button" style="border:none;background:#4b2e21;color:#fff;border-radius:10px;padding:10px 14px;font:inherit;font-weight:700;cursor:pointer">Refresh</button>
+      <button id="portalLbSubmit" type="button" style="border:none;background:#fff;color:#4b2e21;box-shadow:inset 0 0 0 1.5px #4b2e21;border-radius:10px;padding:10px 14px;font:inherit;font-weight:700;cursor:pointer">Save score</button>
+    </div>
+    <div id="portalLbList" style="display:flex;flex-direction:column;gap:8px"></div>
+  </div>
+</div>
+<script>
+(function(){
+  function esc(s){ return String(s==null?'':s).replace(/[&<>"]/g,function(c){return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c];}); }
+  var btn=document.getElementById('portalLbBtn'), ov=document.getElementById('portalLbOverlay');
+  if(!btn||!ov) return;
+  var close=document.getElementById('portalLbClose'), refresh=document.getElementById('portalLbRefresh'), submit=document.getElementById('portalLbSubmit');
+  var scopeSel=document.getElementById('portalLbScope'), periodSel=document.getElementById('portalLbPeriod');
+  var list=document.getElementById('portalLbList'), meta=document.getElementById('portalLbMeta');
+  function guessScore(){
+    var cands=[window.score, window.gameScore, window.points, window.currentScore, window.totalScore];
+    for(var i=0;i<cands.length;i++){ if(typeof cands[i]==='number' && isFinite(cands[i])) return cands[i]; }
+    try{ var el=document.querySelector('[id*=score],[class*=score],[data-score]'); if(el){ var n=parseFloat(String(el.textContent||'').replace(/[^0-9.\-]/g,'')); if(isFinite(n)) return n; } }catch(e){}
+    return null;
+  }
+  async function render(){
+    if(!window.PortalLeaderboard){ list.innerHTML='<div style="color:#8b7163;font-size:13px">Leaderboard unavailable.</div>'; return; }
+    var q={scope:scopeSel.value, period:periodSel.value, limit:10};
+    var res=await PortalLeaderboard.getLeaderboard(q);
+    var mine=await PortalLeaderboard.getMyBest({period:q.period});
+    meta.textContent=(mine.best?('Your best: '+mine.best.score+'. '):'No saved score yet. ')+'Source: '+(res.adapter||'local')+'. Compete with classmates when school sync is enabled.';
+    if(!res.items.length){ list.innerHTML='<div style="color:#8b7163;font-size:13px;padding:8px 0">No scores yet. Play, then tap Save score.</div>'; return; }
+    list.innerHTML=res.items.map(function(r,i){
+      return '<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;background:#fff;border:1px solid #eadfd2;border-radius:12px">'
+        +'<div style="display:flex;align-items:center;gap:10px;min-width:0"><div style="width:28px;height:28px;border-radius:50%;background:#efe4d6;color:#4b2e21;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:12px;flex-shrink:0">'+(i+1)+'</div><div style="min-width:0"><b style="display:block;font-size:14px;color:#2d1a12;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+esc(r.displayName||'Player')+'</b><small style="display:block;font-size:12px;color:#8b7163">'+esc(r.classId||r.role||'student')+' · '+new Date(r.playedAt).toLocaleDateString()+'</small></div></div>'
+        +'<div style="font-weight:800;color:#2d1a12;font-size:16px">'+esc(r.score)+'</div></div>';
+    }).join('');
+  }
+  btn.addEventListener('click', function(){ ov.style.display='block'; render(); });
+  close.addEventListener('click', function(){ ov.style.display='none'; });
+  refresh.addEventListener('click', render);
+  scopeSel.addEventListener('change', render);
+  periodSel.addEventListener('change', render);
+  submit.addEventListener('click', async function(){
+    var s = guessScore();
+    if(s==null){ var v = prompt('Enter your score to save to the leaderboard:'); if(v==null) return; s=parseFloat(v); }
+    if(!isFinite(s)) { alert('Could not detect a valid score.'); return; }
+    var res = await window.__portalSubmitScore(s, {source:'manual'});
+    if(res && res.ok) { await render(); alert(res.isBest ? 'Saved! New personal best: '+s : 'Score saved: '+s); }
+    else { alert('Score could not be saved.'); }
+  });
+})();
+</script>
+</body>
+</html>

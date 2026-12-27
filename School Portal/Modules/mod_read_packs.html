@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<title>Reading Milestone Centre</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--brown:#4b2e21;--brown-d:#2d1a12;--brown-l:#7a5340;--tan:#dcbc8f;--cream:#fbf6ee;--ink:#2a1b13;--muted:#8b7163;--line:#eadfd2;--danger:#b23b2e;--ok:#2f6b3a;--warn:#a8701a}
+[hidden]{display:none!important}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--brown);color:#fff;min-height:100vh;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
+input,select,textarea{font:inherit;color:var(--ink)}
+.hdr{position:sticky;top:0;z-index:30;height:62px;background:#fff;color:var(--brown-d);display:flex;align-items:center;gap:8px;padding:0 14px;box-shadow:0 1px 6px rgba(0,0,0,.2)}
+.back{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--brown-d);font-size:22px;line-height:1}
+.back svg{width:24px;height:24px}
+.hdr-name{margin-left:auto;font-weight:700;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.main{max-width:560px;margin:0 auto;padding:16px 12px 40px}
+.pagetitle{font-family:Georgia,"Times New Roman",serif;font-size:23px;font-weight:700;color:#fff;margin:4px 2px 4px}
+.lede{font-size:13px;color:rgba(255,255,255,.78);line-height:1.5;margin:0 2px 14px}
+.sec{background:var(--cream);color:var(--ink);border-radius:16px;padding:16px;margin-bottom:12px}
+.sec h2{font-size:16px;color:var(--brown-d);margin-bottom:4px}
+.hint{font-size:13px;color:var(--muted);line-height:1.5;margin-bottom:12px}
+.btn{display:inline-block;padding:11px 16px;border-radius:10px;background:var(--brown);color:#fff;font-weight:600;font-size:14px;text-align:center}
+.btn.small{padding:8px 12px;font-size:13px;border-radius:8px}
+.btn.ghost{background:#fff;color:var(--brown);box-shadow:inset 0 0 0 1.5px var(--brown)}
+.btn.tan{background:var(--tan);color:var(--brown-d)}
+.btn.full{display:block;width:100%;margin-top:8px}
+.btn-row{display:flex;gap:8px;flex-wrap:wrap}
+.pack{background:#fff;border-radius:14px;padding:14px;margin-bottom:10px;border:1px solid var(--line)}
+.pack h3{font-size:15px;color:var(--brown-d);margin-bottom:4px}
+.pack .sub{font-size:12px;color:var(--muted);line-height:1.45}
+.pack .passage{background:#fdfaf4;border-left:3px solid var(--tan);padding:10px 12px;border-radius:8px;font-size:14px;line-height:1.65;color:#3d2a1e;margin:8px 0;white-space:pre-wrap;font-family:Georgia,"Times New Roman",serif}
+.q{background:#fff;border-radius:12px;padding:14px;margin-bottom:10px;border:1px solid var(--line)}
+.q .qtxt{font-size:14px;line-height:1.5;margin-bottom:8px}
+.q .opt{display:block;width:100%;text-align:left;padding:9px 12px;border-radius:9px;border:1.5px solid var(--line);background:#fff;font-size:13px;margin-bottom:6px}
+.q .opt.on{background:var(--brown);color:#fff;border-color:var(--brown)}
+.q .opt.right{background:#e1f0df;border-color:var(--ok);color:#1e4724}
+.q .opt.wrong{background:#fbe3df;border-color:var(--danger);color:#7b241c}
+.goal-row{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.goal-row:last-child{border-bottom:none}
+.goal-row .grow{flex:1;min-width:0}
+.goal-row b{font-size:14px}
+.goal-row .sub{font-size:11px;color:var(--muted)}
+.check{width:22px;height:22px;border-radius:6px;border:2px solid var(--line);display:flex;align-items:center;justify-content:center;flex-shrink:0;color:#fff;font-size:14px;font-weight:700}
+.check.on{background:var(--ok);border-color:var(--ok)}
+.tag{display:inline-block;font-size:11px;background:#efe4d6;color:var(--brown);padding:2px 8px;border-radius:20px;margin-top:4px}
+.tag.ok{background:#e1f0df;color:var(--ok)}
+.tag.warn{background:#fbe8d2;color:var(--warn)}
+.chip-row{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.chip{font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:4px 10px;border-radius:20px;background:#efe4d6;color:var(--brown)}
+.prog{height:6px;border-radius:4px;background:#efe4d6;overflow:hidden;margin:6px 0}
+.prog i{display:block;height:100%;background:var(--brown)}
+.note{background:#fff;border-left:3px solid var(--tan);padding:10px 12px;border-radius:8px;font-size:12px;line-height:1.5;color:#5e4b3f;margin:8px 0}
+.empty{text-align:center;color:rgba(255,255,255,.85);padding:34px 20px;font-size:14px;line-height:1.5}
+.empty .em{font-size:40px;margin-bottom:8px}
+.toast{position:fixed;top:74px;left:50%;transform:translate(-50%,-6px);background:var(--brown-d);color:#fff;padding:10px 16px;border-radius:10px;font-size:14px;z-index:200;opacity:0;transition:opacity .25s,transform .25s;pointer-events:none;max-width:90%;text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.toast.error{background:#7b241c}
+.toast.success{background:#2f6b3a}
+
+/* --- injected: main-app header + portrait guard --- */
+.hdr-l{display:flex;align-items:center;gap:4px;flex-shrink:0}
+.badge{width:44px;height:44px;display:flex;align-items:center;justify-content:center;flex-shrink:0;text-decoration:none}
+.badge img{width:100%;height:100%;object-fit:contain}
+.hdr-name{margin-left:auto;font-weight:700;font-size:15px;color:var(--brown-d);text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.back svg{width:24px;height:24px}
+#portraitGuard{display:none;position:fixed;inset:0;z-index:9999;background:rgba(45,26,18,.96);color:#fff;align-items:center;justify-content:center;text-align:center;padding:24px}
+#portraitGuard .pg-card{max-width:320px}
+#portraitGuard h2{font-size:20px;margin-bottom:8px}
+#portraitGuard p{font-size:14px;line-height:1.5;color:rgba(255,255,255,.85)}
+@media (orientation: landscape) and (max-height: 520px){#portraitGuard{display:flex}}
+</style>
+</head>
+<body>
+<header class="hdr">
+  <div class="hdr-l">
+    <button class="back" id="backBtn" aria-label="Back" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg></button>
+    <a class="badge" href="../0-School_Portal_Main.html" aria-label="Go to main app"><img src="../../Assets/logos/Ethan_School_Logo.webp" alt="Ethan logo" onerror="this.style.display='none'"></a>
+  </div>
+  <div class="hdr-name">Reading Milestone Centre</div>
+</header>
+
+<div id="portraitGuard" aria-live="polite">
+  <div class="pg-card">
+    <h2>Portrait mode recommended</h2>
+    <p>This School Portal module is designed for mobile portrait view. Please rotate your device for the best experience.</p>
+  </div>
+</div>
+<main class="main" id="main"></main>
+<div class="toast" id="toast"></div>
+
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const svg = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+const ICON = { back: svg('<path d="M15 18l-6-6 6-6"/>') };
+
+function toast(msg, type = 'info') {
+  const t = $('toast'); t.textContent = msg;
+  t.className = 'toast show ' + (type === 'info' ? '' : type);
+  clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.remove('show'), 2600);
+}
+
+let dbPromise = null;
+function openDB() {
+  if (!dbPromise) dbPromise = new Promise((res, rej) => {
+    const r = indexedDB.open('ethan_pathways_v1', 1);
+    r.onupgradeneeded = () => r.result.createObjectStore('kv');
+    r.onsuccess = () => res(r.result);
+    r.onerror = () => rej(r.error);
+  });
+  return dbPromise;
+}
+function tx(mode, fn) {
+  return openDB().then(db => new Promise((res, rej) => {
+    const t = db.transaction('kv', mode);
+    const req = fn(t.objectStore('kv'));
+    t.oncomplete = () => res(req ? req.result : undefined);
+    t.onerror = () => rej(t.error);
+  }));
+}
+const store = { get: k => tx('readonly', s => s.get(k)), put: (k, v) => tx('readwrite', s => s.put(v, k)), del: k => tx('readwrite', s => s.delete(k)) };
+
+/* ---------- Reading packs — gentle, original, respectful content ----------
+   No shaming, no "deficient" labels. Learners choose their own goals.
+------------------------------------------------------------------- */
+const PACKS = [
+  { id:'p1', band:'Starter', title:'The School Garden', words:62,
+    passage:`Every morning before class, the Standard 4 learners water the school garden. They grow spinach, tomatoes and beans. The beans climb up a wooden frame. When the tomatoes turn red, the class sells them at the school gate. The money buys more seeds and a new watering can.`,
+    q:[
+      { q:'What do the learners grow?', opts:['Spinach, tomatoes and beans','Rice and maize','Flowers only','Trees'], a:0 },
+      { q:'What do they do with the money from selling tomatoes?', opts:['Buy sweets','Buy seeds and a watering can','Go on a trip','Save it in a bank'], a:1 },
+      { q:'What does the word "climb" tell us about the beans?', opts:['They grow upwards on a frame','They grow underground','They are small','They are red'], a:0 }
+    ]},
+  { id:'p2', band:'Starter', title:'A Letter to My Grandmother', words:78,
+    passage:`Dear Gogo,\n\nI hope you are well. Last week we learned about the water cycle in science. The water from the river rises into the sky as vapour. Then it makes clouds and falls back down as rain. I thought of your garden and the rain you said you were waiting for.\n\nNext month our class is visiting the museum. I will write again and tell you what I saw.\n\nWith love,\nThabo`,
+    q:[
+      { q:'Who wrote the letter?', opts:['Gogo','Thabo','The teacher','A museum guide'], a:1 },
+      { q:'What did the class learn about?', opts:['The water cycle','The museum','Gardening','Clouds only'], a:0 },
+      { q:'Why did Thabo think of Gogo\'s garden?', opts:['Because it was raining','Because Gogo was waiting for rain','Because he was hungry','Because the garden was big'], a:1 }
+    ]},
+  { id:'p3', band:'Growing', title:'The Night Market', words:105,
+    passage:`On Friday evening the town square fills with stalls. Vendors sell roasted maize, fresh bread and second-hand books. A woman near the entrance sells candles shaped like animals. Children run between the stalls, laughing. Above the square, strings of small lights hang between the trees. The market is always busy on Friday, but it is quiet during the week. People say the market has been here for forty years.`,
+    q:[
+      { q:'When is the market busy?', opts:['Every night','Friday evening','Monday morning','On weekends only'], a:1 },
+      { q:'What does the woman near the entrance sell?', opts:['Roasted maize','Animal-shaped candles','Second-hand books','Fresh bread'], a:1 },
+      { q:'How long has the market been there, according to people?', opts:['Two years','Ten years','Forty years','A hundred years'], a:2 },
+      { q:'The word "quiet" means:', opts:['Loud','Full of people','Not busy','Bright'], a:2 }
+    ]},
+  { id:'p4', band:'Growing', title:'Why We Read', words:118,
+    passage:`Reading helps us understand the world. When we read a story, we see how other people think and feel. When we read a report or a news article, we learn facts about what is happening around us. When we read instructions, we learn how to do something new. Reading slowly is fine. Reading again is fine. The important thing is that we keep reading, because every time we read, we get a little faster and a little wiser.`,
+    q:[
+      { q:'What does reading a story help us do?', opts:['See how others think and feel','Avoid facts','Cook food','Run faster'], a:0 },
+      { q:'What is the main message of the passage?', opts:['Reading is only for school','Keep reading to get faster and wiser','Reading is boring','Only read slowly'], a:1 },
+      { q:'The passage says reading again is:', opts:['Forbidden','Wasteful','Fine','Only for exams'], a:2 }
+    ]}
+];
+
+/* Benchmarks — presented as reference points, never as labels about a learner's ability */
+const BENCHMARKS = [
+  { band:'Starter', ref:'Word reading around 60–90 words per minute; comprehension of short passages.' },
+  { band:'Growing', ref:'Word reading around 90–120 words per minute; comprehension of medium passages.' },
+  { band:'Confident', ref:'Fluent reading; comprehension of longer texts with inferential questions.' }
+];
+
+const S = {
+  goal: '',            // learner-chosen goal
+  checked: {},         // packId -> { done:boolean, score:number|null }
+  view: 'packs',
+  current: null,       // pack id being read
+  answers: {}
+};
+
+function packById(id) { return PACKS.find(p => p.id === id); }
+
+function render() {
+  $('backBtn').innerHTML = ICON.back;
+  if (S.view === 'read') return renderRead();
+  if (S.view === 'goals') return renderGoals();
+  return renderPacks();
+}
+
+function renderPacks() {
+  const done = Object.values(S.checked).filter(x => x && x.done).length;
+  const pct = Math.round(done / PACKS.length * 100);
+  $('main').innerHTML = `
+    <h1 class="pagetitle">Reading Milestone Centre</h1>
+    <p class="lede">Choose a pack, read the passage, answer the questions. Reading is a practice, not a test. Learners choose their own goals — no shaming, no labels.</p>
+
+    <div class="sec">
+      <h2>Your progress</h2>
+      <p class="hint">${done} of ${PACKS.length} packs complete.</p>
+      <div class="prog"><i style="width:${pct}%"></i></div>
+      <div class="btn-row" style="margin-top:10px">
+        <button class="btn small" data-a="goals">Set my goal</button>
+        <button class="btn small ghost" data-a="benchmarks">Benchmark references</button>
+      </div>
+      ${S.goal ? `<div class="note" style="margin-top:10px"><b>My goal:</b> ${esc(S.goal)}</div>` : ''}
+    </div>
+
+    <div class="sec">
+      <h2>Reading packs</h2>
+      <p class="hint">Choose any pack. Nothing is locked; you can come back to any pack at any time.</p>
+      ${PACKS.map(p => {
+        const st = S.checked[p.id] || {};
+        return `<div class="pack">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+            <h3>${esc(p.title)}</h3>
+            <span class="tag">${esc(p.band)} · ${p.words} words</span>
+          </div>
+          <div class="sub">${p.q.length} comprehension question${p.q.length === 1 ? '' : 's'}</div>
+          <div class="chip-row">
+            ${st.done ? `<span class="tag ok">Done · ${st.score}/${p.q.length}</span>` : '<span class="tag">Not yet read</span>'}
+          </div>
+          <button class="btn small" data-a="read" data-v="${p.id}">Read this pack</button>
+        </div>`;
+      }).join('')}
+    </div>
+  `;
+}
+
+function renderRead() {
+  const p = packById(S.current);
+  if (!p) { S.view = 'packs'; return renderPacks(); }
+  const ans = S.answers[p.id] || {};
+  const submitted = ans._submitted;
+  $('main').innerHTML = `
+    <h1 class="pagetitle">${esc(p.title)}</h1>
+    <p class="lede">${esc(p.band)} · ${p.words} words. Read at your own pace. There is no timer.</p>
+
+    <div class="sec">
+      <div class="passage">${esc(p.passage)}</div>
+    </div>
+
+    <div class="sec">
+      <h2>Comprehension</h2>
+      <p class="hint">Choose the best answer for each question. You can change answers before submitting.</p>
+      ${p.q.map((q, i) => {
+        const picked = ans[i];
+        return `<div class="q">
+          <div class="qtxt">${i + 1}. ${esc(q.q)}</div>
+          ${q.opts.map((o, j) => {
+            let cls = '';
+            if (submitted) {
+              if (j === q.a) cls = 'right';
+              else if (picked === j) cls = 'wrong';
+            } else if (picked === j) cls = 'on';
+            return `<button class="opt ${cls}" data-a="ans" data-v="${p.id}|${i}|${j}">${esc(o)}</button>`;
+          }).join('')}
+        </div>`;
+      }).join('')}
+      ${!submitted
+        ? `<button class="btn full" data-a="submit">Check my answers</button>`
+        : (() => {
+            const score = p.q.reduce((n, q, i) => n + (ans[i] === q.a ? 1 : 0), 0);
+            return `<div class="note"><b>Score: ${score}/${p.q.length}.</b> Answers marked green are correct. Red ones are worth revisiting — read the passage again and try that question in your head.</div>
+              <div class="btn-row" style="margin-top:8px">
+                <button class="btn" data-a="again">Read again</button>
+                <button class="btn ghost" data-a="back">Back to packs</button>
+              </div>`;
+          })()}
+    </div>
+  `;
+}
+
+function renderGoals() {
+  const preset = ['Read 10 minutes a day for a week', 'Finish 2 packs this month', 'Read aloud to someone at home', 'Try a harder band when I feel ready'];
+  $('main').innerHTML = `
+    <h1 class="pagetitle">My reading goal</h1>
+    <p class="lede">Goals are yours to choose. There is no wrong goal. You can change it whenever you like.</p>
+    <div class="sec">
+      <h2>Choose or write a goal</h2>
+      ${preset.map(g => `<button class="btn full ghost" data-a="pickgoal" data-v="${esc(g)}" style="text-align:left">${esc(g)}</button>`).join('')}
+      <div class="field" style="margin-top:10px">
+        <label for="goalInput">Or write your own</label>
+        <input id="goalInput" placeholder="e.g. Read one story to my sister each week" value="${esc(S.goal)}">
+      </div>
+      <button class="btn full" data-a="savegoal">Save goal</button>
+    </div>
+    <button class="btn full tan" data-a="back">Back to packs</button>
+  `;
+}
+
+function act(a, v) {
+  switch (a) {
+    case 'back':
+      if (S.view === 'read') { S.view = 'packs'; S.current = null; return render(); }
+      if (S.view === 'goals') { S.view = 'packs'; return render(); }
+      if (history.length > 1) history.back();
+      else location.href = '../0-School_Portal_Main.html';
+      return;
+    case 'read': S.current = v; S.view = 'read'; S.answers[v] = S.answers[v] || {}; return render();
+    case 'ans': {
+      const [pid, qi, oi] = v.split('|');
+      if (!S.answers[pid]) S.answers[pid] = {};
+      if (S.answers[pid]._submitted) return;
+      S.answers[pid][+qi] = +oi;
+      return render();
+    }
+    case 'submit': {
+      const pid = S.current;
+      const p = packById(pid);
+      const ans = S.answers[pid] || {};
+      ans._submitted = true;
+      const score = p.q.reduce((n, q, i) => n + (ans[i] === q.a ? 1 : 0), 0);
+      S.checked[pid] = { done: true, score };
+      store.put('read_checked', S.checked);
+      return render();
+    }
+    case 'again': {
+      const pid = S.current;
+      S.answers[pid] = {};
+      S.checked[pid] = { done: false, score: null };
+      store.put('read_checked', S.checked);
+      return render();
+    }
+    case 'goals': S.view = 'goals'; return render();
+    case 'pickgoal': S.goal = v; return render();
+    case 'savegoal': {
+      const inp = $('goalInput');
+      if (inp) S.goal = inp.value.trim() || S.goal;
+      store.put('read_goal', S.goal);
+      toast('Goal saved', 'success');
+      S.view = 'packs'; return render();
+    }
+    case 'benchmarks': {
+      $('main').innerHTML = `
+        <h1 class="pagetitle">Benchmark references</h1>
+        <p class="lede">These are reference points only. They are not labels about any learner's ability.</p>
+        ${BENCHMARKS.map(b => `
+          <div class="sec">
+            <h2>${esc(b.band)}</h2>
+            <p class="hint">${esc(b.ref)}</p>
+          </div>`).join('')}
+        <div class="note">Every learner reads at their own pace. A benchmark is a guide for choosing a pack, not a judgement.</div>
+        <button class="btn full tan" data-a="back">Back to packs</button>`;
+      S.view = 'benchmarks';
+      return;
+    }
+  }
+}
+
+document.addEventListener('click', e => {
+  const el = e.target.closest('[data-a]');
+  if (el) act(el.dataset.a, el.dataset.v);
+});
+
+(async function init() {
+  try {
+    const c = await store.get('read_checked'); if (c && typeof c === 'object') S.checked = c;
+    const g = await store.get('read_goal'); if (g) S.goal = g;
+  } catch (_) {}
+  render();
+})();
+</script>
+
+<script>
+/* PortalMainNavInit */
+(function(){
+  var b=document.getElementById('backBtn');
+  if(b){ b.addEventListener('click', function(){ if(history.length>1) history.back(); else location.href='../0-School_Portal_Main.html'; }); }
+  // portrait guard is CSS-driven; this ensures it doesn't block when not landscape-phone
+})();
+</script>
+</body>
+</html>

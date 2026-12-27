@@ -1,0 +1,14 @@
+{
+  "id": "mod_passion_match",
+  "name": "Passion Match",
+  "version": "1.0.0",
+  "type": "feature",
+  "entry": "../mod_passion_match.html",
+  "roles": ["student", "admin"],
+  "menu": { "label": "Passion Match", "icon": "heart", "order": 25 },
+  "contributes": {
+    "routes": [],
+    "views": ["../mod_passion_match.html"],
+    "settings": {}
+  }
+}

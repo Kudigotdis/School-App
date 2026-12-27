@@ -1,0 +1,1746 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Colour Lines</title>
+  <style>
+    :root {
+      --bg-studio: #f6f7f9;
+      --surface: #ffffff;
+      --surface-subtle: #eef1f6;
+      --ink: #0f172a;
+      --muted: #5a667a;
+      --line: rgba(15, 23, 42, 0.12);
+      --accent: #2563eb;
+      --ok: #059669;
+      --warn: #d97706;
+      --danger: #dc2626;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+    *::-webkit-scrollbar {
+      display: none;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      background: var(--bg-studio);
+      color: var(--ink);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 16px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .portrait-frame {
+      position: relative;
+      width: min(100vw, calc(100dvh * 9 / 16));
+      height: min(100dvh, calc(100vw * 16 / 9));
+      max-width: 460px;
+      background: var(--bg-studio);
+      border: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 22px 60px rgba(15, 23, 42, 0.12);
+    }
+
+    @media (min-width: 500px) and (min-height: 700px) {
+      .portrait-frame {
+        border-radius: 26px;
+      }
+    }
+
+    .card-1px {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+    }
+
+    .btn {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: var(--surface);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 700;
+      padding: 9px 12px;
+      cursor: pointer;
+      transition: transform 0.08s ease, background-color 0.15s ease, opacity 0.15s ease;
+    }
+    .btn:active {
+      transform: translateY(1px);
+    }
+    .btn:disabled {
+      opacity: 0.42;
+      pointer-events: none;
+    }
+    .btn-sm {
+      font-size: 13px;
+      padding: 6px 10px;
+      border-radius: 10px;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: #1d4ed8;
+    }
+    .btn-dark {
+      background: var(--ink);
+      color: #ffffff;
+      border-color: var(--ink);
+    }
+    .btn-soft {
+      background: var(--surface-subtle);
+      color: var(--ink);
+    }
+
+    .row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 6px;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
+    }
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 6px;
+    }
+
+    /* Collapsible accordions strictly WITHOUT carets or chevrons */
+    .acc-body {
+      display: none;
+      padding: 10px 12px 12px;
+      border-top: 1px solid var(--line);
+    }
+    .acc-item.open .acc-body {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .acc-trigger {
+      width: 100%;
+      background: transparent;
+      border: 0;
+      padding: 11px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink);
+      cursor: pointer;
+      text-align: left;
+    }
+
+    header {
+      padding: 8px 10px 4px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    /* Top Colour Power Line */
+    .power-line-card {
+      margin: 0 10px 5px;
+      padding: 7px 9px;
+      flex-shrink: 0;
+    }
+    .power-track {
+      position: relative;
+      height: 26px;
+      border-radius: 999px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 4px;
+      gap: 4px;
+    }
+    .power-chip {
+      flex: 1;
+      height: 20px;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 800;
+      color: #ffffff;
+      text-shadow: 0 1px 1px rgba(0, 0, 0, 0.35);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .power-chip.leader {
+      transform: scale(1.06);
+      box-shadow: 0 0 0 2px var(--ink);
+    }
+
+    /* Multi-player score strip */
+    .players-strip {
+      margin: 0 10px 5px;
+      display: grid;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+    .p-chip {
+      padding: 5px 7px;
+      font-size: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+      min-width: 0;
+    }
+    .p-chip.active {
+      border-color: var(--accent);
+      box-shadow: inset 0 0 0 1.5px var(--accent);
+      background: #eff6ff;
+    }
+
+    /* 8x8 Grid Board */
+    main {
+      position: relative;
+      flex: 1;
+      min-height: 0;
+      padding: 0 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .board-grid {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      max-height: 100%;
+      display: grid;
+      grid-template-columns: repeat(8, 1fr);
+      grid-template-rows: repeat(8, 1fr);
+      gap: 2px;
+      padding: 5px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+    }
+    .cell {
+      position: relative;
+      border-radius: 6px;
+      background: var(--surface-subtle);
+      border: 1px solid rgba(15, 23, 42, 0.06);
+      background-size: cover;
+      background-position: center;
+      cursor: pointer;
+    }
+    .cell.preview-ok {
+      outline: 2px solid var(--ink);
+      outline-offset: -2px;
+      opacity: 0.92;
+    }
+    .cell.preview-bad {
+      outline: 2px solid var(--danger);
+      outline-offset: -2px;
+      background: rgba(220, 38, 38, 0.16);
+    }
+    .cell.cursor-anchor {
+      box-shadow: inset 0 0 0 2px #ffffff, inset 0 0 0 4px var(--ink);
+      z-index: 2;
+    }
+    .cell.flash-clear {
+      animation: clearFlash 0.35s ease;
+    }
+    @keyframes clearFlash {
+      0% { transform: scale(1); filter: brightness(1); }
+      50% { transform: scale(1.08); filter: brightness(1.6); }
+      100% { transform: scale(1); filter: brightness(1); }
+    }
+
+    /* Bottom Selection Catalog (4 options) + D-pad + Controls */
+    footer {
+      padding: 5px 10px 9px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+    .catalog-slot {
+      position: relative;
+      height: 58px;
+      padding: 4px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      background: var(--surface);
+    }
+    .catalog-slot.selected {
+      border-color: var(--accent);
+      box-shadow: inset 0 0 0 2px var(--accent);
+      background: #eff6ff;
+    }
+    .mini-shape {
+      display: grid;
+      gap: 1.5px;
+    }
+    .mini-sq {
+      width: 9px;
+      height: 9px;
+      border-radius: 2px;
+    }
+
+    .dpad-row {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 5px;
+    }
+
+    .popup-badge {
+      position: absolute;
+      top: 44%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: var(--ink);
+      color: #ffffff;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 800;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.2s ease;
+      z-index: 30;
+    }
+    .popup-badge.show {
+      opacity: 1;
+    }
+
+    /* Overlays & Modals */
+    .overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 40;
+      background: var(--bg-studio);
+      display: none;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .overlay.open {
+      display: flex;
+    }
+    .modal-backdrop {
+      position: absolute;
+      inset: 0;
+      z-index: 50;
+      background: rgba(15, 23, 42, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop.open {
+      display: flex;
+    }
+    .scroll-area {
+      flex: 1;
+      overflow-y: auto;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    input[type="text"],
+    select,
+    textarea {
+      width: 100%;
+      font-family: inherit;
+      font-size: 14px;
+      color: var(--ink);
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 8px 10px;
+    }
+    textarea {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12px;
+      line-height: 1.35;
+      resize: vertical;
+    }
+    input[type="file"] {
+      font-size: 12px;
+      color: var(--muted);
+      width: 100%;
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--accent);
+    }
+
+    .toast {
+      position: absolute;
+      left: 50%;
+      bottom: 132px;
+      transform: translateX(-50%) translateY(8px);
+      background: var(--ink);
+      color: #ffffff;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.18s ease, transform 0.18s ease;
+      z-index: 80;
+      white-space: nowrap;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  
+/* injected: portal hub header + portrait guard */
+.portal-hdr{position:sticky;top:0;z-index:999;height:62px;background:#fff;color:#2d1a12;display:flex;align-items:center;gap:8px;padding:0 14px;box-shadow:0 1px 6px rgba(0,0,0,.2);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+.portal-hdr-l{display:flex;align-items:center;gap:4px;flex-shrink:0}
+.portal-back,.portal-hub{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#2d1a12;text-decoration:none;border:none;background:none;font:inherit;cursor:pointer}
+.portal-back:hover,.portal-hub:hover{background:#f1ece7}
+.portal-back svg,.portal-hub svg{width:24px;height:24px}
+.portal-badge{width:44px;height:44px;display:flex;align-items:center;justify-content:center;flex-shrink:0;text-decoration:none}
+.portal-badge img{width:100%;height:100%;object-fit:contain}
+.portal-hdr-name{margin-left:auto;font-weight:700;font-size:15px;color:#2d1a12;text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+#portalPortraitGuard{display:none;position:fixed;inset:0;z-index:99999;background:rgba(45,26,18,.96);color:#fff;align-items:center;justify-content:center;text-align:center;padding:24px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+#portalPortraitGuard .pg-card{max-width:320px}
+#portalPortraitGuard h2{font-size:20px;margin-bottom:8px}
+#portalPortraitGuard p{font-size:14px;line-height:1.5;color:rgba(255,255,255,.85)}
+@media (orientation: landscape) and (max-height: 520px){#portalPortraitGuard{display:flex}}
+body{overflow-x:hidden}
+</style>
+</head>
+<body>
+<header class="portal-hdr">
+  <div class="portal-hdr-l">
+    <button class="portal-back" id="portalBackBtn" aria-label="Back" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg></button>
+    <button class="portal-hub" id="portalHubBtn" aria-label="Hub" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg></button>
+  <button class="portal-hub" id="portalLbBtn" aria-label="Leaderboard" type="button" title="Leaderboard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 21h8"/><path d="M12 17v4"/><path d="M7 4h10v4a5 5 0 01-10 0V4z"/><path d="M7 8H5a2 2 0 010-4h2"/><path d="M17 8h2a2 2 0 000-4h-2"/></svg></button>
+
+    <a class="portal-badge" href="../../0-School_Portal_Main.html" aria-label="Go to main app"><img src="../../../Assets/logos/Ethan_School_Logo.webp" alt="Ethan logo" onerror="this.style.display='none'"></a>
+  </div>
+  <div class="portal-hdr-name">Blocktris</div>
+</header>
+<div id="portalPortraitGuard" aria-live="polite"><div class="pg-card"><h2>Portrait mode recommended</h2><p>This game is designed for mobile portrait view. Please rotate your device for the best experience.</p></div></div>
+  <div class="portrait-frame">
+    <!-- Top HUD -->
+    <header>
+      <div class="row" style="gap:5px;">
+        <button id="btnTitle" class="btn btn-sm">Title</button>
+        <div class="card-1px" style="padding:5px 10px;font-size:14px;font-weight:800;">
+          <span id="hudTimer">01:00</span>
+        </div>
+      </div>
+      <div class="row" style="gap:5px;">
+        <button id="btnMute" class="btn btn-sm">SFX</button>
+        <button id="btnLbTop" class="btn btn-sm">Board</button>
+        <button id="btnGearTop" class="btn btn-sm">Gear</button>
+      </div>
+    </header>
+
+    <!-- Top Colour Power Line (100, 50, 30, 15, 5 shifting every 8s) -->
+    <section class="card-1px power-line-card">
+      <div class="row" style="font-size:11px;color:var(--muted);margin-bottom:4px;">
+        <span id="leaderLabel" style="font-weight:700;color:var(--ink);">Top: Crimson (100)</span>
+        <span>Shift in <strong id="shiftCountdown">8</strong>s</span>
+      </div>
+      <div id="powerTrack" class="power-track"></div>
+    </section>
+
+    <!-- Multi-player Scores (1P to 4P) -->
+    <div id="playersStrip" class="players-strip"></div>
+
+    <!-- 8x8 Board -->
+    <main>
+      <div id="boardGrid" class="board-grid"></div>
+      <div id="clearPopup" class="popup-badge">+100</div>
+    </main>
+
+    <!-- Bottom Catalog (4 options) + Selector D-Pad + Rotate/Place -->
+    <footer>
+      <div id="catalogGrid" class="grid-4"></div>
+      <div class="dpad-row">
+        <button id="btnLeft" class="btn btn-sm btn-soft" title="Left (A / ArrowLeft)">Left</button>
+        <button id="btnUp" class="btn btn-sm btn-soft" title="Up (W / ArrowUp)">Up</button>
+        <button id="btnDown" class="btn btn-sm btn-soft" title="Down (S / ArrowDown)">Down</button>
+        <button id="btnRight" class="btn btn-sm btn-soft" title="Right (D / ArrowRight)">Right</button>
+        <button id="btnRotate" class="btn btn-sm btn-dark" title="Rotate (R)">Rot</button>
+        <button id="btnPlace" class="btn btn-sm btn-primary" title="Place (Enter / Space)">Enter</button>
+      </div>
+    </footer>
+
+    <div id="toast" class="toast"></div>
+
+    <!-- 1. TITLE SCREEN OVERLAY -->
+    <section id="titleOverlay" class="overlay open" style="padding:22px;justify-content:space-between;">
+      <div class="row" style="font-size:13px;color:var(--muted);">
+        <span class="card-1px" style="padding:5px 10px;font-weight:600;">9:16 Portrait</span>
+        <span id="titleGamesBadge" class="card-1px" style="padding:5px 10px;font-weight:700;color:var(--ink);">0 Played</span>
+      </div>
+
+      <div style="text-align:center;display:flex;flex-direction:column;gap:12px;margin:auto 0;">
+        <div class="card-1px" style="width:88px;height:88px;margin:0 auto;display:flex;align-items:center;justify-content:center;">
+          <div style="display:grid;grid-template-columns:repeat(3,16px);gap:3px;">
+            <span style="height:16px;border-radius:4px;background:#e11d48;"></span>
+            <span style="height:16px;border-radius:4px;background:#2563eb;"></span>
+            <span style="height:16px;border-radius:4px;background:#059669;"></span>
+            <span style="height:16px;border-radius:4px;background:#d97706;"></span>
+            <span style="height:16px;border-radius:4px;background:#7c3aed;"></span>
+            <span style="height:16px;border-radius:4px;background:#e11d48;"></span>
+          </div>
+        </div>
+        <h1 style="margin:0;font-size:34px;font-weight:800;letter-spacing:-0.02em;">Colour Lines</h1>
+        <p style="margin:0;font-size:15px;color:var(--muted);max-width:310px;margin-inline:auto;line-height:1.4;">
+          Clear rows & columns with 4-pack shapes. Colour weights shift every 8s across 100/50/30/15/5.
+        </p>
+
+        <div style="display:flex;flex-direction:column;gap:9px;max-width:290px;width:100%;margin:6px auto 0;">
+          <button id="btnPlay" class="btn btn-primary" style="padding:13px;font-size:17px;">Play</button>
+          <button id="btnResume" class="btn btn-dark" style="display:none;">Resume</button>
+          <button id="btnTitleLb" class="btn">Leaderboard</button>
+          <button id="btnTitleSettings" class="btn">Settings</button>
+        </div>
+      </div>
+
+      <div class="card-1px grid-3" style="padding:10px;text-align:center;">
+        <div>
+          <div style="font-size:12px;color:var(--muted);">High Score</div>
+          <div id="titleHigh" style="font-size:19px;font-weight:800;color:var(--accent);">0</div>
+        </div>
+        <div>
+          <div style="font-size:12px;color:var(--muted);">Lines</div>
+          <div id="titleLines" style="font-size:19px;font-weight:800;color:var(--ok);">0</div>
+        </div>
+        <div>
+          <div style="font-size:12px;color:var(--muted);">AI Mode</div>
+          <div id="titleAi" style="font-size:14px;font-weight:700;margin-top:3px;">Off</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. PLAYER SETUP MODAL (1-4 Players, Names, 1/2/3 Min Timer) -->
+    <div id="setupModal" class="modal-backdrop">
+      <div class="card-1px" style="width:100%;max-width:380px;padding:16px;display:flex;flex-direction:column;gap:11px;">
+        <div class="row">
+          <h3 style="margin:0;font-size:18px;font-weight:800;">Match Setup</h3>
+          <button id="btnCloseSetup" class="btn btn-sm">Cancel</button>
+        </div>
+
+        <div>
+          <div style="font-size:13px;font-weight:700;color:var(--muted);margin-bottom:5px;">Players (1–4)</div>
+          <div class="grid-4">
+            <button type="button" data-pcount="1" class="btn btn-sm pcount-btn btn-dark">1P</button>
+            <button type="button" data-pcount="2" class="btn btn-sm pcount-btn">2P</button>
+            <button type="button" data-pcount="3" class="btn btn-sm pcount-btn">3P</button>
+            <button type="button" data-pcount="4" class="btn btn-sm pcount-btn">4P</button>
+          </div>
+        </div>
+
+        <div id="playerNameInputs" style="display:flex;flex-direction:column;gap:6px;"></div>
+
+        <div>
+          <div style="font-size:13px;font-weight:700;color:var(--muted);margin-bottom:5px;">Timer Duration</div>
+          <div class="grid-3">
+            <button type="button" data-mins="1" class="btn btn-sm timer-btn btn-dark">1 Min</button>
+            <button type="button" data-mins="2" class="btn btn-sm timer-btn">2 Min</button>
+            <button type="button" data-mins="3" class="btn btn-sm timer-btn">3 Min</button>
+          </div>
+        </div>
+
+        <button id="btnStartMatch" class="btn btn-primary" style="padding:12px;">Start Match</button>
+      </div>
+    </div>
+
+    <!-- 3. SETTINGS DRAWER (Collapsible Accordions without carets) -->
+    <aside id="settingsOverlay" class="overlay">
+      <div class="row" style="padding:11px 13px;background:var(--surface);border-bottom:1px solid var(--line);">
+        <h2 style="margin:0;font-size:18px;font-weight:800;">Settings</h2>
+        <button id="btnCloseSettings" class="btn btn-sm btn-dark">Done</button>
+      </div>
+
+      <div class="scroll-area">
+        <!-- Music Folder -->
+        <div class="acc-item card-1px open">
+          <button type="button" class="acc-trigger">
+            <span>Music Folder & Audio</span>
+            <span id="musicBadge" style="font-size:12px;color:var(--muted);">Synth</span>
+          </button>
+          <div class="acc-body">
+            <input id="musicDirInput" type="file" webkitdirectory directory multiple accept="audio/*" />
+            <select id="trackSelect"></select>
+            <div class="grid-3">
+              <button id="btnMusicPlay" class="btn btn-sm btn-dark">Play</button>
+              <button id="btnMusicNext" class="btn btn-sm btn-soft">Next</button>
+              <button id="btnMusicMute" class="btn btn-sm btn-soft">Mute</button>
+            </div>
+            <div class="row" style="font-size:13px;">
+              <span>Volume</span>
+              <span id="volLabel" style="font-weight:700;">70%</span>
+            </div>
+            <input id="volRange" type="range" min="0" max="100" value="70" />
+          </div>
+        </div>
+
+        <!-- Artwork Folder -->
+        <div class="acc-item card-1px">
+          <button type="button" class="acc-trigger">
+            <span>Artwork Folder & Tiles</span>
+            <span id="artBadge" style="font-size:12px;color:var(--muted);">Default</span>
+          </button>
+          <div class="acc-body">
+            <div style="font-size:12px;color:var(--muted);">
+              Folder matches <code>empty</code>, <code>crimson</code>, <code>cobalt</code>, <code>emerald</code>, <code>amber</code>, <code>violet</code>, <code>cursor</code>.
+            </div>
+            <input id="artDirInput" type="file" webkitdirectory directory multiple accept="image/*" />
+            <div class="grid-2">
+              <label class="card-1px" style="padding:7px;font-size:12px;font-weight:700;">
+                Empty Tile
+                <input data-art="empty" type="file" accept="image/*" />
+              </label>
+              <label class="card-1px" style="padding:7px;font-size:12px;font-weight:700;">
+                Crimson
+                <input data-art="crimson" type="file" accept="image/*" />
+              </label>
+              <label class="card-1px" style="padding:7px;font-size:12px;font-weight:700;">
+                Cobalt
+                <input data-art="cobalt" type="file" accept="image/*" />
+              </label>
+              <label class="card-1px" style="padding:7px;font-size:12px;font-weight:700;">
+                Emerald
+                <input data-art="emerald" type="file" accept="image/*" />
+              </label>
+              <label class="card-1px" style="padding:7px;font-size:12px;font-weight:700;">
+                Amber
+                <input data-art="amber" type="file" accept="image/*" />
+              </label>
+              <label class="card-1px" style="padding:7px;font-size:12px;font-weight:700;">
+                Violet
+                <input data-art="violet" type="file" accept="image/*" />
+              </label>
+            </div>
+            <button id="btnResetArt" class="btn btn-sm btn-soft">Reset Artwork</button>
+          </div>
+        </div>
+
+        <!-- Opponent AI .json -->
+        <div class="acc-item card-1px">
+          <button type="button" class="acc-trigger">
+            <span>Opponent AI (.json)</span>
+            <span id="aiBadge" style="font-size:12px;color:var(--muted);">Off</span>
+          </button>
+          <div class="acc-body">
+            <label class="row" style="font-size:14px;font-weight:600;">
+              <span>Enable AI Bots (1P Rival / Extra Seats)</span>
+              <input id="aiEnabledToggle" type="checkbox" style="width:18px;height:18px;accent-color:var(--accent);" />
+            </label>
+            <div class="grid-2">
+              <button id="btnLoadAiFile" class="btn btn-sm btn-soft" onclick="document.getElementById('aiFileInput').click()">Upload .json</button>
+              <button id="btnExportAi" class="btn btn-sm btn-soft">Export .json</button>
+            </div>
+            <input id="aiFileInput" type="file" accept=".json,application/json" style="display:none;" />
+            <textarea id="aiJsonEditor" rows="7" spellcheck="false"></textarea>
+            <button id="btnApplyAi" class="btn btn-sm btn-primary">Apply AI JSON</button>
+          </div>
+        </div>
+
+        <!-- Game & Memory -->
+        <div class="acc-item card-1px">
+          <button type="button" class="acc-trigger">
+            <span>Game & Memory</span>
+            <span style="font-size:12px;color:var(--muted);">8×8</span>
+          </button>
+          <div class="acc-body">
+            <div class="grid-2">
+              <button id="btnResetBoard" class="btn btn-sm btn-soft">Reset Board</button>
+              <button id="btnClearSave" class="btn btn-sm btn-soft">Clear Saved Match</button>
+            </div>
+            <button id="btnClearLbMemory" class="btn btn-sm" style="color:var(--danger);">Clear Leaderboard</button>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- 4. LEADERBOARD OVERLAY -->
+    <section id="lbOverlay" class="overlay">
+      <div class="row" style="padding:11px 13px;background:var(--surface);border-bottom:1px solid var(--line);">
+        <h2 style="margin:0;font-size:18px;font-weight:800;">Leaderboard</h2>
+        <button id="btnCloseLb" class="btn btn-sm btn-dark">Close</button>
+      </div>
+
+      <div class="scroll-area">
+        <form id="lbAddForm" class="card-1px" style="padding:9px;display:flex;gap:6px;">
+          <input id="lbManualName" type="text" maxlength="18" placeholder="Player name" />
+          <button type="submit" class="btn btn-sm btn-primary" style="white-space:nowrap;">Add</button>
+        </form>
+        <div id="lbList" style="display:flex;flex-direction:column;gap:7px;"></div>
+      </div>
+
+      <div class="grid-3" style="padding:10px;background:var(--surface);border-top:1px solid var(--line);">
+        <button id="btnExportLb" class="btn btn-sm btn-soft">Export</button>
+        <label class="btn btn-sm btn-soft" style="text-align:center;">
+          Import
+          <input id="importLbInput" type="file" accept=".json,application/json" style="display:none;" />
+        </label>
+        <button id="btnClearLb" class="btn btn-sm" style="color:var(--danger);">Clear</button>
+      </div>
+    </section>
+
+    <!-- 5. END OF MATCH MODAL -->
+    <div id="endModal" class="modal-backdrop">
+      <div class="card-1px" style="width:100%;max-width:350px;padding:18px;display:flex;flex-direction:column;gap:12px;">
+        <div style="text-align:center;">
+          <div style="font-size:12px;font-weight:800;color:var(--accent);">TIME UP</div>
+          <h3 id="endWinner" style="margin:4px 0;font-size:24px;font-weight:800;">Winner!</h3>
+          <div id="endScores" style="font-size:13px;color:var(--muted);"></div>
+        </div>
+        <div style="display:flex;gap:6px;">
+          <input id="endNameInput" type="text" maxlength="18" placeholder="Confirm name for leaderboard" />
+          <button id="btnSaveEndLb" class="btn btn-sm btn-primary">Save</button>
+        </div>
+        <div class="grid-2">
+          <button id="btnEndReplay" class="btn btn-dark">Play Again</button>
+          <button id="btnEndTitle" class="btn">Title</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const GRID_SIZE = 8;
+      const WEIGHT_POOL = [100, 50, 30, 15, 5];
+      const COLOURS = [
+        { id: 'crimson', label: 'Crimson', hex: '#e11d48' },
+        { id: 'cobalt',  label: 'Cobalt',  hex: '#2563eb' },
+        { id: 'emerald', label: 'Emerald', hex: '#059669' },
+        { id: 'amber',   label: 'Amber',   hex: '#d97706' },
+        { id: 'violet',  label: 'Violet',  hex: '#7c3aed' }
+      ];
+
+      // Polyomino catalog (cells as [row, col])
+      const SHAPES = [
+        { name: 'Mono', cells: [[0, 0]] },
+        { name: 'Domino H', cells: [[0, 0], [0, 1]] },
+        { name: 'Tri H', cells: [[0, 0], [0, 1], [0, 2]] },
+        { name: 'L3', cells: [[0, 0], [1, 0], [1, 1]] },
+        { name: 'T3', cells: [[0, 0], [0, 1], [0, 2], [1, 1]] },
+        { name: 'Z4', cells: [[0, 0], [0, 1], [1, 1], [1, 2]] },
+        { name: 'Square', cells: [[0, 0], [0, 1], [1, 0], [1, 1]] }
+      ];
+
+      const KEYS = {
+        SAVE: 'cl_save_v1',
+        MEMORY: 'cl_memory_v1',
+        LB: 'cl_lb_v1',
+        AI: 'cl_ai_v1',
+        PREFS: 'cl_prefs_v1'
+      };
+
+      const DEFAULT_AI = {
+        enabled: false,
+        name: 'Line Hunter AI',
+        lineCompletionBonus: 120,
+        highColourBias: 0.7,
+        botDelayMs: 420
+      };
+
+      const state = {
+        prefs: { muted: false, volume: 0.7, playerCount: 1, minutes: 1, names: ['Player 1', 'Player 2', 'Player 3', 'Player 4'] },
+        memory: { gamesPlayed: 0, highScore: 0, totalLines: 0 },
+        leaderboard: [],
+        ai: structuredClone(DEFAULT_AI),
+        setup: { playerCount: 1, minutes: 1 },
+        game: {
+          board: [], // 8x8 of null | colourId
+          catalog: [], // 4 items { cells, colourId }
+          selectedCatalogIdx: 0,
+          cursor: { r: 3, c: 3 },
+          players: [], // { name, score, isAi }
+          turnIdx: 0,
+          timeLeft: 60,
+          shiftLeft: 8,
+          weights: {}, // colourId -> weight
+          linesCleared: 0,
+          over: false
+        },
+        art: {}, // slot -> data/object URL
+        audio: {
+          tracks: [],
+          idx: 0,
+          el: new Audio(),
+          ctx: null,
+          synthTimer: null,
+          customPlaying: false
+        },
+        timers: {
+          match: null,
+          ai: null
+        }
+      };
+
+      const $ = (id) => document.getElementById(id);
+
+      function toast(msg) {
+        const el = $('toast');
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(toast._t);
+        toast._t = setTimeout(() => el.classList.remove('show'), 1800);
+      }
+
+      function showPopup(text) {
+        const el = $('clearPopup');
+        el.textContent = text;
+        el.classList.add('show');
+        clearTimeout(showPopup._t);
+        showPopup._t = setTimeout(() => el.classList.remove('show'), 900);
+      }
+
+      function colourObj(id) {
+        return COLOURS.find((c) => c.id === id) || COLOURS[0];
+      }
+
+      function shuffleWeights() {
+        const pool = [...WEIGHT_POOL].sort(() => Math.random() - 0.5);
+        const w = {};
+        COLOURS.forEach((c, i) => { w[c.id] = pool[i]; });
+        state.game.weights = w;
+        state.game.shiftLeft = 8;
+      }
+
+      function rotateCells(cells) {
+        const rot = cells.map(([r, c]) => [c, -r]);
+        const minR = Math.min(...rot.map((p) => p[0]));
+        const minC = Math.min(...rot.map((p) => p[1]));
+        return rot.map(([r, c]) => [r - minR, c - minC]);
+      }
+
+      function randomCatalogItem() {
+        const shape = SHAPES[Math.floor(Math.random() * SHAPES.length)];
+        let colourId = COLOURS[Math.floor(Math.random() * COLOURS.length)].id;
+        if (state.ai.enabled && Math.random() < state.ai.highColourBias) {
+          const top = Object.entries(state.game.weights).sort((a, b) => b[1] - a[1])[0];
+          if (top) colourId = top[0];
+        }
+        return {
+          cells: shape.cells.map((p) => [...p]),
+          colourId
+        };
+      }
+
+      function createEmptyBoard() {
+        return Array.from({ length: GRID_SIZE }, () => Array(GRID_SIZE).fill(null));
+      }
+
+      // ============================================================
+      // STORAGE
+      // ============================================================
+      function loadStorage() {
+        try { Object.assign(state.prefs, JSON.parse(localStorage.getItem(KEYS.PREFS) || 'null') || {}); } catch (e) {}
+        try { Object.assign(state.memory, JSON.parse(localStorage.getItem(KEYS.MEMORY) || 'null') || {}); } catch (e) {}
+        try {
+          const lb = JSON.parse(localStorage.getItem(KEYS.LB) || '[]');
+          if (Array.isArray(lb)) state.leaderboard = lb;
+        } catch (e) {}
+        try {
+          const ai = JSON.parse(localStorage.getItem(KEYS.AI) || 'null');
+          if (ai && typeof ai === 'object') Object.assign(state.ai, ai);
+        } catch (e) {}
+      }
+
+      function saveStorage() {
+        try {
+          localStorage.setItem(KEYS.PREFS, JSON.stringify(state.prefs));
+          localStorage.setItem(KEYS.MEMORY, JSON.stringify(state.memory));
+          localStorage.setItem(KEYS.LB, JSON.stringify(state.leaderboard));
+          localStorage.setItem(KEYS.AI, JSON.stringify(state.ai));
+        } catch (e) {}
+      }
+
+      function saveMatchMemory() {
+        try {
+          if (state.game.over) {
+            localStorage.removeItem(KEYS.SAVE);
+            return;
+          }
+          localStorage.setItem(KEYS.SAVE, JSON.stringify(state.game));
+        } catch (e) {}
+      }
+
+      function hasSavedMatch() {
+        try {
+          const s = JSON.parse(localStorage.getItem(KEYS.SAVE) || 'null');
+          return Boolean(s && Array.isArray(s.board) && s.board.length === GRID_SIZE && !s.over);
+        } catch (e) {
+          return false;
+        }
+      }
+
+      // ============================================================
+      // WEB AUDIO SFX & AMBIENT
+      // ============================================================
+      function ensureAudio() {
+        if (!state.audio.ctx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (AC) state.audio.ctx = new AC();
+        }
+        if (state.audio.ctx && state.audio.ctx.state === 'suspended') {
+          state.audio.ctx.resume().catch(() => {});
+        }
+      }
+
+      function sfx(kind) {
+        if (state.prefs.muted) return;
+        ensureAudio();
+        const ac = state.audio.ctx;
+        if (!ac) return;
+        const defs = {
+          select: [520, 0.05, 'sine', 0.05],
+          move: [340, 0.04, 'sine', 0.03],
+          rotate: [600, 0.06, 'triangle', 0.045],
+          place: [440, 0.08, 'triangle', 0.06],
+          clear: [760, 0.22, 'triangle', 0.08],
+          shift: [290, 0.14, 'sawtooth', 0.035],
+          over: [190, 0.3, 'sawtooth', 0.06]
+        };
+        const [f, d, t, g] = defs[kind] || [440, 0.06, 'sine', 0.04];
+        try {
+          const osc = ac.createOscillator();
+          const gain = ac.createGain();
+          osc.type = t;
+          osc.frequency.setValueAtTime(f, ac.currentTime);
+          gain.gain.setValueAtTime(g * state.prefs.volume, ac.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.0001, ac.currentTime + d);
+          osc.connect(gain);
+          gain.connect(ac.destination);
+          osc.start();
+          osc.stop(ac.currentTime + d);
+        } catch (e) {}
+      }
+
+      function startSynth() {
+        clearInterval(state.audio.synthTimer);
+        const notes = [261.6, 329.6, 392.0, 523.2, 392.0, 329.6];
+        let i = 0;
+        state.audio.synthTimer = setInterval(() => {
+          if (state.prefs.muted || state.audio.customPlaying) return;
+          sfx('move');
+          i++;
+        }, 1600);
+      }
+
+      function playTrack(idx) {
+        if (!state.audio.tracks.length) return;
+        state.audio.idx = ((idx % state.audio.tracks.length) + state.audio.tracks.length) % state.audio.tracks.length;
+        $('trackSelect').value = String(state.audio.idx);
+        const t = state.audio.tracks[state.audio.idx];
+        state.audio.el.src = t.url;
+        state.audio.el.volume = state.prefs.volume;
+        state.audio.el.muted = state.prefs.muted;
+        state.audio.el.play().then(() => {
+          state.audio.customPlaying = true;
+          clearInterval(state.audio.synthTimer);
+          $('musicBadge').textContent = `${state.audio.idx + 1}/${state.audio.tracks.length}`;
+          $('btnMusicPlay').textContent = 'Pause';
+        }).catch(() => {});
+      }
+
+      state.audio.el.addEventListener('ended', () => playTrack(state.audio.idx + 1));
+
+      // ============================================================
+      // GAMEPLAY ENGINE
+      // ============================================================
+      function canPlace(board, item, anchorR, anchorC) {
+        if (!item) return false;
+        for (const [dr, dc] of item.cells) {
+          const r = anchorR + dr;
+          const c = anchorC + dc;
+          if (r < 0 || c < 0 || r >= GRID_SIZE || c >= GRID_SIZE) return false;
+          if (board[r][c] !== null) return false;
+        }
+        return true;
+      }
+
+      function startMatch(count, minutes, names) {
+        stopTimers();
+        const players = [];
+        for (let i = 0; i < count; i++) {
+          const isAi = state.ai.enabled && (count === 1 ? i === 1 : false);
+          players.push({
+            name: (names[i] || `Player ${i + 1}`).trim() || `Player ${i + 1}`,
+            score: 0,
+            isAi
+          });
+        }
+        if (count === 1 && state.ai.enabled) {
+          players.push({ name: state.ai.name, score: 0, isAi: true });
+        }
+
+        state.game = {
+          board: createEmptyBoard(),
+          catalog: [],
+          selectedCatalogIdx: 0,
+          cursor: { r: 3, c: 3 },
+          players,
+          turnIdx: 0,
+          timeLeft: minutes * 60,
+          shiftLeft: 8,
+          weights: {},
+          linesCleared: 0,
+          over: false
+        };
+        shuffleWeights();
+        state.game.catalog = [randomCatalogItem(), randomCatalogItem(), randomCatalogItem(), randomCatalogItem()];
+        state.memory.gamesPlayed += 1;
+        saveStorage();
+        saveMatchMemory();
+        startTimers();
+        renderAll();
+        maybeRunAiTurn();
+      }
+
+      function resumeMatch() {
+        try {
+          const s = JSON.parse(localStorage.getItem(KEYS.SAVE) || 'null');
+          if (!s) return;
+          stopTimers();
+          state.game = s;
+          $('titleOverlay').classList.remove('open');
+          startTimers();
+          renderAll();
+          maybeRunAiTurn();
+        } catch (e) {
+          toast('Unable to resume');
+        }
+      }
+
+      function stopTimers() {
+        clearInterval(state.timers.match);
+        clearTimeout(state.timers.ai);
+      }
+
+      function startTimers() {
+        stopTimers();
+        state.timers.match = setInterval(() => {
+          if (state.game.over) return;
+          state.game.timeLeft -= 1;
+          state.game.shiftLeft -= 1;
+
+          if (state.game.shiftLeft <= 0) {
+            shuffleWeights();
+            sfx('shift');
+            toast('Colour weights shifted!');
+          }
+
+          if (state.game.timeLeft <= 0) {
+            state.game.timeLeft = 0;
+            endMatch();
+            return;
+          }
+          saveMatchMemory();
+          renderTopHud();
+        }, 1000);
+      }
+
+      function placeSelectedShape() {
+        const g = state.game;
+        if (g.over) return;
+        const item = g.catalog[g.selectedCatalogIdx];
+        if (!item) return toast('Pick a shape from the catalog');
+
+        const { r: ar, c: ac } = g.cursor;
+        if (!canPlace(g.board, item, ar, ac)) {
+          return toast('Cannot place there');
+        }
+
+        for (const [dr, dc] of item.cells) {
+          g.board[ar + dr][ac + dc] = item.colourId;
+        }
+        sfx('place');
+
+        // Replace used catalog slot with new random shape & colour
+        g.catalog[g.selectedCatalogIdx] = randomCatalogItem();
+
+        // Detect full rows and full columns
+        const fullRows = [];
+        const fullCols = [];
+        for (let r = 0; r < GRID_SIZE; r++) {
+          if (g.board[r].every((v) => v !== null)) fullRows.push(r);
+        }
+        for (let c = 0; c < GRID_SIZE; c++) {
+          let full = true;
+          for (let r = 0; r < GRID_SIZE; r++) {
+            if (g.board[r][c] === null) { full = false; break; }
+          }
+          if (full) fullCols.push(c);
+        }
+
+        const toClear = new Set();
+        for (const r of fullRows) for (let c = 0; c < GRID_SIZE; c++) toClear.add(`${r},${c}`);
+        for (const c of fullCols) for (let r = 0; r < GRID_SIZE; r++) toClear.add(`${r},${c}`);
+
+        let pts = item.cells.length * 5;
+        const linesCount = fullRows.length + fullCols.length;
+        if (linesCount > 0) {
+          for (const key of toClear) {
+            const [r, c] = key.split(',').map(Number);
+            const colId = g.board[r][c];
+            pts += (g.weights[colId] || 10);
+            g.board[r][c] = null;
+          }
+          pts += linesCount * state.ai.lineCompletionBonus;
+          g.linesCleared += linesCount;
+          state.memory.totalLines += linesCount;
+          sfx('clear');
+          showPopup(`+${pts} (${linesCount} line${linesCount > 1 ? 's' : ''})`);
+        }
+
+        const activePlayer = g.players[g.turnIdx];
+        activePlayer.score += pts;
+        if (activePlayer.score > state.memory.highScore) {
+          state.memory.highScore = activePlayer.score;
+        }
+
+        g.turnIdx = (g.turnIdx + 1) % g.players.length;
+        saveStorage();
+        saveMatchMemory();
+        renderAll(toClear);
+        maybeRunAiTurn();
+      }
+
+      function maybeRunAiTurn() {
+        const g = state.game;
+        if (g.over) return;
+        const p = g.players[g.turnIdx];
+        if (!p || !p.isAi) return;
+
+        clearTimeout(state.timers.ai);
+        state.timers.ai = setTimeout(() => {
+          if (g.over) return;
+          // Find best placement for AI
+          let best = null;
+          let bestScore = -Infinity;
+          for (let ci = 0; ci < g.catalog.length; ci++) {
+            const item = g.catalog[ci];
+            for (let r = 0; r < GRID_SIZE; r++) {
+              for (let c = 0; c < GRID_SIZE; c++) {
+                if (!canPlace(g.board, item, r, c)) continue;
+                let s = (g.weights[item.colourId] || 10) * 0.2;
+                for (const [dr, dc] of item.cells) {
+                  const rr = r + dr;
+                  const cc = c + dc;
+                  const rowFill = g.board[rr].filter(Boolean).length + 1;
+                  if (rowFill === GRID_SIZE) s += 200;
+                }
+                if (s > bestScore) { bestScore = s; best = { ci, r, c }; }
+              }
+            }
+          }
+          if (best) {
+            g.selectedCatalogIdx = best.ci;
+            g.cursor = { r: best.r, c: best.c };
+            placeSelectedShape();
+          } else {
+            g.catalog[g.selectedCatalogIdx] = randomCatalogItem();
+            g.turnIdx = (g.turnIdx + 1) % g.players.length;
+            renderAll();
+            maybeRunAiTurn();
+          }
+        }, state.ai.botDelayMs);
+      }
+
+      function endMatch() {
+        stopTimers();
+        state.game.over = true;
+        localStorage.removeItem(KEYS.SAVE);
+        sfx('over');
+
+        const sorted = [...state.game.players].sort((a, b) => b.score - a.score);
+        const top = sorted[0];
+        $('endWinner').textContent = state.game.players.length > 1 ? `${top.name} Wins!` : `${top.score} pts`;
+        $('endScores').textContent = sorted.map((p) => `${p.name}: ${p.score}`).join(' · ');
+        $('endNameInput').value = top.name;
+        $('endModal').classList.add('open');
+      }
+
+      // ============================================================
+      // RENDERING
+      // ============================================================
+      function renderTopHud() {
+        const mins = Math.floor(state.game.timeLeft / 60);
+        const secs = state.game.timeLeft % 60;
+        $('hudTimer').textContent = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+        $('shiftCountdown').textContent = String(state.game.shiftLeft);
+
+        const entries = Object.entries(state.game.weights).sort((a, b) => b[1] - a[1]);
+        const topId = entries[0]?.[0] || 'crimson';
+        const topObj = colourObj(topId);
+        $('leaderLabel').textContent = `Top: ${topObj.label} (${entries[0]?.[1] || 100})`;
+
+        const track = $('powerTrack');
+        track.innerHTML = entries.map(([id, pts], i) => {
+          const c = colourObj(id);
+          return `<div class="power-chip ${i === 0 ? 'leader' : ''}" style="background:${c.hex};">${pts}</div>`;
+        }).join('');
+      }
+
+      function renderPlayersStrip() {
+        const strip = $('playersStrip');
+        const ps = state.game.players;
+        strip.style.gridTemplateColumns = `repeat(${Math.min(ps.length, 4)}, minmax(0, 1fr))`;
+        strip.innerHTML = ps.map((p, i) => `
+          <div class="card-1px p-chip ${i === state.game.turnIdx ? 'active' : ''}">
+            <span style="font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(p.name)}</span>
+            <strong style="color:var(--accent);">${p.score}</strong>
+          </div>
+        `).join('');
+      }
+
+      function renderBoard(flashKeys = new Set()) {
+        const grid = $('boardGrid');
+        grid.innerHTML = '';
+        const item = state.game.catalog[state.game.selectedCatalogIdx];
+        const previewMap = new Map();
+        if (item && !state.game.over) {
+          const ok = canPlace(state.game.board, item, state.game.cursor.r, state.game.cursor.c);
+          for (const [dr, dc] of item.cells) {
+            const rr = state.game.cursor.r + dr;
+            const cc = state.game.cursor.c + dc;
+            if (rr >= 0 && cc >= 0 && rr < GRID_SIZE && cc < GRID_SIZE) {
+              previewMap.set(`${rr},${cc}`, { ok, colourId: item.colourId });
+            }
+          }
+        }
+
+        for (let r = 0; r < GRID_SIZE; r++) {
+          for (let c = 0; c < GRID_SIZE; c++) {
+            const el = document.createElement('button');
+            el.type = 'button';
+            el.className = 'cell';
+            const k = `${r},${c}`;
+            const val = state.game.board[r][c];
+            if (val) {
+              if (state.art[val]) el.style.backgroundImage = `url("${state.art[val]}")`;
+              else el.style.backgroundColor = colourObj(val).hex;
+            } else if (state.art.empty) {
+              el.style.backgroundImage = `url("${state.art.empty}")`;
+            }
+
+            if (r === state.game.cursor.r && c === state.game.cursor.c) el.classList.add('cursor-anchor');
+            const prev = previewMap.get(k);
+            if (prev) {
+              el.classList.add(prev.ok ? 'preview-ok' : 'preview-bad');
+              if (!val && prev.ok) el.style.backgroundColor = `${colourObj(prev.colourId).hex}55`;
+            }
+            if (flashKeys.has(k)) el.classList.add('flash-clear');
+
+            el.addEventListener('click', () => {
+              state.game.cursor = { r, c };
+              sfx('move');
+              renderBoard();
+            });
+            grid.appendChild(el);
+          }
+        }
+      }
+
+      function renderCatalog() {
+        const cat = $('catalogGrid');
+        cat.innerHTML = '';
+        state.game.catalog.forEach((item, idx) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = `card-1px catalog-slot ${idx === state.game.selectedCatalogIdx ? 'selected' : ''}`;
+          const maxR = Math.max(...item.cells.map((p) => p[0])) + 1;
+          const maxC = Math.max(...item.cells.map((p) => p[1])) + 1;
+          const grid = document.createElement('div');
+          grid.className = 'mini-shape';
+          grid.style.gridTemplateColumns = `repeat(${maxC}, 9px)`;
+          const set = new Set(item.cells.map((p) => `${p[0]},${p[1]}`));
+          const colHex = colourObj(item.colourId).hex;
+          for (let r = 0; r < maxR; r++) {
+            for (let c = 0; c < maxC; c++) {
+              const sq = document.createElement('span');
+              sq.className = 'mini-sq';
+              sq.style.background = set.has(`${r},${c}`) ? colHex : 'transparent';
+              grid.appendChild(sq);
+            }
+          }
+          btn.appendChild(grid);
+          btn.addEventListener('click', () => {
+            state.game.selectedCatalogIdx = idx;
+            sfx('select');
+            renderCatalog();
+            renderBoard();
+          });
+          cat.appendChild(btn);
+        });
+      }
+
+      function renderTitleStats() {
+        $('titleGamesBadge').textContent = `${state.memory.gamesPlayed} Played`;
+        $('titleHigh').textContent = String(state.memory.highScore);
+        $('titleLines').textContent = String(state.memory.totalLines);
+        $('titleAi').textContent = state.ai.enabled ? 'On' : 'Off';
+        $('aiBadge').textContent = state.ai.enabled ? 'On' : 'Off';
+        $('aiEnabledToggle').checked = state.ai.enabled;
+        $('aiJsonEditor').value = JSON.stringify(state.ai, null, 2);
+        $('btnResume').style.display = hasSavedMatch() ? 'block' : 'none';
+        $('btnMute').textContent = state.prefs.muted ? 'Muted' : 'SFX';
+        $('btnMusicMute').textContent = state.prefs.muted ? 'Unmute' : 'Mute';
+        $('volRange').value = String(Math.round(state.prefs.volume * 100));
+        $('volLabel').textContent = `${Math.round(state.prefs.volume * 100)}%`;
+      }
+
+      function renderAll(flashKeys = new Set()) {
+        renderTopHud();
+        renderPlayersStrip();
+        renderBoard(flashKeys);
+        renderCatalog();
+        renderTitleStats();
+      }
+
+      function renderLeaderboard() {
+        const list = $('lbList');
+        if (!state.leaderboard.length) {
+          list.innerHTML = '<div class="card-1px" style="padding:18px;text-align:center;color:var(--muted);">No scores yet.</div>';
+          return;
+        }
+        const sorted = [...state.leaderboard].sort((a, b) => b.score - a.score);
+        list.innerHTML = sorted.map((row, i) => `
+          <div class="card-1px row" style="padding:9px 12px;">
+            <div style="min-width:0;">
+              <div style="font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">#${i + 1} ${escapeHtml(row.name)}</div>
+              <div style="font-size:12px;color:var(--muted);">${row.lines} lines · ${row.players}P</div>
+            </div>
+            <strong style="color:var(--accent);">${row.score}</strong>
+          </div>
+        `).join('');
+      }
+
+      function escapeHtml(s) {
+        return String(s).replace(/[&<>"']/g, (m) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+      }
+
+      // ============================================================
+      // SETUP MODAL
+      // ============================================================
+      function openSetupModal() {
+        state.setup.playerCount = state.prefs.playerCount || 1;
+        state.setup.minutes = state.prefs.minutes || 1;
+        renderSetupFields();
+        $('setupModal').classList.add('open');
+      }
+
+      function renderSetupFields() {
+        document.querySelectorAll('.pcount-btn').forEach((b) => {
+          b.classList.toggle('btn-dark', Number(b.dataset.pcount) === state.setup.playerCount);
+        });
+        document.querySelectorAll('.timer-btn').forEach((b) => {
+          b.classList.toggle('btn-dark', Number(b.dataset.mins) === state.setup.minutes);
+        });
+        const wrap = $('playerNameInputs');
+        wrap.innerHTML = '';
+        for (let i = 0; i < state.setup.playerCount; i++) {
+          const inp = document.createElement('input');
+          inp.type = 'text';
+          inp.maxLength = 16;
+          inp.value = state.prefs.names[i] || `Player ${i + 1}`;
+          inp.dataset.pidx = String(i);
+          wrap.appendChild(inp);
+        }
+      }
+
+      // ============================================================
+      // EVENTS
+      // ============================================================
+      function wireEvents() {
+        $('btnPlay').addEventListener('click', () => {
+          ensureAudio();
+          startSynth();
+          openSetupModal();
+        });
+        $('btnResume').addEventListener('click', () => {
+          ensureAudio();
+          startSynth();
+          resumeMatch();
+        });
+        $('btnTitle').addEventListener('click', () => {
+          renderTitleStats();
+          $('titleOverlay').classList.add('open');
+        });
+        $('btnCloseSetup').addEventListener('click', () => $('setupModal').classList.remove('open'));
+
+        document.querySelectorAll('.pcount-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.setup.playerCount = Number(btn.dataset.pcount);
+            renderSetupFields();
+          });
+        });
+        document.querySelectorAll('.timer-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.setup.minutes = Number(btn.dataset.mins);
+            renderSetupFields();
+          });
+        });
+
+        $('btnStartMatch').addEventListener('click', () => {
+          const inputs = Array.from($('playerNameInputs').querySelectorAll('input'));
+          const names = [...state.prefs.names];
+          inputs.forEach((inp) => { names[Number(inp.dataset.pidx)] = inp.value.trim() || `Player ${Number(inp.dataset.pidx) + 1}`; });
+          state.prefs.playerCount = state.setup.playerCount;
+          state.prefs.minutes = state.setup.minutes;
+          state.prefs.names = names;
+          $('setupModal').classList.remove('open');
+          $('titleOverlay').classList.remove('open');
+          startMatch(state.setup.playerCount, state.setup.minutes, names);
+        });
+
+        // Selector D-Pad + Rotate + Place
+        const moveCursor = (dr, dc) => {
+          state.game.cursor.r = Math.max(0, Math.min(GRID_SIZE - 1, state.game.cursor.r + dr));
+          state.game.cursor.c = Math.max(0, Math.min(GRID_SIZE - 1, state.game.cursor.c + dc));
+          sfx('move');
+          renderBoard();
+        };
+        $('btnLeft').addEventListener('click', () => moveCursor(0, -1));
+        $('btnRight').addEventListener('click', () => moveCursor(0, 1));
+        $('btnUp').addEventListener('click', () => moveCursor(-1, 0));
+        $('btnDown').addEventListener('click', () => moveCursor(1, 0));
+        $('btnRotate').addEventListener('click', () => {
+          const item = state.game.catalog[state.game.selectedCatalogIdx];
+          if (!item) return;
+          item.cells = rotateCells(item.cells);
+          sfx('rotate');
+          renderCatalog();
+          renderBoard();
+        });
+        $('btnPlace').addEventListener('click', placeSelectedShape);
+
+        // Keyboard controls (1-4, Arrows/WASD, R, Enter/Space)
+        window.addEventListener('keydown', (e) => {
+          if ($('titleOverlay').classList.contains('open') || $('settingsOverlay').classList.contains('open') || $('lbOverlay').classList.contains('open')) return;
+          if (['1', '2', '3', '4'].includes(e.key)) {
+            state.game.selectedCatalogIdx = Number(e.key) - 1;
+            sfx('select');
+            renderCatalog();
+            renderBoard();
+          } else if (e.key === 'ArrowLeft' || e.key.toLowerCase() === 'a') moveCursor(0, -1);
+          else if (e.key === 'ArrowRight' || e.key.toLowerCase() === 'd') moveCursor(0, 1);
+          else if (e.key === 'ArrowUp' || e.key.toLowerCase() === 'w') moveCursor(-1, 0);
+          else if (e.key === 'ArrowDown' || e.key.toLowerCase() === 's') moveCursor(1, 0);
+          else if (e.key.toLowerCase() === 'r') $('btnRotate').click();
+          else if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            placeSelectedShape();
+          }
+        });
+
+        // Settings & Leaderboard drawers
+        $('btnGearTop').addEventListener('click', () => $('settingsOverlay').classList.add('open'));
+        $('btnTitleSettings').addEventListener('click', () => $('settingsOverlay').classList.add('open'));
+        $('btnCloseSettings').addEventListener('click', () => $('settingsOverlay').classList.remove('open'));
+
+        $('btnLbTop').addEventListener('click', () => { renderLeaderboard(); $('lbOverlay').classList.add('open'); });
+        $('btnTitleLb').addEventListener('click', () => { renderLeaderboard(); $('lbOverlay').classList.add('open'); });
+        $('btnCloseLb').addEventListener('click', () => $('lbOverlay').classList.remove('open'));
+
+        document.querySelectorAll('.acc-trigger').forEach((b) => b.addEventListener('click', () => b.parentElement.classList.toggle('open')));
+
+        // Music folder
+        $('musicDirInput').addEventListener('change', (e) => {
+          const files = Array.from(e.target.files || []).filter((f) => f.type.startsWith('audio/') || /\.(mp3|ogg|wav|m4a)$/i.test(f.name));
+          if (!files.length) return toast('No audio files found');
+          state.audio.tracks = files.map((f) => ({ name: f.name, url: URL.createObjectURL(f) }));
+          $('trackSelect').innerHTML = state.audio.tracks.map((t, i) => `<option value="${i}">${escapeHtml(t.name)}</option>`).join('');
+          playTrack(0);
+          toast(`Loaded ${files.length} tracks`);
+        });
+        $('trackSelect').addEventListener('change', (e) => playTrack(Number(e.target.value)));
+        $('btnMusicPlay').addEventListener('click', () => {
+          if (!state.audio.tracks.length) return toast('Select a music folder first');
+          if (state.audio.el.paused) { state.audio.el.play().catch(() => {}); $('btnMusicPlay').textContent = 'Pause'; }
+          else { state.audio.el.pause(); $('btnMusicPlay').textContent = 'Play'; }
+        });
+        $('btnMusicNext').addEventListener('click', () => playTrack(state.audio.idx + 1));
+        const toggleMute = () => {
+          state.prefs.muted = !state.prefs.muted;
+          state.audio.el.muted = state.prefs.muted;
+          saveStorage();
+          renderTitleStats();
+        };
+        $('btnMute').addEventListener('click', toggleMute);
+        $('btnMusicMute').addEventListener('click', toggleMute);
+        $('volRange').addEventListener('input', (e) => {
+          state.prefs.volume = Number(e.target.value) / 100;
+          state.audio.el.volume = state.prefs.volume;
+          saveStorage();
+          renderTitleStats();
+        });
+
+        // Artwork folder & slots
+        const setArt = (slot, file) => {
+          if (!file) return;
+          state.art[slot] = URL.createObjectURL(file);
+          const count = Object.values(state.art).filter(Boolean).length;
+          $('artBadge').textContent = count ? `${count} Custom` : 'Default';
+          renderBoard();
+        };
+        $('artDirInput').addEventListener('change', (e) => {
+          const files = Array.from(e.target.files || []);
+          let hits = 0;
+          for (const f of files) {
+            const base = f.name.toLowerCase().replace(/\.[^.]+$/, '');
+            if (['empty', 'crimson', 'cobalt', 'emerald', 'amber', 'violet', 'cursor'].includes(base)) {
+              setArt(base, f);
+              hits++;
+            }
+          }
+          toast(hits ? `Matched ${hits} tiles` : 'No matching tile names');
+        });
+        document.querySelectorAll('[data-art]').forEach((inp) => inp.addEventListener('change', (e) => setArt(inp.dataset.art, e.target.files[0])));
+        $('btnResetArt').addEventListener('click', () => {
+          state.art = {};
+          $('artBadge').textContent = 'Default';
+          renderBoard();
+          toast('Artwork reset');
+        });
+
+        // AI JSON
+        $('aiEnabledToggle').addEventListener('change', (e) => {
+          state.ai.enabled = e.target.checked;
+          saveStorage();
+          renderTitleStats();
+        });
+        $('aiFileInput').addEventListener('change', (e) => {
+          const f = e.target.files && e.target.files[0];
+          if (!f) return;
+          const r = new FileReader();
+          r.onload = () => {
+            try {
+              Object.assign(state.ai, JSON.parse(String(r.result)));
+              saveStorage();
+              renderTitleStats();
+              toast('AI JSON loaded');
+            } catch (err) { toast('Invalid JSON'); }
+          };
+          r.readAsText(f);
+        });
+        $('btnApplyAi').addEventListener('click', () => {
+          try {
+            Object.assign(state.ai, JSON.parse($('aiJsonEditor').value));
+            saveStorage();
+            renderTitleStats();
+            toast('AI JSON applied');
+          } catch (err) { toast('JSON syntax error'); }
+        });
+        $('btnExportAi').addEventListener('click', () => {
+          const blob = new Blob([JSON.stringify(state.ai, null, 2)], { type: 'application/json' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = 'colour-lines-ai.json';
+          a.click();
+          URL.revokeObjectURL(url);
+        });
+
+        // Game & Memory
+        $('btnResetBoard').addEventListener('click', () => {
+          startMatch(state.prefs.playerCount, state.prefs.minutes, state.prefs.names);
+          $('settingsOverlay').classList.remove('open');
+        });
+        $('btnClearSave').addEventListener('click', () => {
+          localStorage.removeItem(KEYS.SAVE);
+          renderTitleStats();
+          toast('Saved match cleared');
+        });
+        const clearLb = () => {
+          state.leaderboard = [];
+          saveStorage();
+          renderLeaderboard();
+          toast('Leaderboard cleared');
+        };
+        $('btnClearLb').addEventListener('click', clearLb);
+        $('btnClearLbMemory').addEventListener('click', clearLb);
+
+        // Leaderboard add/save/import/export
+        const pushLb = (name, score, lines, players) => {
+          const clean = (name || 'Player').trim().slice(0, 18);
+          state.leaderboard.push({ name: clean, score, lines, players, date: Date.now() });
+          saveStorage();
+          renderLeaderboard();
+          toast('Saved to Leaderboard');
+        };
+        $('lbAddForm').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const name = $('lbManualName').value.trim();
+          if (!name) return toast('Enter a name');
+          pushLb(name, state.memory.highScore, state.memory.totalLines, state.game.players.length || 1);
+          $('lbManualName').value = '';
+        });
+        $('btnSaveEndLb').addEventListener('click', () => {
+          const top = [...state.game.players].sort((a, b) => b.score - a.score)[0];
+          pushLb($('endNameInput').value, top ? top.score : 0, state.game.linesCleared, state.game.players.length);
+        });
+        $('btnEndReplay').addEventListener('click', () => {
+          $('endModal').classList.remove('open');
+          startMatch(state.prefs.playerCount, state.prefs.minutes, state.prefs.names);
+        });
+        $('btnEndTitle').addEventListener('click', () => {
+          $('endModal').classList.remove('open');
+          $('titleOverlay').classList.add('open');
+          renderTitleStats();
+        });
+        $('btnExportLb').addEventListener('click', () => {
+          const blob = new Blob([JSON.stringify({ memory: state.memory, leaderboard: state.leaderboard }, null, 2)], { type: 'application/json' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = 'colour-lines-leaderboard.json';
+          a.click();
+          URL.revokeObjectURL(url);
+        });
+        $('importLbInput').addEventListener('change', (e) => {
+          const f = e.target.files && e.target.files[0];
+          if (!f) return;
+          const r = new FileReader();
+          r.onload = () => {
+            try {
+              const d = JSON.parse(String(r.result));
+              if (Array.isArray(d.leaderboard)) state.leaderboard = d.leaderboard.concat(state.leaderboard);
+              saveStorage();
+              renderLeaderboard();
+              toast('Leaderboard imported');
+            } catch (err) { toast('Invalid JSON'); }
+          };
+          r.readAsText(f);
+        });
+      }
+
+      loadStorage();
+      wireEvents();
+      state.game.board = createEmptyBoard();
+      shuffleWeights();
+      state.game.catalog = [randomCatalogItem(), randomCatalogItem(), randomCatalogItem(), randomCatalogItem()];
+      state.game.players = [{ name: state.prefs.names[0] || 'Player 1', score: 0, isAi: false }];
+      renderAll();
+    })();
+  </script>
+
+<script src="../leaderboard.js"></script>
+<script>
+/* PortalHubNav+Leaderboard bootstrap */
+(function(){
+  var back=document.getElementById('portalBackBtn');
+  function hubTarget(){ return '../../0-School_Portal_Main.html#hub'; }
+  if(back) back.addEventListener('click', function(){ if(history.length>1) history.back(); else location.href=hubTarget(); });
+  var hub=document.getElementById('portalHubBtn');
+  if(hub) hub.addEventListener('click', function(){ location.href=hubTarget(); });
+  try {
+    if(window.PortalLeaderboard) window.PortalLeaderboard.init({ gameId: "blocktris", gameName: "Blocktris", metric:'score', direction:'desc' });
+  } catch(e) {}
+})();
+</script>
+
+<script>
+window.__portalSubmitScore = async function(score, meta){ try { if(window.PortalLeaderboard) return await window.PortalLeaderboard.submitScore({ score: score, meta: meta||{} }); } catch(e){} };
+</script>
+
+<div id="portalLbOverlay" style="display:none;position:fixed;inset:0;z-index:100000;background:rgba(0,0,0,.55);padding:72px 12px 20px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif">
+  <div style="max-width:520px;margin:0 auto;background:#fbf6ee;color:#2a1b13;border-radius:16px;padding:16px;max-height:calc(100vh - 92px);overflow:auto">
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px">
+      <h2 style="margin:0;font-size:18px;color:#2d1a12">Leaderboard</h2>
+      <button id="portalLbClose" type="button" style="border:none;background:#efe4d6;color:#4b2e21;border-radius:8px;padding:8px 10px;font:inherit;font-weight:700;cursor:pointer">Close</button>
+    </div>
+    <p id="portalLbMeta" style="margin:0 0 10px;font-size:13px;color:#8b7163;line-height:1.4">Your best scores on this device. School-wide sync can be connected later.</p>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px">
+      <select id="portalLbScope" style="flex:1;min-width:120px;padding:10px;border:1.5px solid #eadfd2;border-radius:10px;background:#fff;color:#2a1b13;font:inherit">
+        <option value="school">Top scores</option><option value="class">My class</option><option value="personal">My scores</option>
+      </select>
+      <select id="portalLbPeriod" style="flex:1;min-width:120px;padding:10px;border:1.5px solid #eadfd2;border-radius:10px;background:#fff;color:#2a1b13;font:inherit">
+        <option value="all">All time</option><option value="weekly">This week</option><option value="daily">Today</option>
+      </select>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px">
+      <button id="portalLbRefresh" type="button" style="border:none;background:#4b2e21;color:#fff;border-radius:10px;padding:10px 14px;font:inherit;font-weight:700;cursor:pointer">Refresh</button>
+      <button id="portalLbSubmit" type="button" style="border:none;background:#fff;color:#4b2e21;box-shadow:inset 0 0 0 1.5px #4b2e21;border-radius:10px;padding:10px 14px;font:inherit;font-weight:700;cursor:pointer">Save score</button>
+    </div>
+    <div id="portalLbList" style="display:flex;flex-direction:column;gap:8px"></div>
+  </div>
+</div>
+<script>
+(function(){
+  function esc(s){ return String(s==null?'':s).replace(/[&<>"]/g,function(c){return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c];}); }
+  var btn=document.getElementById('portalLbBtn'), ov=document.getElementById('portalLbOverlay');
+  if(!btn||!ov) return;
+  var close=document.getElementById('portalLbClose'), refresh=document.getElementById('portalLbRefresh'), submit=document.getElementById('portalLbSubmit');
+  var scopeSel=document.getElementById('portalLbScope'), periodSel=document.getElementById('portalLbPeriod');
+  var list=document.getElementById('portalLbList'), meta=document.getElementById('portalLbMeta');
+  function guessScore(){
+    var cands=[window.score, window.gameScore, window.points, window.currentScore, window.totalScore];
+    for(var i=0;i<cands.length;i++){ if(typeof cands[i]==='number' && isFinite(cands[i])) return cands[i]; }
+    try{ var el=document.querySelector('[id*=score],[class*=score],[data-score]'); if(el){ var n=parseFloat(String(el.textContent||'').replace(/[^0-9.\-]/g,'')); if(isFinite(n)) return n; } }catch(e){}
+    return null;
+  }
+  async function render(){
+    if(!window.PortalLeaderboard){ list.innerHTML='<div style="color:#8b7163;font-size:13px">Leaderboard unavailable.</div>'; return; }
+    var q={scope:scopeSel.value, period:periodSel.value, limit:10};
+    var res=await PortalLeaderboard.getLeaderboard(q);
+    var mine=await PortalLeaderboard.getMyBest({period:q.period});
+    meta.textContent=(mine.best?('Your best: '+mine.best.score+'. '):'No saved score yet. ')+'Source: '+(res.adapter||'local')+'. Compete with classmates when school sync is enabled.';
+    if(!res.items.length){ list.innerHTML='<div style="color:#8b7163;font-size:13px;padding:8px 0">No scores yet. Play, then tap Save score.</div>'; return; }
+    list.innerHTML=res.items.map(function(r,i){
+      return '<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;background:#fff;border:1px solid #eadfd2;border-radius:12px">'
+        +'<div style="display:flex;align-items:center;gap:10px;min-width:0"><div style="width:28px;height:28px;border-radius:50%;background:#efe4d6;color:#4b2e21;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:12px;flex-shrink:0">'+(i+1)+'</div><div style="min-width:0"><b style="display:block;font-size:14px;color:#2d1a12;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+esc(r.displayName||'Player')+'</b><small style="display:block;font-size:12px;color:#8b7163">'+esc(r.classId||r.role||'student')+' · '+new Date(r.playedAt).toLocaleDateString()+'</small></div></div>'
+        +'<div style="font-weight:800;color:#2d1a12;font-size:16px">'+esc(r.score)+'</div></div>';
+    }).join('');
+  }
+  btn.addEventListener('click', function(){ ov.style.display='block'; render(); });
+  close.addEventListener('click', function(){ ov.style.display='none'; });
+  refresh.addEventListener('click', render);
+  scopeSel.addEventListener('change', render);
+  periodSel.addEventListener('change', render);
+  submit.addEventListener('click', async function(){
+    var s = guessScore();
+    if(s==null){ var v = prompt('Enter your score to save to the leaderboard:'); if(v==null) return; s=parseFloat(v); }
+    if(!isFinite(s)) { alert('Could not detect a valid score.'); return; }
+    var res = await window.__portalSubmitScore(s, {source:'manual'});
+    if(res && res.ok) { await render(); alert(res.isBest ? 'Saved! New personal best: '+s : 'Score saved: '+s); }
+    else { alert('Score could not be saved.'); }
+  });
+})();
+</script>
+</body>
+</html>

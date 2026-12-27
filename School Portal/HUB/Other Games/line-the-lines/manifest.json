@@ -1,0 +1,30 @@
+{
+  "id": "line-the-lines",
+  "name": "LineTheLines",
+  "version": "1.0.0",
+  "type": "game",
+  "entry": "../LineTheLines.html",
+  "roles": [
+    "student",
+    "admin",
+    "teacher",
+    "parent"
+  ],
+  "menu": {
+    "label": "LineTheLines",
+    "icon": "gamepad",
+    "order": 21
+  },
+  "leaderboard": {
+    "enabled": true,
+    "metric": "score",
+    "direction": "desc"
+  },
+  "contributes": {
+    "routes": [],
+    "views": [
+      "../LineTheLines.html"
+    ],
+    "settings": {}
+  }
+}

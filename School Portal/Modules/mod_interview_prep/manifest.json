@@ -1,0 +1,14 @@
+{
+  "id": "mod_interview_prep",
+  "name": "Interview Prep",
+  "version": "1.0.0",
+  "type": "feature",
+  "entry": "../mod_interview_prep.html",
+  "roles": ["student", "admin"],
+  "menu": { "label": "Interview Prep", "icon": "microphone", "order": 22 },
+  "contributes": {
+    "routes": [],
+    "views": ["../mod_interview_prep.html"],
+    "settings": {}
+  }
+}

@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<title>Wellbeing &amp; Study Balance Check-in</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--brown:#4b2e21;--brown-d:#2d1a12;--brown-l:#7a5340;--tan:#dcbc8f;--cream:#fbf6ee;--ink:#2a1b13;--muted:#8b7163;--line:#eadfd2;--danger:#b23b2e;--ok:#2f6b3a;--warn:#a8701a}
+[hidden]{display:none!important}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--brown);color:#fff;min-height:100vh;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
+input,select,textarea{font:inherit;color:var(--ink)}
+.hdr{position:sticky;top:0;z-index:30;height:62px;background:#fff;color:var(--brown-d);display:flex;align-items:center;gap:8px;padding:0 14px;box-shadow:0 1px 6px rgba(0,0,0,.2)}
+.back{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--brown-d);font-size:22px;line-height:1}
+.back svg{width:24px;height:24px}
+.hdr-name{margin-left:auto;font-weight:700;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.main{max-width:560px;margin:0 auto;padding:16px 12px 40px}
+.pagetitle{font-family:Georgia,"Times New Roman",serif;font-size:23px;font-weight:700;color:#fff;margin:4px 2px 4px}
+.lede{font-size:13px;color:rgba(255,255,255,.78);line-height:1.5;margin:0 2px 14px}
+.sec{background:var(--cream);color:var(--ink);border-radius:16px;padding:16px;margin-bottom:12px}
+.sec h2{font-size:16px;color:var(--brown-d);margin-bottom:4px}
+.hint{font-size:13px;color:var(--muted);line-height:1.5;margin-bottom:12px}
+.btn{display:inline-block;padding:11px 16px;border-radius:10px;background:var(--brown);color:#fff;font-weight:600;font-size:14px;text-align:center}
+.btn.small{padding:8px 12px;font-size:13px;border-radius:8px}
+.btn.ghost{background:#fff;color:var(--brown);box-shadow:inset 0 0 0 1.5px var(--brown)}
+.btn.tan{background:var(--tan);color:var(--brown-d)}
+.btn.full{display:block;width:100%;margin-top:8px}
+.btn-row{display:flex;gap:8px;flex-wrap:wrap}
+.pills{display:flex;gap:6px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none}
+.pills::-webkit-scrollbar{display:none}
+.pill{padding:7px 14px;border-radius:20px;font-size:13px;font-weight:600;background:#efe4d6;color:var(--brown);white-space:nowrap;display:inline-block}
+.pill.on{background:var(--brown);color:#fff}
+.q{background:#fff;border-radius:14px;padding:14px;margin-bottom:10px;border:1px solid var(--line)}
+.q .qtxt{font-size:14px;line-height:1.5;color:var(--brown-d);margin-bottom:8px;font-weight:600}
+.scale{display:flex;gap:6px}
+.scale button{flex:1;padding:10px 4px;border-radius:9px;background:#efe4d6;color:var(--brown);font-weight:700;font-size:13px;border:1.5px solid transparent}
+.scale button.on{background:var(--brown);color:#fff;border-color:var(--brown)}
+.scale .lbl{display:block;font-size:9px;font-weight:500;margin-top:2px;opacity:.7}
+.stat-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.stat{flex:1;min-width:80px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px;text-align:center}
+.stat b{display:block;font-size:18px;color:var(--brown-d)}
+.stat span{font-size:10px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.prog{height:8px;border-radius:6px;background:#efe4d6;overflow:hidden;margin:6px 0}
+.prog i{display:block;height:100%;background:var(--brown);border-radius:6px}
+.tag{display:inline-block;font-size:11px;background:#efe4d6;color:var(--brown);padding:2px 8px;border-radius:20px;margin-top:4px}
+.tag.ok{background:#e1f0df;color:var(--ok)}
+.tag.warn{background:#fbe8d2;color:var(--warn)}
+.tag.bad{background:#fbe3df;color:var(--danger)}
+.note{background:#fff;border-left:3px solid var(--tan);padding:10px 12px;border-radius:8px;font-size:12px;line-height:1.5;color:#5e4b3f;margin:8px 0}
+.history-row{display:flex;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px solid var(--line);font-size:13px}
+.history-row:last-child{border-bottom:none}
+.history-row span{color:var(--muted)}
+.toast{position:fixed;top:74px;left:50%;transform:translate(-50%,-6px);background:var(--brown-d);color:#fff;padding:10px 16px;border-radius:10px;font-size:14px;z-index:200;opacity:0;transition:opacity .25s,transform .25s;pointer-events:none;max-width:90%;text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.toast.error{background:#7b241c}
+.toast.success{background:#2f6b3a}
+
+/* --- injected: main-app header + portrait guard --- */
+.hdr-l{display:flex;align-items:center;gap:4px;flex-shrink:0}
+.badge{width:44px;height:44px;display:flex;align-items:center;justify-content:center;flex-shrink:0;text-decoration:none}
+.badge img{width:100%;height:100%;object-fit:contain}
+.hdr-name{margin-left:auto;font-weight:700;font-size:15px;color:var(--brown-d);text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.back svg{width:24px;height:24px}
+#portraitGuard{display:none;position:fixed;inset:0;z-index:9999;background:rgba(45,26,18,.96);color:#fff;align-items:center;justify-content:center;text-align:center;padding:24px}
+#portraitGuard .pg-card{max-width:320px}
+#portraitGuard h2{font-size:20px;margin-bottom:8px}
+#portraitGuard p{font-size:14px;line-height:1.5;color:rgba(255,255,255,.85)}
+@media (orientation: landscape) and (max-height: 520px){#portraitGuard{display:flex}}
+</style>
+</head>
+<body>
+<header class="hdr">
+  <div class="hdr-l">
+    <button class="back" id="backBtn" aria-label="Back" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg></button>
+    <a class="badge" href="../0-School_Portal_Main.html" aria-label="Go to main app"><img src="../../Assets/logos/Ethan_School_Logo.webp" alt="Ethan logo" onerror="this.style.display='none'"></a>
+  </div>
+  <div class="hdr-name">Wellbeing &amp;amp; Study Balance Check-in</div>
+</header>
+
+<div id="portraitGuard" aria-live="polite">
+  <div class="pg-card">
+    <h2>Portrait mode recommended</h2>
+    <p>This School Portal module is designed for mobile portrait view. Please rotate your device for the best experience.</p>
+  </div>
+</div>
+<main class="main" id="main"></main>
+<div class="toast" id="toast"></div>
+
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const svg = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+const ICON = { back: svg('<path d="M15 18l-6-6 6-6"/>') };
+
+function toast(msg, type = 'info') {
+  const t = $('toast'); t.textContent = msg;
+  t.className = 'toast show ' + (type === 'info' ? '' : type);
+  clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.remove('show'), 2600);
+}
+
+let dbPromise = null;
+function openDB() {
+  if (!dbPromise) dbPromise = new Promise((res, rej) => {
+    const r = indexedDB.open('ethan_pathways_v1', 1);
+    r.onupgradeneeded = () => r.result.createObjectStore('kv');
+    r.onsuccess = () => res(r.result);
+    r.onerror = () => rej(r.error);
+  });
+  return dbPromise;
+}
+function tx(mode, fn) {
+  return openDB().then(db => new Promise((res, rej) => {
+    const t = db.transaction('kv', mode);
+    const req = fn(t.objectStore('kv'));
+    t.oncomplete = () => res(req ? req.result : undefined);
+    t.onerror = () => rej(t.error);
+  }));
+}
+const store = { get: k => tx('readonly', s => s.get(k)), put: (k, v) => tx('readwrite', s => s.put(v, k)), del: k => tx('readwrite', s => s.delete(k)) };
+
+const toISO = d => new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+const todayISO = () => toISO(new Date());
+function fmtDate(s) {
+  if (!s) return '';
+  const d = new Date(String(s).length <= 10 ? s + 'T12:00:00' : s);
+  return isNaN(d) ? String(s) : d.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' });
+}
+
+/* ---------- Check-in questions ----------
+   No diagnosis, no labels, no clinical claims. Just gentle self-reflection and
+   pointers to real support if the learner wants it.
+------------------------------------------------------------------- */
+const QUESTIONS = [
+  { id:'mood', text:'How is your mood today?', low:'Low', high:'Good' },
+  { id:'sleep', text:'How well did you sleep last night?', low:'Poorly', high:'Well' },
+  { id:'energy', text:'How is your energy level?', low:'Low', high:'High' },
+  { id:'stress', text:'How stressed do you feel about school?', low:'Calm', high:'Very stressed' },
+  { id:'friends', text:'How connected do you feel with friends?', low:'Isolated', high:'Connected' },
+  { id:'home', text:'How supported do you feel at home?', low:'Unsupported', high:'Supported' },
+  { id:'focus', text:'How well can you focus on schoolwork?', low:'Not well', high:'Very well' }
+];
+
+const S = {
+  view: 'checkin',   // checkin | history | support
+  today: {},         // question id -> 1..5
+  history: [],       // [{ date, answers, summary }]
+  note: ''
+};
+
+function summaryOf(answers) {
+  const vals = Object.values(answers).filter(v => v);
+  if (!vals.length) return { label: 'Not enough answers', pct: 0 };
+  const avg = vals.reduce((n, v) => n + v, 0) / vals.length;
+  // Mood, sleep, energy, friends, home, focus higher is better; stress higher is worse
+  const inv = { mood: 0, sleep: 0, energy: 0, stress: 1, friends: 0, home: 0, focus: 0 };
+  let sum = 0, count = 0;
+  for (const [id, v] of Object.entries(answers)) {
+    if (!v) continue;
+    const score = inv[id] ? (6 - v) : v;
+    sum += score; count++;
+  }
+  const avg2 = count ? sum / count : 3;
+  const pct = Math.round(avg2 / 5 * 100);
+  let label = 'Balanced';
+  if (pct < 45) label = 'Needs care';
+  else if (pct < 65) label = 'Okay';
+  else if (pct >= 80) label = 'Thriving';
+  return { label, pct };
+}
+
+function render() {
+  $('backBtn').innerHTML = ICON.back;
+  if (S.view === 'history') return renderHistory();
+  if (S.view === 'support') return renderSupport();
+  return renderCheckin();
+}
+
+function renderCheckin() {
+  const answered = Object.values(S.today).filter(Boolean).length;
+  return `
+    <h1 class="pagetitle">Wellbeing &amp; Study Balance Check-in</h1>
+    <p class="lede">A short, gentle check-in. This is not a diagnosis and it never labels you. If you want to talk to someone, the support tab shows who to contact.</p>
+
+    <div class="sec">
+      <h2>Today's check-in</h2>
+      <p class="hint">${answered} of ${QUESTIONS.length} answered.</p>
+      <div class="prog"><i style="width:${Math.round(answered / QUESTIONS.length * 100)}%"></i></div>
+    </div>
+
+    ${QUESTIONS.map(q => {
+      const cur = S.today[q.id] || 0;
+      return `<div class="q">
+        <div class="qtxt">${esc(q.text)}</div>
+        <div class="scale">
+          ${[1,2,3,4,5].map(n => `<button class="${cur === n ? 'on' : ''}" data-a="ans" data-v="${q.id}|${n}">
+            ${n}<span class="lbl">${n === 1 ? esc(q.low) : n === 5 ? esc(q.high) : ''}</span>
+          </button>`).join('')}
+        </div>
+      </div>`;
+    }).join('')}
+
+    <div class="sec">
+      <h2>A note to yourself (optional)</h2>
+      <div class="field">
+        <textarea id="noteInput" rows="3" placeholder="What is on your mind today?">${esc(S.note)}</textarea>
+      </div>
+      <button class="btn full" data-a="save">Save check-in</button>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn ghost small" data-a="history">View history</button>
+      <button class="btn ghost small" data-a="support">Get support</button>
+    </div>
+  `;
+}
+
+function renderHistory() {
+  const list = S.history.slice().reverse();
+  return `
+    <h1 class="pagetitle">Check-in history</h1>
+    <p class="lede">Your past check-ins are stored on this device only. You can clear them at any time.</p>
+
+    ${list.length ? list.map(h => {
+      const s = summaryOf(h.answers);
+      return `<div class="sec">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+          <h2 style="margin:0">${esc(fmtDate(h.date))}</h2>
+          <span class="tag ${s.pct < 45 ? 'bad' : s.pct < 65 ? 'warn' : 'ok'}">${esc(s.label)} · ${s.pct}%</span>
+        </div>
+        ${QUESTIONS.map(q => h.answers[q.id] ? `<div class="history-row"><span>${esc(q.text)}</span><b>${h.answers[q.id]}/5</b></div>` : '').join('')}
+        ${h.note ? `<div class="note" style="margin-top:8px">${esc(h.note)}</div>` : ''}
+      </div>`;
+    }).join('') : '<div class="note">No check-ins saved yet.</div>'}
+
+    ${S.history.length ? `<button class="btn full danger" data-a="clearhist">Clear history</button>` : ''}
+    <button class="btn full tan" data-a="back">Back to check-in</button>
+  `;
+}
+
+function renderSupport() {
+  return `
+    <h1 class="pagetitle">Get support</h1>
+    <p class="lede">If you are struggling, you deserve support. This tool does not replace a person. Please reach out to one of these.</p>
+
+    <div class="sec">
+      <h2>People who can help at school</h2>
+      <div class="note"><b>Class teacher</b> — start here. They can point you to the right support.</div>
+      <div class="note"><b>School counsellor or guidance teacher</b> — if your school has one, they are trained to help.</div>
+      <div class="note"><b>School nurse</b> — for physical health or sleep concerns.</div>
+      <div class="note"><b>Principal or deputy</b> — for serious concerns or if you are unsure who to ask.</div>
+    </div>
+
+    <div class="sec">
+      <h2>Outside school</h2>
+      <div class="note"><b>Trusted adult at home</b> — a parent, guardian, aunt, uncle, older sibling or family friend.</div>
+      <div class="note"><b>Local clinic or doctor</b> — for physical or mental health concerns.</div>
+      <div class="note"><b>Local helpline</b> — check your country's health or child-protection helpline. Numbers vary by country and are not bundled here.</div>
+    </div>
+
+    <div class="sec">
+      <div class="note"><b>Please note:</b> this tool never diagnoses, never labels and never shares your data. It is a private check-in, not medical advice.</div>
+      <button class="btn full tan" data-a="back">Back to check-in</button>
+    </div>
+  `;
+}
+
+function act(a, v) {
+  switch (a) {
+    case 'back':
+      if (S.view !== 'checkin') { S.view = 'checkin'; return render(); }
+      if (history.length > 1) history.back();
+      else location.href = '../0-School_Portal_Main.html';
+      return;
+    case 'ans': {
+      const [qid, n] = v.split('|');
+      S.today[qid] = +n;
+      return render();
+    }
+    case 'save': {
+      const note = $('noteInput')?.value || '';
+      S.note = note;
+      const answered = Object.values(S.today).filter(Boolean).length;
+      if (!answered) { toast('Answer at least one question', 'error'); return; }
+      const rec = { date: todayISO(), answers: { ...S.today }, note };
+      S.history.push(rec);
+      store.put('wellbeing_history', S.history);
+      toast('Check-in saved', 'success');
+      S.today = {}; S.note = '';
+      return render();
+    }
+    case 'history': S.view = 'history'; return render();
+    case 'support': S.view = 'support'; return render();
+    case 'clearhist': {
+      if (!confirm('Clear all saved check-ins?')) return;
+      S.history = []; store.put('wellbeing_history', S.history); return render();
+    }
+  }
+}
+
+document.addEventListener('click', e => {
+  const el = e.target.closest('[data-a]');
+  if (el) act(el.dataset.a, el.dataset.v);
+});
+
+(async function init() {
+  try {
+    const h = await store.get('wellbeing_history');
+    if (Array.isArray(h)) S.history = h;
+  } catch (_) {}
+  render();
+})();
+</script>
+
+<script>
+/* PortalMainNavInit */
+(function(){
+  var b=document.getElementById('backBtn');
+  if(b){ b.addEventListener('click', function(){ if(history.length>1) history.back(); else location.href='../0-School_Portal_Main.html'; }); }
+  // portrait guard is CSS-driven; this ensures it doesn't block when not landscape-phone
+})();
+</script>
+</body>
+</html>

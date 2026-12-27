@@ -1,0 +1,14 @@
+{
+  "id": "mod_cursive_lab",
+  "name": "Cursive Lab",
+  "version": "1.0.0",
+  "type": "feature",
+  "entry": "../mod_cursive_lab.html",
+  "roles": ["student", "admin"],
+  "menu": { "label": "Cursive Lab", "icon": "pen-fancy", "order": 16 },
+  "contributes": {
+    "routes": [],
+    "views": ["../mod_cursive_lab.html"],
+    "settings": {}
+  }
+}

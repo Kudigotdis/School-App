@@ -1,0 +1,36 @@
+{
+  "default": "en",
+  "languages": [
+    {
+      "code": "en",
+      "label": "English",
+      "status": "starter"
+    },
+    {
+      "code": "tn",
+      "label": "Setswana",
+      "status": "translation_required"
+    },
+    {
+      "code": "af",
+      "label": "Afrikaans",
+      "status": "translation_required"
+    },
+    {
+      "code": "zu",
+      "label": "isiZulu",
+      "status": "translation_required"
+    },
+    {
+      "code": "xh",
+      "label": "isiXhosa",
+      "status": "translation_required"
+    },
+    {
+      "code": "sn",
+      "label": "Shona",
+      "status": "translation_required"
+    }
+  ],
+  "rule": "Do not machine-translate legal, admissions, safety, health, or funding guidance without human review."
+}

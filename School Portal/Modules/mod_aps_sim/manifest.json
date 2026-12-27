@@ -1,0 +1,14 @@
+{
+  "id": "mod_aps_sim",
+  "name": "APS Simulator",
+  "version": "1.0.0",
+  "type": "feature",
+  "entry": "../mod_aps_sim.html",
+  "roles": ["student", "admin"],
+  "menu": { "label": "APS Simulator", "icon": "calculator", "order": 13 },
+  "contributes": {
+    "routes": [],
+    "views": ["../mod_aps_sim.html"],
+    "settings": {}
+  }
+}

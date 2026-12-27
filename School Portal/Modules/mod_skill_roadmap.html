@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<title>Career Skills Roadmap</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--brown:#4b2e21;--brown-d:#2d1a12;--brown-l:#7a5340;--tan:#dcbc8f;--cream:#fbf6ee;--ink:#2a1b13;--muted:#8b7163;--line:#eadfd2;--danger:#b23b2e;--ok:#2f6b3a;--warn:#a8701a}
+[hidden]{display:none!important}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--brown);color:#fff;min-height:100vh;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
+input,select,textarea{font:inherit;color:var(--ink)}
+.hdr{position:sticky;top:0;z-index:30;height:62px;background:#fff;color:var(--brown-d);display:flex;align-items:center;gap:8px;padding:0 14px;box-shadow:0 1px 6px rgba(0,0,0,.2)}
+.back{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--brown-d);font-size:22px;line-height:1}
+.back svg{width:24px;height:24px}
+.hdr-name{margin-left:auto;font-weight:700;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.main{max-width:560px;margin:0 auto;padding:16px 12px 40px}
+.pagetitle{font-family:Georgia,"Times New Roman",serif;font-size:23px;font-weight:700;color:#fff;margin:4px 2px 4px}
+.lede{font-size:13px;color:rgba(255,255,255,.78);line-height:1.5;margin:0 2px 14px}
+.sec{background:var(--cream);color:var(--ink);border-radius:16px;padding:16px;margin-bottom:12px}
+.sec h2{font-size:16px;color:var(--brown-d);margin-bottom:4px}
+.hint{font-size:13px;color:var(--muted);line-height:1.5;margin-bottom:12px}
+.btn{display:inline-block;padding:11px 16px;border-radius:10px;background:var(--brown);color:#fff;font-weight:600;font-size:14px;text-align:center}
+.btn.small{padding:8px 12px;font-size:13px;border-radius:8px}
+.btn.ghost{background:#fff;color:var(--brown);box-shadow:inset 0 0 0 1.5px var(--brown)}
+.btn.tan{background:var(--tan);color:var(--brown-d)}
+.btn.full{display:block;width:100%;margin-top:8px}
+.btn-row{display:flex;gap:8px;flex-wrap:wrap}
+.field{margin-bottom:12px}
+.field>label{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:700;margin-bottom:5px}
+.field select{width:100%;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:#fff;outline:none;font-size:15px}
+.pills{display:flex;gap:6px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none}
+.pills::-webkit-scrollbar{display:none}
+.pill{padding:7px 14px;border-radius:20px;font-size:13px;font-weight:600;background:#efe4d6;color:var(--brown);white-space:nowrap;display:inline-block}
+.pill.on{background:var(--brown);color:#fff}
+.skill{display:flex;align-items:flex-start;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.skill:last-child{border-bottom:none}
+.skill .grow{flex:1;min-width:0}
+.skill b{font-size:14px;display:block}
+.skill .sub{font-size:12px;color:var(--muted);line-height:1.45;margin-top:2px}
+.skill input[type=checkbox]{width:18px;height:18px;margin-top:2px;flex-shrink:0}
+.tag{display:inline-block;font-size:11px;background:#efe4d6;color:var(--brown);padding:2px 8px;border-radius:20px;margin-top:4px}
+.tag.ok{background:#e1f0df;color:var(--ok)}
+.tag.warn{background:#fbe8d2;color:var(--warn)}
+.note{background:#fff;border-left:3px solid var(--tan);padding:10px 12px;border-radius:8px;font-size:12px;line-height:1.5;color:#5e4b3f;margin:8px 0}
+.chip-row{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.chip{font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:4px 10px;border-radius:20px;background:#efe4d6;color:var(--brown)}
+.project{background:#fff;border-radius:12px;padding:12px;margin-bottom:8px;border:1px solid var(--line)}
+.project b{font-size:14px;color:var(--brown-d)}
+.project p{font-size:12px;color:var(--muted);line-height:1.45;margin-top:4px}
+.toast{position:fixed;top:74px;left:50%;transform:translate(-50%,-6px);background:var(--brown-d);color:#fff;padding:10px 16px;border-radius:10px;font-size:14px;z-index:200;opacity:0;transition:opacity .25s,transform .25s;pointer-events:none;max-width:90%;text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.toast.error{background:#7b241c}
+.toast.success{background:#2f6b3a}
+
+/* --- injected: main-app header + portrait guard --- */
+.hdr-l{display:flex;align-items:center;gap:4px;flex-shrink:0}
+.badge{width:44px;height:44px;display:flex;align-items:center;justify-content:center;flex-shrink:0;text-decoration:none}
+.badge img{width:100%;height:100%;object-fit:contain}
+.hdr-name{margin-left:auto;font-weight:700;font-size:15px;color:var(--brown-d);text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.back svg{width:24px;height:24px}
+#portraitGuard{display:none;position:fixed;inset:0;z-index:9999;background:rgba(45,26,18,.96);color:#fff;align-items:center;justify-content:center;text-align:center;padding:24px}
+#portraitGuard .pg-card{max-width:320px}
+#portraitGuard h2{font-size:20px;margin-bottom:8px}
+#portraitGuard p{font-size:14px;line-height:1.5;color:rgba(255,255,255,.85)}
+@media (orientation: landscape) and (max-height: 520px){#portraitGuard{display:flex}}
+</style>
+</head>
+<body>
+<header class="hdr">
+  <div class="hdr-l">
+    <button class="back" id="backBtn" aria-label="Back" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg></button>
+    <a class="badge" href="../0-School_Portal_Main.html" aria-label="Go to main app"><img src="../../Assets/logos/Ethan_School_Logo.webp" alt="Ethan logo" onerror="this.style.display='none'"></a>
+  </div>
+  <div class="hdr-name">Career Skills Roadmap</div>
+</header>
+
+<div id="portraitGuard" aria-live="polite">
+  <div class="pg-card">
+    <h2>Portrait mode recommended</h2>
+    <p>This School Portal module is designed for mobile portrait view. Please rotate your device for the best experience.</p>
+  </div>
+</div>
+<main class="main" id="main"></main>
+<div class="toast" id="toast"></div>
+
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const svg = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+const ICON = { back: svg('<path d="M15 18l-6-6 6-6"/>') };
+
+function toast(msg, type = 'info') {
+  const t = $('toast'); t.textContent = msg;
+  t.className = 'toast show ' + (type === 'info' ? '' : type);
+  clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.remove('show'), 2600);
+}
+
+let dbPromise = null;
+function openDB() {
+  if (!dbPromise) dbPromise = new Promise((res, rej) => {
+    const r = indexedDB.open('ethan_pathways_v1', 1);
+    r.onupgradeneeded = () => r.result.createObjectStore('kv');
+    r.onsuccess = () => res(r.result);
+    r.onerror = () => rej(r.error);
+  });
+  return dbPromise;
+}
+function tx(mode, fn) {
+  return openDB().then(db => new Promise((res, rej) => {
+    const t = db.transaction('kv', mode);
+    const req = fn(t.objectStore('kv'));
+    t.oncomplete = () => res(req ? req.result : undefined);
+    t.onerror = () => rej(t.error);
+  }));
+}
+const store = { get: k => tx('readonly', s => s.get(k)), put: (k, v) => tx('readwrite', s => s.put(v, k)), del: k => tx('readwrite', s => s.delete(k)) };
+
+/* ---------- Role data — each skill is tagged essential/desirable, sourced/illustrative ---------- */
+const ROLES = [
+  {
+    id: 'software-dev', name: 'Software Developer', icon: '💻',
+    skills: [
+      { name: 'Programming (e.g. Python or JavaScript)', kind: 'essential', origin: 'sourced' },
+      { name: 'Problem-solving and debugging', kind: 'essential', origin: 'sourced' },
+      { name: 'Version control (Git)', kind: 'essential', origin: 'illustrative' },
+      { name: 'Working in a team', kind: 'essential', origin: 'illustrative' },
+      { name: 'Database basics', kind: 'desirable', origin: 'illustrative' },
+      { name: 'Cloud fundamentals', kind: 'desirable', origin: 'illustrative' }
+    ],
+    tools: ['Code editor (VS Code)', 'GitHub', 'Command line', 'Browser developer tools'],
+    quals: ['Certificate/diploma in IT or computer science', 'Degree in computer science or related field', 'Self-taught portfolio plus recognised short courses'],
+    projects: [
+      ['Personal website', 'Build and publish a simple portfolio site.'],
+      ['Small utility app', 'Create a tool that solves a real problem for your school or family.'],
+      ['Bug-fix diary', 'Pick an open-source project, fix a small issue, document the process.']
+    ],
+    localEntry: 'Entry-level roles typically ask for a portfolio, a relevant qualification or demonstrable projects. Requirements vary by employer — check local listings.'
+  },
+  {
+    id: 'electrician', name: 'Electrician', icon: '🔌',
+    skills: [
+      { name: 'Electrical safety and wiring', kind: 'essential', origin: 'sourced' },
+      { name: 'Reading technical diagrams', kind: 'essential', origin: 'sourced' },
+      { name: 'Fault-finding and testing', kind: 'essential', origin: 'sourced' },
+      { name: 'Customer communication', kind: 'desirable', origin: 'illustrative' },
+      { name: 'Small business basics', kind: 'desirable', origin: 'illustrative' }
+    ],
+    tools: ['Multimeter', 'Wire strippers', 'Hand and power tools', 'Safety gear'],
+    quals: ['Trade qualification or apprenticeship', 'Certificate in electrical installation', 'Licensing requirements vary by country'],
+    projects: [
+      ['Safety checklist', 'Create a checklist for a safe home electrical inspection.'],
+      ['Simple circuit diagram', 'Draw and label a basic lighting circuit.'],
+      ['Apprentice shadow day', 'Arrange to observe a qualified electrician for a day.']
+    ],
+    localEntry: 'Entry-level work usually requires a trade qualification or apprenticeship. Check local licensing and apprenticeship authority requirements.'
+  },
+  {
+    id: 'nurse', name: 'Nurse', icon: '🩺',
+    skills: [
+      { name: 'Patient care and observation', kind: 'essential', origin: 'sourced' },
+      { name: 'Anatomy and physiology basics', kind: 'essential', origin: 'sourced' },
+      { name: 'Communication and empathy', kind: 'essential', origin: 'sourced' },
+      { name: 'Record keeping', kind: 'desirable', origin: 'illustrative' },
+      { name: 'First aid and emergency response', kind: 'desirable', origin: 'illustrative' }
+    ],
+    tools: ['Stethoscope', 'Blood pressure monitor', 'Digital records system', 'Personal protective equipment'],
+    quals: ['Nursing diploma or degree', 'Registration with the local nursing council', 'Clinical placements'],
+    projects: [
+      ['First-aid fact sheet', 'Research and design a one-page first-aid reference.'],
+      ['Health talk', 'Prepare a short talk on a public health topic for your school.'],
+      ['Volunteer log', 'Record any care-related volunteering you do.']
+    ],
+    localEntry: 'Entry-level roles require a recognised nursing qualification and registration. Check local nursing council requirements.'
+  },
+  {
+    id: 'graphic-designer', name: 'Graphic Designer', icon: '🎨',
+    skills: [
+      { name: 'Visual design fundamentals', kind: 'essential', origin: 'sourced' },
+      { name: 'Design software (e.g. Illustrator, Inkscape)', kind: 'essential', origin: 'illustrative' },
+      { name: 'Typography', kind: 'essential', origin: 'sourced' },
+      { name: 'Client communication', kind: 'desirable', origin: 'illustrative' },
+      { name: 'Basic photography', kind: 'desirable', origin: 'illustrative' }
+    ],
+    tools: ['Design software', 'Sketchbook', 'Colour swatches', 'Camera or phone'],
+    quals: ['Design qualification or diploma', 'Strong portfolio', 'Short courses in specific tools'],
+    projects: [
+      ['10-piece portfolio', 'Create a small portfolio showing range and consistency.'],
+      ['Event poster', 'Design a poster for a real school or community event.'],
+      ['Brand refresh', 'Redesign a local small business logo and explain your choices.']
+    ],
+    localEntry: 'Employers usually value a portfolio over formal qualifications, though a relevant qualification helps. Check local design studio listings.'
+  },
+  {
+    id: 'accountant', name: 'Accountant', icon: '📊',
+    skills: [
+      { name: 'Bookkeeping and double-entry', kind: 'essential', origin: 'sourced' },
+      { name: 'Spreadsheets', kind: 'essential', origin: 'illustrative' },
+      { name: 'Attention to detail', kind: 'essential', origin: 'sourced' },
+      { name: 'Tax basics', kind: 'desirable', origin: 'illustrative' },
+      { name: 'Business software', kind: 'desirable', origin: 'illustrative' }
+    ],
+    tools: ['Spreadsheet software', 'Accounting software', 'Calculator', 'Filing system'],
+    quals: ['Accounting diploma or degree', 'Professional body membership (varies)', 'Practical experience'],
+    projects: [
+      ['One-month budget', 'Track a small budget and produce a simple report.'],
+      ['Club accounts', 'Offer to keep simple accounts for a school club.'],
+      ['Spreadsheet template', 'Build a reusable bookkeeping spreadsheet.']
+    ],
+    localEntry: 'Entry-level roles typically ask for an accounting qualification or studying towards one. Check local professional body requirements.'
+  }
+];
+
+const S = { role: ROLES[0].id, checked: {} };
+
+function roleById(id) { return ROLES.find(r => r.id === id) || ROLES[0]; }
+
+function render() {
+  $('backBtn').innerHTML = ICON.back;
+  const role = roleById(S.role);
+  const checked = S.checked[S.role] || {};
+  $('main').innerHTML = `
+    <h1 class="pagetitle">Career Skills Roadmap</h1>
+    <p class="lede">Choose a role to see essential and desirable skills, tools, qualifications, beginner projects and what local entry-level requirements usually look like. Sourced and illustrative items are labelled separately.</p>
+
+    <div class="sec">
+      <h2>Choose a role</h2>
+      <div class="pills">
+        ${ROLES.map(r => `<button class="pill ${r.id === S.role ? 'on' : ''}" data-a="role" data-v="${r.id}">${r.icon} ${esc(r.name)}</button>`).join('')}
+      </div>
+    </div>
+
+    <div class="sec">
+      <h2>${role.icon} ${esc(role.name)}</h2>
+      <p class="hint">Tick skills as you develop them. Progress stays on this device.</p>
+
+      <h3 style="font-size:14px;color:var(--brown-d);margin:10px 0 4px">Essential skills</h3>
+      ${role.skills.filter(s => s.kind === 'essential').map(s => `
+        <label class="skill">
+          <input type="checkbox" data-a="skill" data-v="${esc(s.name)}" ${checked[s.name] ? 'checked' : ''}>
+          <div class="grow"><b>${esc(s.name)}</b>
+            <div class="sub"><span class="tag ${s.origin === 'sourced' ? 'ok' : 'warn'}">${s.origin === 'sourced' ? 'Sourced' : 'Illustrative'}</span></div>
+          </div>
+        </label>`).join('')}
+
+      <h3 style="font-size:14px;color:var(--brown-d);margin:14px 0 4px">Desirable skills</h3>
+      ${role.skills.filter(s => s.kind === 'desirable').map(s => `
+        <label class="skill">
+          <input type="checkbox" data-a="skill" data-v="${esc(s.name)}" ${checked[s.name] ? 'checked' : ''}>
+          <div class="grow"><b>${esc(s.name)}</b>
+            <div class="sub"><span class="tag ${s.origin === 'sourced' ? 'ok' : 'warn'}">${s.origin === 'sourced' ? 'Sourced' : 'Illustrative'}</span></div>
+          </div>
+        </label>`).join('')}
+
+      <div class="chip-row">
+        ${role.tools.map(t => `<span class="chip">${esc(t)}</span>`).join('')}
+      </div>
+    </div>
+
+    <div class="sec">
+      <h2>Qualification options</h2>
+      ${role.quals.map(q => `<div class="note" style="margin-bottom:6px">${esc(q)}</div>`).join('')}
+    </div>
+
+    <div class="sec">
+      <h2>Beginner projects &amp; evidence</h2>
+      <p class="hint">These build something you can show an employer or interviewer.</p>
+      ${role.projects.map(([t, d]) => `
+        <div class="project"><b>${esc(t)}</b><p>${esc(d)}</p></div>`).join('')}
+    </div>
+
+    <div class="sec">
+      <h2>Local entry-level requirements</h2>
+      <div class="note">${esc(role.localEntry)}</div>
+      <div class="note" style="margin-top:6px"><b>Important:</b> always check current local job listings and speak to people already doing the work. Requirements change by employer and country.</div>
+    </div>
+
+    <div class="sec">
+      <button class="btn full ghost" data-a="reset">Reset ticked skills</button>
+    </div>
+  `;
+}
+
+function act(a, v) {
+  switch (a) {
+    case 'back':
+      if (history.length > 1) history.back();
+      else location.href = '../0-School_Portal_Main.html';
+      return;
+    case 'role': S.role = v; return render();
+    case 'skill': {
+      S.checked[S.role] = S.checked[S.role] || {};
+      S.checked[S.role][v] = !S.checked[S.role][v];
+      store.put('skill_roadmap', S.checked);
+      return;
+    }
+    case 'reset': S.checked[S.role] = {}; store.put('skill_roadmap', S.checked); return render();
+  }
+}
+
+document.addEventListener('click', e => {
+  const el = e.target.closest('[data-a]');
+  if (el) act(el.dataset.a, el.dataset.v);
+});
+document.addEventListener('change', e => {
+  if (e.target.dataset.a === 'skill') act('skill', e.target.dataset.v);
+});
+
+(async function init() {
+  try {
+    const c = await store.get('skill_roadmap');
+    if (c && typeof c === 'object') S.checked = c;
+  } catch (_) {}
+  render();
+})();
+</script>
+
+<script>
+/* PortalMainNavInit */
+(function(){
+  var b=document.getElementById('backBtn');
+  if(b){ b.addEventListener('click', function(){ if(history.length>1) history.back(); else location.href='../0-School_Portal_Main.html'; }); }
+  // portrait guard is CSS-driven; this ensures it doesn't block when not landscape-phone
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+{
+  "id": "mod_exam_heatmap",
+  "name": "Exam Heatmap",
+  "version": "1.0.0",
+  "type": "feature",
+  "entry": "../mod_exam_heatmap.html",
+  "roles": ["student", "teacher", "admin"],
+  "menu": { "label": "Exam Heatmap", "icon": "fire", "order": 19 },
+  "contributes": {
+    "routes": [],
+    "views": ["../mod_exam_heatmap.html"],
+    "settings": {}
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "id": "line-slide",
+  "name": "Line Slide",
+  "version": "1.0.0",
+  "type": "game",
+  "entry": "../Line Slide.html",
+  "roles": [
+    "student",
+    "admin",
+    "teacher",
+    "parent"
+  ],
+  "menu": {
+    "label": "Line Slide",
+    "icon": "gamepad",
+    "order": 20
+  },
+  "leaderboard": {
+    "enabled": true,
+    "metric": "score",
+    "direction": "desc"
+  },
+  "contributes": {
+    "routes": [],
+    "views": [
+      "../Line Slide.html"
+    ],
+    "settings": {}
+  }
+}

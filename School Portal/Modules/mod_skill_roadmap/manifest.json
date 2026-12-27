@@ -1,0 +1,14 @@
+{
+  "id": "mod_skill_roadmap",
+  "name": "Skill Roadmap",
+  "version": "1.0.0",
+  "type": "feature",
+  "entry": "../mod_skill_roadmap.html",
+  "roles": ["student", "admin"],
+  "menu": { "label": "Skill Roadmap", "icon": "route", "order": 27 },
+  "contributes": {
+    "routes": [],
+    "views": ["../mod_skill_roadmap.html"],
+    "settings": {}
+  }
+}

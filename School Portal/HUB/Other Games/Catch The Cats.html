@@ -1,0 +1,2539 @@
+```html
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Catch The Cat</title>
+  <style>
+    :root,
+    :root[data-theme="light"] {
+      --bg-outer: #e9eef5;
+      --bg-app: #f8fafc;
+      --surface: #ffffff;
+      --surface-2: #eef2f7;
+      --border: rgba(15, 23, 42, 0.14);
+      --text: #0f172a;
+      --muted: #526076;
+      --accent: #d97706;
+      --accent-ink: #ffffff;
+      --accent-2: #0284c7;
+      --danger: #e11d48;
+      --ok: #059669;
+      --shadow-frame: 0 24px 64px rgba(15, 23, 42, 0.14);
+      --shadow-btn: 0 4px 0 rgba(15, 23, 42, 0.14);
+      --overlay-bg: rgba(248, 250, 252, 0.97);
+      --canvas-bg: #f1f5f9;
+      --hex-open: #ffffff;
+      --hex-edge: #e2e8f0;
+      --hex-wall: #334155;
+      --hex-stroke: rgba(15, 23, 42, 0.18);
+      --hex-edge-stroke: rgba(217, 119, 6, 0.52);
+    }
+
+    :root[data-theme="dark"] {
+      --bg-outer: #070a10;
+      --bg-app: #0d111a;
+      --surface: #151c29;
+      --surface-2: #1e283a;
+      --border: rgba(255, 255, 255, 0.12);
+      --text: #f3f6fb;
+      --muted: #9aa7bd;
+      --accent: #f59e0b;
+      --accent-ink: #0f172a;
+      --accent-2: #38bdf8;
+      --danger: #f43f5e;
+      --ok: #10b981;
+      --shadow-frame: 0 28px 80px rgba(0, 0, 0, 0.65);
+      --shadow-btn: 0 5px 0 rgba(0, 0, 0, 0.35);
+      --overlay-bg: rgba(13, 17, 26, 0.97);
+      --canvas-bg: #0e131d;
+      --hex-open: #172236;
+      --hex-edge: #22304a;
+      --hex-wall: #475569;
+      --hex-stroke: rgba(148, 163, 184, 0.24);
+      --hex-edge-stroke: rgba(245, 158, 11, 0.42);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+    *::-webkit-scrollbar { display: none; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overscroll-behavior: none;
+      background: var(--bg-outer);
+      color: var(--text);
+      font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .portrait-frame {
+      position: relative;
+      width: 100vw;
+      height: 100dvh;
+      max-width: none;
+      max-height: none;
+      background: var(--bg-app);
+      border: 1px solid var(--border);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      padding-top: env(safe-area-inset-top);
+      padding-bottom: env(safe-area-inset-bottom);
+      box-shadow: var(--shadow-frame);
+    }
+
+    @media (min-width: 480px) {
+      .portrait-frame { border-radius: 0; }
+    }
+    .hud-stat { position:relative; min-width:20px; padding:2px 3px; color:var(--text); background:transparent; border:0; font:inherit; line-height:1.2; cursor:pointer; }
+    .hud-stat::after { content:attr(data-label); display:none; position:absolute; left:0; top:calc(100% + 7px); transform:none; white-space:nowrap; padding:4px 7px; border-radius:6px; background:var(--surface); color:var(--text); border:1px solid var(--border); box-shadow:var(--shadow-frame); font-size:10px; font-weight:600; z-index:50; pointer-events:none; }
+    .hud-stat[data-show-label="true"]::after { display:block; }
+    .hud-dot { color:var(--muted); font-weight:400; }
+    #hexCanvas { display:block; width:100%; height:100%; touch-action:manipulation; }
+    .bottom-icon { width:38px; height:38px; min-width:38px; padding:0; display:flex; align-items:center; justify-content:center; border-radius:11px; background:var(--surface); border:1px solid var(--border); position:relative; }
+    .bottom-icon:disabled { opacity:.32; filter:grayscale(1); cursor:not-allowed; }
+    .powerup-count { position:absolute; right:-3px; top:-4px; min-width:14px; height:14px; padding:0 3px; border-radius:99px; background:var(--accent); color:var(--accent-ink); font-size:9px; line-height:14px; text-align:center; font-weight:800; pointer-events:none; }
+    .powerup-option:disabled { opacity:.32; filter:grayscale(1); cursor:not-allowed; }
+    .shop-option:disabled { opacity:.42; cursor:not-allowed; }
+
+    .card-1px {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+    }
+
+    .icon-btn {
+      width: 30px;
+      height: 30px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      cursor: pointer;
+      flex-shrink: 0;
+      padding: 0;
+      transition: transform 0.12s ease;
+    }
+    .icon-btn:active:not(:disabled) { transform: scale(0.94); }
+
+    .btn-game {
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      transition: transform 0.12s ease, opacity 0.15s ease;
+      box-shadow: var(--shadow-btn);
+      cursor: pointer;
+    }
+    .btn-game:active:not(:disabled) {
+      transform: translateY(2px);
+      box-shadow: 0 2px 0 rgba(15, 23, 42, 0.16);
+    }
+    .btn-game:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .flex { display: flex; }
+    .grid { display: grid; }
+    .hidden { display: none !important; }
+    .flex-1 { flex: 1 1 0%; }
+    .flex-col { flex-direction: column; }
+    .items-center { align-items: center; }
+    .justify-center { justify-content: center; }
+    .justify-between { justify-content: space-between; }
+    .justify-start { justify-content: flex-start; }
+    .gap-1 { gap: 4px; }
+    .gap-1\.5 { gap: 6px; }
+    .gap-2 { gap: 8px; }
+    .gap-2\.5 { gap: 10px; }
+    .gap-3 { gap: 12px; }
+    .grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .col-span-2 { grid-column: span 2 / span 2; }
+    .min-w-0 { min-width: 0; }
+    .min-h-0 { min-height: 0; }
+    .shrink-0 { flex-shrink: 0; }
+    .w-full { width: 100%; }
+    .h-full { height: 100%; }
+    .relative { position: relative; }
+    .absolute { position: absolute; }
+    .inset-0 { inset: 0; }
+    .overflow-hidden { overflow: hidden; }
+    .overflow-y-auto { overflow-y: auto; }
+    .text-center { text-align: center; }
+    .text-left { text-align: left; }
+    .text-right { text-align: right; }
+    .truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .pointer-events-none { pointer-events: none; }
+    .cursor-pointer { cursor: pointer; }
+    .font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+    .block { display: block; }
+
+    .text-xs { font-size: 12px; line-height: 16px; }
+    .text-sm { font-size: 14px; line-height: 20px; }
+    .text-base { font-size: 16px; line-height: 24px; }
+    .text-xl { font-size: 20px; line-height: 26px; }
+    .text-2xl { font-size: 24px; line-height: 30px; }
+    .text-4xl { font-size: 36px; line-height: 40px; }
+    .font-normal { font-weight: 400; }
+    .font-medium { font-weight: 500; }
+    .font-semibold { font-weight: 600; }
+    .font-bold { font-weight: 700; }
+    .font-extrabold { font-weight: 800; }
+
+    .px-2 { padding-left: 8px; padding-right: 8px; }
+    .px-2\.5 { padding-left: 10px; padding-right: 10px; }
+    .px-3 { padding-left: 12px; padding-right: 12px; }
+    .px-3\.5 { padding-left: 14px; padding-right: 14px; }
+    .px-4 { padding-left: 16px; padding-right: 16px; }
+    .py-0\.5 { padding-top: 2px; padding-bottom: 2px; }
+    .py-1 { padding-top: 4px; padding-bottom: 4px; }
+    .py-1\.5 { padding-top: 6px; padding-bottom: 6px; }
+    .py-2 { padding-top: 8px; padding-bottom: 8px; }
+    .py-2\.5 { padding-top: 10px; padding-bottom: 10px; }
+    .py-3 { padding-top: 12px; padding-bottom: 12px; }
+    .py-3\.5 { padding-top: 14px; padding-bottom: 14px; }
+    .p-2 { padding: 8px; }
+    .p-2\.5 { padding: 10px; }
+    .p-3 { padding: 12px; }
+    .p-3\.5 { padding: 14px; }
+    .p-5 { padding: 20px; }
+    .p-6 { padding: 24px; }
+    .pt-1 { padding-top: 4px; }
+    .pt-2 { padding-top: 8px; }
+    .pt-3 { padding-top: 12px; }
+    .pb-1\.5 { padding-bottom: 6px; }
+    .pb-2 { padding-bottom: 8px; }
+    .pb-3 { padding-bottom: 12px; }
+    .pb-4 { padding-bottom: 16px; }
+    .mx-auto { margin-left: auto; margin-right: auto; }
+    .my-auto { margin-top: auto; margin-bottom: auto; }
+    .ml-1 { margin-left: 4px; }
+    .mt-0\.5 { margin-top: 2px; }
+    .mt-1\.5 { margin-top: 6px; }
+    .mb-1 { margin-bottom: 4px; }
+    .mb-1\.5 { margin-bottom: 6px; }
+    .space-y-1 > * + * { margin-top: 4px; }
+    .space-y-1\.5 > * + * { margin-top: 6px; }
+    .space-y-2 > * + * { margin-top: 8px; }
+    .space-y-2\.5 > * + * { margin-top: 10px; }
+    .space-y-3 > * + * { margin-top: 12px; }
+    .space-y-4 > * + * { margin-top: 16px; }
+
+    .border-b { border-bottom: 1px solid var(--border); }
+    .border-t { border-top: 1px solid var(--border); }
+    .rounded-full { border-radius: 9999px; }
+    .rounded-3xl { border-radius: 24px; }
+    .bg-cover { background-size: cover; }
+    .bg-center { background-position: center; }
+    .opacity-25 { opacity: 0.25; }
+
+    .accordion-content { display: none; }
+    .accordion-item.open .accordion-content { display: block; }
+
+    #hexCanvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      touch-action: manipulation;
+      cursor: crosshair;
+      border-radius: 18px;
+      background:
+        radial-gradient(ellipse at 50% 45%, rgba(148,163,184,.10), transparent 70%),
+        var(--canvas-bg);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.42), inset 0 0 0 1px var(--border);
+    }
+    button, select, input { font: inherit; }
+    button:focus-visible, select:focus-visible, input:focus-visible, #hexCanvas:focus-visible {
+      outline: 3px solid color-mix(in srgb, var(--accent) 58%, transparent);
+      outline-offset: 2px;
+    }
+    .btn-game { min-height: 42px; }
+    .card-1px { box-shadow: 0 3px 12px rgba(15,23,42,.035); }
+
+    .toast-msg {
+      position: absolute;
+      left: 50%;
+      bottom: 68px;
+      transform: translateX(-50%) translateY(10px);
+      background: var(--text);
+      color: var(--surface);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 60;
+      white-space: nowrap;
+    }
+    .toast-msg.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .cat-preset-btn.active,
+    .title-cat-btn.active,
+    .cat-count-btn.active {
+      border-color: var(--accent);
+      background: rgba(217, 119, 6, 0.14);
+      color: var(--accent) !important;
+    }
+
+    select, textarea, input[type="text"] {
+      outline: none;
+    }
+    select:focus, textarea:focus {
+      border-color: var(--accent);
+    }
+
+    .modal-backdrop {
+      background: rgba(15, 23, 42, 0.52);
+      backdrop-filter: blur(6px);
+    }
+  
+/* injected: portal hub header + portrait guard */
+.portal-hdr{position:sticky;top:0;z-index:999;height:62px;background:#fff;color:#2d1a12;display:flex;align-items:center;gap:8px;padding:0 14px;box-shadow:0 1px 6px rgba(0,0,0,.2);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+.portal-hdr-l{display:flex;align-items:center;gap:4px;flex-shrink:0}
+.portal-back,.portal-hub{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#2d1a12;text-decoration:none;border:none;background:none;font:inherit;cursor:pointer}
+.portal-back:hover,.portal-hub:hover{background:#f1ece7}
+.portal-back svg,.portal-hub svg{width:24px;height:24px}
+.portal-badge{width:44px;height:44px;display:flex;align-items:center;justify-content:center;flex-shrink:0;text-decoration:none}
+.portal-badge img{width:100%;height:100%;object-fit:contain}
+.portal-hdr-name{margin-left:auto;font-weight:700;font-size:15px;color:#2d1a12;text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+#portalPortraitGuard{display:none;position:fixed;inset:0;z-index:99999;background:rgba(45,26,18,.96);color:#fff;align-items:center;justify-content:center;text-align:center;padding:24px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+#portalPortraitGuard .pg-card{max-width:320px}
+#portalPortraitGuard h2{font-size:20px;margin-bottom:8px}
+#portalPortraitGuard p{font-size:14px;line-height:1.5;color:rgba(255,255,255,.85)}
+@media (orientation: landscape) and (max-height: 520px){#portalPortraitGuard{display:flex}}
+body{overflow-x:hidden}
+</style>
+</head>
+<body>
+<header class="portal-hdr">
+  <div class="portal-hdr-l">
+    <button class="portal-back" id="portalBackBtn" aria-label="Back" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg></button>
+    <button class="portal-hub" id="portalHubBtn" aria-label="Hub" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg></button>
+  <button class="portal-hub" id="portalLbBtn" aria-label="Leaderboard" type="button" title="Leaderboard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 21h8"/><path d="M12 17v4"/><path d="M7 4h10v4a5 5 0 01-10 0V4z"/><path d="M7 8H5a2 2 0 010-4h2"/><path d="M17 8h2a2 2 0 000-4h-2"/></svg></button>
+
+    <a class="portal-badge" href="../../0-School_Portal_Main.html" aria-label="Go to main app"><img src="../../../Assets/logos/Ethan_School_Logo.webp" alt="Ethan logo" onerror="this.style.display='none'"></a>
+  </div>
+  <div class="portal-hdr-name">Catch The Cats</div>
+</header>
+<div id="portalPortraitGuard" aria-live="polite"><div class="pg-card"><h2>Portrait mode recommended</h2><p>This game is designed for mobile portrait view. Please rotate your device for the best experience.</p></div></div>
+  <div id="appFrame" class="portrait-frame">
+    <!-- Custom Background Image Layer -->
+    <div id="customBgLayer" class="absolute inset-0 bg-cover bg-center opacity-25 pointer-events-none hidden"></div>
+
+    <!-- Top HUD -->
+    <header class="relative shrink-0 px-2.5 pt-2 pb-1.5 flex flex-col gap-1.5" style="z-index:20;">
+      <div class="relative flex items-center justify-between gap-2" style="min-height:30px;">
+        <div class="flex items-center gap-1.5 min-w-0">
+          <button id="btnHome" type="button" class="icon-btn" style="color:var(--text);" title="Title Screen" aria-label="Title Screen">
+            <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10.5L12 3l9 7.5V20a1 1 0 01-1 1h-5.5v-6.5h-5V21H4a1 1 0 01-1-1v-9.5z"/></svg>
+          </button>
+          <div id="hudStats" class="flex items-center gap-1 text-xs font-bold shrink-0">
+            <button type="button" class="hud-stat" data-label="Moves made" aria-label="Moves made: 0"><span id="hudMoves">0</span></button>
+            <span class="hud-dot">·</span>
+            <button type="button" class="hud-stat" data-label="Current capture streak" aria-label="Current capture streak: 0"><span id="hudStreak">0</span></button>
+            <span class="hud-dot">·</span>
+            <button type="button" class="hud-stat" data-label="Cats trapped" aria-label="Cats trapped: 0 of 5"><span id="hudCats">0/5</span></button>
+          </div>
+        </div>
+        <div class="flex items-center gap-1 shrink-0">
+          <button id="btnThemeQuick" type="button" class="icon-btn" style="color:var(--accent);" title="Toggle Light / Dark" aria-label="Toggle Light / Dark">
+            <svg id="iconSun" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path stroke-linecap="round" d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41 1.41"/></svg>
+            <svg id="iconMoon" class="hidden" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3a7 7 0 009.79 9.79z"/></svg>
+          </button>
+          <button id="btnAudioQuick" type="button" class="icon-btn" style="color:var(--text);" title="Toggle Audio" aria-label="Toggle Audio">
+            <svg id="iconSoundOn" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5zm4.54 3.46a5 5 0 010 7.07m2.83-9.9a9 9 0 010 12.73"/></svg>
+            <svg id="iconSoundOff" class="hidden" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5zm11 4l-6 6m0-6l6 6"/></svg>
+          </button>
+          <button id="btnLeaderboardTop" type="button" class="icon-btn" style="color:var(--accent-2);" title="Leaderboard" aria-label="Leaderboard">
+            <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 21h8m-4-4v4m-5-9V5h10v7a5 5 0 01-10 0zm-2-5H4a2 2 0 00-2 2v1a3 3 0 003 3h2m10-6h3a2 2 0 012 2v1a3 3 0 01-3 3h-2"/></svg>
+          </button>
+          <button id="btnSettingsTop" type="button" class="icon-btn" style="color:var(--accent);" title="Settings" aria-label="Settings">
+            <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><circle cx="12" cy="12" r="3"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="flex justify-center">
+        <div id="hudPointsWrap" class="card-1px px-3 py-0.5 text-xs font-extrabold" style="color:var(--accent);white-space:nowrap;">★ <span id="hudPoints">0</span> pts</div>
+      </div>
+    </header>
+
+    <!-- Main Hex Canvas Area -->
+    <main class="relative flex-1 min-h-0 px-2 pb-1.5" style="z-index:10;">
+      <div class="card-1px w-full h-full relative overflow-hidden" style="background:var(--canvas-bg);">
+        <canvas id="hexCanvas"></canvas>
+      </div>
+    </main>
+
+    <!-- Bottom Action Bar: Undo + 4 permanent power-up icon controls -->
+    <footer class="relative shrink-0 px-3 pb-2 pt-1 flex items-center justify-start gap-2" style="z-index:20;">
+      <button id="btnUndo" type="button" class="icon-btn bottom-icon" aria-label="Undo" title="Undo" style="color:var(--text);">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7v6h6"/><path d="M4 13a8 8 0 1 0 2.3-5.7L3 10"/></svg>
+      </button>
+      <div id="powerupOptions" class="flex items-center gap-2"></div>
+    </footer>
+
+    <!-- Toast -->
+    <div id="toast" class="toast-msg"></div>
+
+    <!-- 1. TITLE SCREEN OVERLAY -->
+    <section id="titleOverlay" class="absolute inset-0 flex flex-col justify-between gap-3 p-5 overflow-y-auto" style="z-index:40;background:var(--overlay-bg);backdrop-filter:blur(10px);">
+      <div class="shrink-0 flex items-center justify-between text-xs gap-2" style="color:var(--muted);">
+        <span class="card-1px px-2.5 py-1">8 × 13 Portrait</span>
+        <div class="flex items-center gap-1.5">
+          <span class="card-1px px-2.5 py-1 font-bold" style="color:var(--accent);">★ <span id="titlePoints">1,000</span> bank</span>
+          <span id="titleRecord" class="card-1px px-2.5 py-1 font-semibold" style="color:var(--ok);">0W · 0L</span>
+        </div>
+      </div>
+
+      <div class="text-center space-y-3 my-auto shrink-0">
+        <div class="mx-auto card-1px flex items-center justify-center rounded-3xl" style="width:92px;height:92px;">
+          <canvas id="titleCatCanvas" width="76" height="76" style="width:76px;height:76px;"></canvas>
+        </div>
+        <h1 class="text-4xl font-extrabold" style="letter-spacing:-0.02em;margin:8px 0 0;">Catch The Cat</h1>
+        <p class="text-sm mx-auto" style="max-width:295px;line-height:1.45;color:var(--muted);">
+          Five cats. Three smart blocks per turn. Build living hedges, seal enclosures and earn bonus multipliers as you trap them.
+        </p>
+
+        <div class="mx-auto w-full text-left" style="max-width:290px;">
+          <label class="block font-semibold mb-1" for="titleLevelSelect" style="font-size:11px;color:var(--muted);">Select Level (1–25)</label>
+          <select id="titleLevelSelect" class="card-1px w-full px-3 py-2.5 text-xs font-semibold" style="color:var(--text);"></select>
+        </div>
+
+        <div class="pt-2 space-y-2.5 mx-auto w-full" style="max-width:290px;">
+          <button id="btnPlay" type="button" class="btn-game w-full py-3.5 text-base" style="background:var(--accent);color:var(--accent-ink);">
+            PLAY
+          </button>
+          <button id="btnOpenSettings" type="button" class="btn-game w-full py-3 text-sm" style="background:var(--surface);color:var(--text);">
+            SETTINGS
+          </button>
+          <button id="btnOpenLeaderboard" type="button" class="btn-game w-full py-3 text-sm" style="background:var(--surface);color:var(--accent-2);">
+            LEADERBOARD
+          </button>
+        </div>
+      </div>
+
+      <div class="shrink-0 card-1px p-3 grid grid-cols-3 gap-2 text-center text-xs">
+        <div>
+          <div style="color:var(--muted);">Best Score</div>
+          <div id="titleBestScore" class="text-base font-bold mt-0.5" style="color:var(--accent);">—</div>
+        </div>
+        <div>
+          <div style="color:var(--muted);">Win Streak</div>
+          <div id="titleStreak" class="text-base font-bold mt-0.5" style="color:var(--ok);">0</div>
+        </div>
+        <div>
+          <div style="color:var(--muted);">AI Profile</div>
+          <div id="titleAiName" class="text-xs font-semibold mt-1.5 truncate" style="color:var(--accent-2);">Balanced</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. SETTINGS DRAWER -->
+    <aside id="settingsDrawer" class="absolute inset-0 hidden flex-col" style="z-index:50;background:var(--overlay-bg);backdrop-filter:blur(10px);">
+      <div class="shrink-0 flex items-center justify-between px-4 py-3.5 border-b" style="border-color:var(--border);background:var(--surface);">
+        <h2 class="text-base font-bold" style="margin:0;">Settings</h2>
+        <div class="flex items-center gap-2">
+          <button id="btnCloseSettings" type="button" class="card-1px px-3 py-1.5 text-xs font-semibold cursor-pointer" style="color:var(--text);">
+            Done
+          </button>
+        </div>
+      </div>
+
+      <div class="flex-1 min-h-0 overflow-y-auto p-3.5 space-y-2.5">
+        <!-- Theme & Levels -->
+        <div class="accordion-item card-1px open overflow-hidden">
+          <button type="button" class="accordion-trigger w-full px-4 py-3 flex items-center justify-between text-left text-sm font-bold cursor-pointer" style="color:var(--accent);background:transparent;border:0;">
+            <span>Theme & 25 Levels</span>
+            <span id="themeBadge" class="text-xs font-normal" style="color:var(--muted);font-size:11px;">Light</span>
+          </button>
+          <div class="accordion-content px-4 pb-4 space-y-3 border-t pt-3 text-xs" style="border-color:var(--border);">
+            <div class="flex items-center justify-between">
+              <span class="font-medium">Color Mode</span>
+              <div class="flex gap-1.5">
+                <button id="btnThemeLight" type="button" class="card-1px px-3 py-1.5 font-bold cursor-pointer" style="color:var(--text);">Light Mode</button>
+                <button id="btnThemeDark" type="button" class="card-1px px-3 py-1.5 font-bold cursor-pointer" style="color:var(--text);">Dark Mode</button>
+              </div>
+            </div>
+
+            <div>
+              <label class="block font-medium mb-1" for="settingsLevelSelect" style="color:var(--muted);">Level (1–25, Resets Match)</label>
+              <select id="settingsLevelSelect" class="card-1px w-full px-3 py-2 text-xs font-semibold" style="color:var(--text);"></select>
+              <p id="settingsLevelDesc" class="mt-1.5" style="font-size:11px;color:var(--muted);line-height:1.4;"></p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Cat Artwork & Elements -->
+        <div class="accordion-item card-1px open overflow-hidden">
+          <button type="button" class="accordion-trigger w-full px-4 py-3 flex items-center justify-between text-left text-sm font-bold cursor-pointer" style="color:var(--accent-2);background:transparent;border:0;">
+            <span>Cat Artwork & Elements</span>
+            <span id="artStatusBadge" class="text-xs font-normal" style="color:var(--muted);font-size:11px;">Ginger</span>
+          </button>
+          <div class="accordion-content px-4 pb-4 space-y-3 border-t pt-3" style="border-color:var(--border);">
+            <div>
+              <div class="font-semibold mb-1.5" style="font-size:11px;color:var(--muted);">Built-in Cat Styles</div>
+              <div class="grid grid-cols-4 gap-1.5 text-xs" style="font-size:11px;">
+                <button type="button" data-cat-style="ginger" class="cat-preset-btn card-1px py-2 font-bold active cursor-pointer" style="color:var(--text);">Ginger</button>
+                <button type="button" data-cat-style="tuxedo" class="cat-preset-btn card-1px py-2 font-bold cursor-pointer" style="color:var(--text);">Tuxedo</button>
+                <button type="button" data-cat-style="calico" class="cat-preset-btn card-1px py-2 font-bold cursor-pointer" style="color:var(--text);">Calico</button>
+                <button type="button" data-cat-style="void" class="cat-preset-btn card-1px py-2 font-bold cursor-pointer" style="color:var(--text);">Void</button>
+              </div>
+            </div>
+
+            <p style="font-size:11px;line-height:1.45;color:var(--muted);">
+              Auto-matches folder files like <code style="color:var(--text);">cat.*</code>, <code style="color:var(--text);">cat_alt.*</code>, <code style="color:var(--text);">wall.*</code>, <code style="color:var(--text);">tile.*</code>, <code style="color:var(--text);">bg.*</code>, or pick individual elements below.
+            </p>
+            <input id="artFolderInput" type="file" webkitdirectory directory multiple accept="image/*" class="block w-full text-xs" style="color:var(--text);" />
+
+            <div class="grid grid-cols-2 gap-2 text-xs">
+              <div class="card-1px p-2.5 space-y-1.5">
+                <div class="flex items-center justify-between">
+                  <span class="font-medium">Cat Sprite A</span>
+                  <span id="slotCatName" class="truncate" style="font-size:10px;max-width:70px;color:var(--muted);">Default</span>
+                </div>
+                <input id="slotCatInput" type="file" accept="image/*" class="w-full" style="font-size:10px;color:var(--muted);" />
+              </div>
+              <div class="card-1px p-2.5 space-y-1.5">
+                <div class="flex items-center justify-between">
+                  <span class="font-medium">Cat Sprite B</span>
+                  <span id="slotCatAltName" class="truncate" style="font-size:10px;max-width:70px;color:var(--muted);">None</span>
+                </div>
+                <input id="slotCatAltInput" type="file" accept="image/*" class="w-full" style="font-size:10px;color:var(--muted);" />
+              </div>
+              <div class="card-1px p-2.5 space-y-1.5">
+                <div class="flex items-center justify-between">
+                  <span class="font-medium">Blocked Wall</span>
+                  <span id="slotWallName" class="truncate" style="font-size:10px;max-width:70px;color:var(--muted);">Default</span>
+                </div>
+                <input id="slotWallInput" type="file" accept="image/*" class="w-full" style="font-size:10px;color:var(--muted);" />
+              </div>
+              <div class="card-1px p-2.5 space-y-1.5">
+                <div class="flex items-center justify-between">
+                  <span class="font-medium">Open Hex</span>
+                  <span id="slotTileName" class="truncate" style="font-size:10px;max-width:70px;color:var(--muted);">Default</span>
+                </div>
+                <input id="slotTileInput" type="file" accept="image/*" class="w-full" style="font-size:10px;color:var(--muted);" />
+              </div>
+              <div class="card-1px p-2.5 space-y-1.5 col-span-2">
+                <div class="flex items-center justify-between">
+                  <span class="font-medium">Background Element</span>
+                  <span id="slotBgName" class="truncate" style="font-size:10px;max-width:140px;color:var(--muted);">Default</span>
+                </div>
+                <input id="slotBgInput" type="file" accept="image/*" class="w-full" style="font-size:10px;color:var(--muted);" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2">
+              <button id="btnSwapCatArt" type="button" class="btn-game py-2 text-xs" style="background:var(--surface-2);color:var(--text);">Swap Cat A / B</button>
+              <button id="btnResetArt" type="button" class="btn-game py-2 text-xs" style="background:var(--surface-2);color:var(--danger);">Reset Artwork</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Music Folder -->
+        <div class="accordion-item card-1px overflow-hidden">
+          <button type="button" class="accordion-trigger w-full px-4 py-3 flex items-center justify-between text-left text-sm font-bold cursor-pointer" style="color:var(--accent);background:transparent;border:0;">
+            <span>Music Folder & Audio</span>
+            <span id="musicStatusBadge" class="text-xs font-normal" style="color:var(--muted);font-size:11px;">Synth</span>
+          </button>
+          <div class="accordion-content px-4 pb-4 space-y-3 border-t pt-3" style="border-color:var(--border);">
+            <label class="block">
+              <span class="text-xs block mb-1.5" style="color:var(--muted);">Select Music Folder</span>
+              <input id="musicFolderInput" type="file" webkitdirectory directory multiple accept="audio/*" class="block w-full text-xs" style="color:var(--text);" />
+            </label>
+            <div class="flex items-center gap-2">
+              <button id="btnMusicPlay" type="button" class="btn-game flex-1 py-2 text-xs" style="background:var(--surface-2);color:var(--ok);">Play</button>
+              <button id="btnMusicSkip" type="button" class="btn-game flex-1 py-2 text-xs" style="background:var(--surface-2);color:var(--accent-2);">Skip</button>
+              <button id="btnMusicMute" type="button" class="btn-game flex-1 py-2 text-xs" style="background:var(--surface-2);color:var(--danger);">Mute</button>
+            </div>
+            <div id="musicTrackInfo" class="truncate" style="font-size:11px;color:var(--muted);">Using Web Audio synth fallback</div>
+          </div>
+        </div>
+
+        <!-- Opponent AI JSON -->
+        <div class="accordion-item card-1px overflow-hidden">
+          <button type="button" class="accordion-trigger w-full px-4 py-3 flex items-center justify-between text-left text-sm font-bold cursor-pointer" style="color:var(--ok);background:transparent;border:0;">
+            <span>Opponent AI (.json)</span>
+            <span id="aiStatusBadge" class="text-xs font-normal" style="color:var(--muted);font-size:11px;">Balanced</span>
+          </button>
+          <div class="accordion-content px-4 pb-4 space-y-3 border-t pt-3" style="border-color:var(--border);">
+            <div class="grid grid-cols-2 gap-2">
+              <select id="aiPresetSelect" class="card-1px px-2.5 py-2 text-xs" style="color:var(--text);">
+                <option value="balanced">Balanced Tactician</option>
+                <option value="sprinter">Edge Sprinter</option>
+                <option value="cautious">Cautious Weaver</option>
+                <option value="chaotic">Chaotic Stray</option>
+              </select>
+              <label class="card-1px px-2.5 py-2 text-xs text-center font-semibold cursor-pointer" style="color:var(--ok);">
+                Upload .json
+                <input id="aiJsonUpload" type="file" accept=".json,application/json" class="hidden" />
+              </label>
+            </div>
+
+            <textarea id="aiJsonEditor" rows="8" spellcheck="false" class="w-full card-1px p-2.5 text-xs font-mono" style="font-size:11px;color:var(--text);background:var(--surface-2);"></textarea>
+
+            <div class="grid grid-cols-2 gap-2">
+              <button id="btnApplyAiJson" type="button" class="btn-game py-2 text-xs" style="background:var(--ok);color:#ffffff;">Apply & Save AI</button>
+              <button id="btnExportAiJson" type="button" class="btn-game py-2 text-xs" style="background:var(--surface-2);color:var(--text);">Export .json</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Board & Rules -->
+        <div class="accordion-item card-1px overflow-hidden">
+          <button type="button" class="accordion-trigger w-full px-4 py-3 flex items-center justify-between text-left text-sm font-bold cursor-pointer" style="color:var(--text);background:transparent;border:0;">
+            <span>Board Size & Rules</span>
+            <span class="text-xs font-normal" style="color:var(--muted);font-size:11px;">8×13 · 5 Cats</span>
+          </button>
+          <div class="accordion-content px-4 pb-4 space-y-3 border-t pt-3 text-xs" style="border-color:var(--border);">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-medium">Cats (Fixed Minimum)</span>
+              <span class="card-1px px-3 py-1 font-bold" style="color:var(--accent);">5 Cats</span>
+            </div>
+            <p style="font-size:11px;line-height:1.45;color:var(--muted);">
+              Every level starts with <b>5 differently coloured cats</b> huddled in the center, at least <b>3 coins</b>, matching-colour floors and treasure floors. Blocking: <b>3 blocks per turn</b> before the active cats move outwards. Score for captures, matching-colour or treasure-floor captures, coins, grouped cats, multi-cat captures, enclosure mastery and unused moves.
+            </p>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Between-level shop: one purchase maximum after a completed level. -->
+    <section id="shopModal" class="absolute inset-0 hidden items-center justify-center p-4" style="z-index:65;background:var(--overlay-bg);backdrop-filter:blur(9px);">
+      <div class="card-1px w-full p-4 space-y-3" style="max-width:430px;max-height:90%;overflow:auto;box-shadow:var(--shadow-frame);">
+        <div class="flex items-center justify-between"><div><div class="text-xs font-bold" style="color:var(--accent);">LEVEL COMPLETE</div><h2 class="text-xl font-extrabold">Power-up shop</h2></div><div class="text-right"><div style="font-size:10px;color:var(--muted);">YOUR POINTS</div><b id="shopPoints" class="text-xl">0</b></div></div>
+        <p class="text-xs" style="color:var(--muted);">Buy one power-up for the next level. Carry it into gameplay. One purchase maximum.</p>
+        <div id="shopOptions" class="grid grid-cols-2 gap-2"></div>
+        <div id="shopNotice" class="text-xs text-center" style="color:var(--muted);">Choose one item or continue without buying.</div>
+        <button id="btnShopContinue" class="btn-game w-full py-2.5 text-sm" style="background:var(--accent);color:var(--accent-ink);">Continue to next level</button>
+      </div>
+    </section>
+
+    <!-- 3. LEADERBOARD MODAL -->
+    <div id="leaderboardModal" class="absolute inset-0 hidden items-center justify-center p-4 modal-backdrop" style="z-index:55;">
+      <div class="card-1px w-full flex flex-col overflow-hidden" style="max-height:86%;box-shadow:var(--shadow-frame);">
+        <div class="shrink-0 flex items-center justify-between px-4 py-3 border-b" style="border-color:var(--border);">
+          <div>
+            <h2 class="text-base font-bold" style="margin:0;">Leaderboard</h2>
+            <p id="lbSummary" class="text-xs" style="margin:2px 0 0;color:var(--muted);">0 Wins · 0 Losses · Best: —</p>
+          </div>
+          <button id="btnCloseLeaderboard" type="button" class="card-1px px-3 py-1.5 text-xs font-semibold cursor-pointer" style="color:var(--text);">Close</button>
+        </div>
+        <div id="lbList" class="flex-1 min-h-0 overflow-y-auto p-3 space-y-2 text-xs"></div>
+        <div class="shrink-0 p-3 border-t flex items-center justify-between gap-2" style="border-color:var(--border);">
+          <button id="btnClearLeaderboard" type="button" class="card-1px px-3 py-1.5 text-xs font-semibold cursor-pointer" style="color:var(--danger);">Clear History</button>
+          <span style="font-size:11px;color:var(--muted);">Sorted by Score · Saved locally</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4. WIN / LOSS MODAL -->
+    <div id="resultModal" class="absolute inset-0 hidden items-center justify-center p-4 modal-backdrop" style="z-index:58;">
+      <div class="card-1px w-full p-4 text-center space-y-3 overflow-y-auto" style="max-width:360px;max-height:92%;box-shadow:var(--shadow-frame);">
+        <div id="resultBadge" class="mx-auto px-3 py-1 rounded-full text-xs font-bold" style="display:inline-block;background:rgba(5,150,105,0.14);color:var(--ok);">
+          VICTORY
+        </div>
+        <div>
+          <h2 id="resultTitle" class="text-2xl font-extrabold" style="margin:0;">Cats Trapped!</h2>
+          <p id="resultSubtitle" class="text-xs mt-1" style="color:var(--muted);line-height:1.4;"></p>
+        </div>
+
+        <div class="card-1px p-3 text-center" style="background:var(--surface-2);">
+          <div style="font-size:11px;color:var(--muted);">TOTAL SCORE</div>
+          <div id="resultTotalScore" class="text-2xl font-extrabold" style="color:var(--accent);">0</div>
+        </div>
+
+        <div class="card-1px p-2.5 text-left text-xs space-y-1" style="background:var(--surface-2);">
+          <div class="flex justify-between"><span style="color:var(--muted);">Cat captures (+50 each)</span><span id="scoreCats" class="font-bold" style="color:var(--ok);">+0</span></div>
+          <div class="flex justify-between"><span style="color:var(--muted);">Full Sweep</span><span id="scoreSweep" class="font-bold" style="color:var(--accent);">+0</span></div>
+          <div class="flex justify-between"><span style="color:var(--muted);">Matching-colour captures</span><span id="scoreColour" class="font-bold">+0</span></div>
+          <div class="flex justify-between"><span style="color:var(--muted);">Treasure hex captures</span><span id="scoreTreasure" class="font-bold">+0</span></div>
+          <div class="flex justify-between"><span style="color:var(--muted);">Coins collected</span><span id="scoreCoins" class="font-bold">+0</span></div>
+          <div class="flex justify-between"><span style="color:var(--muted);">Pack Cohesion</span><span id="scoreCohesion" class="font-bold">+0</span></div>
+          <div class="flex justify-between"><span style="color:var(--muted);">All-five group bonus</span><span id="scoreGroup" class="font-bold">+0</span></div>
+          <div class="flex justify-between"><span style="color:var(--muted);">Multi-cat capture</span><span id="scoreMulti" class="font-bold">+0</span></div>
+          <div class="flex justify-between"><span style="color:var(--muted);">Enclosure mastery</span><span id="scoreEnclosure" class="font-bold">+0</span></div>
+          <div class="flex justify-between"><span style="color:var(--muted);">Unused moves (+10 each)</span><span id="scoreEfficiency" class="font-bold">+0</span></div>
+          <div class="flex justify-between"><span style="color:var(--muted);">No-undo bonus</span><span id="scoreNoUndo" class="font-bold">+0</span></div>
+        </div>
+
+        <div class="flex gap-2">
+          <input id="playerNameInput" type="text" maxlength="20" placeholder="Enter your name..." class="card-1px flex-1 px-3 py-2 text-xs font-semibold" style="color:var(--text);background:var(--surface-2);" />
+          <button id="btnSaveScore" type="button" class="btn-game px-3 py-2 text-xs shrink-0" style="background:var(--ok);color:#ffffff;">
+            Save
+          </button>
+        </div>
+
+        <div class="grid grid-cols-3 gap-2 text-xs">
+          <div class="card-1px p-2" style="background:var(--surface-2);">
+            <div style="color:var(--muted);">Moves</div>
+            <div id="resultMoves" class="text-sm font-bold mt-0.5" style="color:var(--accent);">0</div>
+          </div>
+          <div class="card-1px p-2" style="background:var(--surface-2);">
+            <div style="color:var(--muted);">Trapped</div>
+            <div id="resultTrapped" class="text-sm font-bold mt-0.5" style="color:var(--ok);">0</div>
+          </div>
+          <div class="card-1px p-2" style="background:var(--surface-2);">
+            <div style="color:var(--muted);">Streak</div>
+            <div id="resultStreak" class="text-sm font-bold mt-0.5" style="color:var(--accent-2);">0</div>
+          </div>
+        </div>
+
+        <div class="space-y-2">
+          <button id="btnNextLevel" type="button" class="btn-game w-full py-2.5 text-sm" style="background:var(--accent);color:var(--accent-ink);">
+            Next Level
+          </button>
+          <div class="grid grid-cols-2 gap-2">
+            <button id="btnPlayAgain" type="button" class="btn-game py-2 text-xs" style="background:var(--surface);color:var(--text);">
+              Play Again
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      "use strict";
+
+      /* -----------------------------------------------------------
+         CONSTANTS & 25 LEVELS (13 x 8 OFFSET HEX GRID)
+      ----------------------------------------------------------- */
+      const ROWS = 13;
+      const COLS = 8;
+      const STORAGE_KEY = "catch_the_cat_v1_state";
+
+      const LEVELS = [
+        // Act 1: Classic Openings
+        { id: 1, act: 1, name: "Classic Perimeter", walls: 16, desc: "Open 8×13 field with gentle scattered stones." },
+        { id: 2, act: 1, name: "Corner Gates", walls: 18, pattern: "corners", desc: "Anchored corner stones funnel the cats inward." },
+        { id: 3, act: 1, name: "Twin Pillars", walls: 18, pattern: "pillars", desc: "Vertical stone pillars flank the center corridor." },
+        { id: 4, act: 1, name: "Garden Stepping", walls: 15, desc: "Light obstacle spread—plan your blocks ahead." },
+        { id: 5, act: 1, name: "Lantern Arch", walls: 20, pattern: "arch", desc: "Protective upper and lower arcs slow edge dashes." },
+        // Act 2: Tactical Corridors
+        { id: 6, act: 2, name: "Side Bumpers", walls: 19, pattern: "bumpers", desc: "Side-wall bumpers pinch the middle rows." },
+        { id: 7, act: 2, name: "Diagonal Drift", walls: 17, pattern: "diag", desc: "Diagonal ridges create clever detour pockets." },
+        { id: 8, act: 2, name: "Crossroads", walls: 18, pattern: "cross", desc: "Split lanes force cats to commit to one side." },
+        { id: 9, act: 2, name: "Echoing Walls", walls: 16, desc: "Fewer walls, sharper decisions against 5 cats." },
+        { id: 10, act: 2, name: "Broken Ring", walls: 20, pattern: "ring", desc: "A cracked inner ring waits to be sealed." },
+        // Act 3: Narrow Escapes
+        { id: 11, act: 3, name: "Sunken Trench", walls: 15, pattern: "pillars", desc: "Open flanks with twin anchor ridges." },
+        { id: 12, act: 3, name: "Zigzag Hedge", walls: 17, pattern: "diag", desc: "Staggered hedges reward early trap-building." },
+        { id: 13, act: 3, name: "Watchtower", walls: 14, pattern: "corners", desc: "Sparse center—use multi-block momentum wisely." },
+        { id: 14, act: 3, name: "Narrow Bridge", walls: 18, pattern: "bumpers", desc: "Tighter waist rows, wide top and bottom edges." },
+        { id: 15, act: 3, name: "Cinder Gate", walls: 16, pattern: "arch", desc: "Dual arches guard north and south exits." },
+        // Act 4: Master Traps
+        { id: 16, act: 4, name: "Whispering Reed", walls: 13, desc: "Lean terrain where every single tile counts." },
+        { id: 17, act: 4, name: "Mirror Court", walls: 15, pattern: "cross", desc: "Symmetrical lanes tempt cats toward corners." },
+        { id: 18, act: 4, name: "Shifting Sands", walls: 12, desc: "Minimal starter walls—pure containment skill." },
+        { id: 19, act: 4, name: "Gilded Cage", walls: 16, pattern: "ring", desc: "Seal the gaps in the outer ring before they bolt." },
+        { id: 20, act: 4, name: "Obsidian Spire", walls: 14, pattern: "pillars", desc: "Long vertical chases demand smart cutoffs." },
+        // Act 5: Grand Finale
+        { id: 21, act: 5, name: "Starlight Field", walls: 11, desc: "Wide-open arena under a quiet sky." },
+        { id: 22, act: 5, name: "Crescent Keep", walls: 13, pattern: "arch", desc: "Curved stones offer only fleeting cover." },
+        { id: 23, act: 5, name: "Iron Lattice", walls: 12, pattern: "diag", desc: "Diagonal traps for veteran cat catchers." },
+        { id: 24, act: 5, name: "Final Approach", walls: 10, desc: "Just ten starter walls. Stay three steps ahead." },
+        { id: 25, act: 5, name: "Grand Enclosure", walls: 9, pattern: "corners", desc: "The ultimate 8×13 trial. Can you trap them all?" }
+      ];
+
+      const CAT_PRESETS = {
+        ginger: { name: "Ginger", fur: "#f59e0b", dark: "#b45309", belly: "#fef3c7", ear: "#fda4af", eye: "#0f172a" },
+        tuxedo: { name: "Tuxedo", fur: "#1e293b", dark: "#0f172a", belly: "#f8fafc", ear: "#f472b6", eye: "#facc15" },
+        calico: { name: "Calico", fur: "#fef3c7", dark: "#ea580c", belly: "#ffffff", ear: "#fda4af", eye: "#0f172a", patch: "#334155" },
+        void:   { name: "Void",   fur: "#0f172a", dark: "#020617", belly: "#1e293b", ear: "#64748b", eye: "#38bdf8" }
+      };
+
+      const CAT_COLOURS = [
+        { key: "ember", name: "Ember", colour: "#f28c28", dark: "#a84d12", belly: "#fff0d9", ear: "#f6b0a0", eye: "#253044" },
+        { key: "azure", name: "Azure", colour: "#3498db", dark: "#17618a", belly: "#e7f5ff", ear: "#f5a9bd", eye: "#10243a" },
+        { key: "clover", name: "Clover", colour: "#43a66b", dark: "#21633d", belly: "#e8f8ed", ear: "#f3a6ad", eye: "#153326" },
+        { key: "violet", name: "Violet", colour: "#9563d8", dark: "#59328c", belly: "#f2eaff", ear: "#f3a6c8", eye: "#2b1745" },
+        { key: "blossom", name: "Blossom", colour: "#e66b9b", dark: "#9d315e", belly: "#fff0f6", ear: "#f7b4c9", eye: "#4a2035" }
+      ];
+      const FLOOR_COLOURS = CAT_COLOURS.map(c => ({ key: c.key, name: c.name, colour: c.colour }));
+
+      const AI_PRESETS = {
+        balanced: {
+          name: "Balanced Tactician",
+          short: "Balanced",
+          shortestPathWeight: 1.0,
+          openNeighborsWeight: 0.35,
+          centerAvoidWeight: 0.12,
+          randomness: 0.08
+        },
+        sprinter: {
+          name: "Edge Sprinter",
+          short: "Sprinter",
+          shortestPathWeight: 1.6,
+          openNeighborsWeight: 0.1,
+          centerAvoidWeight: 0.25,
+          randomness: 0.02
+        },
+        cautious: {
+          name: "Cautious Weaver",
+          short: "Cautious",
+          shortestPathWeight: 0.85,
+          openNeighborsWeight: 0.75,
+          centerAvoidWeight: 0.05,
+          randomness: 0.05
+        },
+        chaotic: {
+          name: "Chaotic Stray",
+          short: "Chaotic",
+          shortestPathWeight: 0.45,
+          openNeighborsWeight: 0.25,
+          centerAvoidWeight: 0.08,
+          randomness: 0.65
+        }
+      };
+
+      /* -----------------------------------------------------------
+         DOM REFERENCES
+      ----------------------------------------------------------- */
+      const $ = (id) => document.getElementById(id);
+      const canvas = $("hexCanvas");
+      const ctx = canvas.getContext("2d");
+      const titleCatCanvas = $("titleCatCanvas");
+      const titleCatCtx = titleCatCanvas.getContext("2d");
+
+      /* -----------------------------------------------------------
+         PERSISTED & RUNTIME STATE
+      ----------------------------------------------------------- */
+      const state = {
+        theme: "light",
+        levelId: 1,
+        catCount: 5,
+        catStyle: "ginger",
+        aiProfileKey: "balanced",
+        aiProfile: { ...AI_PRESETS.balanced },
+        audioMuted: false,
+        wins: 0,
+        losses: 0,
+        streak: 0,
+        bestMoves: null,
+        bestScore: null,
+        levelsCompleted: 0,
+        gamesPlayed: 0,
+        totalCatsCaught: 0,
+        points: 1000,
+        runScore: 0,
+        inventory: { hedge: 0, freeze: 0, trap: 0, lure: 0 },
+        activePowerup: null,
+        powerupMode: null,
+        bonusHedge: 0,
+        freezeNext: false,
+        trapHexes: [],
+        lure: null,
+        coins: [],
+        colourHexes: [],
+        treasureHexes: [],
+        captureBatches: [],
+        shopUsed: false,
+        playerName: "Player",
+        leaderboard: [],
+
+        // Live match state
+        grid: [], // 0 = open, 1 = wall
+        cats: [], // { id, r, c, status: 'active' | 'trapped' | 'escaped', animR, animC }
+        moves: 0,
+        blocksLeft: 3,
+        usedUndo: false,
+        lastResultEntry: null,
+        history: [],
+        gameOver: false,
+        hoverCell: null
+      };
+
+      // Custom Artwork images (runtime only; blob URLs cleared on HTML export)
+      const customArt = {
+        cat: null,
+        catAlt: null,
+        wall: null,
+        tile: null,
+        bgUrl: null
+      };
+
+      // Audio state
+      let audioCtx = null;
+      let musicPlaylist = [];
+      let musicIndex = 0;
+      const musicEl = new Audio();
+      musicEl.loop = false;
+      musicEl.addEventListener("ended", () => skipMusicTrack());
+
+      // Hex layout metrics
+      let hexMetrics = { radius: 16, originX: 0, originY: 0, dpr: 1, w: 300, h: 500 };
+
+      /* -----------------------------------------------------------
+         STORAGE LOAD / SAVE
+      ----------------------------------------------------------- */
+      function loadSavedData() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return;
+          const d = JSON.parse(raw);
+          if (d.theme === "dark" || d.theme === "light") state.theme = d.theme;
+          if (Number.isInteger(d.levelId) && d.levelId >= 1 && d.levelId <= LEVELS.length) state.levelId = d.levelId;
+          state.catCount = 5;
+          if (CAT_PRESETS[d.catStyle]) state.catStyle = d.catStyle;
+          if (d.aiProfile && typeof d.aiProfile === "object") {
+            state.aiProfile = { ...AI_PRESETS.balanced, ...d.aiProfile };
+          }
+          if (d.aiProfileKey) state.aiProfileKey = d.aiProfileKey;
+          if (typeof d.wins === "number") state.wins = d.wins;
+          if (typeof d.losses === "number") state.losses = d.losses;
+          if (typeof d.streak === "number") state.streak = d.streak;
+          if (typeof d.bestMoves === "number") state.bestMoves = d.bestMoves;
+          if (typeof d.bestScore === "number") state.bestScore = d.bestScore;
+          if (typeof d.levelsCompleted === "number") state.levelsCompleted = d.levelsCompleted;
+          if (typeof d.gamesPlayed === "number") state.gamesPlayed = d.gamesPlayed;
+          if (typeof d.totalCatsCaught === "number") state.totalCatsCaught = d.totalCatsCaught;
+          if (typeof d.points === "number") state.points = Math.max(0, d.points);
+          if (d.inventory && typeof d.inventory === "object") state.inventory = { ...state.inventory, ...d.inventory };
+          if (typeof d.playerName === "string" && d.playerName.trim()) state.playerName = d.playerName.trim();
+          if (Array.isArray(d.leaderboard)) state.leaderboard = d.leaderboard.slice(0, 40);
+          if (typeof d.audioMuted === "boolean") state.audioMuted = d.audioMuted;
+        } catch (err) {
+          console.warn("Could not load saved state:", err);
+        }
+      }
+
+      function saveData() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify({
+            theme: state.theme,
+            levelId: state.levelId,
+            catCount: state.catCount,
+            catStyle: state.catStyle,
+            aiProfileKey: state.aiProfileKey,
+            aiProfile: state.aiProfile,
+            wins: state.wins,
+            losses: state.losses,
+            streak: state.streak,
+            bestMoves: state.bestMoves,
+            bestScore: state.bestScore,
+            levelsCompleted: state.levelsCompleted,
+            gamesPlayed: state.gamesPlayed,
+            totalCatsCaught: state.totalCatsCaught,
+            points: state.points,
+            inventory: state.inventory,
+            playerName: state.playerName,
+            leaderboard: state.leaderboard.slice(0, 40),
+            audioMuted: state.audioMuted
+          }));
+        } catch (err) {
+          console.warn("Could not save state:", err);
+        }
+      }
+
+      /* -----------------------------------------------------------
+         TOAST
+      ----------------------------------------------------------- */
+      let toastTimer = null;
+      function showToast(msg) {
+        const el = $("toast");
+        el.textContent = msg;
+        el.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove("show"), 2000);
+      }
+
+      /* -----------------------------------------------------------
+         THEME & AUDIO
+      ----------------------------------------------------------- */
+      function applyTheme(theme) {
+        state.theme = theme === "dark" ? "dark" : "light";
+        document.documentElement.setAttribute("data-theme", state.theme);
+        const isDark = state.theme === "dark";
+        $("iconSun").classList.toggle("hidden", isDark);
+        $("iconMoon").classList.toggle("hidden", !isDark);
+        $("themeBadge").textContent = isDark ? "Dark" : "Light";
+        $("btnThemeLight").style.borderColor = !isDark ? "var(--accent)" : "var(--border)";
+        $("btnThemeDark").style.borderColor = isDark ? "var(--accent)" : "var(--border)";
+        saveData();
+        render();
+      }
+
+      function ensureAudioCtx() {
+        if (!audioCtx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (AC) audioCtx = new AC();
+        }
+        if (audioCtx && audioCtx.state === "suspended") {
+          audioCtx.resume().catch(() => {});
+        }
+      }
+
+      function playTone(freq, dur = 0.08, type = "sine", vol = 0.08) {
+        if (state.audioMuted) return;
+        try {
+          ensureAudioCtx();
+          if (!audioCtx) return;
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+          gain.gain.setValueAtTime(vol, audioCtx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + dur);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start();
+          osc.stop(audioCtx.currentTime + dur);
+        } catch (_) {}
+      }
+
+      function updateAudioUI() {
+        $("iconSoundOn").classList.toggle("hidden", state.audioMuted);
+        $("iconSoundOff").classList.toggle("hidden", !state.audioMuted);
+        musicEl.muted = state.audioMuted;
+        $("musicStatusBadge").textContent = state.audioMuted
+          ? "Muted"
+          : (musicPlaylist.length ? `Track ${musicIndex + 1}/${musicPlaylist.length}` : "Synth");
+      }
+
+      function toggleMute() {
+        state.audioMuted = !state.audioMuted;
+        updateAudioUI();
+        saveData();
+        showToast(state.audioMuted ? "Audio muted" : "Audio enabled");
+      }
+
+      function playMusicTrack() {
+        if (!musicPlaylist.length) {
+          state.audioMuted = false;
+          updateAudioUI();
+          playTone(523.25, 0.14, "triangle", 0.07);
+          showToast("Using Web Audio synth");
+          return;
+        }
+        const f = musicPlaylist[musicIndex];
+        musicEl.src = f.url;
+        musicEl.muted = state.audioMuted;
+        musicEl.play().catch(() => {});
+        $("musicTrackInfo").textContent = f.name;
+        updateAudioUI();
+      }
+
+      function skipMusicTrack() {
+        if (!musicPlaylist.length) return;
+        musicIndex = (musicIndex + 1) % musicPlaylist.length;
+        playMusicTrack();
+      }
+
+      /* -----------------------------------------------------------
+         HEX GRID MATH (ODD-R OFFSET, POINTY-TOP)
+      ----------------------------------------------------------- */
+      function isInside(r, c) {
+        return r >= 0 && r < ROWS && c >= 0 && c < COLS;
+      }
+
+      function isEdge(r, c) {
+        return r === 0 || r === ROWS - 1 || c === 0 || c === COLS - 1;
+      }
+
+      function getNeighbors(r, c) {
+        const odd = r & 1;
+        const dirs = odd
+          ? [[0, -1], [0, 1], [-1, 0], [-1, 1], [1, 0], [1, 1]]
+          : [[0, -1], [0, 1], [-1, -1], [-1, 0], [1, -1], [1, 0]];
+        const out = [];
+        for (const [dr, dc] of dirs) {
+          const nr = r + dr;
+          const nc = c + dc;
+          if (isInside(nr, nc)) out.push([nr, nc]);
+        }
+        return out;
+      }
+
+      function keyOf(r, c) {
+        return `${r},${c}`;
+      }
+
+      function getRequiredBlocks() {
+        // Always grant 3 blocks per player turn.
+        return 3;
+      }
+
+      function getCenterSpawns() {
+        // All 5 cats start huddled together in the exact center of the 8x13 board
+        // (rows 5..7, cols 3..4 — never on the outermost ring) and move outwards.
+        const centerCluster = [
+          [5, 3],
+          [5, 4],
+          [6, 3],
+          [6, 4],
+          [7, 3],
+          [7, 4]
+        ].filter(([r, c]) => isInside(r, c) && !isEdge(r, c) && (!state.grid.length || state.grid[r][c] === 0));
+
+        const pool = centerCluster.slice();
+        for (let i = pool.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [pool[i], pool[j]] = [pool[j], pool[i]];
+        }
+        if (pool.length >= 5) return pool.slice(0, 5);
+        return [[5, 3], [5, 4], [6, 3], [6, 4], [7, 3]];
+      }
+
+      function buildSafeBufferSet(spawns) {
+        const safe = new Set();
+        for (const [r, c] of spawns) {
+          safe.add(keyOf(r, c));
+          for (const [nr, nc] of getNeighbors(r, c)) {
+            safe.add(keyOf(nr, nc));
+          }
+        }
+        return safe;
+      }
+
+      /* -----------------------------------------------------------
+         LEVEL GENERATION
+      ----------------------------------------------------------- */
+      function initLevel(levelId = state.levelId, keepTitle = false, keepRunScore = false) {
+        if (!keepRunScore) state.runScore = 0;
+        state.levelId = Math.max(1, Math.min(LEVELS.length, levelId));
+        const lvl = LEVELS[state.levelId - 1];
+
+        state.grid = Array.from({ length: ROWS }, () => Array(COLS).fill(0));
+        const spawns = getCenterSpawns();
+        const safe = buildSafeBufferSet(spawns);
+
+        // Spawn 5 cats with distinct colours
+        state.cats = spawns.map(([r, c], i) => ({
+          id: i,
+          r,
+          c,
+          animR: r,
+          animC: c,
+          status: "active"
+        }));
+
+        // Optional structural pattern walls
+        const addWall = (r, c) => {
+          if (isInside(r, c) && !safe.has(keyOf(r, c))) {
+            state.grid[r][c] = 1;
+          }
+        };
+
+        if (lvl.pattern === "corners") {
+          [[1,1],[1,COLS-2],[ROWS-2,1],[ROWS-2,COLS-2],[2,2],[ROWS-3,COLS-3]].forEach(([r,c]) => addWall(r,c));
+        } else if (lvl.pattern === "pillars") {
+          [4, 6, 10, 12].forEach((r) => { addWall(r, 2); addWall(r, COLS - 3); });
+        } else if (lvl.pattern === "arch") {
+          [[3,3],[3,4],[3,5],[13,3],[13,4],[13,5]].forEach(([r,c]) => addWall(r,c));
+        } else if (lvl.pattern === "bumpers") {
+          [5, 8, 11].forEach((r) => { addWall(r, 1); addWall(r, COLS - 2); });
+        } else if (lvl.pattern === "diag") {
+          for (let i = 0; i < 4; i++) {
+            addWall(3 + i, 1 + i);
+            addWall(ROWS - 4 - i, COLS - 2 - i);
+          }
+        } else if (lvl.pattern === "cross") {
+          [[4,4],[5,4],[11,4],[12,4],[8,1],[8,COLS-2]].forEach(([r,c]) => addWall(r,c));
+        } else if (lvl.pattern === "ring") {
+          [[5,3],[5,5],[11,3],[11,5],[7,1],[9,1],[7,7],[9,7]].forEach(([r,c]) => addWall(r,c));
+        }
+
+        // Fill remaining random walls up to lvl.walls
+        let currentWalls = 0;
+        for (let r = 0; r < ROWS; r++) {
+          for (let c = 0; c < COLS; c++) {
+            if (state.grid[r][c] === 1) currentWalls++;
+          }
+        }
+        let guard = 0;
+        while (currentWalls < lvl.walls && guard++ < 500) {
+          const r = Math.floor(Math.random() * ROWS);
+          const c = Math.floor(Math.random() * COLS);
+          if (state.grid[r][c] === 0 && !safe.has(keyOf(r, c))) {
+            state.grid[r][c] = 1;
+            currentWalls++;
+          }
+        }
+
+        // Every playable floor receives one of the five cat colours. The tint is drawn very faintly.
+        state.colourHexes = [];
+        state.treasureHexes = [];
+        state.coins = [];
+        state.captureBatches = [];
+        const reserved = new Set(spawns.map(([r,c]) => keyOf(r,c)));
+        const colourBag = [];
+        for (let rr=0; rr<ROWS; rr++) for (let cc=0; cc<COLS; cc++) {
+          if (state.grid[rr][cc] === 0) colourBag.push(FLOOR_COLOURS[Math.floor(Math.random()*FLOOR_COLOURS.length)].key);
+        }
+        let colourIndex = 0;
+        for (let rr=0; rr<ROWS; rr++) for (let cc=0; cc<COLS; cc++) {
+          if (state.grid[rr][cc] !== 0) continue;
+          let colour = colourBag[colourIndex++];
+          const spawnIndex = spawns.findIndex(([sr,sc]) => sr===rr && sc===cc);
+          if (spawnIndex >= 0 && colour === CAT_COLOURS[spawnIndex].key) {
+            colour = FLOOR_COLOURS.find(v => v.key !== colour).key;
+          }
+          state.colourHexes.push({ r:rr, c:cc, colour });
+        }
+        const takeFloorCell = () => {
+          const options = [];
+          for (let rr=1; rr<ROWS-1; rr++) for (let cc=1; cc<COLS-1; cc++) {
+            const k = keyOf(rr,cc);
+            if (state.grid[rr][cc] === 0 && !reserved.has(k) &&
+                !state.treasureHexes.some(h => h.r===rr && h.c===cc) &&
+                !state.coins.some(h => h.r===rr && h.c===cc)) options.push({r:rr,c:cc});
+          }
+          if (!options.length) return null;
+          const picked = options[Math.floor(Math.random()*options.length)];
+          reserved.add(keyOf(picked.r,picked.c));
+          return picked;
+        };
+        // Three treasure floors sit over the underlying colour floors.
+        for (let n=0; n<3; n++) {
+          const cell = takeFloorCell();
+          if (cell) state.treasureHexes.push(cell);
+        }
+        // 3–6 scattered coins: one gold, two silver, and the rest bronze.
+        const coinCount = 3 + Math.floor(Math.random()*4);
+        for (let n=0; n<coinCount; n++) {
+          const cell = takeFloorCell();
+          if (!cell) break;
+          const type = n === 0 ? "gold" : (n <= 2 ? "silver" : "bronze");
+          state.coins.push({ ...cell, type, value: type === "gold" ? 100 : type === "silver" ? 50 : 25, collected:false });
+        }
+
+        state.moves = 0;
+        state.history = [];
+        state.gameOver = false;
+        state._penalizedEscapes = 0;
+        state.usedUndo = false;
+        state.lastResultEntry = null;
+        state.blocksLeft = getRequiredBlocks();
+        state.activePowerup = null;
+        state.powerupMode = null;
+        state.bonusHedge = 0;
+        state.freezeNext = false;
+        state.trapHexes = [];
+        state.lure = null;
+        state.shopUsed = false;
+
+        syncSelectors();
+        updateHUD();
+        saveData();
+        if (!keepTitle) render();
+      }
+
+      /* -----------------------------------------------------------
+         BFS & CAT AI
+      ----------------------------------------------------------- */
+      function isOccupiedByActiveCat(r, c, ignoreId = -1) {
+        return state.cats.some((cat) => cat.status === "active" && cat.id !== ignoreId && cat.r === r && cat.c === c);
+      }
+
+      function isOccupiedByCatOnBoard(r, c) {
+        return state.cats.some((cat) => cat.status !== "escaped" && cat.r === r && cat.c === c);
+      }
+
+      function computeEscapeDistances(ignoreCatId = -1) {
+        const dist = Array.from({ length: ROWS }, () => Array(COLS).fill(Infinity));
+        const q = [];
+        for (let r = 0; r < ROWS; r++) {
+          for (let c = 0; c < COLS; c++) {
+            if (isEdge(r, c) && state.grid[r][c] === 0 && !isOccupiedByActiveCat(r, c, ignoreCatId)) {
+              dist[r][c] = 0;
+              q.push([r, c]);
+            }
+          }
+        }
+        let head = 0;
+        while (head < q.length) {
+          const [r, c] = q[head++];
+          const d = dist[r][c];
+          for (const [nr, nc] of getNeighbors(r, c)) {
+            if (state.grid[nr][nc] === 0 && !isOccupiedByActiveCat(nr, nc, ignoreCatId) && dist[nr][nc] === Infinity) {
+              dist[nr][nc] = d + 1;
+              q.push([nr, nc]);
+            }
+          }
+        }
+        return dist;
+      }
+
+      function canCatReachEdge(cat) {
+        const dist = computeEscapeDistances(cat.id);
+        return Number.isFinite(dist[cat.r][cat.c]);
+      }
+
+      function chooseCatMove(cat) {
+        const dist = computeEscapeDistances(cat.id);
+        const candidates = getNeighbors(cat.r, cat.c).filter(
+          ([nr, nc]) => state.grid[nr][nc] === 0 && !isOccupiedByActiveCat(nr, nc, cat.id)
+        );
+        if (!candidates.length) return null;
+
+        const ai = state.aiProfile || AI_PRESETS.balanced;
+        const centerR = (ROWS - 1) / 2;
+        const centerC = (COLS - 1) / 2;
+
+        let bestMove = candidates[0];
+        let bestScore = -Infinity;
+
+        for (const [nr, nc] of candidates) {
+          const d = dist[nr][nc];
+          const pathScore = Number.isFinite(d) ? (30 - d) * ai.shortestPathWeight : -20;
+          const openNeighbors = getNeighbors(nr, nc).filter(
+            ([tr, tc]) => state.grid[tr][tc] === 0 && !isOccupiedByActiveCat(tr, tc, cat.id)
+          ).length;
+          const centerDist = Math.hypot(nr - centerR, nc - centerC);
+          const lurePull = state.lure
+            ? (Math.hypot(cat.r-state.lure.r,cat.c-state.lure.c)<=4
+                ? (Math.hypot(cat.r-state.lure.r,cat.c-state.lure.c)-Math.hypot(nr-state.lure.r,nc-state.lure.c))*24
+                : 0)
+            : 0;
+          const score =
+            pathScore +
+            openNeighbors * ai.openNeighborsWeight +
+            centerDist * ai.centerAvoidWeight +
+            lurePull +
+            Math.random() * ai.randomness * 6;
+
+          if (score > bestScore) {
+            bestScore = score;
+            bestMove = [nr, nc];
+          }
+        }
+        return bestMove;
+      }
+
+      function getTrappedEnclosureInfo() {
+        const trappedCats = state.cats.filter(c => c.status === "trapped");
+        const visited = new Set();
+        const components = [];
+        let enclosedHexes = 0;
+        for (const cat of trappedCats) {
+          const startKey = keyOf(cat.r, cat.c);
+          if (visited.has(startKey)) continue;
+          const q = [[cat.r, cat.c]];
+          visited.add(startKey);
+          let touchesEdge = false;
+          let head = 0;
+          while (head < q.length) {
+            const [r,c] = q[head++];
+            if (isEdge(r,c)) touchesEdge = true;
+            for (const [nr,nc] of getNeighbors(r,c)) {
+              const nk = keyOf(nr,nc);
+              if (!visited.has(nk) && state.grid[nr][nc] === 0) {
+                visited.add(nk);
+                q.push([nr,nc]);
+              }
+            }
+          }
+          if (!touchesEdge) {
+            const catKeys = new Set(trappedCats.filter(c => q.some(([r,cx]) => r===c.r && cx===c.c)).map(c => keyOf(c.r,c.c)));
+            const catsIn = trappedCats.filter(c => catKeys.has(keyOf(c.r,c.c)));
+            enclosedHexes += Math.max(0, q.length - catsIn.length);
+            components.push({ cells:q, cats:catsIn, size:Math.max(0,q.length-catsIn.length) });
+          }
+        }
+        return { components, enclosedHexes };
+      }
+
+      function hexDistance(a, b) {
+        // Convert odd-row offset coordinates to cube coordinates for true hex distance.
+        const cube = p => {
+          const x = p.c - (p.r - (p.r & 1)) / 2;
+          const z = p.r;
+          return { x, y: -x-z, z };
+        };
+        const A = cube(a), B = cube(b);
+        return Math.max(Math.abs(A.x-B.x), Math.abs(A.y-B.y), Math.abs(A.z-B.z));
+      }
+
+      function calculateScoreBreakdown(trappedCount) {
+        const trappedCats = state.cats.filter(c => c.status === "trapped");
+        const catPoints = trappedCount * 50;
+        const enclosureInfo = getTrappedEnclosureInfo();
+        const enclosedHexes = enclosureInfo.enclosedHexes;
+        const fullSweepPoints = trappedCount === state.cats.length && state.cats.length > 0 ? 150 : 0;
+
+        let colourPoints = 0;
+        let treasurePoints = 0;
+        let coinPoints = 0;
+        const coinCounted = new Set();
+        for (const cat of trappedCats) {
+          const onTreasure = state.treasureHexes.some(h => h.r===cat.r && h.c===cat.c);
+          const matching = state.colourHexes.find(h => h.r===cat.r && h.c===cat.c && h.colour===CAT_COLOURS[cat.id]?.key);
+ if (onTreasure) treasurePoints += 100;
+          else if (matching) colourPoints += 100;
+          const coin = state.coins.find(h => h.r===cat.r && h.c===cat.c);
+          if (coin && !coinCounted.has(keyOf(coin.r,coin.c))) {
+            coinCounted.add(keyOf(coin.r,coin.c));
+            coinPoints += coin.value;
+          }
+        }
+
+        let cohesionPoints = 0;
+        for (const component of enclosureInfo.components) {
+          for (let i=0; i<component.cats.length; i++) for (let j=i+1; j<component.cats.length; j++) {
+            const d = hexDistance(component.cats[i], component.cats[j]);
+            cohesionPoints += d===1 ? 15 : d===2 ? 10 : d===3 ? 5 : d===4 ? 2 : 0;
+          }
+        }
+        cohesionPoints = Math.min(150, cohesionPoints);
+        const groupPoints = enclosureInfo.components.some(c => c.cats.length === 5) ? 100 : 0;
+        const largestEnclosure = Math.max(0, ...enclosureInfo.components.map(c => c.size));
+        const enclosureBonus = largestEnclosure >= 17 ? 100 : largestEnclosure >= 13 ? 75 : largestEnclosure >= 9 ? 50 : largestEnclosure >= 6 ? 25 : largestEnclosure >= 3 ? 10 : 0;
+        const multiCount = Math.max(0, ...state.captureBatches);
+        const multiPoints = multiCount >= 5 ? 200 : multiCount === 4 ? 125 : multiCount === 3 ? 75 : multiCount === 2 ? 25 : 0;
+        const unusedMoves = trappedCount > 0 ? Math.max(0, 25 - state.moves) : 0;
+        const efficiencyPoints = unusedMoves * 10;
+        const noUndoPoints = trappedCount > 0 && !state.usedUndo ? 50 : 0;
+        const total = catPoints + fullSweepPoints + colourPoints + treasurePoints + coinPoints + cohesionPoints + groupPoints + multiPoints + enclosureBonus + efficiencyPoints + noUndoPoints;
+        return { catPoints, enclosedHexes, fullSweepPoints, colourPoints, treasurePoints, coinPoints, cohesionPoints, groupPoints, multiPoints, enclosureBonus, unusedMoves, efficiencyPoints, noUndoPoints, total };
+      }
+
+      function evaluateCatsAndEndgame() {
+        const trappedBefore = new Set(state.cats.filter(c => c.status === "trapped").map(c => c.id));
+        let activeCount = 0;
+        let trappedCount = 0;
+        let escapedCount = 0;
+
+        for (const cat of state.cats) {
+          if (cat.status === "active") {
+            if (isEdge(cat.r, cat.c)) {
+              cat.status = "escaped";
+            } else if (!canCatReachEdge(cat)) {
+              cat.status = "trapped";
+            }
+          }
+          if (cat.status === "active") activeCount++;
+          else if (cat.status === "trapped") trappedCount++;
+          else if (cat.status === "escaped") escapedCount++;
+        }
+
+        const newlyTrapped = state.cats.filter(c => c.status === "trapped" && !trappedBefore.has(c.id));
+        if (newlyTrapped.length > 0) state.captureBatches.push(newlyTrapped.length);
+        for (const coin of state.coins) {
+          if (state.cats.some(cat => cat.status === "trapped" && cat.r === coin.r && cat.c === coin.c)) coin.collected = true;
+        }
+        if (escapedCount > (state._penalizedEscapes || 0)) {
+          const newEscapes = escapedCount - (state._penalizedEscapes || 0);
+          state._penalizedEscapes = escapedCount;
+          state.points = Math.max(0, state.points - 300 * newEscapes);
+          showToast(`-${300 * newEscapes} points: ${newEscapes} cat${newEscapes===1?'':'s'} escaped`);
+          saveData();
+          if (state.points <= 0) {
+            state.gameOver = true;
+            state.losses++; state.streak=0; state.gamesPlayed++;
+            state.lastResultEntry = { id:Date.now(), name:state.playerName||"Player", levelId:state.levelId, levelName:LEVELS[state.levelId-1].name, score:0, moves:state.moves, trapped:trappedCount, totalCats:state.cats.length, catsCaught:trappedCount, won:false, date:new Date().toLocaleDateString() };
+            saveData(); updateHUD();
+            openBankruptModal(trappedCount, escapedCount);
+            return;
+          }
+        }
+        if (activeCount === 0 && !state.gameOver) {
+          state.gameOver = true;
+          const won = trappedCount > 0;
+          const breakdown = calculateScoreBreakdown(trappedCount);
+          state.points += breakdown.total;
+          state.runScore += breakdown.total;
+          saveData();
+
+          if (won) {
+            state.wins++;
+            state.streak++;
+            if (state.bestMoves === null || state.moves < state.bestMoves) {
+              state.bestMoves = state.moves;
+            }
+            if (state.bestScore === null || breakdown.total > state.bestScore) {
+              state.bestScore = breakdown.total;
+            }
+            playTone(587.33, 0.12, "triangle", 0.09);
+            setTimeout(() => playTone(880, 0.22, "triangle", 0.09), 110);
+          } else {
+            state.losses++;
+            state.streak = 0;
+            playTone(240, 0.18, "sawtooth", 0.07);
+            setTimeout(() => playTone(180, 0.25, "sawtooth", 0.07), 130);
+          }
+
+          state.gamesPlayed++;
+          state.totalCatsCaught += trappedCount;
+          if (won) state.levelsCompleted++;
+          state.lastResultEntry = {
+            id: Date.now(),
+            name: state.playerName || "Player",
+            levelId: state.levelId,
+            levelName: LEVELS[state.levelId - 1].name,
+            score: breakdown.total,
+            moves: state.moves,
+            trapped: trappedCount,
+            totalCats: state.cats.length,
+            catsCaught: trappedCount,
+            levelsCompleted: state.levelsCompleted,
+            levelsPlayed: state.gamesPlayed,
+            totalCatsCaught: state.totalCatsCaught,
+            efficiencyMultiplier: 1 + breakdown.unusedMoves * 0.05,
+            enclosedHexes: breakdown.enclosedHexes,
+            colourPoints: breakdown.colourPoints,
+            treasurePoints: breakdown.treasurePoints,
+            coinPoints: breakdown.coinPoints,
+            won,
+            date: new Date().toLocaleDateString()
+          };
+
+          saveData();
+          updateHUD();
+          openResultModal(won, trappedCount, escapedCount, breakdown);
+        }
+      }
+
+      /* -----------------------------------------------------------
+         TURN & UNDO LOGIC
+      ----------------------------------------------------------- */
+      function snapshotState() {
+        return {
+          grid: state.grid.map((row) => row.slice()),
+          cats: state.cats.map((c) => ({ ...c })),
+          coins: state.coins.map(c => ({ ...c })),
+          captureBatches: state.captureBatches.slice(),
+          moves: state.moves,
+          blocksLeft: state.blocksLeft
+        };
+      }
+
+      function handleCellTap(r, c) {
+        if (state.gameOver || !isInside(r, c)) return;
+        if (state.grid[r][c] === 1) return;
+        if (isOccupiedByCatOnBoard(r, c)) return;
+        if (state.powerupMode==="trap" || state.powerupMode==="lure") {
+          if (state.powerupMode==="trap") state.trapHexes.push({r,c});
+          else state.lure={r,c,turns:3};
+          state.inventory[state.activePowerup]--;
+          const used=state.activePowerup; state.activePowerup=null; state.powerupMode=null;
+          showToast(used==="trap"?"Trap Hex placed.":"Catnip Lure placed.");
+          updatePowerupUI(); updateHUD(); saveData(); render(); return;
+        }
+
+        // Save undo snapshot before placing block
+        state.history.push(snapshotState());
+        if (state.history.length > 60) state.history.shift();
+
+        state.grid[r][c] = 1;
+        state.moves++;
+        state.blocksLeft--;
+        playTone(440 + Math.random() * 80, 0.06, "sine", 0.07);
+
+        // Immediately check if any cat just got trapped
+        evaluateCatsAndEndgame();
+        if (state.gameOver) {
+          render();
+          return;
+        }
+
+        // If player finished placing all blocks for this turn, move active cats outwards
+        if (state.blocksLeft <= 0) {
+          const activeCats = state.cats.filter((cat) => cat.status === "active");
+          if (state.freezeNext) {
+            state.freezeNext = false;
+            showToast("Freeze Time! Cats lose this movement phase.");
+          } else for (const cat of activeCats) {
+            if (cat.stunnedTurns>0) { cat.stunnedTurns--; continue; }
+            const next = chooseCatMove(cat);
+            if (!next) {
+              cat.status = "trapped";
+            } else {
+              cat.r = next[0];
+              cat.c = next[1];
+              const trapIndex = state.trapHexes.findIndex(t=>t.r===cat.r&&t.c===cat.c);
+              if (trapIndex>=0) { cat.stunnedTurns=2; state.trapHexes.splice(trapIndex,1); showToast("Trap Hex! Cat slowed for 2 turns."); }
+              if (state.lure && cat.r===state.lure.r && cat.c===state.lure.c) { state.lure=null; showToast("Catnip lure collected by a cat!"); }
+              if (isEdge(cat.r, cat.c)) {
+                cat.status = "escaped";
+                playTone(290, 0.14, "square", 0.05);
+                showToast("A cat escaped! Keep trapping!");
+              }
+            }
+          }
+          if (state.lure) {
+            state.lure.turns--;
+            if (state.lure.turns<=0) state.lure=null;
+          }
+          evaluateCatsAndEndgame();
+          if (!state.gameOver) {
+            state.blocksLeft = getRequiredBlocks() + state.bonusHedge;
+            state.bonusHedge = 0;
+          }
+        }
+
+        updateHUD();
+        render();
+      }
+
+      function undoMove() {
+        if (state.gameOver || !state.history.length) return;
+        const prev = state.history.pop();
+        state.grid = prev.grid;
+        state.cats = prev.cats;
+        if (prev.coins) state.coins = prev.coins;
+        if (prev.captureBatches) state.captureBatches = prev.captureBatches;
+        state.moves = prev.moves;
+        state.blocksLeft = prev.blocksLeft;
+        state.usedUndo = true;
+        playTone(330, 0.06, "triangle", 0.06);
+        updateHUD();
+        render();
+      }
+
+      /* -----------------------------------------------------------
+         CANVAS RENDERING
+      ----------------------------------------------------------- */
+      function resizeCanvas() {
+        const rect = canvas.parentElement.getBoundingClientRect();
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const w = Math.max(200, Math.floor(rect.width));
+        const h = Math.max(260, Math.floor(rect.height));
+        canvas.width = Math.floor(w * dpr);
+        canvas.height = Math.floor(h * dpr);
+
+        const padX = 12;
+        const padY = 12;
+        const rByW = (w - padX * 2) / ((COLS + 0.5) * Math.sqrt(3));
+        const rByH = (h - padY * 2) / (ROWS * 1.5 + 0.5);
+        const radius = Math.max(10, Math.min(rByW, rByH));
+
+        const totalW = (COLS + 0.5) * Math.sqrt(3) * radius;
+        const totalH = (ROWS * 1.5 + 0.5) * radius;
+        const originX = (w - totalW) / 2 + (Math.sqrt(3) / 2) * radius;
+        const originY = (h - totalH) / 2 + radius;
+
+        hexMetrics = { radius, originX, originY, dpr, w, h };
+      }
+
+      function hexCenter(r, c) {
+        const { radius, originX, originY } = hexMetrics;
+        const x = originX + c * Math.sqrt(3) * radius + ((r & 1) ? (Math.sqrt(3) / 2) * radius : 0);
+        const y = originY + r * 1.5 * radius;
+        return { x, y };
+      }
+
+      function traceHexPath(targetCtx, x, y, r) {
+        targetCtx.beginPath();
+        for (let i = 0; i < 6; i++) {
+          const angle = (Math.PI / 180) * (60 * i - 30);
+          const vx = x + r * Math.cos(angle);
+          const vy = y + r * Math.sin(angle);
+          if (i === 0) targetCtx.moveTo(vx, vy);
+          else targetCtx.lineTo(vx, vy);
+        }
+        targetCtx.closePath();
+      }
+
+      function getCssVar(name) {
+        return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+      }
+
+      function drawCuteCat(targetCtx, x, y, radius, styleKey, spriteImg, catPalette = null) {
+        if (spriteImg) {
+          const s = radius * 1.7;
+          targetCtx.drawImage(spriteImg, x - s / 2, y - s / 2, s, s);
+          if (catPalette) {
+            targetCtx.save();
+            targetCtx.globalCompositeOperation = "source-atop";
+            targetCtx.globalAlpha = 0.34;
+            targetCtx.fillStyle = catPalette.colour;
+            targetCtx.fillRect(x - s/2, y - s/2, s, s);
+            targetCtx.restore();
+          }
+          return;
+        }
+        const basePreset = CAT_PRESETS[styleKey] || CAT_PRESETS.ginger;
+        const p = catPalette ? { ...basePreset, fur:catPalette.colour, dark:catPalette.dark, belly:catPalette.belly, ear:catPalette.ear, eye:catPalette.eye } : basePreset;
+        const s = radius * 0.78;
+        targetCtx.save();
+        targetCtx.translate(x, y);
+
+        // Ears
+        targetCtx.fillStyle = p.fur;
+        targetCtx.strokeStyle = p.dark;
+        targetCtx.lineWidth = Math.max(1.2, s * 0.08);
+        targetCtx.beginPath();
+        targetCtx.moveTo(-s * 0.78, -s * 0.15);
+        targetCtx.lineTo(-s * 0.62, -s * 0.98);
+        targetCtx.lineTo(-s * 0.12, -s * 0.56);
+        targetCtx.closePath();
+        targetCtx.fill();
+        targetCtx.stroke();
+
+        targetCtx.beginPath();
+        targetCtx.moveTo(s * 0.78, -s * 0.15);
+        targetCtx.lineTo(s * 0.62, -s * 0.98);
+        targetCtx.lineTo(s * 0.12, -s * 0.56);
+        targetCtx.closePath();
+        targetCtx.fill();
+        targetCtx.stroke();
+
+        // Inner ears
+        targetCtx.fillStyle = p.ear;
+        targetCtx.beginPath();
+        targetCtx.moveTo(-s * 0.64, -s * 0.25);
+        targetCtx.lineTo(-s * 0.54, -s * 0.75);
+        targetCtx.lineTo(-s * 0.24, -s * 0.48);
+        targetCtx.closePath();
+        targetCtx.fill();
+        targetCtx.beginPath();
+        targetCtx.moveTo(s * 0.64, -s * 0.25);
+        targetCtx.lineTo(s * 0.54, -s * 0.75);
+        targetCtx.lineTo(s * 0.24, -s * 0.48);
+        targetCtx.closePath();
+        targetCtx.fill();
+
+        // Head
+        targetCtx.fillStyle = p.fur;
+        targetCtx.beginPath();
+        targetCtx.ellipse(0, 0, s * 0.88, s * 0.76, 0, 0, Math.PI * 2);
+        targetCtx.fill();
+        targetCtx.stroke();
+
+        // Calico patch
+        if (p.patch) {
+          targetCtx.fillStyle = p.patch;
+          targetCtx.beginPath();
+          targetCtx.ellipse(s * 0.35, -s * 0.25, s * 0.35, s * 0.26, 0.4, 0, Math.PI * 2);
+          targetCtx.fill();
+        }
+
+        // Belly / muzzle
+        targetCtx.fillStyle = p.belly;
+        targetCtx.beginPath();
+        targetCtx.ellipse(0, s * 0.24, s * 0.42, s * 0.28, 0, 0, Math.PI * 2);
+        targetCtx.fill();
+
+        // Eyes
+        targetCtx.fillStyle = p.eye;
+        targetCtx.beginPath();
+        targetCtx.arc(-s * 0.32, -s * 0.08, s * 0.13, 0, Math.PI * 2);
+        targetCtx.arc(s * 0.32, -s * 0.08, s * 0.13, 0, Math.PI * 2);
+        targetCtx.fill();
+
+        // Eye shine
+        targetCtx.fillStyle = "#ffffff";
+        targetCtx.beginPath();
+        targetCtx.arc(-s * 0.35, -s * 0.12, s * 0.045, 0, Math.PI * 2);
+        targetCtx.arc(s * 0.29, -s * 0.12, s * 0.045, 0, Math.PI * 2);
+        targetCtx.fill();
+
+        // Nose
+        targetCtx.fillStyle = p.ear;
+        targetCtx.beginPath();
+        targetCtx.moveTo(0, s * 0.12);
+        targetCtx.lineTo(-s * 0.1, s * 0.03);
+        targetCtx.lineTo(s * 0.1, s * 0.03);
+        targetCtx.closePath();
+        targetCtx.fill();
+
+        targetCtx.restore();
+      }
+
+      function renderTitleCat() {
+        titleCatCtx.clearRect(0, 0, 76, 76);
+        drawCuteCat(titleCatCtx, 38, 42, 32, state.catStyle, customArt.cat);
+      }
+
+      function render() {
+        if (!state.grid || !state.grid.length) return;
+        const { radius, dpr, w, h } = hexMetrics;
+        ctx.save();
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        ctx.clearRect(0, 0, w, h);
+
+        const cOpen = getCssVar("--hex-open");
+        const cEdge = getCssVar("--hex-edge");
+        const cWall = getCssVar("--hex-wall");
+        const cStroke = getCssVar("--hex-stroke");
+        const cEdgeStroke = getCssVar("--hex-edge-stroke");
+        const cAccent = getCssVar("--accent");
+
+        const drawR = radius * 0.93;
+
+        for (let r = 0; r < ROWS; r++) {
+          for (let c = 0; c < COLS; c++) {
+            const { x, y } = hexCenter(r, c);
+            const wall = state.grid[r][c] === 1;
+            const edge = isEdge(r, c);
+            const hovered = state.hoverCell && state.hoverCell.r === r && state.hoverCell.c === c;
+
+            traceHexPath(ctx, x, y, drawR);
+            if (wall) {
+              ctx.fillStyle = cWall;
+              ctx.fill();
+              if (customArt.wall) {
+                ctx.save();
+                ctx.clip();
+                ctx.drawImage(customArt.wall, x - drawR, y - drawR, drawR * 2, drawR * 2);
+                ctx.restore();
+              } else {
+                // Default blocker: a small layered hedge/bush, not a flat stone tile.
+                ctx.save();
+                ctx.clip();
+                const dark = document.documentElement.dataset.theme === "dark";
+                const leaf = dark ? "#39734d" : "#3f8a50";
+                const leafHi = dark ? "#65a875" : "#75b96e";
+                ctx.fillStyle = dark ? "#244a35" : "#2f6b3d";
+                ctx.beginPath(); ctx.ellipse(x, y + drawR * .28, drawR * .76, drawR * .42, 0, 0, Math.PI * 2); ctx.fill();
+                [[-.42,.02],[0,-.25],[.4,.02],[-.15,.24],[.25,.25]].forEach(([dx,dy],i) => {
+                  ctx.fillStyle = i % 2 ? leafHi : leaf;
+                  ctx.beginPath(); ctx.arc(x + dx * drawR, y + dy * drawR, drawR * .34, 0, Math.PI * 2); ctx.fill();
+                });
+                ctx.restore();
+              }
+            } else {
+              ctx.fillStyle = edge ? cEdge : cOpen;
+              ctx.fill();
+              if (customArt.tile) {
+                ctx.save();
+                ctx.globalAlpha = 0.35;
+                ctx.clip();
+                ctx.drawImage(customArt.tile, x - drawR, y - drawR, drawR * 2, drawR * 2);
+                ctx.restore();
+              }
+            }
+
+            // Tile depth, crisp border and tactile hover/press affordance.
+            ctx.lineWidth = hovered && !wall ? 2.6 : 1.15;
+            ctx.strokeStyle = hovered && !wall ? cAccent : (edge ? cEdgeStroke : cStroke);
+            ctx.stroke();
+            if (!wall) {
+              ctx.save();
+              ctx.globalAlpha = hovered ? 0.22 : 0.08;
+              ctx.fillStyle = hovered ? cAccent : "#64748b";
+              ctx.fill();
+              ctx.restore();
+            }
+            if (hovered && !wall) {
+              ctx.save();
+              ctx.shadowColor = cAccent;
+              ctx.shadowBlur = 10;
+              ctx.strokeStyle = cAccent;
+              ctx.lineWidth = 1.5;
+              ctx.stroke();
+              ctx.restore();
+            }
+          }
+        }
+
+        // Special floors: subtle colour washes at roughly 10% opacity.
+        const floorMap = new Map(state.colourHexes.map(h => [keyOf(h.r,h.c), h]));
+        const treasureMap = new Set(state.treasureHexes.map(h => keyOf(h.r,h.c)));
+        for (let r=0; r<ROWS; r++) for (let c=0; c<COLS; c++) {
+          if (state.grid[r][c] === 1) continue;
+          const {x,y} = hexCenter(r,c);
+          const key = keyOf(r,c);
+          const floor = floorMap.get(key);
+          const colour = floor ? CAT_COLOURS.find(v=>v.key===floor.colour)?.colour : null;
+          if (colour || treasureMap.has(key)) {
+            traceHexPath(ctx,x,y,drawR*0.88);
+            ctx.save();
+            ctx.globalAlpha = colour ? 0.10 : 0.13;
+            ctx.fillStyle = colour || "#e6ad32";
+            ctx.fill();
+            ctx.globalAlpha = colour ? 0.24 : 0.55;
+            ctx.strokeStyle = colour || "#d69e18";
+            ctx.lineWidth = 1.2;
+            ctx.stroke();
+            ctx.restore();
+            if (treasureMap.has(key)) {
+              ctx.save(); ctx.font=`${radius*0.65}px system-ui`; ctx.textAlign="center"; ctx.textBaseline="middle"; ctx.fillText("✦",x,y); ctx.restore();
+            }
+          }
+        }
+
+        // Coins and placed power-up markers.
+        const drawMarker=(pos,emoji,colour)=>{ if(!pos)return; const p=hexCenter(pos.r,pos.c); ctx.save(); ctx.font=`${radius*0.92}px system-ui`; ctx.textAlign="center"; ctx.textBaseline="middle"; ctx.shadowColor=colour||"#d69e18"; ctx.shadowBlur=8; ctx.fillText(emoji,p.x,p.y); ctx.restore(); };
+        state.coins.filter(coin=>!coin.collected).forEach(coin=>drawMarker(coin,"🪙",coin.type==="gold"?"#eab308":coin.type==="silver"?"#94a3b8":"#b77935"));
+        state.trapHexes.forEach(t=>drawMarker(t,"🪤"));
+        if(state.lure) drawMarker(state.lure,"🐟");
+        // Draw active & trapped cats
+        for (const cat of state.cats) {
+          if (cat.status === "escaped") continue;
+          const { x, y } = hexCenter(cat.r, cat.c);
+          const sprite = (cat.id % 2 === 1 && customArt.catAlt) ? customArt.catAlt : customArt.cat;
+          const palette = CAT_COLOURS[cat.id] || CAT_COLOURS[0];
+          ctx.save();
+          if (cat.status === "trapped") ctx.globalAlpha = 0.72;
+          drawCuteCat(ctx, x, y, radius, state.catStyle, sprite, palette);
+          ctx.restore();
+        }
+
+        ctx.restore();
+      }
+
+      function pickCell(clientX, clientY) {
+        const rect = canvas.getBoundingClientRect();
+        const px = clientX - rect.left;
+        const py = clientY - rect.top;
+        let best = null;
+        let bestD = hexMetrics.radius * 0.96;
+        for (let r = 0; r < ROWS; r++) {
+          for (let c = 0; c < COLS; c++) {
+            const { x, y } = hexCenter(r, c);
+            const d = Math.hypot(px - x, py - y);
+            if (d < bestD) {
+              bestD = d;
+              best = { r, c };
+            }
+          }
+        }
+        return best;
+      }
+
+      /* -----------------------------------------------------------
+         UI SYNC & MODALS
+      ----------------------------------------------------------- */
+      function populateLevelSelects() {
+        const opts = LEVELS.map((l) => `<option value="${l.id}">Act ${l.act} · ${l.id}. ${l.name}</option>`).join("");
+        $("titleLevelSelect").innerHTML = opts;
+        $("settingsLevelSelect").innerHTML = opts;
+      }
+
+      function syncSelectors() {
+        $("titleLevelSelect").value = String(state.levelId);
+        $("settingsLevelSelect").value = String(state.levelId);
+        const lvl = LEVELS[state.levelId - 1];
+        $("settingsLevelDesc").textContent = lvl.desc;
+
+        document.querySelectorAll(".cat-preset-btn").forEach((b) => {
+          b.classList.toggle("active", b.dataset.catStyle === state.catStyle);
+        });
+        $("artStatusBadge").textContent = CAT_PRESETS[state.catStyle]?.name || "Custom";
+        $("aiStatusBadge").textContent = state.aiProfile.short || state.aiProfile.name || "Custom";
+        $("titleAiName").textContent = state.aiProfile.short || "Custom";
+        renderTitleCat();
+      }
+
+      const POWERUPS = [
+        { id:"hedge", name:"Extra Hedge", icon:"🌿", cost:300, desc:"+1 blocker on your next placement turn." },
+        { id:"freeze", name:"Freeze Time", icon:"❄️", cost:400, desc:"Skip the cats' next movement phase." },
+        { id:"trap", name:"Trap Hex", icon:"🪤", cost:400, desc:"Place a trap; the first cat landing there loses 2 movement turns." },
+        { id:"lure", name:"Catnip Lure", icon:"🐟", cost:500, desc:"Place a lure; nearby cats move toward it for 3 cat turns." }
+      ];
+
+      function updatePowerupUI() {
+        const container = $("powerupOptions");
+        if (!container) return;
+        container.innerHTML = POWERUPS.map(p => {
+          const count = Number(state.inventory[p.id] || 0);
+          const selected = state.activePowerup === p.id;
+          const disabled = count <= 0 || state.gameOver;
+          return `<button type="button" data-powerup="${p.id}" class="icon-btn bottom-icon powerup-option" ${disabled ? "disabled" : ""} title="${p.name} (${count})" aria-label="${p.name}, ${count} available" style="${selected ? "border-color:var(--accent);background:rgba(217,119,6,0.14);" : ""}">
+            <span style="font-size:18px;line-height:1;" aria-hidden="true">${p.icon}</span>
+            <span class="powerup-count">${count}</span>
+          </button>`;
+        }).join("");
+        container.querySelectorAll("[data-powerup]").forEach(btn => {
+          btn.addEventListener("click", () => selectPowerup(btn.dataset.powerup));
+        });
+      }
+
+      function selectPowerup(id) {
+        if (!(state.inventory[id] > 0) || state.gameOver) return;
+        if (state.activePowerup === id && (id === "trap" || id === "lure")) {
+          state.activePowerup = null;
+          state.powerupMode = null;
+          updatePowerupUI();
+          showToast("Power-up cancelled");
+          return;
+        }
+        state.activePowerup = id;
+        state.powerupMode = (id === "trap" || id === "lure") ? id : "activate";
+        if (id === "hedge") {
+          state.inventory.hedge--;
+          state.bonusHedge++;
+          state.activePowerup = null;
+          state.powerupMode = null;
+          showToast("Extra Hedge armed: +1 blocker next turn");
+        } else if (id === "freeze") {
+          state.inventory.freeze--;
+          state.freezeNext = true;
+          state.activePowerup = null;
+          state.powerupMode = null;
+          showToast("Freeze Time ready for the next cat movement");
+        } else {
+          showToast(id === "trap" ? "Select an empty hex for Trap Hex" : "Select an empty hex for Catnip Lure");
+        }
+        updatePowerupUI();
+        updateHUD();
+        saveData();
+      }
+
+      function renderShop() {
+        $("shopPoints").textContent = state.points.toLocaleString();
+        $("shopOptions").innerHTML = POWERUPS.map(p => {
+          const affordable = state.points>=p.cost;
+          return `<button type="button" data-buy="${p.id}" class="shop-option card-1px p-3 text-left" ${(!affordable||state.shopUsed)?'disabled':''}>
+            <div style="font-size:18px;line-height:1;">${p.icon}</div><b class="text-sm">${p.name}</b><div class="text-xs font-bold mt-1" style="color:var(--accent)">${p.cost} pts</div><div class="mt-1" style="font-size:10px;color:var(--muted)">${p.desc}</div></button>`;
+        }).join("");
+        $("shopOptions").querySelectorAll("[data-buy]").forEach(btn=>btn.addEventListener("click",()=>{
+          const p=POWERUPS.find(x=>x.id===btn.dataset.buy);
+          if(!p||state.shopUsed||state.points<p.cost) return;
+          state.points-=p.cost; state.inventory[p.id]=(state.inventory[p.id]||0)+1; state.shopUsed=true;
+          $("shopNotice").textContent=`Purchased ${p.name}. You may carry it into the next level.`;
+          renderShop(); updateHUD(); updatePowerupUI(); saveData();
+        }));
+        if(state.shopUsed) $("shopNotice").textContent="Purchase complete. One power-up bought for the next level.";
+      }
+
+      function openShop() {
+        renderShop();
+        $("shopModal").classList.remove("hidden"); $("shopModal").classList.add("flex");
+      }
+
+      function closeShopAndAdvance() {
+        $("shopModal").classList.add("hidden"); $("shopModal").classList.remove("flex");
+        const nextId=state.levelId<LEVELS.length?state.levelId+1:1;
+        initLevel(nextId, false, true);
+      }
+
+      function updateHUD() {
+        const trapped = state.cats.filter((c) => c.status === "trapped").length;
+        $("hudMoves").textContent = String(state.moves);
+        $("hudStreak").textContent = String(state.streak);
+        $("hudCats").textContent = `${trapped}/5`;
+        const movesBtn = $("hudMoves").closest(".hud-stat");
+        const streakBtn = $("hudStreak").closest(".hud-stat");
+        const catsBtn = $("hudCats").closest(".hud-stat");
+        if (movesBtn) movesBtn.setAttribute("aria-label", `Moves made: ${state.moves}`);
+        if (streakBtn) streakBtn.setAttribute("aria-label", `Current capture streak: ${state.streak}`);
+        if (catsBtn) catsBtn.setAttribute("aria-label", `Cats trapped: ${trapped} of 5`);
+
+        const liveScore = state.gameOver ? 0 : calculateScoreBreakdown(trapped).total;
+        $("hudPoints").textContent = (state.runScore + liveScore).toLocaleString();
+        if($("titlePoints")) $("titlePoints").textContent=state.points.toLocaleString();
+        updatePowerupUI();
+        $("titleRecord").textContent = `${state.wins}W · ${state.losses}L`;
+        $("titleBestScore").textContent = state.bestScore === null ? "—" : String(state.bestScore);
+        $("titleStreak").textContent = String(state.streak);
+        $("btnUndo").disabled = state.history.length === 0 || state.gameOver;
+      }
+
+      function openBankruptModal(trappedCount, escapedCount) {
+        $("resultBadge").textContent="GAME OVER";
+        $("resultBadge").style.background="rgba(225,29,72,.14)";
+        $("resultBadge").style.color="var(--danger)";
+        $("resultTitle").textContent="You ran out of points";
+        $("resultSubtitle").textContent=`A cat escape costs 300 points. Your balance reached zero. ${trappedCount} cats trapped; ${escapedCount} escaped.`;
+        $("resultTotalScore").textContent="0";
+        ["scoreCats","scoreSweep","scoreColour","scoreTreasure","scoreCoins","scoreCohesion","scoreGroup","scoreMulti","scoreEnclosure","scoreEfficiency","scoreNoUndo"].forEach(id=>$(id).textContent="+0");
+        $("playerNameInput").value=state.playerName||"";
+        $("btnSaveScore").disabled=false; $("btnSaveScore").textContent="Save";
+        $("resultMoves").textContent=String(state.moves);
+        $("resultTrapped").textContent=`${trappedCount}/5`;
+        $("resultStreak").textContent="0";
+        $("btnNextLevel").textContent="Game over";
+        $("btnNextLevel").disabled=true;
+        $("btnPlayAgain").textContent="Return to title";
+        $("resultModal").classList.remove("hidden"); $("resultModal").classList.add("flex");
+      }
+
+      function openResultModal(won, trappedCount, escapedCount, breakdown) {
+        const badge = $("resultBadge");
+        badge.textContent = won ? "VICTORY" : "DEFEAT";
+        badge.style.background = won ? "rgba(5,150,105,0.14)" : "rgba(225,29,72,0.14)";
+        badge.style.color = won ? "var(--ok)" : "var(--danger)";
+        $("resultTitle").textContent = won ? (escapedCount ? "Partial Trap!" : "Full Sweep!") : "All Cats Escaped";
+        $("resultSubtitle").textContent = won
+          ? `You trapped ${trappedCount} of ${state.cats.length} cats on Level ${state.levelId}.`
+          : `All ${state.cats.length} cats slipped past the perimeter. Try again!`;
+        $("resultTotalScore").textContent = `+${breakdown.total}`;
+        $("resultSubtitle").textContent += ` Total bank: ${state.points.toLocaleString()} points.`;
+        $("scoreCats").textContent = `+${breakdown.catPoints}`;
+        $("scoreSweep").textContent = `+${breakdown.fullSweepPoints}`;
+        $("scoreColour").textContent = `+${breakdown.colourPoints}`;
+        $("scoreTreasure").textContent = `+${breakdown.treasurePoints}`;
+        $("scoreCoins").textContent = `+${breakdown.coinPoints}`;
+        $("scoreCohesion").textContent = `+${breakdown.cohesionPoints}`;
+        $("scoreGroup").textContent = `+${breakdown.groupPoints}`;
+        $("scoreMulti").textContent = `+${breakdown.multiPoints}`;
+        $("scoreEnclosure").textContent = `+${breakdown.enclosureBonus}`;
+        $("scoreEfficiency").textContent = `+${breakdown.efficiencyPoints} (${breakdown.unusedMoves} left)`;
+        $("scoreNoUndo").textContent = `+${breakdown.noUndoPoints}`;
+        $("playerNameInput").value = state.playerName || "";
+        $("btnSaveScore").disabled = false;
+        $("btnSaveScore").textContent = "Save";
+        $("resultMoves").textContent = String(state.moves);
+        $("resultTrapped").textContent = `${trappedCount}/${state.cats.length}`;
+        $("resultStreak").textContent = String(state.streak);
+        $("btnNextLevel").disabled = false;
+        $("btnPlayAgain").textContent = "Play Again";
+        $("btnNextLevel").textContent = state.levelId < LEVELS.length ? `Next Level (${state.levelId + 1})` : "Play Level 1";
+        $("resultModal").classList.remove("hidden");
+        $("resultModal").classList.add("flex");
+      }
+
+      function saveCurrentScoreToLeaderboard() {
+        if (!state.lastResultEntry) return;
+        const rawName = $("playerNameInput").value.trim() || "Player";
+        state.playerName = rawName;
+        state.lastResultEntry.name = rawName;
+
+        const existingIdx = state.leaderboard.findIndex((e) => e.id === state.lastResultEntry.id);
+        if (existingIdx >= 0) {
+          state.leaderboard[existingIdx] = { ...state.lastResultEntry };
+        } else {
+          state.leaderboard.push({ ...state.lastResultEntry });
+        }
+        state.leaderboard.sort((a, b) => (b.score || 0) - (a.score || 0) || (b.trapped || 0) - (a.trapped || 0));
+        state.leaderboard = state.leaderboard.slice(0, 40);
+        saveData();
+        $("btnSaveScore").textContent = "Saved!";
+        $("btnSaveScore").disabled = true;
+        showToast(`Saved ${rawName} to Leaderboard!`);
+      }
+
+      function closeResultModal() {
+        $("resultModal").classList.add("hidden");
+        $("resultModal").classList.remove("flex");
+      }
+
+      function escapeHTML(value) {
+        return String(value ?? "").replace(/[&<>"']/g, (ch) => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[ch]));
+      }
+
+      function renderLeaderboard() {
+        $("lbSummary").textContent = `${state.wins} Wins · ${state.losses} Losses · ${state.levelsCompleted} Levels Cleared · ${state.totalCatsCaught} Cats Caught · Best: ${state.bestScore ?? "—"}`;
+        const list = $("lbList");
+        if (!state.leaderboard.length) {
+          list.innerHTML = `<div class="card-1px p-4 text-center" style="color:var(--muted);">No saved scores yet. Finish a match and add your name!</div>`;
+          return;
+        }
+        list.innerHTML = state.leaderboard.map((item, idx) => `
+          <div class="card-1px px-3 py-2 flex items-center justify-between gap-2" style="background:var(--surface-2);">
+            <div class="min-w-0">
+              <div class="font-bold truncate">#${idx + 1} · ${escapeHTML(item.name || "Player")}</div>
+              <div style="font-size:10px;color:var(--muted);">Level ${item.levelId} · ${item.catsCaught ?? item.trapped}/${item.totalCats} caught · ${item.moves} moves</div>
+              <div style="font-size:10px;color:var(--muted);">${item.levelsCompleted ?? (item.won ? 1 : 0)} levels cleared · ${item.totalCatsCaught ?? item.trapped} total cats caught</div>
+            </div>
+            <div class="text-right shrink-0">
+              <div class="font-bold" style="color:var(--accent);">${item.score ?? 0} pts</div>
+              <div style="font-size:10px;color:${item.won ? "var(--ok)" : "var(--danger)"};">${item.won ? "WIN" : "LOSS"} · ${item.date}</div>
+            </div>
+          </div>
+        `).join("");
+      }
+
+      /* -----------------------------------------------------------
+         ARTWORK UPLOAD HELPERS
+      ----------------------------------------------------------- */
+      function loadImageFile(file, cb) {
+        if (!file) return;
+        const url = URL.createObjectURL(file);
+        const img = new Image();
+        img.onload = () => cb(img, url, file.name);
+        img.onerror = () => URL.revokeObjectURL(url);
+        img.src = url;
+      }
+
+      function applyCustomBg(url, name) {
+        customArt.bgUrl = url;
+        const layer = $("customBgLayer");
+        if (url) {
+          layer.style.backgroundImage = `url("${url}")`;
+          layer.classList.remove("hidden");
+          $("slotBgName").textContent = name || "Custom";
+        } else {
+          layer.style.backgroundImage = "";
+          layer.classList.add("hidden");
+          $("slotBgName").textContent = "Default";
+        }
+      }
+
+      /* -----------------------------------------------------------
+         EVENT WIRING
+      ----------------------------------------------------------- */
+      function bindEvents() {
+        // Canvas interactions
+        canvas.addEventListener("mousemove", (e) => {
+          state.hoverCell = pickCell(e.clientX, e.clientY);
+          render();
+        });
+        canvas.addEventListener("mouseleave", () => {
+          state.hoverCell = null;
+          render();
+        });
+        canvas.addEventListener("click", (e) => {
+          const cell = pickCell(e.clientX, e.clientY);
+          if (cell) handleCellTap(cell.r, cell.c);
+        });
+        canvas.setAttribute("role", "application");
+        canvas.setAttribute("aria-label", "Hexagonal game board. Select an open hex to place a hedge blocker.");
+
+        // HUD buttons
+        $("btnHome").addEventListener("click", () => {
+          $("titleOverlay").classList.remove("hidden");
+          syncSelectors();
+          updateHUD();
+        });
+        $("btnThemeQuick").addEventListener("click", () => applyTheme(state.theme === "light" ? "dark" : "light"));
+        $("btnThemeLight").addEventListener("click", () => applyTheme("light"));
+        $("btnThemeDark").addEventListener("click", () => applyTheme("dark"));
+        $("btnAudioQuick").addEventListener("click", toggleMute);
+        $("btnUndo").addEventListener("click", undoMove);
+
+        // Title screen
+        $("btnPlay").addEventListener("click", () => {
+          $("titleOverlay").classList.add("hidden");
+          resizeCanvas();
+          render();
+        });
+        $("btnOpenSettings").addEventListener("click", () => {
+          $("settingsDrawer").classList.remove("hidden");
+          $("settingsDrawer").classList.add("flex");
+        });
+        $("btnSettingsTop").addEventListener("click", () => {
+          $("settingsDrawer").classList.remove("hidden");
+          $("settingsDrawer").classList.add("flex");
+        });
+        $("btnCloseSettings").addEventListener("click", () => {
+          $("settingsDrawer").classList.add("hidden");
+          $("settingsDrawer").classList.remove("flex");
+        });
+
+        // Leaderboard
+        const openLb = () => {
+          renderLeaderboard();
+          $("leaderboardModal").classList.remove("hidden");
+          $("leaderboardModal").classList.add("flex");
+        };
+        $("btnOpenLeaderboard").addEventListener("click", openLb);
+        $("btnLeaderboardTop").addEventListener("click", openLb);
+        $("btnCloseLeaderboard").addEventListener("click", () => {
+          $("leaderboardModal").classList.add("hidden");
+          $("leaderboardModal").classList.remove("flex");
+        });
+        $("btnClearLeaderboard").addEventListener("click", () => {
+          state.leaderboard = [];
+          saveData();
+          renderLeaderboard();
+          showToast("Leaderboard cleared");
+        });
+
+        // Result modal & shop
+        $("btnSaveScore").addEventListener("click", saveCurrentScoreToLeaderboard);
+        $("btnNextLevel").addEventListener("click", () => {
+          closeResultModal();
+          openShop();
+        });
+        $("btnShopContinue").addEventListener("click", closeShopAndAdvance);
+
+        // Clickable HUD statistics tooltips
+        document.querySelectorAll(".hud-stat").forEach(stat => stat.addEventListener("click", () => {
+          const wasOpen = stat.dataset.showLabel === "true";
+          document.querySelectorAll(".hud-stat").forEach(item => item.dataset.showLabel = "false");
+          stat.dataset.showLabel = wasOpen ? "false" : "true";
+        }));
+        document.addEventListener("click", event => {
+          if (!event.target.closest(".hud-stat")) document.querySelectorAll(".hud-stat").forEach(item => item.dataset.showLabel = "false");
+        });
+
+        $("btnPlayAgain").addEventListener("click", () => {
+          closeResultModal();
+          $("btnNextLevel").disabled=false;
+          if(state.points<=0) {
+            state.points=1000;
+            state.inventory={hedge:0,freeze:0,trap:0,lure:0};
+            initLevel(1, true, false);
+            $("titleOverlay").classList.remove("hidden");
+          } else {
+            initLevel(1, false, false);
+          }
+        });
+
+        // Level selectors
+        $("titleLevelSelect").addEventListener("change", (e) => initLevel(Number(e.target.value), false, false));
+        $("settingsLevelSelect").addEventListener("change", (e) => initLevel(Number(e.target.value), false, false));
+
+        // Accordions
+        document.querySelectorAll(".accordion-trigger").forEach((btn) => {
+          btn.addEventListener("click", () => btn.closest(".accordion-item").classList.toggle("open"));
+        });
+
+        // Cat artwork presets
+        document.querySelectorAll(".cat-preset-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            state.catStyle = btn.dataset.catStyle;
+            syncSelectors();
+            saveData();
+            render();
+          });
+        });
+
+        // Artwork uploads
+        $("slotCatInput").addEventListener("change", (e) => {
+          loadImageFile(e.target.files[0], (img, _u, name) => {
+            customArt.cat = img;
+            $("slotCatName").textContent = name;
+            renderTitleCat();
+            render();
+          });
+        });
+        $("slotCatAltInput").addEventListener("change", (e) => {
+          loadImageFile(e.target.files[0], (img, _u, name) => {
+            customArt.catAlt = img;
+            $("slotCatAltName").textContent = name;
+            render();
+          });
+        });
+        $("slotWallInput").addEventListener("change", (e) => {
+          loadImageFile(e.target.files[0], (img, _u, name) => {
+            customArt.wall = img;
+            $("slotWallName").textContent = name;
+            render();
+          });
+        });
+        $("slotTileInput").addEventListener("change", (e) => {
+          loadImageFile(e.target.files[0], (img, _u, name) => {
+            customArt.tile = img;
+            $("slotTileName").textContent = name;
+            render();
+          });
+        });
+        $("slotBgInput").addEventListener("change", (e) => {
+          const f = e.target.files[0];
+          if (f) applyCustomBg(URL.createObjectURL(f), f.name);
+        });
+        $("artFolderInput").addEventListener("change", (e) => {
+          const files = Array.from(e.target.files || []);
+          files.forEach((f) => {
+            const n = f.name.toLowerCase();
+            if (n.startsWith("cat_alt")) loadImageFile(f, (img, _u, name) => { customArt.catAlt = img; $("slotCatAltName").textContent = name; render(); });
+            else if (n.startsWith("cat")) loadImageFile(f, (img, _u, name) => { customArt.cat = img; $("slotCatName").textContent = name; renderTitleCat(); render(); });
+            else if (n.startsWith("wall")) loadImageFile(f, (img, _u, name) => { customArt.wall = img; $("slotWallName").textContent = name; render(); });
+            else if (n.startsWith("tile")) loadImageFile(f, (img, _u, name) => { customArt.tile = img; $("slotTileName").textContent = name; render(); });
+            else if (n.startsWith("bg")) applyCustomBg(URL.createObjectURL(f), f.name);
+          });
+          if (files.length) showToast("Artwork folder loaded");
+        });
+        $("btnSwapCatArt").addEventListener("click", () => {
+          const tmp = customArt.cat;
+          customArt.cat = customArt.catAlt;
+          customArt.catAlt = tmp;
+          const nA = $("slotCatName").textContent;
+          $("slotCatName").textContent = $("slotCatAltName").textContent;
+          $("slotCatAltName").textContent = nA;
+          renderTitleCat();
+          render();
+          showToast("Swapped Cat A / B");
+        });
+        $("btnResetArt").addEventListener("click", () => {
+          customArt.cat = null;
+          customArt.catAlt = null;
+          customArt.wall = null;
+          customArt.tile = null;
+          applyCustomBg(null);
+          $("slotCatName").textContent = "Default";
+          $("slotCatAltName").textContent = "None";
+          $("slotWallName").textContent = "Default";
+          $("slotTileName").textContent = "Default";
+          renderTitleCat();
+          render();
+          showToast("Artwork reset");
+        });
+
+        // Music folder
+        $("musicFolderInput").addEventListener("change", (e) => {
+          const files = Array.from(e.target.files || []).filter((f) => f.type.startsWith("audio/") || /\.(mp3|wav|ogg|m4a)$/i.test(f.name));
+          musicPlaylist = files.map((f) => ({ name: f.name, url: URL.createObjectURL(f) }));
+          musicIndex = 0;
+          if (musicPlaylist.length) {
+            playMusicTrack();
+            showToast(`Loaded ${musicPlaylist.length} audio tracks`);
+          }
+        });
+        $("btnMusicPlay").addEventListener("click", playMusicTrack);
+        $("btnMusicSkip").addEventListener("click", skipMusicTrack);
+        $("btnMusicMute").addEventListener("click", toggleMute);
+
+        // AI JSON editor
+        $("aiPresetSelect").addEventListener("change", (e) => {
+          const key = e.target.value;
+          if (AI_PRESETS[key]) {
+            state.aiProfileKey = key;
+            state.aiProfile = { ...AI_PRESETS[key] };
+            $("aiJsonEditor").value = JSON.stringify(state.aiProfile, null, 2);
+            syncSelectors();
+            saveData();
+          }
+        });
+        $("btnApplyAiJson").addEventListener("click", () => {
+          try {
+            const parsed = JSON.parse($("aiJsonEditor").value);
+            state.aiProfile = { ...AI_PRESETS.balanced, ...parsed };
+            syncSelectors();
+            saveData();
+            showToast("AI profile applied");
+          } catch (_) {
+            showToast("Invalid JSON");
+          }
+        });
+        $("aiJsonUpload").addEventListener("change", (e) => {
+          const f = e.target.files[0];
+          if (!f) return;
+          const reader = new FileReader();
+          reader.onload = () => {
+            try {
+              const parsed = JSON.parse(String(reader.result));
+              state.aiProfile = { ...AI_PRESETS.balanced, ...parsed };
+              $("aiJsonEditor").value = JSON.stringify(state.aiProfile, null, 2);
+              syncSelectors();
+              saveData();
+              showToast("AI JSON imported");
+            } catch (_) {
+              showToast("Invalid JSON file");
+            }
+          };
+          reader.readAsText(f);
+        });
+        $("btnExportAiJson").addEventListener("click", () => {
+          const blob = new Blob([JSON.stringify(state.aiProfile, null, 2)], { type: "application/json" });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement("a");
+          a.href = url;
+          a.download = "cat_ai_profile.json";
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          setTimeout(() => URL.revokeObjectURL(url), 1000);
+        });
+
+        // Responsive resize
+        window.addEventListener("resize", () => {
+          resizeCanvas();
+          render();
+        });
+      }
+
+      /* -----------------------------------------------------------
+         BOOT
+      ----------------------------------------------------------- */
+      function boot() {
+        loadSavedData();
+        populateLevelSelects();
+        $("aiPresetSelect").value = AI_PRESETS[state.aiProfileKey] ? state.aiProfileKey : "balanced";
+        $("aiJsonEditor").value = JSON.stringify(state.aiProfile, null, 2);
+        updateAudioUI();
+        bindEvents();
+        resizeCanvas();
+        initLevel(1, true, false);
+        applyTheme(state.theme);
+        renderTitleCat();
+      }
+
+      window.addEventListener("load", boot);
+    })();
+  </script>
+
+<script src="../leaderboard.js"></script>
+<script>
+/* PortalHubNav+Leaderboard bootstrap */
+(function(){
+  var back=document.getElementById('portalBackBtn');
+  function hubTarget(){ return '../../0-School_Portal_Main.html#hub'; }
+  if(back) back.addEventListener('click', function(){ if(history.length>1) history.back(); else location.href=hubTarget(); });
+  var hub=document.getElementById('portalHubBtn');
+  if(hub) hub.addEventListener('click', function(){ location.href=hubTarget(); });
+  try {
+    if(window.PortalLeaderboard) window.PortalLeaderboard.init({ gameId: "catch-the-cats", gameName: "Catch The Cats", metric:'score', direction:'desc' });
+  } catch(e) {}
+})();
+</script>
+
+<script>
+window.__portalSubmitScore = async function(score, meta){ try { if(window.PortalLeaderboard) return await window.PortalLeaderboard.submitScore({ score: score, meta: meta||{} }); } catch(e){} };
+</script>
+
+<div id="portalLbOverlay" style="display:none;position:fixed;inset:0;z-index:100000;background:rgba(0,0,0,.55);padding:72px 12px 20px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif">
+  <div style="max-width:520px;margin:0 auto;background:#fbf6ee;color:#2a1b13;border-radius:16px;padding:16px;max-height:calc(100vh - 92px);overflow:auto">
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px">
+      <h2 style="margin:0;font-size:18px;color:#2d1a12">Leaderboard</h2>
+      <button id="portalLbClose" type="button" style="border:none;background:#efe4d6;color:#4b2e21;border-radius:8px;padding:8px 10px;font:inherit;font-weight:700;cursor:pointer">Close</button>
+    </div>
+    <p id="portalLbMeta" style="margin:0 0 10px;font-size:13px;color:#8b7163;line-height:1.4">Your best scores on this device. School-wide sync can be connected later.</p>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px">
+      <select id="portalLbScope" style="flex:1;min-width:120px;padding:10px;border:1.5px solid #eadfd2;border-radius:10px;background:#fff;color:#2a1b13;font:inherit">
+        <option value="school">Top scores</option><option value="class">My class</option><option value="personal">My scores</option>
+      </select>
+      <select id="portalLbPeriod" style="flex:1;min-width:120px;padding:10px;border:1.5px solid #eadfd2;border-radius:10px;background:#fff;color:#2a1b13;font:inherit">
+        <option value="all">All time</option><option value="weekly">This week</option><option value="daily">Today</option>
+      </select>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px">
+      <button id="portalLbRefresh" type="button" style="border:none;background:#4b2e21;color:#fff;border-radius:10px;padding:10px 14px;font:inherit;font-weight:700;cursor:pointer">Refresh</button>
+      <button id="portalLbSubmit" type="button" style="border:none;background:#fff;color:#4b2e21;box-shadow:inset 0 0 0 1.5px #4b2e21;border-radius:10px;padding:10px 14px;font:inherit;font-weight:700;cursor:pointer">Save score</button>
+    </div>
+    <div id="portalLbList" style="display:flex;flex-direction:column;gap:8px"></div>
+  </div>
+</div>
+<script>
+(function(){
+  function esc(s){ return String(s==null?'':s).replace(/[&<>"]/g,function(c){return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c];}); }
+  var btn=document.getElementById('portalLbBtn'), ov=document.getElementById('portalLbOverlay');
+  if(!btn||!ov) return;
+  var close=document.getElementById('portalLbClose'), refresh=document.getElementById('portalLbRefresh'), submit=document.getElementById('portalLbSubmit');
+  var scopeSel=document.getElementById('portalLbScope'), periodSel=document.getElementById('portalLbPeriod');
+  var list=document.getElementById('portalLbList'), meta=document.getElementById('portalLbMeta');
+  function guessScore(){
+    var cands=[window.score, window.gameScore, window.points, window.currentScore, window.totalScore];
+    for(var i=0;i<cands.length;i++){ if(typeof cands[i]==='number' && isFinite(cands[i])) return cands[i]; }
+    try{ var el=document.querySelector('[id*=score],[class*=score],[data-score]'); if(el){ var n=parseFloat(String(el.textContent||'').replace(/[^0-9.\-]/g,'')); if(isFinite(n)) return n; } }catch(e){}
+    return null;
+  }
+  async function render(){
+    if(!window.PortalLeaderboard){ list.innerHTML='<div style="color:#8b7163;font-size:13px">Leaderboard unavailable.</div>'; return; }
+    var q={scope:scopeSel.value, period:periodSel.value, limit:10};
+    var res=await PortalLeaderboard.getLeaderboard(q);
+    var mine=await PortalLeaderboard.getMyBest({period:q.period});
+    meta.textContent=(mine.best?('Your best: '+mine.best.score+'. '):'No saved score yet. ')+'Source: '+(res.adapter||'local')+'. Compete with classmates when school sync is enabled.';
+    if(!res.items.length){ list.innerHTML='<div style="color:#8b7163;font-size:13px;padding:8px 0">No scores yet. Play, then tap Save score.</div>'; return; }
+    list.innerHTML=res.items.map(function(r,i){
+      return '<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;background:#fff;border:1px solid #eadfd2;border-radius:12px">'
+        +'<div style="display:flex;align-items:center;gap:10px;min-width:0"><div style="width:28px;height:28px;border-radius:50%;background:#efe4d6;color:#4b2e21;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:12px;flex-shrink:0">'+(i+1)+'</div><div style="min-width:0"><b style="display:block;font-size:14px;color:#2d1a12;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+esc(r.displayName||'Player')+'</b><small style="display:block;font-size:12px;color:#8b7163">'+esc(r.classId||r.role||'student')+' · '+new Date(r.playedAt).toLocaleDateString()+'</small></div></div>'
+        +'<div style="font-weight:800;color:#2d1a12;font-size:16px">'+esc(r.score)+'</div></div>';
+    }).join('');
+  }
+  btn.addEventListener('click', function(){ ov.style.display='block'; render(); });
+  close.addEventListener('click', function(){ ov.style.display='none'; });
+  refresh.addEventListener('click', render);
+  scopeSel.addEventListener('change', render);
+  periodSel.addEventListener('change', render);
+  submit.addEventListener('click', async function(){
+    var s = guessScore();
+    if(s==null){ var v = prompt('Enter your score to save to the leaderboard:'); if(v==null) return; s=parseFloat(v); }
+    if(!isFinite(s)) { alert('Could not detect a valid score.'); return; }
+    var res = await window.__portalSubmitScore(s, {source:'manual'});
+    if(res && res.ok) { await render(); alert(res.isBest ? 'Saved! New personal best: '+s : 'Score saved: '+s); }
+    else { alert('Score could not be saved.'); }
+  });
+})();
+</script>
+</body>
+</html>
+```

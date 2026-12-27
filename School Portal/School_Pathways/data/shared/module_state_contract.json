@@ -1,0 +1,61 @@
+{
+  "states": [
+    "BOOT",
+    "LOADING",
+    "EMPTY_DATA",
+    "READY",
+    "ACTIVE",
+    "FEEDBACK",
+    "SAVING",
+    "SAVED",
+    "COMPLETED",
+    "OFFLINE",
+    "DATA_INVALID",
+    "STORAGE_ERROR",
+    "EXIT_CONFIRM"
+  ],
+  "transitions": [
+    {
+      "from": "BOOT",
+      "to": "LOADING"
+    },
+    {
+      "from": "LOADING",
+      "to": "READY",
+      "guard": "required data valid"
+    },
+    {
+      "from": "LOADING",
+      "to": "EMPTY_DATA",
+      "guard": "required dataset absent"
+    },
+    {
+      "from": "READY",
+      "to": "ACTIVE"
+    },
+    {
+      "from": "ACTIVE",
+      "to": "FEEDBACK"
+    },
+    {
+      "from": "FEEDBACK",
+      "to": "SAVING"
+    },
+    {
+      "from": "SAVING",
+      "to": "SAVED"
+    },
+    {
+      "from": "ACTIVE",
+      "to": "EXIT_CONFIRM",
+      "guard": "unsaved changes"
+    }
+  ],
+  "invariants": [
+    "Never lose a learner's unsaved work silently.",
+    "Show exact missing filenames when seed data is absent.",
+    "Offline mode must not pretend remote data is current.",
+    "Expired or unverified records must be visibly labelled.",
+    "A module must remain usable with keyboard and touch input."
+  ]
+}

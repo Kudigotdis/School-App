@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<title>Digital Skills &amp; Responsible Use Lab</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--brown:#4b2e21;--brown-d:#2d1a12;--brown-l:#7a5340;--tan:#dcbc8f;--cream:#fbf6ee;--ink:#2a1b13;--muted:#8b7163;--line:#eadfd2;--danger:#b23b2e;--ok:#2f6b3a;--warn:#a8701a}
+[hidden]{display:none!important}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--brown);color:#fff;min-height:100vh;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
+input,select,textarea{font:inherit;color:var(--ink)}
+.hdr{position:sticky;top:0;z-index:30;height:62px;background:#fff;color:var(--brown-d);display:flex;align-items:center;gap:8px;padding:0 14px;box-shadow:0 1px 6px rgba(0,0,0,.2)}
+.back{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--brown-d);font-size:22px;line-height:1}
+.back svg{width:24px;height:24px}
+.hdr-name{margin-left:auto;font-weight:700;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.main{max-width:560px;margin:0 auto;padding:16px 12px 40px}
+.pagetitle{font-family:Georgia,"Times New Roman",serif;font-size:23px;font-weight:700;color:#fff;margin:4px 2px 4px}
+.lede{font-size:13px;color:rgba(255,255,255,.78);line-height:1.5;margin:0 2px 14px}
+.sec{background:var(--cream);color:var(--ink);border-radius:16px;padding:16px;margin-bottom:12px}
+.sec h2{font-size:16px;color:var(--brown-d);margin-bottom:4px}
+.hint{font-size:13px;color:var(--muted);line-height:1.5;margin-bottom:12px}
+.btn{display:inline-block;padding:11px 16px;border-radius:10px;background:var(--brown);color:#fff;font-weight:600;font-size:14px;text-align:center}
+.btn.small{padding:8px 12px;font-size:13px;border-radius:8px}
+.btn.ghost{background:#fff;color:var(--brown);box-shadow:inset 0 0 0 1.5px var(--brown)}
+.btn.tan{background:var(--tan);color:var(--brown-d)}
+.btn.danger{background:var(--danger)}
+.btn.full{display:block;width:100%;margin-top:8px}
+.btn-row{display:flex;gap:8px;flex-wrap:wrap}
+.pills{display:flex;gap:6px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none}
+.pills::-webkit-scrollbar{display:none}
+.pill{padding:7px 14px;border-radius:20px;font-size:13px;font-weight:600;background:#efe4d6;color:var(--brown);white-space:nowrap;display:inline-block}
+.pill.on{background:var(--brown);color:#fff}
+.lesson{background:#fff;border-radius:14px;padding:14px;margin-bottom:10px;border:1px solid var(--line)}
+.lesson h3{font-size:15px;color:var(--brown-d);margin-bottom:4px}
+.lesson .sub{font-size:12px;color:var(--muted);line-height:1.45;margin-top:2px}
+.lesson p{font-size:13px;line-height:1.55;color:#4a3a30;margin-top:8px}
+.q{background:#fff;border-radius:12px;padding:14px;margin-bottom:10px;border:1px solid var(--line)}
+.q .qtxt{font-size:14px;line-height:1.5;margin-bottom:8px;font-weight:600;color:var(--brown-d)}
+.q .opt{display:block;width:100%;text-align:left;padding:9px 12px;border-radius:9px;border:1.5px solid var(--line);background:#fff;font-size:13px;margin-bottom:6px}
+.q .opt.on{background:var(--brown);color:#fff;border-color:var(--brown)}
+.q .opt.right{background:#e1f0df;border-color:var(--ok);color:#1e4724}
+.q .opt.wrong{background:#fbe3df;border-color:var(--danger);color:#7b241c}
+.stat-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.stat{flex:1;min-width:80px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px;text-align:center}
+.stat b{display:block;font-size:18px;color:var(--brown-d)}
+.stat span{font-size:10px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.prog{height:6px;border-radius:4px;background:#efe4d6;overflow:hidden;margin:6px 0}
+.prog i{display:block;height:100%;background:var(--brown)}
+.tag{display:inline-block;font-size:11px;background:#efe4d6;color:var(--brown);padding:2px 8px;border-radius:20px;margin-top:4px}
+.tag.ok{background:#e1f0df;color:var(--ok)}
+.tag.warn{background:#fbe8d2;color:var(--warn)}
+.tag.bad{background:#fbe3df;color:var(--danger)}
+.note{background:#fff;border-left:3px solid var(--tan);padding:10px 12px;border-radius:8px;font-size:12px;line-height:1.5;color:#5e4b3f;margin:8px 0}
+.toast{position:fixed;top:74px;left:50%;transform:translate(-50%,-6px);background:var(--brown-d);color:#fff;padding:10px 16px;border-radius:10px;font-size:14px;z-index:200;opacity:0;transition:opacity .25s,transform .25s;pointer-events:none;max-width:90%;text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.toast.error{background:#7b241c}
+.toast.success{background:#2f6b3a}
+
+/* --- injected: main-app header + portrait guard --- */
+.hdr-l{display:flex;align-items:center;gap:4px;flex-shrink:0}
+.badge{width:44px;height:44px;display:flex;align-items:center;justify-content:center;flex-shrink:0;text-decoration:none}
+.badge img{width:100%;height:100%;object-fit:contain}
+.hdr-name{margin-left:auto;font-weight:700;font-size:15px;color:var(--brown-d);text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.back svg{width:24px;height:24px}
+#portraitGuard{display:none;position:fixed;inset:0;z-index:9999;background:rgba(45,26,18,.96);color:#fff;align-items:center;justify-content:center;text-align:center;padding:24px}
+#portraitGuard .pg-card{max-width:320px}
+#portraitGuard h2{font-size:20px;margin-bottom:8px}
+#portraitGuard p{font-size:14px;line-height:1.5;color:rgba(255,255,255,.85)}
+@media (orientation: landscape) and (max-height: 520px){#portraitGuard{display:flex}}
+</style>
+</head>
+<body>
+<header class="hdr">
+  <div class="hdr-l">
+    <button class="back" id="backBtn" aria-label="Back" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg></button>
+    <a class="badge" href="../0-School_Portal_Main.html" aria-label="Go to main app"><img src="../../Assets/logos/Ethan_School_Logo.webp" alt="Ethan logo" onerror="this.style.display='none'"></a>
+  </div>
+  <div class="hdr-name">Digital Skills &amp;amp; Responsible Use Lab</div>
+</header>
+
+<div id="portraitGuard" aria-live="polite">
+  <div class="pg-card">
+    <h2>Portrait mode recommended</h2>
+    <p>This School Portal module is designed for mobile portrait view. Please rotate your device for the best experience.</p>
+  </div>
+</div>
+<main class="main" id="main" data-state="loading">
+  <div class="sec"><div class="note">Loading…</div></div>
+</main>
+<div class="toast" id="toast"></div>
+
+<script>
+(function () {
+  "use strict";
+
+  var $ = function (id) { return document.getElementById(id); };
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+
+  function toast(msg, type) {
+    var t = $("toast");
+    if (!t) return;
+    t.textContent = msg;
+    t.className = "toast show" + (type === "success" ? " success" : type === "error" ? " error" : "");
+    clearTimeout(toast._t);
+    toast._t = setTimeout(function () { t.classList.remove("show"); }, 2600);
+  }
+
+  var dbPromise = null;
+  function openDB() {
+    if (dbPromise) return dbPromise;
+    dbPromise = new Promise(function (res, rej) {
+      try {
+        var r = indexedDB.open("ethan_pathways_v1", 1);
+        r.onupgradeneeded = function () {
+          try { r.result.createObjectStore("kv"); } catch (e) {}
+        };
+        r.onsuccess = function () { res(r.result); };
+        r.onerror = function () { rej(r.error || new Error("IndexedDB error")); };
+        r.onblocked = function () { rej(new Error("IndexedDB blocked")); };
+      } catch (e) { rej(e); }
+    });
+    return dbPromise;
+  }
+  function tx(mode, fn) {
+    return openDB().then(function (db) {
+      return new Promise(function (res, rej) {
+        try {
+          var t = db.transaction("kv", mode);
+          var req = fn(t.objectStore("kv"));
+          t.oncomplete = function () { res(req ? req.result : undefined); };
+          t.onerror = function () { rej(t.error || new Error("tx error")); };
+        } catch (e) { rej(e); }
+      });
+    });
+  }
+  var store = {
+    get: function (k) { return tx("readonly", function (s) { return s.get(k); }); },
+    put: function (k, v) { return tx("readwrite", function (s) { return s.put(v, k); }); }
+  };
+
+  var LESSONS = [
+    { id: "l1", topic: "Passwords", title: "Strong passwords", body: "A strong password is long (12+ characters), unique to each account, and not based on a name or birthday. Use a passphrase you can remember, like \"BlueRiver7Sunset!\". Never share it, even with a friend. If a service offers two-step verification, turn it on — it makes a stolen password almost useless." },
+    { id: "l2", topic: "Phishing", title: "Spotting phishing", body: "Phishing is a fake message asking for personal details or a payment. Warning signs: an urgent tone (\"act now\"), an unfamiliar sender, a link whose address does not match the company, spelling errors, and a request for a password. When in doubt, do not click. Open the company's app or website directly instead." },
+    { id: "l3", topic: "Privacy", title: "Protecting your privacy", body: "Before posting, ask: would I be comfortable if my teacher, parent or future employer saw this? Limit who can see your posts. Turn off location sharing on photos. Review app permissions regularly. Anything you post can be screenshotted and shared — so treat it as public even when it feels private." },
+    { id: "l4", topic: "Screen time", title: "Screen time and sleep", body: "Screens close to bedtime make it harder to fall asleep. Try charging your phone outside the bedroom, and set a \"wind-down\" time 30–60 minutes before bed. Notifications pull your attention even when you do not check them — turn off everything except calls and messages from people you care about." },
+    { id: "l5", topic: "Kindness", title: "Kindness online", body: "Behind every username is a real person. If a post makes you angry, wait before replying. Do not forward messages designed to hurt someone. If you see someone being bullied online, reach out to them privately — it makes a real difference. Report serious abuse to a trusted adult." }
+  ];
+
+  var QUIZ = [
+    { q: "Which is the strongest password?", opts: ["password123", "Thabo2009", "BlueRiver7Sunset!", "qwerty"], a: 2, topic: "Passwords" },
+    { q: "An email says \"Your account will be closed in 1 hour — click here to verify.\" This is likely:", opts: ["A normal reminder", "Phishing", "A bank notice", "A password reset you asked for"], a: 1, topic: "Phishing" },
+    { q: "Before posting a photo, you should:", opts: ["Post first, delete later", "Ask if you would be happy if everyone saw it", "Only check the caption", "See how many likes it gets"], a: 1, topic: "Privacy" },
+    { q: "Which helps you sleep better?", opts: ["Phone on the pillow", "Charging the phone outside the bedroom", "Watching videos in bed", "Scrolling until you fall asleep"], a: 1, topic: "Screen time" },
+    { q: "Someone sends you a mean message about a classmate. You should:", opts: ["Forward it so others see it", "Reply with something worse", "Tell a trusted adult and check on your classmate", "Ignore it and hope it stops"], a: 2, topic: "Kindness" }
+  ];
+
+  var S = {
+    view: "home",
+    lessonId: "l1",
+    answers: {},
+    submitted: false,
+    read: {}
+  };
+
+  function render() {
+    var main = $("main");
+    if (!main) return;
+    var backBtn = $("backBtn");
+    if (backBtn) backBtn.innerHTML = "‹";
+    var html;
+    if (S.view === "lesson") html = renderLesson();
+    else if (S.view === "quiz") html = renderQuiz();
+    else if (S.view === "result") html = renderResult();
+    else html = renderHome();
+    main.innerHTML = html;
+    main.setAttribute("data-state", "ready");
+  }
+
+  function renderHome() {
+    var readCount = 0;
+    for (var k in S.read) if (S.read[k]) readCount++;
+    var pct = LESSONS.length ? Math.round(readCount / LESSONS.length * 100) : 0;
+    var lessonsHtml = LESSONS.map(function (l) {
+      var bodyPreview = l.body.length > 120 ? l.body.slice(0, 120) + "…" : l.body;
+      return '<div class="lesson">' +
+        '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">' +
+        '<h3>' + esc(l.title) + '</h3>' +
+        '<span class="tag' + (S.read[l.id] ? ' ok' : '') + '">' + esc(l.topic) + (S.read[l.id] ? ' · Read' : '') + '</span>' +
+        '</div>' +
+        '<p>' + esc(bodyPreview) + '</p>' +
+        '<button class="btn small" data-a="lesson" data-v="' + esc(l.id) + '" style="margin-top:8px">Open lesson</button>' +
+        '</div>';
+    }).join("");
+    return '<h1 class="pagetitle">Digital Skills &amp; Responsible Use Lab</h1>' +
+      '<p class="lede">Short lessons on staying safe, private and kind online — then a quick check to see what stuck.</p>' +
+      '<div class="sec">' +
+      '<h2>Progress</h2>' +
+      '<div class="prog"><i style="width:' + pct + '%"></i></div>' +
+      '<div class="stat-row">' +
+      '<div class="stat"><b>' + readCount + '</b><span>Lessons read</span></div>' +
+      '<div class="stat"><b>' + LESSONS.length + '</b><span>Total</span></div>' +
+      '</div>' +
+      '</div>' +
+      '<div class="sec"><h2>Lessons</h2>' + lessonsHtml + '</div>' +
+      '<button class="btn full" data-a="quiz">Take the quick check</button>';
+  }
+
+  function renderLesson() {
+    var l = null;
+    for (var i = 0; i < LESSONS.length; i++) if (LESSONS[i].id === S.lessonId) l = LESSONS[i];
+    if (!l) l = LESSONS[0];
+    return '<h1 class="pagetitle">' + esc(l.title) + '</h1>' +
+      '<p class="lede">' + esc(l.topic) + ' · lesson</p>' +
+      '<div class="sec">' +
+      '<p style="font-size:15px;line-height:1.65;color:#3d2a1e">' + esc(l.body) + '</p>' +
+      '<div class="btn-row" style="margin-top:14px">' +
+      '<button class="btn" data-a="markread" data-v="' + esc(l.id) + '">Mark as read</button>' +
+      '<button class="btn ghost" data-a="back">Back to lessons</button>' +
+      '</div>' +
+      '</div>';
+  }
+
+  function renderQuiz() {
+    var qs = QUIZ.map(function (q, i) {
+      var picked = S.answers[i];
+      var opts = q.opts.map(function (o, j) {
+        var cls = "";
+        if (S.submitted) {
+          if (j === q.a) cls = "right";
+          else if (picked === j) cls = "wrong";
+        } else if (picked === j) cls = "on";
+        return '<button class="opt ' + cls + '" data-a="ans" data-v="' + i + '|' + j + '">' + esc(o) + '</button>';
+      }).join("");
+      return '<div class="q"><div class="qtxt">' + (i + 1) + '. ' + esc(q.q) + '</div>' + opts + '</div>';
+    }).join("");
+    var footer = S.submitted
+      ? '<button class="btn full tan" data-a="result">See result</button>'
+      : '<button class="btn full" data-a="submit">Check answers</button>';
+    return '<h1 class="pagetitle">Quick check</h1>' +
+      '<p class="lede">Five questions. No timer, no score shown to anyone but you.</p>' +
+      qs + footer;
+  }
+
+  function renderResult() {
+    var score = 0;
+    for (var i = 0; i < QUIZ.length; i++) if (S.answers[i] === QUIZ[i].a) score++;
+    var pct = QUIZ.length ? Math.round(score / QUIZ.length * 100) : 0;
+    var verdict = pct === 100 ? "Perfect — you know the basics."
+      : pct >= 60 ? "Good — review the lessons where you missed a question."
+      : "Worth re-reading the lessons before you share anything online.";
+    var review = QUIZ.map(function (q, i) {
+      var ok = S.answers[i] === q.a;
+      return '<div class="lesson">' +
+        '<span class="tag ' + (ok ? 'ok' : 'bad') + '">' + esc(q.topic) + ' · ' + (ok ? 'Correct' : 'Review') + '</span>' +
+        '<h3 style="margin-top:6px">' + (i + 1) + '. ' + esc(q.q) + '</h3>' +
+        '<p>' + (ok ? 'Your answer: ' : 'Correct answer: ') + esc(q.opts[q.a]) + '</p>' +
+        '</div>';
+    }).join("");
+    return '<h1 class="pagetitle">Result</h1>' +
+      '<p class="lede">' + score + ' of ' + QUIZ.length + ' correct.</p>' +
+      '<div class="sec">' +
+      '<div style="text-align:center;padding:10px 0">' +
+      '<div style="font-family:Georgia,serif;font-size:44px;font-weight:700;color:var(--brown-d);line-height:1">' + pct + '%</div>' +
+      '<div style="font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)">score</div>' +
+      '</div>' +
+      '<div class="prog"><i style="width:' + pct + '%"></i></div>' +
+      '<div class="note">' + esc(verdict) + '</div>' +
+      '</div>' +
+      '<div class="sec"><h2>Review</h2>' + review +
+      '<div class="btn-row">' +
+      '<button class="btn" data-a="retry">Try again</button>' +
+      '<button class="btn ghost" data-a="back">Back to lessons</button>' +
+      '</div>' +
+      '</div>';
+  }
+
+  function act(a, v) {
+    if (a === "back") {
+      if (S.view === "lesson" || S.view === "quiz" || S.view === "result") {
+        S.view = "home";
+        return render();
+      }
+      if (history.length > 1) history.back();
+      else location.href = "../0-School_Portal_Main.html";
+      return;
+    }
+    if (a === "lesson") { S.lessonId = v; S.view = "lesson"; return render(); }
+    if (a === "markread") {
+      S.read[v] = true;
+      try { store.put("digiskills_read", S.read).catch(function () {}); } catch (e) {}
+      S.view = "home";
+      render();
+      toast("Lesson marked as read", "success");
+      return;
+    }
+    if (a === "quiz") { S.view = "quiz"; S.submitted = false; return render(); }
+    if (a === "ans") {
+      if (S.submitted) return;
+      var parts = String(v).split("|");
+      S.answers[parts[0]] = Number(parts[1]);
+      return render();
+    }
+    if (a === "submit") { S.submitted = true; return render(); }
+    if (a === "result") { S.view = "result"; return render(); }
+    if (a === "retry") { S.answers = {}; S.submitted = false; S.view = "quiz"; return render(); }
+  }
+
+  document.addEventListener("click", function (e) {
+    var el = e.target && e.target.closest ? e.target.closest("[data-a]") : null;
+    if (el) act(el.getAttribute("data-a"), el.getAttribute("data-v"));
+  });
+
+  window.addEventListener("error", function (e) {
+    var main = $("main");
+    if (main && main.getAttribute("data-state") !== "ready") {
+      main.innerHTML = '<div class="sec"><h2>Could not load</h2><div class="note">' +
+        esc(e.message || "Script error") + '</div></div>';
+      main.setAttribute("data-state", "error");
+    }
+  });
+
+  render();
+
+  try {
+    store.get("digiskills_read").then(function (r) {
+      if (r && typeof r === "object") {
+        S.read = r;
+        render();
+      }
+    }).catch(function () {});
+  } catch (e) {}
+})();
+</script>
+
+<script>
+/* PortalMainNavInit */
+(function(){
+  var b=document.getElementById('backBtn');
+  if(b){ b.addEventListener('click', function(){ if(history.length>1) history.back(); else location.href='../0-School_Portal_Main.html'; }); }
+  // portrait guard is CSS-driven; this ensures it doesn't block when not landscape-phone
+})();
+</script>
+</body>
+</html>

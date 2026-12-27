@@ -1,0 +1,30 @@
+{
+  "id": "colourama",
+  "name": "Colourama",
+  "version": "1.0.0",
+  "type": "game",
+  "entry": "../Colourama.html",
+  "roles": [
+    "student",
+    "admin",
+    "teacher",
+    "parent"
+  ],
+  "menu": {
+    "label": "Colourama",
+    "icon": "gamepad",
+    "order": 15
+  },
+  "leaderboard": {
+    "enabled": true,
+    "metric": "score",
+    "direction": "desc"
+  },
+  "contributes": {
+    "routes": [],
+    "views": [
+      "../Colourama.html"
+    ],
+    "settings": {}
+  }
+}

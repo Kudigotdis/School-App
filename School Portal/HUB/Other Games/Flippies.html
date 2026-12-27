@@ -1,0 +1,989 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>FIFO Trio — 4×5 Square Puzzle</title>
+  <style>
+    :root {
+      --bg: #0e1218;
+      --panel: #171d28;
+      --panel-2: #212a3a;
+      --text: #f3f6fc;
+      --muted: #99a6be;
+      --accent: #38bdf8;
+      --danger: #f43f5e;
+      --border: rgba(255,255,255,0.11);
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background: radial-gradient(circle at top, #1b2436 0%, var(--bg) 68%);
+      color: var(--text);
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: stretch;
+    }
+    .phone-frame {
+      width: 100%;
+      max-width: 440px;
+      min-height: 100dvh;
+      background: var(--bg);
+      display: flex;
+      flex-direction: column;
+      border-left: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      position: relative;
+      overflow: hidden;
+    }
+    .screen {
+      display: none;
+      flex-direction: column;
+      flex: 1;
+      padding: 16px 14px 22px;
+      gap: 12px;
+    }
+    .screen.active { display: flex; }
+
+    h1, h2, h3, p { margin: 0; }
+    .title-hero {
+      margin-top: 10px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .badge-pill {
+      align-self: center;
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(56,189,248,0.14);
+      color: var(--accent);
+      border: 1px solid rgba(56,189,248,0.35);
+    }
+    .title-hero h1 { font-size: 32px; letter-spacing: -0.03em; }
+    .muted { color: var(--muted); font-size: 12.5px; line-height: 1.4; }
+
+    .card-box {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .row { display: flex; gap: 8px; align-items: center; }
+    .between { justify-content: space-between; }
+
+    .seg-group {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+    .seg-btn {
+      padding: 10px 8px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--panel-2);
+      color: var(--text);
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    .seg-btn.active {
+      background: var(--accent);
+      color: #06131d;
+      border-color: var(--accent);
+    }
+
+    .btn {
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--panel-2);
+      color: var(--text);
+      font-weight: 700;
+      font-size: 15px;
+      cursor: pointer;
+    }
+    .btn.primary {
+      background: linear-gradient(135deg, #38bdf8, #22c55e);
+      color: #051118;
+      border: none;
+    }
+    .btn.ghost { background: transparent; }
+    .btn.sm { width: auto; padding: 7px 11px; font-size: 12.5px; border-radius: 9px; }
+
+    .hud {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 7px;
+    }
+    .stat {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 7px 5px;
+      text-align: center;
+    }
+    .stat .k { font-size: 10px; text-transform: uppercase; color: var(--muted); }
+    .stat .v { font-size: 15px; font-weight: 800; margin-top: 2px; }
+    .stat .v.danger { color: var(--danger); }
+    .stat .v.boost { color: #fde047; }
+
+    .fifo-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 7px 11px;
+      font-size: 12px;
+    }
+    .slots { display: flex; gap: 6px; }
+    .slot {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      border: 1px dashed rgba(255,255,255,0.25);
+      display: grid;
+      place-items: center;
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--muted);
+    }
+    .slot.filled { border-style: solid; color: #fff; }
+    .slot.evict-next { outline: 2px solid var(--danger); }
+
+    .toast {
+      min-height: 20px;
+      text-align: center;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #fde047;
+    }
+
+    /* 4 columns x 5 rows = 20 square cards */
+    .board {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      flex: 1;
+      align-content: center;
+    }
+    .card {
+      aspect-ratio: 1 / 1;
+      perspective: 650px;
+      cursor: pointer;
+      position: relative;
+    }
+    .card.matched { opacity: 0.35; pointer-events: none; }
+    .card-inner {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+      border-radius: 11px;
+    }
+    .card.flipped .card-inner,
+    .card.matched .card-inner {
+      transform: rotateY(180deg);
+    }
+    .face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 11px;
+      border: 2px solid rgba(255,255,255,0.16);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      overflow: hidden;
+    }
+    .face.back {
+      background: repeating-linear-gradient(
+        45deg,
+        #1e2738,
+        #1e2738 7px,
+        #27344a 7px,
+        #27344a 14px
+      );
+    }
+    .face.front {
+      transform: rotateY(180deg);
+      color: #fff;
+      text-shadow: 0 1px 3px rgba(0,0,0,0.75);
+      font-weight: 800;
+      font-size: 9.5px;
+      text-align: center;
+      padding: 4px;
+    }
+    .face.front img.custom-photo {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      position: absolute;
+      inset: 0;
+    }
+    .face.front svg.suit-icon {
+      width: 54%;
+      height: 54%;
+      position: relative;
+      z-index: 1;
+      filter: drop-shadow(0 1px 2px rgba(0,0,0,0.45));
+    }
+    .face.front span {
+      position: relative;
+      z-index: 1;
+      background: rgba(0,0,0,0.42);
+      padding: 1px 5px;
+      border-radius: 5px;
+      line-height: 1.1;
+    }
+    .fifo-tag {
+      position: absolute;
+      top: 4px;
+      left: 4px;
+      z-index: 3;
+      width: 19px;
+      height: 19px;
+      border-radius: 999px;
+      background: rgba(14,18,24,0.88);
+      border: 1.5px solid #fff;
+      color: #fff;
+      font-size: 10px;
+      font-weight: 900;
+      display: none;
+      place-items: center;
+    }
+    .card.flipped .fifo-tag { display: grid; }
+    .card.evict-warn .fifo-tag {
+      background: var(--danger);
+      border-color: #fff;
+    }
+
+    .lb-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      max-height: 240px;
+      overflow-y: auto;
+    }
+    .lb-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--panel-2);
+      padding: 8px 11px;
+      border-radius: 9px;
+      font-size: 13px;
+    }
+    input[type="text"] {
+      flex: 1;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--panel-2);
+      color: var(--text);
+      font-size: 14px;
+    }
+    .rules-list {
+      font-size: 11.5px;
+      color: var(--muted);
+      padding-left: 16px;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+  
+/* injected: portal hub header + portrait guard */
+.portal-hdr{position:sticky;top:0;z-index:999;height:62px;background:#fff;color:#2d1a12;display:flex;align-items:center;gap:8px;padding:0 14px;box-shadow:0 1px 6px rgba(0,0,0,.2);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+.portal-hdr-l{display:flex;align-items:center;gap:4px;flex-shrink:0}
+.portal-back,.portal-hub{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#2d1a12;text-decoration:none;border:none;background:none;font:inherit;cursor:pointer}
+.portal-back:hover,.portal-hub:hover{background:#f1ece7}
+.portal-back svg,.portal-hub svg{width:24px;height:24px}
+.portal-badge{width:44px;height:44px;display:flex;align-items:center;justify-content:center;flex-shrink:0;text-decoration:none}
+.portal-badge img{width:100%;height:100%;object-fit:contain}
+.portal-hdr-name{margin-left:auto;font-weight:700;font-size:15px;color:#2d1a12;text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+#portalPortraitGuard{display:none;position:fixed;inset:0;z-index:99999;background:rgba(45,26,18,.96);color:#fff;align-items:center;justify-content:center;text-align:center;padding:24px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+#portalPortraitGuard .pg-card{max-width:320px}
+#portalPortraitGuard h2{font-size:20px;margin-bottom:8px}
+#portalPortraitGuard p{font-size:14px;line-height:1.5;color:rgba(255,255,255,.85)}
+@media (orientation: landscape) and (max-height: 520px){#portalPortraitGuard{display:flex}}
+body{overflow-x:hidden}
+</style>
+</head>
+<body>
+<header class="portal-hdr">
+  <div class="portal-hdr-l">
+    <button class="portal-back" id="portalBackBtn" aria-label="Back" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg></button>
+    <button class="portal-hub" id="portalHubBtn" aria-label="Hub" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg></button>
+  <button class="portal-hub" id="portalLbBtn" aria-label="Leaderboard" type="button" title="Leaderboard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 21h8"/><path d="M12 17v4"/><path d="M7 4h10v4a5 5 0 01-10 0V4z"/><path d="M7 8H5a2 2 0 010-4h2"/><path d="M17 8h2a2 2 0 000-4h-2"/></svg></button>
+
+    <a class="portal-badge" href="../../0-School_Portal_Main.html" aria-label="Go to main app"><img src="../../../Assets/logos/Ethan_School_Logo.webp" alt="Ethan logo" onerror="this.style.display='none'"></a>
+  </div>
+  <div class="portal-hdr-name">Flippies</div>
+</header>
+<div id="portalPortraitGuard" aria-live="polite"><div class="pg-card"><h2>Portrait mode recommended</h2><p>This game is designed for mobile portrait view. Please rotate your device for the best experience.</p></div></div>
+  <div class="phone-frame">
+    <!-- TITLE SCREEN -->
+    <section id="screen-title" class="screen active">
+      <div class="title-hero">
+        <div class="badge-pill">4×5 Square • No Duds • FIFO 3</div>
+        <h1>FIFO Trio</h1>
+        <p class="muted">6 color suits + Multiplier + Redeal + Minus + Reveal = <strong>20 cards</strong>.</p>
+      </div>
+
+      <div class="card-box">
+        <div class="row between">
+          <strong>Countdown Timer</strong>
+          <span class="muted" id="selected-time-label">1 Minute</span>
+        </div>
+        <div class="seg-group">
+          <button class="seg-btn active" data-sec="60">1 min</button>
+          <button class="seg-btn" data-sec="120">2 min</button>
+          <button class="seg-btn" data-sec="180">3 min</button>
+        </div>
+      </div>
+
+      <button class="btn primary" id="btn-play">Play</button>
+      <button class="btn" id="btn-open-settings">Settings (Music &amp; 5 Cards Folder)</button>
+      <button class="btn ghost" id="btn-open-lb-title">Leaderboard</button>
+
+      <div class="card-box">
+        <strong>Scoring &amp; Special Pairs</strong>
+        <ul class="rules-list">
+          <li><strong>Color Suit:</strong> 100 pts + No-Evict streak (+25×streak). All 6 suits = <strong>+500</strong> reset bonus.</li>
+          <li><strong>Multiplier Pair:</strong> Activates <strong>2×</strong> for <strong>4 pairing turns</strong> (drops on eviction or Minus).</li>
+          <li><strong>Redeal Pair:</strong> Fresh board in new positions &amp; 120 pts.</li>
+          <li><strong>Minus Pair:</strong> -150 pts, resets streak &amp; drops 2× bonus.</li>
+          <li><strong>Reveal Pair:</strong> Peeks 2 hidden pairs for 2.2s &amp; 120 pts.</li>
+          <li><strong>6-Flip Surge:</strong> Every 6th flip awards 150 pts (scaled by active 2× if on).</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- SETTINGS SCREEN -->
+    <section id="screen-settings" class="screen">
+      <div class="row between">
+        <h2>Settings</h2>
+        <button class="btn sm" id="btn-settings-back">Back</button>
+      </div>
+
+      <div class="card-box">
+        <strong>Music Folder (Device)</strong>
+        <p class="muted">Select a folder with audio files to loop/cycle during runs.</p>
+        <input type="file" id="music-folder-input" webkitdirectory directory multiple accept="audio/*" />
+        <div class="muted" id="music-status">No custom music folder selected.</div>
+        <div class="row">
+          <button class="btn sm" id="btn-test-music">Play / Next</button>
+          <button class="btn sm" id="btn-stop-music">Stop</button>
+        </div>
+      </div>
+
+      <div class="card-box">
+        <strong>5 Cards Folder (Device)</strong>
+        <p class="muted">Select 5 images (sorted alphabetically) to replace the first 5 suits; 6th uses Compass Cyan.</p>
+        <input type="file" id="cards-folder-input" webkitdirectory directory multiple accept="image/*" />
+        <div class="muted" id="cards-status">Using built-in 6 suit emblems.</div>
+        <button class="btn sm" id="btn-reset-cards">Reset to Default Suits</button>
+      </div>
+    </section>
+
+    <!-- GAME SCREEN -->
+    <section id="screen-game" class="screen">
+      <div class="hud">
+        <div class="stat"><div class="k">Time</div><div class="v" id="hud-time">01:00</div></div>
+        <div class="stat"><div class="k">Score</div><div class="v" id="hud-score">0</div></div>
+        <div class="stat"><div class="k">2× Turns</div><div class="v" id="hud-mult">0/4</div></div>
+        <div class="stat"><div class="k">Flips</div><div class="v" id="hud-flips">0/6</div></div>
+      </div>
+
+      <div class="fifo-bar">
+        <span>FIFO Queue (oldest closes on 4th)</span>
+        <div class="slots" id="fifo-slots">
+          <div class="slot">1</div>
+          <div class="slot">2</div>
+          <div class="slot">3</div>
+        </div>
+      </div>
+
+      <div class="toast" id="toast">Match all 6 color suits for a +500 reset bonus!</div>
+
+      <div class="board" id="board"></div>
+
+      <div class="row between">
+        <span class="muted" id="pairs-left">Color pairs left: 6</span>
+        <button class="btn sm" id="btn-quit">Quit</button>
+      </div>
+    </section>
+
+    <!-- GAME OVER / LEADERBOARD SCREEN -->
+    <section id="screen-end" class="screen">
+      <div class="title-hero" style="margin-top:4px;">
+        <h2>Time's Up!</h2>
+        <p class="muted" id="end-summary">Score: 0 • Mode: 1m</p>
+      </div>
+
+      <div class="card-box" id="submit-score-box">
+        <strong>Save to Leaderboard</strong>
+        <div class="row">
+          <input type="text" id="player-name" maxlength="18" placeholder="Your name" />
+          <button class="btn sm primary" id="btn-save-score">Add</button>
+        </div>
+      </div>
+
+      <div class="card-box">
+        <div class="row between">
+          <strong>Leaderboard</strong>
+          <button class="btn sm ghost" id="btn-clear-lb">Clear</button>
+        </div>
+        <div class="lb-list" id="lb-list"></div>
+      </div>
+
+      <button class="btn primary" id="btn-play-again">Play Again</button>
+      <button class="btn" id="btn-end-title">Title Screen</button>
+    </section>
+  </div>
+
+  <audio id="bgm-player"></audio>
+
+  <script>
+    const SUIT_SVGS = {
+      sun: `<svg class="suit-icon" viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="32" cy="32" r="11" fill="rgba(255,255,255,0.22)"/><path d="M32 6v9M32 49v9M6 32h9M49 32h9M13.6 13.6l6.4 6.4M44 44l6.4 6.4M50.4 13.6 44 20M20 44l-6.4 6.4"/></svg>`,
+      hourglass: `<svg class="suit-icon" viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M16 10h32M16 54h32M20 10c0 12 12 16 12 22s-12 10-12 22M44 10c0 12-12 16-12 22s12 10 12 22"/></svg>`,
+      key: `<svg class="suit-icon" viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="21" cy="32" r="10" fill="rgba(255,255,255,0.18)"/><path d="M31 32h23M46 32v9M53 32v7"/></svg>`,
+      anchor: `<svg class="suit-icon" viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="32" cy="14" r="5"/><path d="M32 19v35M22 28h20M12 38a20 20 0 0 0 40 0"/></svg>`,
+      wave: `<svg class="suit-icon" viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="3.8" stroke-linecap="round"><path d="M8 25c6-8 12-8 18 0s12 8 18 0 8-6 12-3"/><path d="M8 41c6-8 12-8 18 0s12 8 18 0 8-6 12-3"/></svg>`,
+      compass: `<svg class="suit-icon" viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round"><polygon points="32,6 39,25 58,32 39,39 32,58 25,39 6,32 25,25" fill="rgba(255,255,255,0.2)"/></svg>`,
+      mult: `<svg class="suit-icon" viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 32 32 16l16 16M16 48 32 32l16 16"/></svg>`,
+      redeal: `<svg class="suit-icon" viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"><path d="M50 22A20 20 0 0 0 16 18M14 42a20 20 0 0 0 34 4"/><path d="M16 10v9h9M48 54v-9h-9"/></svg>`,
+      minus: `<svg class="suit-icon" viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round"><path d="M14 32h36"/></svg>`,
+      reveal: `<svg class="suit-icon" viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 32s10-16 26-16 26 16 26 16-10 16-26 16S6 32 6 32Z"/><circle cx="32" cy="32" r="7" fill="rgba(255,255,255,0.25)"/></svg>`,
+    };
+
+    const COLORS = [
+      { id: 'c0', name: 'Sun',       hex: '#e11d48', suit: 'sun' },
+      { id: 'c1', name: 'Glass',     hex: '#2563eb', suit: 'hourglass' },
+      { id: 'c2', name: 'Key',       hex: '#059669', suit: 'key' },
+      { id: 'c3', name: 'Anchor',    hex: '#d97706', suit: 'anchor' },
+      { id: 'c4', name: 'Wave',      hex: '#7c3aed', suit: 'wave' },
+      { id: 'c5', name: 'Compass',   hex: '#0891b2', suit: 'compass' },
+    ];
+    const SPECIALS = {
+      mult:   { id: 'mult',   name: '2× (4T)',  bg: 'linear-gradient(135deg,#f59e0b,#ec4899)', suit: 'mult' },
+      redeal: { id: 'redeal', name: 'REDEAL',   bg: 'linear-gradient(135deg,#10b981,#0284c7)', suit: 'redeal' },
+      minus:  { id: 'minus',  name: 'MINUS',    bg: 'linear-gradient(135deg,#991b1b,#450a0a)', suit: 'minus' },
+      reveal: { id: 'reveal', name: 'REVEAL',   bg: 'linear-gradient(135deg,#06b6d4,#6366f1)', suit: 'reveal' },
+    };
+    const STORAGE_KEY = 'fifo_trio_4x5_fixed_v1';
+
+    const state = {
+      durationSec: 60,
+      timeLeft: 60,
+      score: 0,
+      multTurnsLeft: 0,
+      flips: 0,
+      noEvictStreak: 0,
+      matchedColors: 0,
+      cards: [],
+      fifoQueue: [],
+      timerId: null,
+      peekTimeout: null,
+      customCardUrls: [],
+      playlist: [],
+      trackIndex: 0,
+      lastRunSaved: false,
+    };
+
+    const $ = (id) => document.getElementById(id);
+    const screens = {
+      title: $('screen-title'),
+      settings: $('screen-settings'),
+      game: $('screen-game'),
+      end: $('screen-end'),
+    };
+
+    function getMult() { return state.multTurnsLeft > 0 ? 2 : 1; }
+    function dropMult(reason = '') {
+      if (state.multTurnsLeft > 0) {
+        state.multTurnsLeft = 0;
+        return reason ? `2× lost (${reason}). ` : '2× lost. ';
+      }
+      return '';
+    }
+    function consumeMultTurn() {
+      if (state.multTurnsLeft > 0) state.multTurnsLeft -= 1;
+    }
+
+    function showScreen(name) {
+      Object.values(screens).forEach(s => s.classList.remove('active'));
+      screens[name].classList.add('active');
+    }
+    function setToast(msg) { $('toast').textContent = msg; }
+
+    document.querySelectorAll('.seg-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.seg-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        state.durationSec = Number(btn.dataset.sec);
+        $('selected-time-label').textContent = `${state.durationSec / 60} Minute${state.durationSec > 60 ? 's' : ''}`;
+      });
+    });
+
+    $('btn-play').addEventListener('click', startGame);
+    $('btn-play-again').addEventListener('click', startGame);
+    $('btn-quit').addEventListener('click', () => { cleanupTimers(); showScreen('title'); });
+    $('btn-open-settings').addEventListener('click', () => showScreen('settings'));
+    $('btn-settings-back').addEventListener('click', () => showScreen('title'));
+    $('btn-end-title').addEventListener('click', () => showScreen('title'));
+    $('btn-open-lb-title').addEventListener('click', () => {
+      $('submit-score-box').style.display = 'none';
+      renderLeaderboard();
+      showScreen('end');
+    });
+
+    const bgm = $('bgm-player');
+    $('music-folder-input').addEventListener('change', (e) => {
+      const files = Array.from(e.target.files || [])
+        .filter(f => f.type.startsWith('audio/') || /\.(mp3|ogg|wav|m4a|aac)$/i.test(f.name))
+        .sort((a, b) => a.name.localeCompare(b.name));
+      state.playlist = files.map(f => ({ name: f.name, url: URL.createObjectURL(f) }));
+      state.trackIndex = 0;
+      $('music-status').textContent = state.playlist.length
+        ? `Loaded ${state.playlist.length} track(s). First: ${state.playlist[0].name}`
+        : 'No playable audio files found.';
+    });
+    function playTrack(idx = state.trackIndex) {
+      if (!state.playlist.length) return;
+      state.trackIndex = idx % state.playlist.length;
+      bgm.src = state.playlist[state.trackIndex].url;
+      bgm.play().catch(() => {});
+      $('music-status').textContent = `Playing (${state.trackIndex + 1}/${state.playlist.length}): ${state.playlist[state.trackIndex].name}`;
+    }
+    bgm.addEventListener('ended', () => playTrack(state.trackIndex + 1));
+    $('btn-test-music').addEventListener('click', () => playTrack(state.trackIndex + 1));
+    $('btn-stop-music').addEventListener('click', () => bgm.pause());
+
+    $('cards-folder-input').addEventListener('change', (e) => {
+      const files = Array.from(e.target.files || [])
+        .filter(f => f.type.startsWith('image/') || /\.(png|jpe?g|webp|gif)$/i.test(f.name))
+        .sort((a, b) => a.name.localeCompare(b.name))
+        .slice(0, 5);
+      state.customCardUrls = files.map(f => URL.createObjectURL(f));
+      $('cards-status').textContent = files.length === 5
+        ? 'Loaded 5 images for first 5 suits.'
+        : `Found ${files.length}/5 images — using built-in suit emblems.`;
+      if (files.length < 5) state.customCardUrls = [];
+    });
+    $('btn-reset-cards').addEventListener('click', () => {
+      state.customCardUrls = [];
+      $('cards-folder-input').value = '';
+      $('cards-status').textContent = 'Using built-in 6 suit emblems.';
+    });
+
+    function shuffle(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function makePair(pairId, label, bg, kind, suit, imgUrl = null) {
+      return [0, 1].map(copy => ({
+        uid: `${pairId}-${copy}-${Math.random().toString(36).slice(2, 6)}`,
+        pairId,
+        label,
+        bg,
+        kind,
+        suit,
+        imgUrl,
+        flipped: false,
+        matched: false,
+        peeked: false,
+      }));
+    }
+
+    function buildDeck() {
+      const deck = [];
+      COLORS.forEach((c, idx) => {
+        const imgUrl = (idx < 5 && state.customCardUrls.length === 5) ? state.customCardUrls[idx] : null;
+        deck.push(...makePair(c.id, c.name, c.hex, 'color', c.suit, imgUrl));
+      });
+      deck.push(...makePair('mult', SPECIALS.mult.name, SPECIALS.mult.bg, 'mult', SPECIALS.mult.suit));
+      deck.push(...makePair('redeal', SPECIALS.redeal.name, SPECIALS.redeal.bg, 'redeal', SPECIALS.redeal.suit));
+      deck.push(...makePair('minus', SPECIALS.minus.name, SPECIALS.minus.bg, 'minus', SPECIALS.minus.suit));
+      deck.push(...makePair('reveal', SPECIALS.reveal.name, SPECIALS.reveal.bg, 'reveal', SPECIALS.reveal.suit));
+      return shuffle(deck);
+    }
+
+    function dealFreshBoard(bonusMsg = '') {
+      state.matchedColors = 0;
+      state.fifoQueue = [];
+      state.cards = buildDeck();
+      renderBoard();
+      if (bonusMsg) setToast(bonusMsg);
+    }
+
+    function startGame() {
+      cleanupTimers();
+      state.timeLeft = state.durationSec;
+      state.score = 0;
+      state.multTurnsLeft = 0;
+      state.flips = 0;
+      state.noEvictStreak = 0;
+      state.lastRunSaved = false;
+      dealFreshBoard('Match all 6 color suits for a +500 reset bonus!');
+      updateHud();
+      showScreen('game');
+
+      if (state.playlist.length && bgm.paused) playTrack(state.trackIndex);
+
+      state.timerId = setInterval(() => {
+        state.timeLeft -= 1;
+        updateHud();
+        if (state.timeLeft <= 0) endGame();
+      }, 1000);
+    }
+
+    function cleanupTimers() {
+      if (state.timerId) { clearInterval(state.timerId); state.timerId = null; }
+      if (state.peekTimeout) { clearTimeout(state.peekTimeout); state.peekTimeout = null; }
+    }
+
+    function renderBoard() {
+      const board = $('board');
+      board.innerHTML = '';
+      state.cards.forEach(card => {
+        const el = document.createElement('div');
+        el.className = 'card';
+        el.dataset.uid = card.uid;
+
+        const frontStyle = card.imgUrl ? '' : `background:${card.bg};`;
+        const mediaTag = card.imgUrl
+          ? `<img class="custom-photo" src="${card.imgUrl}" alt="${card.label}" />`
+          : (SUIT_SVGS[card.suit] || '');
+
+        el.innerHTML = `
+          <div class="fifo-tag">1</div>
+          <div class="card-inner">
+            <div class="face back"></div>
+            <div class="face front" style="${frontStyle}">
+              ${mediaTag}
+              <span>${card.label}</span>
+            </div>
+          </div>
+        `;
+        el.addEventListener('click', () => handleCardTap(card.uid));
+        board.appendChild(el);
+      });
+      syncCardClasses();
+    }
+
+    function syncCardClasses() {
+      const q = state.fifoQueue;
+      state.cards.forEach(card => {
+        const el = $('board').querySelector(`[data-uid="${card.uid}"]`);
+        if (!el) return;
+        const qIndex = q.indexOf(card.uid);
+
+        el.classList.toggle('flipped', card.flipped || card.peeked);
+        el.classList.toggle('matched', card.matched);
+        el.classList.toggle('evict-warn', qIndex === 0 && q.length === 3 && !card.matched);
+
+        const tag = el.querySelector('.fifo-tag');
+        if (qIndex !== -1 && !card.matched) tag.textContent = String(qIndex + 1);
+      });
+
+      const slots = $('fifo-slots').children;
+      for (let i = 0; i < 3; i++) {
+        const slot = slots[i];
+        const uid = q[i];
+        const card = uid ? state.cards.find(c => c.uid === uid) : null;
+        slot.className = 'slot';
+        if (card) {
+          slot.classList.add('filled');
+          if (i === 0 && q.length === 3) slot.classList.add('evict-next');
+          slot.style.background = card.imgUrl ? '#334155' : card.bg;
+          slot.textContent = String(i + 1);
+        } else {
+          slot.style.background = '';
+          slot.textContent = String(i + 1);
+        }
+      }
+    }
+
+    function triggerRevealPeek() {
+      const hidden = state.cards.filter(c => !c.flipped && !c.matched);
+      const byPair = new Map();
+      hidden.forEach(c => {
+        if (!byPair.has(c.pairId)) byPair.set(c.pairId, []);
+        byPair.get(c.pairId).push(c);
+      });
+      const pairs = Array.from(byPair.values()).filter(g => g.length >= 2);
+      const picked = shuffle(pairs).slice(0, 2).flat();
+      picked.forEach(c => { c.peeked = true; });
+      syncCardClasses();
+
+      if (state.peekTimeout) clearTimeout(state.peekTimeout);
+      state.peekTimeout = setTimeout(() => {
+        state.cards.forEach(c => { c.peeked = false; });
+        syncCardClasses();
+      }, 2200);
+    }
+
+    function handleCardTap(uid) {
+      const card = state.cards.find(c => c.uid === uid);
+      if (!card || card.matched || card.flipped) return;
+
+      let evicted = false;
+      if (state.fifoQueue.length >= 3) {
+        const oldestUid = state.fifoQueue.shift();
+        const oldestCard = state.cards.find(c => c.uid === oldestUid);
+        if (oldestCard && !oldestCard.matched) {
+          oldestCard.flipped = false;
+          evicted = true;
+        }
+      }
+
+      card.flipped = true;
+      state.fifoQueue.push(card.uid);
+
+      const multDropMsg = evicted ? dropMult('eviction') : '';
+
+      state.flips += 1;
+      let surgeMsg = '';
+      if (state.flips % 6 === 0) {
+        const surgePts = Math.round(150 * getMult());
+        state.score += surgePts;
+        surgeMsg = `6-Flip Surge +${surgePts}! `;
+      }
+
+      const partnerUid = state.fifoQueue.find(otherUid => {
+        if (otherUid === card.uid) return false;
+        const other = state.cards.find(c => c.uid === otherUid);
+        return other && !other.matched && other.pairId === card.pairId;
+      });
+
+      if (partnerUid) {
+        const partner = state.cards.find(c => c.uid === partnerUid);
+        card.matched = true;
+        partner.matched = true;
+        state.fifoQueue = state.fifoQueue.filter(id => id !== card.uid && id !== partner.uid);
+
+        if (card.kind === 'minus') {
+          const pen = Math.round(150 * getMult());
+          state.score = Math.max(0, state.score - pen);
+          state.noEvictStreak = 0;
+          state.multTurnsLeft = 0;
+          setToast(`${multDropMsg}${surgeMsg}Minus Pair! -${pen} pts & 2× lost`);
+        } else if (card.kind === 'mult') {
+          const pts = Math.round(150 * getMult());
+          state.score += pts;
+          state.multTurnsLeft = 4;
+          state.noEvictStreak += 1;
+          setToast(`${surgeMsg}2× Activated for 4 turns! +${pts}`);
+        } else if (card.kind === 'redeal') {
+          const pts = Math.round(120 * getMult());
+          state.score += pts;
+          state.noEvictStreak += 1;
+          consumeMultTurn();
+          dealFreshBoard(`${multDropMsg}${surgeMsg}Redeal! +${pts}`);
+          updateHud();
+          return;
+        } else if (card.kind === 'reveal') {
+          const pts = Math.round(120 * getMult());
+          state.score += pts;
+          state.noEvictStreak += 1;
+          consumeMultTurn();
+          triggerRevealPeek();
+          setToast(`${multDropMsg}${surgeMsg}Reveal! +${pts} & peeking 2 pairs`);
+        } else {
+          state.noEvictStreak = evicted ? 0 : state.noEvictStreak + 1;
+          const pts = Math.round((100 + state.noEvictStreak * 25) * getMult());
+          state.score += pts;
+          state.matchedColors += 1;
+          consumeMultTurn();
+          setToast(`${multDropMsg}${surgeMsg}Matched ${card.label}! +${pts}`);
+
+          if (state.matchedColors >= 6) {
+            const resetBonus = Math.round(500 * getMult());
+            state.score += resetBonus;
+            dealFreshBoard(`All 6 suits matched! Reset Bonus +${resetBonus}`);
+            updateHud();
+            return;
+          }
+        }
+      } else if (multDropMsg || surgeMsg) {
+        if (evicted) state.noEvictStreak = 0;
+        setToast(`${multDropMsg}${surgeMsg}`.trim());
+      }
+
+      syncCardClasses();
+      updateHud();
+    }
+
+    function updateHud() {
+      const mins = String(Math.floor(state.timeLeft / 60)).padStart(2, '0');
+      const secs = String(state.timeLeft % 60).padStart(2, '0');
+      const timeEl = $('hud-time');
+      timeEl.textContent = `${mins}:${secs}`;
+      timeEl.classList.toggle('danger', state.timeLeft <= 10);
+
+      $('hud-score').textContent = String(state.score);
+      const multEl = $('hud-mult');
+      multEl.textContent = state.multTurnsLeft > 0 ? `2× (${state.multTurnsLeft})` : '0/4';
+      multEl.classList.toggle('boost', state.multTurnsLeft > 0);
+      $('hud-flips').textContent = `${state.flips % 6}/6`;
+      $('pairs-left').textContent = `Color pairs left: ${6 - state.matchedColors}`;
+    }
+
+    function endGame() {
+      cleanupTimers();
+      $('end-summary').textContent = `Score: ${state.score} • Mode: ${state.durationSec / 60}m`;
+      $('submit-score-box').style.display = 'flex';
+      $('player-name').value = '';
+      renderLeaderboard();
+      showScreen('end');
+    }
+
+    function getLeaderboard() {
+      try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); }
+      catch { return []; }
+    }
+    function renderLeaderboard() {
+      const list = $('lb-list');
+      const entries = getLeaderboard().sort((a, b) => b.score - a.score).slice(0, 15);
+      if (!entries.length) {
+        list.innerHTML = '<div class="muted">No scores saved yet.</div>';
+        return;
+      }
+      list.innerHTML = entries.map((e, i) => `
+        <div class="lb-item">
+          <span><strong>#${i + 1}</strong> ${escapeHtml(e.name)} <span class="muted">(${e.mode})</span></span>
+          <strong>${e.score}</strong>
+        </div>
+      `).join('');
+    }
+    function escapeHtml(s) {
+      return s.replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
+    }
+
+    $('btn-save-score').addEventListener('click', () => {
+      if (state.lastRunSaved) return;
+      const name = ($('player-name').value || 'Player').trim().slice(0, 18);
+      const entries = getLeaderboard();
+      entries.push({ name, score: state.score, mode: `${state.durationSec / 60}m`, date: Date.now() });
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(entries));
+      state.lastRunSaved = true;
+      $('submit-score-box').style.display = 'none';
+      renderLeaderboard();
+    });
+    $('btn-clear-lb').addEventListener('click', () => {
+      localStorage.removeItem(STORAGE_KEY);
+      renderLeaderboard();
+    });
+  </script>
+
+<script src="../leaderboard.js"></script>
+<script>
+/* PortalHubNav+Leaderboard bootstrap */
+(function(){
+  var back=document.getElementById('portalBackBtn');
+  function hubTarget(){ return '../../0-School_Portal_Main.html#hub'; }
+  if(back) back.addEventListener('click', function(){ if(history.length>1) history.back(); else location.href=hubTarget(); });
+  var hub=document.getElementById('portalHubBtn');
+  if(hub) hub.addEventListener('click', function(){ location.href=hubTarget(); });
+  try {
+    if(window.PortalLeaderboard) window.PortalLeaderboard.init({ gameId: "flippies", gameName: "Flippies", metric:'score', direction:'desc' });
+  } catch(e) {}
+})();
+</script>
+
+<script>
+window.__portalSubmitScore = async function(score, meta){ try { if(window.PortalLeaderboard) return await window.PortalLeaderboard.submitScore({ score: score, meta: meta||{} }); } catch(e){} };
+</script>
+
+<div id="portalLbOverlay" style="display:none;position:fixed;inset:0;z-index:100000;background:rgba(0,0,0,.55);padding:72px 12px 20px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif">
+  <div style="max-width:520px;margin:0 auto;background:#fbf6ee;color:#2a1b13;border-radius:16px;padding:16px;max-height:calc(100vh - 92px);overflow:auto">
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px">
+      <h2 style="margin:0;font-size:18px;color:#2d1a12">Leaderboard</h2>
+      <button id="portalLbClose" type="button" style="border:none;background:#efe4d6;color:#4b2e21;border-radius:8px;padding:8px 10px;font:inherit;font-weight:700;cursor:pointer">Close</button>
+    </div>
+    <p id="portalLbMeta" style="margin:0 0 10px;font-size:13px;color:#8b7163;line-height:1.4">Your best scores on this device. School-wide sync can be connected later.</p>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px">
+      <select id="portalLbScope" style="flex:1;min-width:120px;padding:10px;border:1.5px solid #eadfd2;border-radius:10px;background:#fff;color:#2a1b13;font:inherit">
+        <option value="school">Top scores</option><option value="class">My class</option><option value="personal">My scores</option>
+      </select>
+      <select id="portalLbPeriod" style="flex:1;min-width:120px;padding:10px;border:1.5px solid #eadfd2;border-radius:10px;background:#fff;color:#2a1b13;font:inherit">
+        <option value="all">All time</option><option value="weekly">This week</option><option value="daily">Today</option>
+      </select>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px">
+      <button id="portalLbRefresh" type="button" style="border:none;background:#4b2e21;color:#fff;border-radius:10px;padding:10px 14px;font:inherit;font-weight:700;cursor:pointer">Refresh</button>
+      <button id="portalLbSubmit" type="button" style="border:none;background:#fff;color:#4b2e21;box-shadow:inset 0 0 0 1.5px #4b2e21;border-radius:10px;padding:10px 14px;font:inherit;font-weight:700;cursor:pointer">Save score</button>
+    </div>
+    <div id="portalLbList" style="display:flex;flex-direction:column;gap:8px"></div>
+  </div>
+</div>
+<script>
+(function(){
+  function esc(s){ return String(s==null?'':s).replace(/[&<>"]/g,function(c){return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c];}); }
+  var btn=document.getElementById('portalLbBtn'), ov=document.getElementById('portalLbOverlay');
+  if(!btn||!ov) return;
+  var close=document.getElementById('portalLbClose'), refresh=document.getElementById('portalLbRefresh'), submit=document.getElementById('portalLbSubmit');
+  var scopeSel=document.getElementById('portalLbScope'), periodSel=document.getElementById('portalLbPeriod');
+  var list=document.getElementById('portalLbList'), meta=document.getElementById('portalLbMeta');
+  function guessScore(){
+    var cands=[window.score, window.gameScore, window.points, window.currentScore, window.totalScore];
+    for(var i=0;i<cands.length;i++){ if(typeof cands[i]==='number' && isFinite(cands[i])) return cands[i]; }
+    try{ var el=document.querySelector('[id*=score],[class*=score],[data-score]'); if(el){ var n=parseFloat(String(el.textContent||'').replace(/[^0-9.\-]/g,'')); if(isFinite(n)) return n; } }catch(e){}
+    return null;
+  }
+  async function render(){
+    if(!window.PortalLeaderboard){ list.innerHTML='<div style="color:#8b7163;font-size:13px">Leaderboard unavailable.</div>'; return; }
+    var q={scope:scopeSel.value, period:periodSel.value, limit:10};
+    var res=await PortalLeaderboard.getLeaderboard(q);
+    var mine=await PortalLeaderboard.getMyBest({period:q.period});
+    meta.textContent=(mine.best?('Your best: '+mine.best.score+'. '):'No saved score yet. ')+'Source: '+(res.adapter||'local')+'. Compete with classmates when school sync is enabled.';
+    if(!res.items.length){ list.innerHTML='<div style="color:#8b7163;font-size:13px;padding:8px 0">No scores yet. Play, then tap Save score.</div>'; return; }
+    list.innerHTML=res.items.map(function(r,i){
+      return '<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;background:#fff;border:1px solid #eadfd2;border-radius:12px">'
+        +'<div style="display:flex;align-items:center;gap:10px;min-width:0"><div style="width:28px;height:28px;border-radius:50%;background:#efe4d6;color:#4b2e21;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:12px;flex-shrink:0">'+(i+1)+'</div><div style="min-width:0"><b style="display:block;font-size:14px;color:#2d1a12;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+esc(r.displayName||'Player')+'</b><small style="display:block;font-size:12px;color:#8b7163">'+esc(r.classId||r.role||'student')+' · '+new Date(r.playedAt).toLocaleDateString()+'</small></div></div>'
+        +'<div style="font-weight:800;color:#2d1a12;font-size:16px">'+esc(r.score)+'</div></div>';
+    }).join('');
+  }
+  btn.addEventListener('click', function(){ ov.style.display='block'; render(); });
+  close.addEventListener('click', function(){ ov.style.display='none'; });
+  refresh.addEventListener('click', render);
+  scopeSel.addEventListener('change', render);
+  periodSel.addEventListener('change', render);
+  submit.addEventListener('click', async function(){
+    var s = guessScore();
+    if(s==null){ var v = prompt('Enter your score to save to the leaderboard:'); if(v==null) return; s=parseFloat(v); }
+    if(!isFinite(s)) { alert('Could not detect a valid score.'); return; }
+    var res = await window.__portalSubmitScore(s, {source:'manual'});
+    if(res && res.ok) { await render(); alert(res.isBest ? 'Saved! New personal best: '+s : 'Score saved: '+s); }
+    else { alert('Score could not be saved.'); }
+  });
+})();
+</script>
+</body>
+</html>

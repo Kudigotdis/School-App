@@ -1,0 +1,14 @@
+{
+  "dataset": "subjects_aps_rules",
+  "schemaVersion": "1.0.0",
+  "dataVersion": "0.1.0",
+  "country": "BW",
+  "academicYear": null,
+  "language": "en",
+  "lastUpdated": "2026-12-23",
+  "source": null,
+  "verificationStatus": "starter_unverified",
+  "isIllustrative": true,
+  "notes": "Intentionally empty. APS is not a universal Botswana admissions rule. Add institution-specific rules only after official verification. Each record must include institution, programme, country, qualification, calculationMethod, subjectRequirements, minimums, sourceUrl, checkedAt, validUntil, and verificationStatus.",
+  "records": []
+}

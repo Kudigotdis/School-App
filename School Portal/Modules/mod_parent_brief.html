@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<title>Family Pathways Briefing</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--brown:#4b2e21;--brown-d:#2d1a12;--brown-l:#7a5340;--tan:#dcbc8f;--cream:#fbf6ee;--ink:#2a1b13;--muted:#8b7163;--line:#eadfd2;--danger:#b23b2e;--ok:#2f6b3a;--warn:#a8701a}
+[hidden]{display:none!important}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--brown);color:#fff;min-height:100vh;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
+input,select,textarea{font:inherit;color:var(--ink)}
+.hdr{position:sticky;top:0;z-index:30;height:62px;background:#fff;color:var(--brown-d);display:flex;align-items:center;gap:8px;padding:0 14px;box-shadow:0 1px 6px rgba(0,0,0,.2)}
+.back{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--brown-d);font-size:22px;line-height:1}
+.back svg{width:24px;height:24px}
+.hdr-name{margin-left:auto;font-weight:700;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.main{max-width:560px;margin:0 auto;padding:16px 12px 40px}
+.pagetitle{font-family:Georgia,"Times New Roman",serif;font-size:23px;font-weight:700;color:#fff;margin:4px 2px 4px}
+.lede{font-size:13px;color:rgba(255,255,255,.78);line-height:1.5;margin:0 2px 14px}
+.sec{background:var(--cream);color:var(--ink);border-radius:16px;padding:16px;margin-bottom:12px}
+.sec h2{font-size:16px;color:var(--brown-d);margin-bottom:4px}
+.hint{font-size:13px;color:var(--muted);line-height:1.5;margin-bottom:12px}
+.btn{display:inline-block;padding:11px 16px;border-radius:10px;background:var(--brown);color:#fff;font-weight:600;font-size:14px;text-align:center}
+.btn.small{padding:8px 12px;font-size:13px;border-radius:8px}
+.btn.ghost{background:#fff;color:var(--brown);box-shadow:inset 0 0 0 1.5px var(--brown)}
+.btn.tan{background:var(--tan);color:var(--brown-d)}
+.btn.danger{background:var(--danger)}
+.btn.full{display:block;width:100%;margin-top:8px}
+.btn-row{display:flex;gap:8px;flex-wrap:wrap}
+.card{background:#fff;border-radius:14px;padding:14px;margin-bottom:10px;border:1px solid var(--line)}
+.card h3{font-size:15px;color:var(--brown-d);margin-bottom:5px}
+.card p{font-size:13px;line-height:1.5;color:#4a3a30}
+.tag{display:inline-block;font-size:11px;background:#efe4d6;color:var(--brown);padding:2px 8px;border-radius:20px;margin-top:4px}
+.tag.ok{background:#e1f0df;color:var(--ok)}
+.tag.warn{background:#fbe8d2;color:var(--warn)}
+.chip-row{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.chip{font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:4px 10px;border-radius:20px;background:#efe4d6;color:var(--brown)}
+.prompt{background:#fff;border-left:3px solid var(--tan);padding:10px 12px;border-radius:8px;font-size:13px;line-height:1.55;color:#4a3a30;margin-bottom:8px}
+.field{margin-bottom:12px}
+.field>label{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:700;margin-bottom:5px}
+.field input,.field select,.field textarea{width:100%;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:#fff;outline:none;font-size:15px}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--brown)}
+.field textarea{resize:vertical}
+.note{background:#fff;border-left:3px solid var(--tan);padding:10px 12px;border-radius:8px;font-size:12px;line-height:1.5;color:#5e4b3f;margin:8px 0}
+.toast{position:fixed;top:74px;left:50%;transform:translate(-50%,-6px);background:var(--brown-d);color:#fff;padding:10px 16px;border-radius:10px;font-size:14px;z-index:200;opacity:0;transition:opacity .25s,transform .25s;pointer-events:none;max-width:90%;text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.toast.error{background:#7b241c}
+.toast.success{background:#2f6b3a}
+@media print{
+  body{background:#fff}
+  .hdr,.toast,.btn,.btn-row{display:none!important}
+  .sec{break-inside:avoid;border:1px solid #ccc}
+  .pagetitle{color:#000}
+}
+
+/* --- injected: main-app header + portrait guard --- */
+.hdr-l{display:flex;align-items:center;gap:4px;flex-shrink:0}
+.badge{width:44px;height:44px;display:flex;align-items:center;justify-content:center;flex-shrink:0;text-decoration:none}
+.badge img{width:100%;height:100%;object-fit:contain}
+.hdr-name{margin-left:auto;font-weight:700;font-size:15px;color:var(--brown-d);text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.back svg{width:24px;height:24px}
+#portraitGuard{display:none;position:fixed;inset:0;z-index:9999;background:rgba(45,26,18,.96);color:#fff;align-items:center;justify-content:center;text-align:center;padding:24px}
+#portraitGuard .pg-card{max-width:320px}
+#portraitGuard h2{font-size:20px;margin-bottom:8px}
+#portraitGuard p{font-size:14px;line-height:1.5;color:rgba(255,255,255,.85)}
+@media (orientation: landscape) and (max-height: 520px){#portraitGuard{display:flex}}
+</style>
+</head>
+<body>
+<header class="hdr">
+  <div class="hdr-l">
+    <button class="back" id="backBtn" aria-label="Back" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg></button>
+    <a class="badge" href="../0-School_Portal_Main.html" aria-label="Go to main app"><img src="../../Assets/logos/Ethan_School_Logo.webp" alt="Ethan logo" onerror="this.style.display='none'"></a>
+  </div>
+  <div class="hdr-name">Family Pathways Briefing</div>
+</header>
+
+<div id="portraitGuard" aria-live="polite">
+  <div class="pg-card">
+    <h2>Portrait mode recommended</h2>
+    <p>This School Portal module is designed for mobile portrait view. Please rotate your device for the best experience.</p>
+  </div>
+</div>
+<main class="main" id="main"></main>
+<div class="toast" id="toast"></div>
+
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const svg = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+const ICON = { back: svg('<path d="M15 18l-6-6 6-6"/>') };
+
+function toast(msg, type = 'info') {
+  const t = $('toast'); t.textContent = msg;
+  t.className = 'toast show ' + (type === 'info' ? '' : type);
+  clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.remove('show'), 2600);
+}
+
+let dbPromise = null;
+function openDB() {
+  if (!dbPromise) dbPromise = new Promise((res, rej) => {
+    const r = indexedDB.open('ethan_pathways_v1', 1);
+    r.onupgradeneeded = () => r.result.createObjectStore('kv');
+    r.onsuccess = () => res(r.result);
+    r.onerror = () => rej(r.error);
+  });
+  return dbPromise;
+}
+function tx(mode, fn) {
+  return openDB().then(db => new Promise((res, rej) => {
+    const t = db.transaction('kv', mode);
+    const req = fn(t.objectStore('kv'));
+    t.oncomplete = () => res(req ? req.result : undefined);
+    t.onerror = () => rej(t.error);
+  }));
+}
+const store = { get: k => tx('readonly', s => s.get(k)), put: (k, v) => tx('readwrite', s => s.put(v, k)), del: k => tx('readwrite', s => s.delete(k)) };
+
+/* ---------- Source-checked salary flag ----------
+   Salary is ONLY shown when a current, local, sourced dataset exists.
+   Without one, we label it "Salary data unavailable" — never estimate.
+------------------------------------------------------------------- */
+const SALARY_DATASET = null; // e.g. { source, year, currency, roles: {role: [low, high]} }
+
+const ROUTES = [
+  { id:'stem', name:'STEM', icon:'🔬', desc:'Science, technology, engineering and mathematics. University or TVET routes depending on the field.',
+    strengths:'Analytical thinking, problem-solving, curiosity.', watch:'Often requires strong maths and science grades; practical experience matters.' },
+  { id:'commerce', name:'Commerce', icon:'📊', desc:'Accounting, business, economics, finance and management.',
+    strengths:'Organising, numeracy, communication.', watch:'Many roles value practical bookkeeping and software skills.' },
+  { id:'humanities', name:'Humanities', icon:'📚', desc:'History, languages, law, social sciences, education and writing.',
+    strengths:'Reading, analysis, communication, critical thinking.', watch:'Build evidence of research and writing skills early.' },
+  { id:'creative', name:'Creative', icon:'🎨', desc:'Art, design, music, drama, media and creative production.',
+    strengths:'Creativity, visual and performance skills, portfolio work.', watch:'Portfolios matter more than grades in many creative fields.' },
+  { id:'technical', name:'Technical & Vocational', icon:'🔧', desc:'Trades, engineering technology, IT support, hospitality and other TVET routes.',
+    strengths:'Hands-on skills, problem-solving, reliability.', watch:'TVET is not a lesser route — it is a strong, respected pathway with work-based learning.' },
+  { id:'mixed', name:'Mixed / Explore', icon:'🧭', desc:'A combination of academic and practical routes, or exploring before choosing.',
+    strengths:'Flexibility, curiosity, trying different things.', watch:'Plan regular reviews so exploration does not become drifting.' }
+];
+
+const PROMPTS = [
+  'What do you enjoy doing when nobody tells you what to do?',
+  'Which school subjects feel easier or more interesting to you?',
+  'Would you prefer university, TVET, an apprenticeship, or learning on the job?',
+  'What kind of workplace suits you — indoors, outdoors, with people, or hands-on?',
+  'What are we willing to invest (time, money, travel) over the next 3 years?',
+  'What does a good first job look like to you — income, learning, or location?',
+  'Is there anyone you know doing work you are curious about? Could you talk to them?',
+  'What would make you feel proud a year from now?'
+];
+
+const S = { checked: {}, answers: {}, notes: '', view: 'brief' };
+
+function render() {
+  $('backBtn').innerHTML = ICON.back;
+  $('main').innerHTML = S.view === 'worksheet' ? viewWorksheet() : viewBrief();
+}
+
+function viewBrief() {
+  const salNote = SALARY_DATASET
+    ? `<div class="note"><b>Salary data:</b> loaded from ${esc(SALARY_DATASET.source)} (${esc(SALARY_DATASET.year)}). Currency: ${esc(SALARY_DATASET.currency)}.</div>`
+    : `<div class="note"><b>Salary data unavailable.</b> No current, local, sourced salary dataset is loaded. This briefing will not estimate or invent income figures.</div>`;
+  return `
+    <h1 class="pagetitle">Family Pathways Briefing</h1>
+    <p class="lede">A balanced briefing for families — covering STEM, commerce, humanities, creative, technical, vocational and mixed routes. Use it to start a conversation, not to end one.</p>
+
+    <div class="sec">
+      <h2>Balanced route overview</h2>
+      <p class="hint">Every route is presented as a valid pathway. None is framed as superior.</p>
+      ${ROUTES.map(r => `
+        <div class="card">
+          <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px">
+            <span style="font-size:20px">${r.icon}</span>
+            <h3 style="margin:0">${esc(r.name)}</h3>
+          </div>
+          <p>${esc(r.desc)}</p>
+          <div class="chip-row">
+            <span class="chip">Strength: ${esc(r.strengths)}</span>
+          </div>
+          <p style="font-size:12px;color:var(--muted);margin-top:6px">${esc(r.watch)}</p>
+        </div>`).join('')}
+      ${salNote}
+    </div>
+
+    <div class="sec">
+      <h2>Conversation prompts</h2>
+      <p class="hint">Pick a few to talk through together. There are no right answers.</p>
+      ${PROMPTS.map((p, i) => `<div class="prompt">${i+1}. ${esc(p)}</div>`).join('')}
+    </div>
+
+    <div class="btn-row">
+      <button class="btn" data-a="worksheet">Open decision worksheet</button>
+    </div>
+  `;
+}
+
+function viewWorksheet() {
+  return `
+    <h1 class="pagetitle">Decision worksheet</h1>
+    <p class="lede">Write down what you discussed. Everything stays on this device.</p>
+
+    <div class="sec">
+      <h2>Routes to explore</h2>
+      <p class="hint">Tick any routes the learner is interested in, then add a note.</p>
+      ${ROUTES.map(r => `
+        <label class="card" style="display:flex;gap:10px;align-items:flex-start;cursor:pointer">
+          <input type="checkbox" data-a="check" data-v="${r.id}" ${S.checked[r.id] ? 'checked' : ''} style="width:18px;height:18px;margin-top:2px">
+          <div>
+            <b style="font-size:14px;color:var(--brown-d)">${r.icon} ${esc(r.name)}</b>
+            <div class="sub" style="font-size:12px;color:var(--muted);line-height:1.4;margin-top:3px">${esc(r.desc)}</div>
+          </div>
+        </label>`).join('')}
+    </div>
+
+    <div class="sec">
+      <h2>Notes</h2>
+      <div class="field">
+        <label for="notes">What did we agree to find out next?</label>
+        <textarea id="notes" rows="5" placeholder="e.g. Talk to a local electrician; visit the TVET college open day; check subject requirements for nursing.">${esc(S.notes)}</textarea>
+      </div>
+      <div class="btn-row">
+        <button class="btn" data-a="save">Save worksheet</button>
+        <button class="btn ghost" data-a="print">Print</button>
+      </div>
+    </div>
+
+    <div class="sec">
+      <div class="note"><b>Salary data unavailable</b> unless a current local sourced dataset is loaded. No income estimates are made here.</div>
+      <button class="btn full tan" data-a="back">Back to briefing</button>
+    </div>
+  `;
+}
+
+function act(a, v) {
+  switch (a) {
+    case 'back':
+      if (S.view === 'worksheet') { S.view = 'brief'; render(); }
+      else if (history.length > 1) history.back();
+      else location.href = '../0-School_Portal_Main.html';
+      return;
+    case 'worksheet': S.view = 'worksheet'; return render();
+    case 'check': S.checked[v] = !S.checked[v]; return;
+    case 'save':
+      S.notes = $('notes')?.value || '';
+      store.put('brief_checked', S.checked);
+      store.put('brief_notes', S.notes);
+      toast('Worksheet saved', 'success');
+      return;
+    case 'print': window.print(); return;
+  }
+}
+
+document.addEventListener('click', e => {
+  const el = e.target.closest('[data-a]');
+  if (el) act(el.dataset.a, el.dataset.v);
+});
+document.addEventListener('change', e => {
+  if (e.target.dataset.a === 'check') act('check', e.target.dataset.v);
+});
+document.addEventListener('input', e => {
+  if (e.target.id === 'notes') S.notes = e.target.value;
+});
+
+(async function init() {
+  try {
+    const c = await store.get('brief_checked'); if (c) S.checked = c;
+    const n = await store.get('brief_notes'); if (n) S.notes = n;
+  } catch (_) {}
+  render();
+})();
+</script>
+
+<script>
+/* PortalMainNavInit */
+(function(){
+  var b=document.getElementById('backBtn');
+  if(b){ b.addEventListener('click', function(){ if(history.length>1) history.back(); else location.href='../0-School_Portal_Main.html'; }); }
+  // portrait guard is CSS-driven; this ensures it doesn't block when not landscape-phone
+})();
+</script>
+</body>
+</html>

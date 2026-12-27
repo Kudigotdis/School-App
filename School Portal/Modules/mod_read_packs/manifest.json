@@ -1,0 +1,14 @@
+{
+  "id": "mod_read_packs",
+  "name": "Read Packs",
+  "version": "1.0.0",
+  "type": "feature",
+  "entry": "../mod_read_packs.html",
+  "roles": ["student", "parent", "admin"],
+  "menu": { "label": "Read Packs", "icon": "book-open", "order": 26 },
+  "contributes": {
+    "routes": [],
+    "views": ["../mod_read_packs.html"],
+    "settings": {}
+  }
+}

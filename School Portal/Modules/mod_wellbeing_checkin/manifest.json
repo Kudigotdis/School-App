@@ -1,0 +1,14 @@
+{
+  "id": "mod_wellbeing_checkin",
+  "name": "Wellbeing Check-in",
+  "version": "1.0.0",
+  "type": "feature",
+  "entry": "../mod_wellbeing_checkin.html",
+  "roles": ["student", "parent", "admin"],
+  "menu": { "label": "Wellbeing", "icon": "smile", "order": 29 },
+  "contributes": {
+    "routes": [],
+    "views": ["../mod_wellbeing_checkin.html"],
+    "settings": {}
+  }
+}

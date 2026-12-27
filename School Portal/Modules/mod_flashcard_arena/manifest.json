@@ -1,0 +1,14 @@
+{
+  "id": "mod_flashcard_arena",
+  "name": "Flashcard Arena",
+  "version": "1.0.0",
+  "type": "feature",
+  "entry": "../mod_flashcard_arena.html",
+  "roles": ["student", "admin"],
+  "menu": { "label": "Flashcards", "icon": "layer-group", "order": 20 },
+  "contributes": {
+    "routes": [],
+    "views": ["../mod_flashcard_arena.html"],
+    "settings": {}
+  }
+}

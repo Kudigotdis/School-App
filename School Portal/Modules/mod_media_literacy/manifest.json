@@ -1,0 +1,14 @@
+{
+  "id": "mod_media_literacy",
+  "name": "Media Literacy",
+  "version": "1.0.0",
+  "type": "feature",
+  "entry": "../mod_media_literacy.html",
+  "roles": ["student", "teacher", "admin"],
+  "menu": { "label": "Media Literacy", "icon": "newspaper", "order": 23 },
+  "contributes": {
+    "routes": [],
+    "views": ["../mod_media_literacy.html"],
+    "settings": {}
+  }
+}

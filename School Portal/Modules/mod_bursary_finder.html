@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<title>Bursary, Scholarship &amp; Funding Finder</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--brown:#4b2e21;--brown-d:#2d1a12;--brown-l:#7a5340;--tan:#dcbc8f;--cream:#fbf6ee;--ink:#2a1b13;--muted:#8b7163;--line:#eadfd2;--danger:#b23b2e;--ok:#2f6b3a;--warn:#a8701a}
+[hidden]{display:none!important}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--brown);color:#fff;min-height:100vh;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
+input,select,textarea{font:inherit;color:var(--ink)}
+.hdr{position:sticky;top:0;z-index:30;height:62px;background:#fff;color:var(--brown-d);display:flex;align-items:center;gap:8px;padding:0 14px;box-shadow:0 1px 6px rgba(0,0,0,.2)}
+.back{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--brown-d);font-size:22px;line-height:1}
+.back svg{width:24px;height:24px}
+.hdr-name{margin-left:auto;font-weight:700;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.main{max-width:560px;margin:0 auto;padding:16px 12px 40px}
+.pagetitle{font-family:Georgia,"Times New Roman",serif;font-size:23px;font-weight:700;color:#fff;margin:4px 2px 4px}
+.lede{font-size:13px;color:rgba(255,255,255,.78);line-height:1.5;margin:0 2px 14px}
+.sec{background:var(--cream);color:var(--ink);border-radius:16px;padding:16px;margin-bottom:12px}
+.sec h2{font-size:16px;color:var(--brown-d);margin-bottom:4px}
+.hint{font-size:13px;color:var(--muted);line-height:1.5;margin-bottom:12px}
+.btn{display:inline-block;padding:11px 16px;border-radius:10px;background:var(--brown);color:#fff;font-weight:600;font-size:14px;text-align:center}
+.btn.small{padding:8px 12px;font-size:13px;border-radius:8px}
+.btn.ghost{background:#fff;color:var(--brown);box-shadow:inset 0 0 0 1.5px var(--brown)}
+.btn.tan{background:var(--tan);color:var(--brown-d)}
+.btn.danger{background:var(--danger)}
+.btn.full{display:block;width:100%;margin-top:8px}
+.btn-row{display:flex;gap:8px;flex-wrap:wrap}
+.field{margin-bottom:12px}
+.field>label{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:700;margin-bottom:5px}
+.field input,.field select{width:100%;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:#fff;outline:none;font-size:15px}
+.field input:focus,.field select:focus{border-color:var(--brown)}
+.pills{display:flex;gap:6px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none}
+.pills::-webkit-scrollbar{display:none}
+.pill{padding:7px 14px;border-radius:20px;font-size:13px;font-weight:600;background:#efe4d6;color:var(--brown);white-space:nowrap;display:inline-block}
+.pill.on{background:var(--brown);color:#fff}
+.fund{background:#fff;border-radius:14px;padding:14px;margin-bottom:10px;border:1px solid var(--line)}
+.fund h3{font-size:15px;color:var(--brown-d);margin-bottom:4px}
+.fund .sub{font-size:12px;color:var(--muted);line-height:1.45;margin-top:2px}
+.fund p{font-size:13px;line-height:1.55;color:#4a3a30;margin-top:6px}
+.tag{display:inline-block;font-size:11px;background:#efe4d6;color:var(--brown);padding:2px 8px;border-radius:20px;margin-top:4px}
+.tag.ok{background:#e1f0df;color:var(--ok)}
+.tag.warn{background:#fbe8d2;color:var(--warn)}
+.tag.bad{background:#fbe3df;color:var(--danger)}
+.note{background:#fff;border-left:3px solid var(--tan);padding:10px 12px;border-radius:8px;font-size:12px;line-height:1.5;color:#5e4b3f;margin:8px 0}
+.note.warn{border-left-color:var(--warn)}
+.checklist{display:flex;align-items:flex-start;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
+.checklist:last-child{border-bottom:none}
+.checklist .grow{flex:1;min-width:0}
+.checklist b{font-size:13px;display:block}
+.checklist .sub{font-size:11px;color:var(--muted)}
+.check{width:20px;height:20px;border-radius:5px;border:2px solid var(--line);display:flex;align-items:center;justify-content:center;flex-shrink:0;color:#fff;font-size:12px;font-weight:700;background:#fff;cursor:pointer}
+.check.on{background:var(--ok);border-color:var(--ok)}
+.toast{position:fixed;top:74px;left:50%;transform:translate(-50%,-6px);background:var(--brown-d);color:#fff;padding:10px 16px;border-radius:10px;font-size:14px;z-index:200;opacity:0;transition:opacity .25s,transform .25s;pointer-events:none;max-width:90%;text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.toast.error{background:#7b241c}
+.toast.success{background:#2f6b3a}
+
+/* --- injected: main-app header + portrait guard --- */
+.hdr-l{display:flex;align-items:center;gap:4px;flex-shrink:0}
+.badge{width:44px;height:44px;display:flex;align-items:center;justify-content:center;flex-shrink:0;text-decoration:none}
+.badge img{width:100%;height:100%;object-fit:contain}
+.hdr-name{margin-left:auto;font-weight:700;font-size:15px;color:var(--brown-d);text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.back svg{width:24px;height:24px}
+#portraitGuard{display:none;position:fixed;inset:0;z-index:9999;background:rgba(45,26,18,.96);color:#fff;align-items:center;justify-content:center;text-align:center;padding:24px}
+#portraitGuard .pg-card{max-width:320px}
+#portraitGuard h2{font-size:20px;margin-bottom:8px}
+#portraitGuard p{font-size:14px;line-height:1.5;color:rgba(255,255,255,.85)}
+@media (orientation: landscape) and (max-height: 520px){#portraitGuard{display:flex}}
+</style>
+</head>
+<body>
+<header class="hdr">
+  <div class="hdr-l">
+    <button class="back" id="backBtn" aria-label="Back" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg></button>
+    <a class="badge" href="../0-School_Portal_Main.html" aria-label="Go to main app"><img src="../../Assets/logos/Ethan_School_Logo.webp" alt="Ethan logo" onerror="this.style.display='none'"></a>
+  </div>
+  <div class="hdr-name">Bursary, Scholarship &amp;amp; Funding Finder</div>
+</header>
+
+<div id="portraitGuard" aria-live="polite">
+  <div class="pg-card">
+    <h2>Portrait mode recommended</h2>
+    <p>This School Portal module is designed for mobile portrait view. Please rotate your device for the best experience.</p>
+  </div>
+</div>
+<main class="main" id="main" data-state="loading">
+  <div class="sec"><div class="note">Loading…</div></div>
+</main>
+<div class="toast" id="toast"></div>
+
+<script>
+(function () {
+  "use strict";
+
+  var $ = function (id) { return document.getElementById(id); };
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+
+  function toast(msg, type) {
+    var t = $("toast");
+    if (!t) return;
+    t.textContent = msg;
+    t.className = "toast show" + (type === "success" ? " success" : type === "error" ? " error" : "");
+    clearTimeout(toast._t);
+    toast._t = setTimeout(function () { t.classList.remove("show"); }, 2600);
+  }
+
+  var dbPromise = null;
+  function openDB() {
+    if (dbPromise) return dbPromise;
+    dbPromise = new Promise(function (res, rej) {
+      try {
+        var r = indexedDB.open("ethan_pathways_v1", 1);
+        r.onupgradeneeded = function () {
+          try { r.result.createObjectStore("kv"); } catch (e) {}
+        };
+        r.onsuccess = function () { res(r.result); };
+        r.onerror = function () { rej(r.error || new Error("IndexedDB error")); };
+        r.onblocked = function () { rej(new Error("IndexedDB blocked")); };
+      } catch (e) { rej(e); }
+    });
+    return dbPromise;
+  }
+  function tx(mode, fn) {
+    return openDB().then(function (db) {
+      return new Promise(function (res, rej) {
+        try {
+          var t = db.transaction("kv", mode);
+          var req = fn(t.objectStore("kv"));
+          t.oncomplete = function () { res(req ? req.result : undefined); };
+          t.onerror = function () { rej(t.error || new Error("tx error")); };
+        } catch (e) { rej(e); }
+      });
+    });
+  }
+  var store = {
+    get: function (k) { return tx("readonly", function (s) { return s.get(k); }); },
+    put: function (k, v) { return tx("readwrite", function (s) { return s.put(v, k); }); }
+  };
+
+  var CHECKLIST = [
+    { id: "verify", label: "Verified the funder exists", hint: "Check the official website — not just a social media post." },
+    { id: "deadline", label: "Deadline written down", hint: "Add it to a calendar with a reminder one week before." },
+    { id: "eligibility", label: "Eligibility checked", hint: "Read every requirement: age, grades, citizenship, income." },
+    { id: "documents", label: "Documents listed", hint: "ID, results, proof of income, motivation letter." },
+    { id: "reference", label: "Reference arranged", hint: "Ask a teacher or community member at least 2 weeks ahead." },
+    { id: "noFee", label: "No fee was requested", hint: "Legitimate bursaries do not ask you to pay to apply." }
+  ];
+
+  var CATEGORIES = ["Bursary", "Scholarship", "Loan", "Grant", "Prize", "Other"];
+
+  var S = {
+    view: "search",
+    filters: { level: "Any", category: "Any", country: "Any" },
+    saved: [],
+    editId: null,
+    ticks: {}
+  };
+
+  function findSaved(id) {
+    for (var i = 0; i < S.saved.length; i++) if (S.saved[i].id === id) return S.saved[i];
+    return null;
+  }
+
+  function render() {
+    var main = $("main");
+    if (!main) return;
+    var backBtn = $("backBtn");
+    if (backBtn) backBtn.innerHTML = "‹";
+    var html;
+    if (S.view === "worksheet") html = renderWorksheet();
+    else if (S.view === "checklist") html = renderChecklist();
+    else if (S.view === "saved") html = renderSaved();
+    else html = renderSearch();
+    main.innerHTML = html;
+    main.setAttribute("data-state", "ready");
+  }
+
+  function renderSearch() {
+    var levelOpts = ["Any", "School", "TVET", "Undergraduate", "Postgraduate"].map(function (x) {
+      return '<option' + (x === S.filters.level ? ' selected' : '') + '>' + esc(x) + '</option>';
+    }).join("");
+    var catOpts = ["Any"].concat(CATEGORIES).map(function (x) {
+      return '<option' + (x === S.filters.category ? ' selected' : '') + '>' + esc(x) + '</option>';
+    }).join("");
+    var countryVal = S.filters.country === "Any" ? "" : S.filters.country;
+    return '<h1 class="pagetitle">Bursary, Scholarship &amp; Funding Finder</h1>' +
+      '<p class="lede">No funding opportunities are bundled — deadlines and rules change too often to hard-code. Instead, this tool helps you record what you find, check it properly, and prepare the paperwork.</p>' +
+      '<div class="sec">' +
+      '<div class="note warn"><b>Important:</b> never pay a fee to apply for a bursary or scholarship. Real funders do not charge applicants. If a website asks for money, stop and tell a trusted adult.</div>' +
+      '</div>' +
+      '<div class="sec">' +
+      '<h2>What are you looking for?</h2>' +
+      '<div class="field"><label for="fLevel">Study level</label><select id="fLevel">' + levelOpts + '</select></div>' +
+      '<div class="field"><label for="fCat">Category</label><select id="fCat">' + catOpts + '</select></div>' +
+      '<div class="field"><label for="fCountry">Country</label>' +
+      '<input id="fCountry" placeholder="e.g. Botswana" value="' + esc(countryVal) + '"></div>' +
+      '<div class="btn-row">' +
+      '<button class="btn" data-a="worksheet">Open worksheet</button>' +
+      '<button class="btn ghost" data-a="saved">Saved opportunities (' + S.saved.length + ')</button>' +
+      '<button class="btn ghost" data-a="checklist">Application checklist</button>' +
+      '</div>' +
+      '</div>' +
+      '<div class="sec">' +
+      '<h2>Where to look (no links bundled)</h2>' +
+      '<div class="note">Your school\'s guidance office or bursar.</div>' +
+      '<div class="note">The official website of the university, TVET college or employer you are applying to.</div>' +
+      '<div class="note">Government education department pages (search "<i>your country</i> bursary" on an official .gov domain).</div>' +
+      '<div class="note">Registered charities and foundations that publish clear eligibility criteria.</div>' +
+      '<div class="note">Local council or community trust notices.</div>' +
+      '</div>';
+  }
+
+  function renderWorksheet() {
+    var editing = S.editId ? findSaved(S.editId) : null;
+    var catOpts = CATEGORIES.map(function (c) {
+      var sel = c === ((editing && editing.category) || "Bursary") ? " selected" : "";
+      return '<option' + sel + '>' + esc(c) + '</option>';
+    }).join("");
+    var checklistRows = CHECKLIST.map(function (c) {
+      var on = !!S.ticks[c.id];
+      return '<div class="checklist">' +
+        '<button class="check' + (on ? ' on' : '') + '" data-a="tick" data-v="' + esc(c.id) + '">' + (on ? '✓' : '') + '</button>' +
+        '<div class="grow"><b>' + esc(c.label) + '</b><div class="sub">' + esc(c.hint) + '</div></div>' +
+        '</div>';
+    }).join("");
+    return '<h1 class="pagetitle">' + (editing ? 'Edit opportunity' : 'Funding worksheet') + '</h1>' +
+      '<p class="lede">Record what you found. When you save it, the checklist helps you decide if it is worth applying for.</p>' +
+      '<div class="sec">' +
+      '<div class="field"><label for="oName">Name of opportunity</label>' +
+      '<input id="oName" placeholder="e.g. National Merit Bursary" value="' + esc(editing && editing.name || "") + '"></div>' +
+      '<div class="field"><label for="oFunder">Funder / organisation</label>' +
+      '<input id="oFunder" placeholder="e.g. Ministry of Education" value="' + esc(editing && editing.funder || "") + '"></div>' +
+      '<div class="field"><label for="oCat">Category</label><select id="oCat">' + catOpts + '</select></div>' +
+      '<div class="field"><label for="oDeadline">Deadline</label>' +
+      '<input type="date" id="oDeadline" value="' + esc(editing && editing.deadline || "") + '"></div>' +
+      '<div class="field"><label for="oUrl">Official URL</label>' +
+      '<input id="oUrl" placeholder="https://..." value="' + esc(editing && editing.url || "") + '"></div>' +
+      '<div class="field"><label for="oNotes">Notes (eligibility, documents, contact)</label>' +
+      '<input id="oNotes" placeholder="Who can apply? What do they ask for?" value="' + esc(editing && editing.notes || "") + '"></div>' +
+      '<div class="btn-row">' +
+      '<button class="btn" data-a="save">Save</button>' +
+      '<button class="btn ghost" data-a="back">Cancel</button>' +
+      '</div>' +
+      '</div>' +
+      '<div class="sec">' +
+      '<h2>Checklist for this opportunity</h2>' +
+      checklistRows +
+      '<div class="note" style="margin-top:10px">Only apply once you can tick "No fee was requested" — it is the strongest sign the opportunity is legitimate.</div>' +
+      '</div>';
+  }
+
+  function renderChecklist() {
+    var rows = CHECKLIST.map(function (c) {
+      var on = !!S.ticks[c.id];
+      return '<div class="checklist">' +
+        '<button class="check' + (on ? ' on' : '') + '" data-a="tick" data-v="' + esc(c.id) + '">' + (on ? '✓' : '') + '</button>' +
+        '<div class="grow"><b>' + esc(c.label) + '</b><div class="sub">' + esc(c.hint) + '</div></div>' +
+        '</div>';
+    }).join("");
+    return '<h1 class="pagetitle">Application checklist</h1>' +
+      '<p class="lede">A general checklist for any bursary, scholarship or funding application.</p>' +
+      '<div class="sec">' +
+      rows +
+      '<button class="btn full tan" data-a="back">Back</button>' +
+      '</div>';
+  }
+
+  function renderSaved() {
+    var sorted = S.saved.slice().sort(function (a, b) {
+      return String(a.deadline || "9999").localeCompare(String(b.deadline || "9999"));
+    });
+    var cards = sorted.map(function (o) {
+      var funder = o.funder ? '<div class="sub"><b>Funder:</b> ' + esc(o.funder) + '</div>' : '';
+      var deadline = o.deadline ? '<div class="sub"><b>Deadline:</b> ' + esc(o.deadline) + '</div>' : '';
+      var url = o.url ? '<div class="sub"><b>URL:</b> ' + esc(o.url) + '</div>' : '';
+      var notes = o.notes ? '<p>' + esc(o.notes) + '</p>' : '';
+      return '<div class="fund">' +
+        '<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;flex-wrap:wrap">' +
+        '<h3>' + esc(o.name) + '</h3>' +
+        '<span class="tag">' + esc(o.category) + '</span>' +
+        '</div>' +
+        funder + deadline + url + notes +
+        '<div class="btn-row" style="margin-top:8px">' +
+        '<button class="btn small" data-a="edit" data-v="' + esc(o.id) + '">Edit</button>' +
+        '<button class="btn small danger" data-a="del" data-v="' + esc(o.id) + '">Delete</button>' +
+        '</div>' +
+        '</div>';
+    }).join("");
+    var body = cards || '<div class="note">Nothing saved yet. Use the worksheet to record an opportunity.</div>';
+    return '<h1 class="pagetitle">Saved opportunities</h1>' +
+      '<p class="lede">Sorted by deadline. Tap edit to update notes or dates.</p>' +
+      body +
+      '<button class="btn full tan" data-a="back">Back</button>';
+  }
+
+  function act(a, v) {
+    if (a === "back") {
+      if (S.view !== "search") { S.view = "search"; S.editId = null; return render(); }
+      if (history.length > 1) history.back();
+      else location.href = "../0-School_Portal_Main.html";
+      return;
+    }
+    if (a === "worksheet") { S.editId = null; S.view = "worksheet"; return render(); }
+    if (a === "checklist") { S.view = "checklist"; return render(); }
+    if (a === "saved") { S.view = "saved"; return render(); }
+    if (a === "tick") {
+      S.ticks[v] = !S.ticks[v];
+      try { store.put("bursary_ticks", S.ticks).catch(function () {}); } catch (e) {}
+      return render();
+    }
+    if (a === "save") {
+      var name = ($("oName") ? $("oName").value : "").trim();
+      if (!name) { toast("Enter the name", "error"); return; }
+      var rec = {
+        id: S.editId || ("b_" + Date.now().toString(36)),
+        name: name,
+        funder: ($("oFunder") ? $("oFunder").value : "").trim(),
+        category: ($("oCat") ? $("oCat").value : "") || "Bursary",
+        deadline: ($("oDeadline") ? $("oDeadline").value : "") || "",
+        url: ($("oUrl") ? $("oUrl").value : "").trim(),
+        notes: ($("oNotes") ? $("oNotes").value : "").trim(),
+        created: Date.now()
+      };
+      if (S.editId) {
+        for (var i = 0; i < S.saved.length; i++) {
+          if (S.saved[i].id === S.editId) {
+            var merged = {};
+            for (var k in S.saved[i]) merged[k] = S.saved[i][k];
+            for (var k2 in rec) merged[k2] = rec[k2];
+            S.saved[i] = merged;
+            break;
+          }
+        }
+      } else {
+        S.saved.push(rec);
+      }
+      try { store.put("bursary_saved", S.saved).catch(function () {}); } catch (e) {}
+      S.view = "saved";
+      S.editId = null;
+      render();
+      toast("Saved", "success");
+      return;
+    }
+    if (a === "edit") {
+      var o = findSaved(v);
+      if (!o) return;
+      S.editId = v;
+      S.view = "worksheet";
+      return render();
+    }
+    if (a === "del") {
+      if (!confirm("Delete this saved opportunity?")) return;
+      S.saved = S.saved.filter(function (x) { return x.id !== v; });
+      try { store.put("bursary_saved", S.saved).catch(function () {}); } catch (e) {}
+      render();
+      return;
+    }
+  }
+
+  document.addEventListener("click", function (e) {
+    var el = e.target && e.target.closest ? e.target.closest("[data-a]") : null;
+    if (el) act(el.getAttribute("data-a"), el.getAttribute("data-v"));
+  });
+
+  document.addEventListener("change", function (e) {
+    var t = e.target;
+    if (!t || !t.id) return;
+    if (t.id === "fLevel") S.filters.level = t.value;
+    if (t.id === "fCat") S.filters.category = t.value;
+  });
+
+  document.addEventListener("input", function (e) {
+    var t = e.target;
+    if (t && t.id === "fCountry") S.filters.country = t.value || "Any";
+  });
+
+  window.addEventListener("error", function (e) {
+    var main = $("main");
+    if (main && main.getAttribute("data-state") !== "ready") {
+      main.innerHTML = '<div class="sec"><h2>Could not load</h2><div class="note">' +
+        esc(e.message || "Script error") + '</div></div>';
+      main.setAttribute("data-state", "error");
+    }
+  });
+
+  render();
+
+  try {
+    store.get("bursary_saved").then(function (s) {
+      if (Array.isArray(s)) {
+        S.saved = s;
+        render();
+      }
+    }).catch(function () {});
+    store.get("bursary_ticks").then(function (t) {
+      if (t && typeof t === "object") {
+        S.ticks = t;
+        if (S.view === "checklist" || S.view === "worksheet") render();
+      }
+    }).catch(function () {});
+  } catch (e) {}
+})();
+</script>
+
+<script>
+/* PortalMainNavInit */
+(function(){
+  var b=document.getElementById('backBtn');
+  if(b){ b.addEventListener('click', function(){ if(history.length>1) history.back(); else location.href='../0-School_Portal_Main.html'; }); }
+  // portrait guard is CSS-driven; this ensures it doesn't block when not landscape-phone
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,30 @@
+{
+  "id": "colour-rings",
+  "name": "Colour Rings",
+  "version": "1.0.0",
+  "type": "game",
+  "entry": "../Colour Rings.html",
+  "roles": [
+    "student",
+    "admin",
+    "teacher",
+    "parent"
+  ],
+  "menu": {
+    "label": "Colour Rings",
+    "icon": "gamepad",
+    "order": 14
+  },
+  "leaderboard": {
+    "enabled": true,
+    "metric": "score",
+    "direction": "desc"
+  },
+  "contributes": {
+    "routes": [],
+    "views": [
+      "../Colour Rings.html"
+    ],
+    "settings": {}
+  }
+}

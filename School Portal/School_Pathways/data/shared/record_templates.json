@@ -1,0 +1,66 @@
+{
+  "sourceRecord": {
+    "id": "replace_me",
+    "title": "Replace with verified title",
+    "country": "BW",
+    "sourceName": "Official source name",
+    "sourceUrl": "https://example.org/replace",
+    "checkedAt": "2026-12-23T00:00:00Z",
+    "validUntil": null,
+    "verificationStatus": "pending_review",
+    "isIllustrative": true
+  },
+  "learnerProfile": {
+    "localId": "learner_local_001",
+    "country": "BW",
+    "language": "en",
+    "gradeLevel": null,
+    "interests": [],
+    "consent": {
+      "parentLinked": false,
+      "shareProgress": false
+    }
+  },
+  "careerRole": {
+    "id": "role_id",
+    "title": "Role title",
+    "sector": "sector_id",
+    "interestTags": [],
+    "skillIds": [],
+    "qualificationIds": [],
+    "portfolioTaskIds": [],
+    "entryLevel": false,
+    "sourceRefs": []
+  },
+  "fundingOpportunity": {
+    "id": "fund_id",
+    "name": "Opportunity name",
+    "country": "BW",
+    "provider": "Provider",
+    "qualificationLevels": [],
+    "eligibilityRules": [],
+    "amount": {
+      "value": null,
+      "currency": "BWP",
+      "period": null
+    },
+    "opensAt": null,
+    "closesAt": null,
+    "applicationUrl": null,
+    "sourceRefs": [],
+    "verificationStatus": "pending_review"
+  },
+  "pastPaper": {
+    "id": "paper_id",
+    "country": "BW",
+    "examBoard": null,
+    "qualification": null,
+    "subjectId": "subject_id",
+    "year": null,
+    "paperNumber": null,
+    "language": "en",
+    "fileRef": null,
+    "licenceStatus": "needs_review",
+    "sourceRefs": []
+  }
+}

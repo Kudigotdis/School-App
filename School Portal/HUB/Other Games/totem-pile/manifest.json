@@ -1,0 +1,30 @@
+{
+  "id": "totem-pile",
+  "name": "Totem Pile",
+  "version": "1.0.0",
+  "type": "game",
+  "entry": "../Totem Pile.html",
+  "roles": [
+    "student",
+    "admin",
+    "teacher",
+    "parent"
+  ],
+  "menu": {
+    "label": "Totem Pile",
+    "icon": "gamepad",
+    "order": 23
+  },
+  "leaderboard": {
+    "enabled": true,
+    "metric": "score",
+    "direction": "desc"
+  },
+  "contributes": {
+    "routes": [],
+    "views": [
+      "../Totem Pile.html"
+    ],
+    "settings": {}
+  }
+}

@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<title>Handwriting &amp; Cursive Studio</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--brown:#4b2e21;--brown-d:#2d1a12;--brown-l:#7a5340;--tan:#dcbc8f;--cream:#fbf6ee;--ink:#2a1b13;--muted:#8b7163;--line:#eadfd2;--danger:#b23b2e;--ok:#2f6b3a;--warn:#a8701a}
+[hidden]{display:none!important}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--brown);color:#fff;min-height:100vh;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
+input,select,textarea{font:inherit;color:var(--ink)}
+.hdr{position:sticky;top:0;z-index:30;height:62px;background:#fff;color:var(--brown-d);display:flex;align-items:center;gap:8px;padding:0 14px;box-shadow:0 1px 6px rgba(0,0,0,.2)}
+.back{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--brown-d);font-size:22px;line-height:1}
+.back svg{width:24px;height:24px}
+.hdr-name{margin-left:auto;font-weight:700;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.main{max-width:560px;margin:0 auto;padding:16px 12px 40px}
+.pagetitle{font-family:Georgia,"Times New Roman",serif;font-size:23px;font-weight:700;color:#fff;margin:4px 2px 4px}
+.lede{font-size:13px;color:rgba(255,255,255,.78);line-height:1.5;margin:0 2px 14px}
+.sec{background:var(--cream);color:var(--ink);border-radius:16px;padding:16px;margin-bottom:12px}
+.sec h2{font-size:16px;color:var(--brown-d);margin-bottom:4px}
+.hint{font-size:13px;color:var(--muted);line-height:1.5;margin-bottom:12px}
+.btn{display:inline-block;padding:11px 16px;border-radius:10px;background:var(--brown);color:#fff;font-weight:600;font-size:14px;text-align:center}
+.btn.small{padding:8px 12px;font-size:13px;border-radius:8px}
+.btn.ghost{background:#fff;color:var(--brown);box-shadow:inset 0 0 0 1.5px var(--brown)}
+.btn.tan{background:var(--tan);color:var(--brown-d)}
+.btn.danger{background:var(--danger)}
+.btn.full{display:block;width:100%;margin-top:8px}
+.btn-row{display:flex;gap:8px;flex-wrap:wrap}
+.pills{display:flex;gap:6px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none}
+.pills::-webkit-scrollbar{display:none}
+.pill{padding:7px 14px;border-radius:20px;font-size:13px;font-weight:600;background:#efe4d6;color:var(--brown);white-space:nowrap;display:inline-block}
+.pill.on{background:var(--brown);color:#fff}
+.guide-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.glyph{background:#fff;border-radius:12px;border:1px solid var(--line);padding:10px 6px;text-align:center;cursor:pointer}
+.glyph svg{width:100%;height:56px}
+.glyph b{display:block;font-size:12px;margin-top:4px;color:var(--brown-d)}
+.glyph .sub{font-size:10px;color:var(--muted)}
+.canvas-wrap{position:relative;background:#fff;border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+.canvas-wrap .ruled{position:absolute;left:0;right:0;top:50%;height:1px;background:var(--line)}
+.canvas-wrap .ruled2{position:absolute;left:0;right:0;top:25%;height:1px;background:var(--line)}
+.canvas-wrap .ruled3{position:absolute;left:0;right:0;top:75%;height:1px;background:var(--line)}
+canvas{display:block;width:100%;height:220px;touch-action:none;cursor:crosshair}
+.guide-overlay{position:absolute;inset:0;pointer-events:none;opacity:.28}
+.guide-overlay svg{width:100%;height:100%}
+.stroke-list{display:flex;flex-direction:column;gap:4px;margin-top:8px}
+.stroke{font-size:12px;color:#4a3a30;padding:6px 10px;background:#fff;border-left:3px solid var(--tan);border-radius:6px}
+.saved{background:#fff;border-radius:12px;padding:12px;margin-bottom:8px;border:1px solid var(--line)}
+.saved b{font-size:14px;color:var(--brown-d)}
+.saved .sub{font-size:12px;color:var(--muted)}
+.saved img{width:100%;border-radius:8px;margin-top:6px;border:1px solid var(--line)}
+.tag{display:inline-block;font-size:11px;background:#efe4d6;color:var(--brown);padding:2px 8px;border-radius:20px;margin-top:4px}
+.note{background:#fff;border-left:3px solid var(--tan);padding:10px 12px;border-radius:8px;font-size:12px;line-height:1.5;color:#5e4b3f;margin:8px 0}
+.toast{position:fixed;top:74px;left:50%;transform:translate(-50%,-6px);background:var(--brown-d);color:#fff;padding:10px 16px;border-radius:10px;font-size:14px;z-index:200;opacity:0;transition:opacity .25s,transform .25s;pointer-events:none;max-width:90%;text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.toast.error{background:#7b241c}
+.toast.success{background:#2f6b3a}
+@media(max-width:360px){.guide-grid{grid-template-columns:repeat(3,1fr)}}
+
+/* --- injected: main-app header + portrait guard --- */
+.hdr-l{display:flex;align-items:center;gap:4px;flex-shrink:0}
+.badge{width:44px;height:44px;display:flex;align-items:center;justify-content:center;flex-shrink:0;text-decoration:none}
+.badge img{width:100%;height:100%;object-fit:contain}
+.hdr-name{margin-left:auto;font-weight:700;font-size:15px;color:var(--brown-d);text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.back svg{width:24px;height:24px}
+#portraitGuard{display:none;position:fixed;inset:0;z-index:9999;background:rgba(45,26,18,.96);color:#fff;align-items:center;justify-content:center;text-align:center;padding:24px}
+#portraitGuard .pg-card{max-width:320px}
+#portraitGuard h2{font-size:20px;margin-bottom:8px}
+#portraitGuard p{font-size:14px;line-height:1.5;color:rgba(255,255,255,.85)}
+@media (orientation: landscape) and (max-height: 520px){#portraitGuard{display:flex}}
+</style>
+</head>
+<body>
+<header class="hdr">
+  <div class="hdr-l">
+    <button class="back" id="backBtn" aria-label="Back" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg></button>
+    <a class="badge" href="../0-School_Portal_Main.html" aria-label="Go to main app"><img src="../../Assets/logos/Ethan_School_Logo.webp" alt="Ethan logo" onerror="this.style.display='none'"></a>
+  </div>
+  <div class="hdr-name">Handwriting &amp;amp; Cursive Studio</div>
+</header>
+
+<div id="portraitGuard" aria-live="polite">
+  <div class="pg-card">
+    <h2>Portrait mode recommended</h2>
+    <p>This School Portal module is designed for mobile portrait view. Please rotate your device for the best experience.</p>
+  </div>
+</div>
+<main class="main" id="main"></main>
+<div class="toast" id="toast"></div>
+
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const svg = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+const ICON = { back: svg('<path d="M15 18l-6-6 6-6"/>') };
+
+function toast(msg, type = 'info') {
+  const t = $('toast'); t.textContent = msg;
+  t.className = 'toast show ' + (type === 'info' ? '' : type);
+  clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.remove('show'), 2600);
+}
+
+let dbPromise = null;
+function openDB() {
+  if (!dbPromise) dbPromise = new Promise((res, rej) => {
+    const r = indexedDB.open('ethan_pathways_v1', 1);
+    r.onupgradeneeded = () => r.result.createObjectStore('kv');
+    r.onsuccess = () => res(r.result);
+    r.onerror = () => rej(r.error);
+  });
+  return dbPromise;
+}
+function tx(mode, fn) {
+  return openDB().then(db => new Promise((res, rej) => {
+    const t = db.transaction('kv', mode);
+    const req = fn(t.objectStore('kv'));
+    t.oncomplete = () => res(req ? req.result : undefined);
+    t.onerror = () => rej(t.error);
+  }));
+}
+const store = { get: k => tx('readonly', s => s.get(k)), put: (k, v) => tx('readwrite', s => s.put(v, k)), del: k => tx('readwrite', s => s.delete(k)) };
+
+/* ---------- Stroke data ----------
+   Each glyph is a list of strokes. Each stroke is a list of [x,y] points on a
+   0-100 x 0-100 box. Guides draw the strokes as a faint SVG path.
+------------------------------------------------------------------- */
+const GLYPHS = {
+  'a': { name: 'a', strokes: [
+    [ [30,30],[25,45],[25,65],[35,75],[55,75],[65,60],[65,35],[55,25],[40,28],[30,40] ],
+    [ [65,35],[65,75],[72,72] ]
+  ]},
+  'b': { name: 'b', strokes: [
+    [ [25,15],[25,75] ],
+    [ [25,40],[40,30],[60,30],[72,45],[72,60],[60,75],[40,75],[25,65] ]
+  ]},
+  'c': { name: 'c', strokes: [
+    [ [70,35],[55,28],[38,30],[25,45],[25,62],[38,75],[58,75],[70,68] ]
+  ]},
+  'd': { name: 'd', strokes: [
+    [ [70,15],[70,75] ],
+    [ [70,40],[55,28],[38,30],[25,45],[25,62],[38,75],[55,75],[70,65] ]
+  ]},
+  'e': { name: 'e', strokes: [
+    [ [28,55],[68,55],[68,42],[55,30],[38,30],[25,45],[25,62],[38,75],[58,75],[68,68] ]
+  ]},
+  'o': { name: 'o', strokes: [
+    [ [48,28],[32,38],[25,55],[32,70],[48,76],[64,70],[72,55],[64,38],[48,28] ]
+  ]},
+  'l': { name: 'l', strokes: [
+    [ [45,15],[45,70],[50,76],[58,74] ]
+  ]},
+  'm': { name: 'm', strokes: [
+    [ [20,30],[20,75] ],
+    [ [20,42],[35,30],[50,42],[50,75] ],
+    [ [50,42],[65,30],[80,42],[80,75] ]
+  ]},
+  'n': { name: 'n', strokes: [
+    [ [25,30],[25,75] ],
+    [ [25,42],[45,30],[65,42],[65,75] ]
+  ]},
+  'r': { name: 'r', strokes: [
+    [ [30,30],[30,75] ],
+    [ [30,45],[45,32],[62,34],[68,44] ]
+  ]},
+  's': { name: 's', strokes: [
+    [ [65,35],[50,28],[35,34],[35,45],[50,52],[65,58],[65,70],[50,76],[32,70] ]
+  ]},
+  't': { name: 't', strokes: [
+    [ [45,18],[45,70],[52,76],[62,74] ],
+    [ [30,35],[62,35] ]
+  ]},
+  'u': { name: 'u', strokes: [
+    [ [25,30],[25,58],[35,74],[55,74],[65,60],[65,30] ],
+    [ [65,30],[65,75] ]
+  ]}
+};
+
+/* Join practice sequences */
+const JOINS = [
+  { id:'j1', name:'a → e (ae)', seq:['a','e'] },
+  { id:'j2', name:'e → l (el)', seq:['e','l'] },
+  { id:'j3', name:'l → o (lo)', seq:['l','o'] },
+  { id:'j4', name:'n → o (no)', seq:['n','o'] },
+  { id:'j5', name:'s → t (st)', seq:['s','t'] }
+];
+
+const S = { mode:'letters', glyph:'a', join:'j1', saved: [], showGuides:true };
+
+/* ---------- Guide SVG path builder ---------- */
+function glyphPath(g) {
+  const strokes = GLYPHS[g]?.strokes || [];
+  return strokes.map(st =>
+    st.map((p, i) => (i === 0 ? 'M' : 'L') + p[0] + ' ' + p[1]).join(' ')
+  ).join(' ');
+}
+function guideOverlay(g) {
+  const strokes = GLYPHS[g]?.strokes || [];
+  const paths = strokes.map(st =>
+    `<path d="${st.map((p, i) => (i === 0 ? 'M' : 'L') + p[0] + ' ' + p[1]).join(' ')}" fill="none" stroke="#4b2e21" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 4"/>`
+  ).join('');
+  return `<svg viewBox="0 0 100 100" preserveAspectRatio="none">${paths}</svg>`;
+}
+
+function render() {
+  $('backBtn').innerHTML = ICON.back;
+  $('main').innerHTML = `
+    <h1 class="pagetitle">Handwriting &amp; Cursive Studio</h1>
+    <p class="lede">Practise letters and joins with stroke guides. Your own canvas is below — you can trace the guides or write freely. Nothing is scored or judged.</p>
+
+    <div class="sec">
+      <h2>Mode</h2>
+      <div class="pills">
+        <button class="pill ${S.mode === 'letters' ? 'on' : ''}" data-a="mode" data-v="letters">Letters</button>
+        <button class="pill ${S.mode === 'joins' ? 'on' : ''}" data-a="mode" data-v="joins">Joins</button>
+      </div>
+    </div>
+
+    ${S.mode === 'letters' ? renderLetters() : renderJoins()}
+
+    <div class="sec">
+      <h2>Saved practice</h2>
+      <p class="hint">Tap Save after you write to keep a snapshot of your canvas.</p>
+      ${S.saved.length ? S.saved.slice().reverse().map(s => `
+        <div class="saved">
+          <b>${esc(s.label)}</b>
+          <div class="sub">${esc(new Date(s.ts).toLocaleString())}</div>
+          <img src="${esc(s.img)}" alt="">
+          <button class="btn small danger" data-a="del" data-v="${esc(s.id)}" style="margin-top:6px">Delete</button>
+        </div>`).join('') : '<div class="note">No saved practice yet.</div>'}
+    </div>
+  `;
+  attachCanvas();
+}
+
+function renderLetters() {
+  const g = S.glyph;
+  const data = GLYPHS[g];
+  return `
+    <div class="sec">
+      <h2>Letter guides</h2>
+      <p class="hint">Tap a letter to see its stroke guide, then trace it on the canvas below.</p>
+      <div class="guide-grid">
+        ${Object.keys(GLYPHS).map(k => `
+          <button class="glyph" data-a="glyph" data-v="${k}">
+            <svg viewBox="0 0 100 100" preserveAspectRatio="none">
+              ${GLYPHS[k].strokes.map(st => `<path d="${st.map((p, i) => (i === 0 ? 'M' : 'L') + p[0] + ' ' + p[1]).join(' ')}" fill="none" stroke="#4b2e21" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>`).join('')}
+            </svg>
+            <b>${esc(k)}</b><div class="sub">${GLYPHS[k].strokes.length} stroke${GLYPHS[k].strokes.length === 1 ? '' : 's'}</div>
+          </button>`).join('')}
+      </div>
+    </div>
+
+    <div class="sec">
+      <h2>Trace: ${esc(data ? data.name : g)}</h2>
+      <p class="hint">${data.strokes.length} stroke${data.strokes.length === 1 ? '' : 's'}. The dashed outline is your guide; write over it on the canvas.</p>
+      <div class="canvas-wrap">
+        <div class="ruled"></div><div class="ruled2"></div><div class="ruled3"></div>
+        ${S.showGuides ? `<div class="guide-overlay" id="guideOverlay">${guideOverlay(g)}</div>` : ''}
+        <canvas id="pad" width="600" height="440" aria-label="Drawing canvas"></canvas>
+      </div>
+      <div class="btn-row" style="margin-top:10px">
+        <button class="btn small" data-a="clear">Clear canvas</button>
+        <button class="btn small ghost" data-a="toggleGuides">${S.showGuides ? 'Hide guide' : 'Show guide'}</button>
+        <button class="btn small ghost" data-a="save">Save practice</button>
+      </div>
+      <div class="stroke-list">
+        ${data.strokes.map((st, i) => `<div class="stroke"><b>Stroke ${i + 1}:</b> start at the top, follow the arrowless path down and across (${st.length} points).</div>`).join('')}
+      </div>
+    </div>
+  `;
+}
+
+function renderJoins() {
+  const j = JOINS.find(x => x.id === S.join) || JOINS[0];
+  return `
+    <div class="sec">
+      <h2>Join practice</h2>
+      <p class="hint">These joins connect one letter's exit to the next letter's entry. Practise them slowly; speed comes later.</p>
+      <div class="pills">
+        ${JOINS.map(x => `<button class="pill ${x.id === S.join ? 'on' : ''}" data-a="join" data-v="${x.id}">${esc(x.name)}</button>`).join('')}
+      </div>
+      <div class="canvas-wrap">
+        <div class="ruled"></div><div class="ruled2"></div><div class="ruled3"></div>
+        <div class="guide-overlay" id="guideOverlay">
+          <svg viewBox="0 0 100 100" preserveAspectRatio="none">
+            ${j.seq.map((gname, i) => {
+              const offset = i * 50;
+              const strokes = GLYPHS[gname].strokes.map(st =>
+                `<path d="${st.map((p, k) => (k === 0 ? 'M' : 'L') + (p[0] / 2 + offset) + ' ' + p[1]).join(' ')}" fill="none" stroke="#4b2e21" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 4"/>`
+              ).join('');
+              return strokes;
+            }).join('')}
+          </svg>
+        </div>
+        <canvas id="pad" width="600" height="440" aria-label="Drawing canvas"></canvas>
+      </div>
+      <div class="btn-row" style="margin-top:10px">
+        <button class="btn small" data-a="clear">Clear canvas</button>
+        <button class="btn small ghost" data-a="save">Save practice</button>
+      </div>
+      <div class="note">Writing tip: keep the pen on the page between letters. The join is a small upward curve from one exit point to the next entry point.</div>
+    </div>
+  `;
+}
+
+/* ---------- Canvas wiring ---------- */
+let ctx = null, drawing = false, lastPt = null;
+function attachCanvas() {
+  const c = $('pad');
+  if (!c) return;
+  ctx = c.getContext('2d');
+  ctx.lineWidth = 3;
+  ctx.lineCap = 'round';
+  ctx.lineJoin = 'round';
+  ctx.strokeStyle = '#2a1b13';
+
+  const pos = e => {
+    const r = c.getBoundingClientRect();
+    const x = (e.clientX - r.left) * (c.width / r.width);
+    const y = (e.clientY - r.top) * (c.height / r.height);
+    return { x, y };
+  };
+  const start = e => { e.preventDefault(); drawing = true; lastPt = pos(e); };
+  const move = e => {
+    if (!drawing) return;
+    e.preventDefault();
+    const p = pos(e);
+    ctx.beginPath();
+    ctx.moveTo(lastPt.x, lastPt.y);
+    ctx.lineTo(p.x, p.y);
+    ctx.stroke();
+    lastPt = p;
+  };
+  const end = () => { drawing = false; lastPt = null; };
+
+  c.addEventListener('pointerdown', start);
+  c.addEventListener('pointermove', move);
+  c.addEventListener('pointerup', end);
+  c.addEventListener('pointercancel', end);
+  c.addEventListener('pointerleave', end);
+}
+
+function clearCanvas() {
+  const c = $('pad');
+  if (!c || !ctx) return;
+  ctx.clearRect(0, 0, c.width, c.height);
+}
+
+async function savePractice() {
+  const c = $('pad');
+  if (!c) return;
+  const img = c.toDataURL('image/png');
+  const label = S.mode === 'letters' ? 'Letter: ' + S.glyph : (JOINS.find(j => j.id === S.join)?.name || 'Join');
+  const rec = { id: 'pr_' + Date.now().toString(36), label, img, ts: Date.now() };
+  S.saved.push(rec);
+  await store.put('cursive_saved', S.saved);
+  render();
+  toast('Practice saved', 'success');
+}
+
+async function delSaved(id) {
+  S.saved = S.saved.filter(s => s.id !== id);
+  await store.put('cursive_saved', S.saved);
+  render();
+  toast('Deleted');
+}
+
+function act(a, v) {
+  switch (a) {
+    case 'back':
+      if (history.length > 1) history.back();
+      else location.href = '../0-School_Portal_Main.html';
+      return;
+    case 'mode': S.mode = v; return render();
+    case 'glyph': S.glyph = v; return render();
+    case 'join': S.join = v; return render();
+    case 'clear': return clearCanvas();
+    case 'toggleGuides': S.showGuides = !S.showGuides; return render();
+    case 'save': return savePractice();
+    case 'del': return delSaved(v);
+  }
+}
+
+document.addEventListener('click', e => {
+  const el = e.target.closest('[data-a]');
+  if (el) act(el.dataset.a, el.dataset.v);
+});
+
+(async function init() {
+  try {
+    const s = await store.get('cursive_saved');
+    if (Array.isArray(s)) S.saved = s;
+  } catch (_) {}
+  render();
+})();
+</script>
+
+<script>
+/* PortalMainNavInit */
+(function(){
+  var b=document.getElementById('backBtn');
+  if(b){ b.addEventListener('click', function(){ if(history.length>1) history.back(); else location.href='../0-School_Portal_Main.html'; }); }
+  // portrait guard is CSS-driven; this ensures it doesn't block when not landscape-phone
+})();
+</script>
+</body>
+</html>

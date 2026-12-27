@@ -1,0 +1,14 @@
+{
+  "id": "mod_digital_skills_lab",
+  "name": "Digital Skills Lab",
+  "version": "1.0.0",
+  "type": "feature",
+  "entry": "../mod_digital_skills_lab.html",
+  "roles": ["student", "admin"],
+  "menu": { "label": "Digital Skills", "icon": "laptop-code", "order": 17 },
+  "contributes": {
+    "routes": [],
+    "views": ["../mod_digital_skills_lab.html"],
+    "settings": {}
+  }
+}

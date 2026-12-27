@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<title>Active Recall Flashcard Arena</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--brown:#4b2e21;--brown-d:#2d1a12;--brown-l:#7a5340;--tan:#dcbc8f;--cream:#fbf6ee;--ink:#2a1b13;--muted:#8b7163;--line:#eadfd2;--danger:#b23b2e;--ok:#2f6b3a;--warn:#a8701a}
+[hidden]{display:none!important}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--brown);color:#fff;min-height:100vh;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
+input,select,textarea{font:inherit;color:var(--ink)}
+.hdr{position:sticky;top:0;z-index:30;height:62px;background:#fff;color:var(--brown-d);display:flex;align-items:center;gap:8px;padding:0 14px;box-shadow:0 1px 6px rgba(0,0,0,.2)}
+.back{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--brown-d);font-size:22px;line-height:1}
+.back svg{width:24px;height:24px}
+.hdr-name{margin-left:auto;font-weight:700;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.main{max-width:560px;margin:0 auto;padding:16px 12px 40px}
+.pagetitle{font-family:Georgia,"Times New Roman",serif;font-size:23px;font-weight:700;color:#fff;margin:4px 2px 4px}
+.lede{font-size:13px;color:rgba(255,255,255,.78);line-height:1.5;margin:0 2px 14px}
+.sec{background:var(--cream);color:var(--ink);border-radius:16px;padding:16px;margin-bottom:12px}
+.sec h2{font-size:16px;color:var(--brown-d);margin-bottom:4px}
+.hint{font-size:13px;color:var(--muted);line-height:1.5;margin-bottom:12px}
+.btn{display:inline-block;padding:11px 16px;border-radius:10px;background:var(--brown);color:#fff;font-weight:600;font-size:14px;text-align:center}
+.btn.small{padding:8px 12px;font-size:13px;border-radius:8px}
+.btn.ghost{background:#fff;color:var(--brown);box-shadow:inset 0 0 0 1.5px var(--brown)}
+.btn.tan{background:var(--tan);color:var(--brown-d)}
+.btn.danger{background:var(--danger)}
+.btn.full{display:block;width:100%;margin-top:8px}
+.btn-row{display:flex;gap:8px;flex-wrap:wrap}
+.pills{display:flex;gap:6px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none}
+.pills::-webkit-scrollbar{display:none}
+.pill{padding:7px 14px;border-radius:20px;font-size:13px;font-weight:600;background:#efe4d6;color:var(--brown);white-space:nowrap;display:inline-block}
+.pill.on{background:var(--brown);color:#fff}
+.card-scene{perspective:1200px;margin:12px 0}
+.card3d{position:relative;width:100%;min-height:240px;transition:transform .55s cubic-bezier(.2,.8,.2,1);transform-style:preserve-3d;cursor:pointer}
+.card3d.flip{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:#fff;border-radius:18px;border:1px solid var(--line);padding:22px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;box-shadow:0 6px 18px rgba(0,0,0,.18)}
+.face.back{transform:rotateY(180deg);background:var(--cream)}
+.face .kicker{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:700;margin-bottom:8px}
+.face .front-txt{font-family:Georgia,"Times New Roman",serif;font-size:22px;color:var(--brown-d);line-height:1.3}
+.face .back-txt{font-size:16px;line-height:1.55;color:#3d2a1e}
+.face .hintflip{font-size:11px;color:var(--muted);margin-top:14px}
+.deck-meta{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--muted);margin:6px 2px}
+.prog{height:6px;border-radius:4px;background:#efe4d6;overflow:hidden;margin:6px 0}
+.prog i{display:block;height:100%;background:var(--brown)}
+.grade-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.grade-row .again{background:#fbe3df;color:#7b241c;font-weight:700;padding:12px;border-radius:10px}
+.grade-row .good{background:#e1f0df;color:#1e4724;font-weight:700;padding:12px;border-radius:10px}
+.stat-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.stat{flex:1;min-width:80px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px;text-align:center}
+.stat b{display:block;font-size:18px;color:var(--brown-d)}
+.stat span{font-size:10px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.field{margin-bottom:12px}
+.field>label{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:700;margin-bottom:5px}
+.field input,.field textarea{width:100%;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:#fff;outline:none;font-size:15px}
+.field textarea{resize:vertical;min-height:70px}
+.tag{display:inline-block;font-size:11px;background:#efe4d6;color:var(--brown);padding:2px 8px;border-radius:20px;margin-top:4px}
+.tag.ok{background:#e1f0df;color:var(--ok)}
+.tag.warn{background:#fbe8d2;color:var(--warn)}
+.tag.bad{background:#fbe3df;color:var(--danger)}
+.note{background:#fff;border-left:3px solid var(--tan);padding:10px 12px;border-radius:8px;font-size:12px;line-height:1.5;color:#5e4b3f;margin:8px 0}
+.empty{text-align:center;color:rgba(255,255,255,.85);padding:34px 20px;font-size:14px;line-height:1.5}
+.empty .em{font-size:40px;margin-bottom:8px}
+.toast{position:fixed;top:74px;left:50%;transform:translate(-50%,-6px);background:var(--brown-d);color:#fff;padding:10px 16px;border-radius:10px;font-size:14px;z-index:200;opacity:0;transition:opacity .25s,transform .25s;pointer-events:none;max-width:90%;text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.toast.error{background:#7b241c}
+.toast.success{background:#2f6b3a}
+
+/* --- injected: main-app header + portrait guard --- */
+.hdr-l{display:flex;align-items:center;gap:4px;flex-shrink:0}
+.badge{width:44px;height:44px;display:flex;align-items:center;justify-content:center;flex-shrink:0;text-decoration:none}
+.badge img{width:100%;height:100%;object-fit:contain}
+.hdr-name{margin-left:auto;font-weight:700;font-size:15px;color:var(--brown-d);text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.back svg{width:24px;height:24px}
+#portraitGuard{display:none;position:fixed;inset:0;z-index:9999;background:rgba(45,26,18,.96);color:#fff;align-items:center;justify-content:center;text-align:center;padding:24px}
+#portraitGuard .pg-card{max-width:320px}
+#portraitGuard h2{font-size:20px;margin-bottom:8px}
+#portraitGuard p{font-size:14px;line-height:1.5;color:rgba(255,255,255,.85)}
+@media (orientation: landscape) and (max-height: 520px){#portraitGuard{display:flex}}
+</style>
+</head>
+<body>
+<header class="hdr">
+  <div class="hdr-l">
+    <button class="back" id="backBtn" aria-label="Back" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg></button>
+    <a class="badge" href="../0-School_Portal_Main.html" aria-label="Go to main app"><img src="../../Assets/logos/Ethan_School_Logo.webp" alt="Ethan logo" onerror="this.style.display='none'"></a>
+  </div>
+  <div class="hdr-name">Active Recall Flashcard Arena</div>
+</header>
+
+<div id="portraitGuard" aria-live="polite">
+  <div class="pg-card">
+    <h2>Portrait mode recommended</h2>
+    <p>This School Portal module is designed for mobile portrait view. Please rotate your device for the best experience.</p>
+  </div>
+</div>
+<main class="main" id="main"></main>
+<div class="toast" id="toast"></div>
+
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const svg = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+const ICON = { back: svg('<path d="M15 18l-6-6 6-6"/>') };
+
+function toast(msg, type = 'info') {
+  const t = $('toast'); t.textContent = msg;
+  t.className = 'toast show ' + (type === 'info' ? '' : type);
+  clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.remove('show'), 2600);
+}
+
+let dbPromise = null;
+function openDB() {
+  if (!dbPromise) dbPromise = new Promise((res, rej) => {
+    const r = indexedDB.open('ethan_pathways_v1', 1);
+    r.onupgradeneeded = () => r.result.createObjectStore('kv');
+    r.onsuccess = () => res(r.result);
+    r.onerror = () => rej(r.error);
+  });
+  return dbPromise;
+}
+function tx(mode, fn) {
+  return openDB().then(db => new Promise((res, rej) => {
+    const t = db.transaction('kv', mode);
+    const req = fn(t.objectStore('kv'));
+    t.oncomplete = () => res(req ? req.result : undefined);
+    t.onerror = () => rej(t.error);
+  }));
+}
+const store = { get: k => tx('readonly', s => s.get(k)), put: (k, v) => tx('readwrite', s => s.put(v, k)), del: k => tx('readwrite', s => s.delete(k)) };
+
+/* ---------- Starter decks ---------- */
+const STARTER_DECKS = {
+  'maths-basics': {
+    name: 'Maths Basics',
+    cards: [
+      { front: 'What is a prime number?', back: 'A whole number greater than 1 that can only be divided evenly by 1 and itself. e.g. 2, 3, 5, 7, 11.' },
+      { front: 'Area of a rectangle?', back: 'Area = length × width.' },
+      { front: 'What does "perimeter" mean?', back: 'The total distance around the outside of a shape.' },
+      { front: 'Simplify 8/12.', back: '2/3 (divide top and bottom by 4).' },
+      { front: 'Solve 3x = 21.', back: 'x = 7.' },
+      { front: 'What is 15% of 200?', back: '30. (10% is 20, 5% is 10, total 30.)' }
+    ]
+  },
+  'science-keywords': {
+    name: 'Science Keywords',
+    cards: [
+      { front: 'Photosynthesis', back: 'The process plants use to make food from sunlight, water and carbon dioxide.' },
+      { front: 'Evaporation', back: 'When a liquid turns into a gas.' },
+      { front: 'Habitat', back: 'The natural home of a plant or animal.' },
+      { front: 'Force', back: 'A push or a pull, measured in newtons.' },
+      { front: 'Cell membrane', back: 'The outer layer of a cell that controls what enters and leaves.' }
+    ]
+  },
+  'english-terms': {
+    name: 'English Terms',
+    cards: [
+      { front: 'Simile', back: 'A comparison using "like" or "as". e.g. as brave as a lion.' },
+      { front: 'Metaphor', back: 'A comparison without "like" or "as". e.g. the classroom was a zoo.' },
+      { front: 'Alliteration', back: 'The repetition of the same starting sound in nearby words. e.g. "silly snakes".' },
+      { front: 'Synonyms', back: 'Words with the same or similar meaning. e.g. big / large.' },
+      { front: 'Antonyms', back: 'Words with opposite meanings. e.g. hot / cold.' }
+    ]
+  }
+};
+
+/* Leitner-style boxes: box 0 = new, box 1 = learning, box 2 = familiar, box 3 = mastered */
+const BOXES = 4;
+const S = {
+  deckKey: 'maths-basics',
+  decks: {},
+  state: {},        // deckKey -> { [cardIdx]: { box, seen, again, good } }
+  view: 'decks',    // decks | study | done | manage
+  study: null,      // { queue: [idx...], pos, revealed }
+  newCard: { front:'', back:'' }
+};
+
+function deckByKey(k) { return S.decks[k] || null; }
+function stateOf(k) { return S.state[k] || (S.state[k] = {}); }
+
+function buildQueue(deckKey) {
+  const deck = deckByKey(deckKey);
+  if (!deck) return [];
+  const st = stateOf(deckKey);
+  const q = [];
+  for (let b = 0; b < BOXES; b++) {
+    deck.cards.forEach((c, i) => {
+      const s = st[i] || { box: 0 };
+      if (s.box === b) q.push(i);
+    });
+  }
+  return q;
+}
+
+function render() {
+  $('backBtn').innerHTML = ICON.back;
+  if (S.view === 'study') return renderStudy();
+  if (S.view === 'done') return renderDone();
+  if (S.view === 'manage') return renderManage();
+  return renderDecks();
+}
+
+function renderDecks() {
+  const keys = Object.keys(S.decks);
+  $('main').innerHTML = `
+    <h1 class="pagetitle">Active Recall Flashcard Arena</h1>
+    <p class="lede">Flip a card, answer in your head, then grade yourself honestly. Cards you find harder come back sooner — that is how active recall works.</p>
+
+    <div class="sec">
+      <h2>Decks</h2>
+      <p class="hint">Choose a deck to study. Cards you mark "Again" move back to an earlier box; "Good" moves them forward.</p>
+      ${keys.length ? keys.map(k => {
+        const d = S.decks[k];
+        const st = stateOf(k);
+        const mastered = d.cards.filter((_, i) => (st[i]?.box || 0) >= 3).length;
+        return `<div class="day" style="background:#fff;border-radius:14px;padding:14px;margin-bottom:10px;border:1px solid var(--line)">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+            <b style="font-size:15px;color:var(--brown-d)">${esc(d.name)}</b>
+            <span class="tag">${d.cards.length} card${d.cards.length === 1 ? '' : 's'} · ${mastered} mastered</span>
+          </div>
+          <div class="btn-row" style="margin-top:10px">
+            <button class="btn small" data-a="study" data-v="${k}">Study deck</button>
+            <button class="btn small ghost" data-a="manage" data-v="${k}">Manage</button>
+          </div>
+        </div>`;
+      }).join('') : '<div class="note">No decks yet.</div>'}
+    </div>
+
+    <div class="sec">
+      <h2>Create a deck</h2>
+      <div class="field"><label for="deckName">Deck name</label>
+        <input id="deckName" placeholder="e.g. History Dates"></div>
+      <button class="btn full" data-a="createDeck">Create deck</button>
+    </div>
+  `;
+}
+
+function renderStudy() {
+  const d = S.study;
+  if (!d) { S.view = 'decks'; return renderDecks(); }
+  const deck = deckByKey(d.deckKey);
+  const idx = d.queue[d.pos];
+  const card = deck.cards[idx];
+  const st = stateOf(d.deckKey);
+  const seen = Object.values(st).filter(x => x.seen).length;
+  const total = deck.cards.length;
+  if (d.pos >= d.queue.length) { S.view = 'done'; return renderDone(); }
+  $('main').innerHTML = `
+    <h1 class="pagetitle">${esc(deck.name)}</h1>
+    <p class="lede">Card ${d.pos + 1} of ${d.queue.length}. Tap the card to flip it. Then grade yourself honestly.</p>
+
+    <div class="sec">
+      <div class="deck-meta">
+        <span>Card ${d.pos + 1} / ${d.queue.length}</span>
+        <span>${seen} of ${total} seen</span>
+      </div>
+      <div class="prog"><i style="width:${Math.round(d.pos / d.queue.length * 100)}%"></i></div>
+
+      <div class="card-scene">
+        <div class="card3d ${d.revealed ? 'flip' : ''}" data-a="flip">
+          <div class="face front">
+            <div class="kicker">Question</div>
+            <div class="front-txt">${esc(card.front)}</div>
+            <div class="hintflip">Tap to reveal the answer</div>
+          </div>
+          <div class="face back">
+            <div class="kicker">Answer</div>
+            <div class="back-txt">${esc(card.back)}</div>
+            <div class="hintflip">Now grade yourself below</div>
+          </div>
+        </div>
+      </div>
+
+      ${d.revealed
+        ? `<div class="grade-row">
+            <button class="again" data-a="grade" data-v="0">Again</button>
+            <button class="good" data-a="grade" data-v="1">Good</button>
+          </div>`
+        : `<button class="btn full" data-a="flip">Reveal answer</button>`}
+    </div>
+
+    <div class="btn-row">
+      <button class="btn ghost small" data-a="quitStudy">Quit study</button>
+    </div>
+  `;
+}
+
+function renderDone() {
+  const d = S.study;
+  const deck = d ? deckByKey(d.deckKey) : null;
+  const st = d ? stateOf(d.deckKey) : {};
+  const mastered = deck ? deck.cards.filter((_, i) => (st[i]?.box || 0) >= 3).length : 0;
+  return `
+    <h1 class="pagetitle">Session complete</h1>
+    <p class="lede">Well done. Cards you marked "Again" will return in a shorter interval.</p>
+    <div class="sec">
+      ${deck ? `<h2>${esc(deck.name)}</h2>
+        <div class="stat-row">
+          <div class="stat"><b>${mastered}</b><span>Mastered</span></div>
+          <div class="stat"><b>${deck.cards.length}</b><span>Total cards</span></div>
+        </div>` : ''}
+      <div class="note" style="margin-top:12px">Active recall works best when it is a little uncomfortable. If every card feels easy, the deck may be too small or too familiar.</div>
+      <div class="btn-row">
+        <button class="btn" data-a="study" data-v="${d?.deckKey || S.deckKey}">Study again</button>
+        <button class="btn ghost" data-a="decks">All decks</button>
+      </div>
+    </div>`;
+}
+
+function renderManage() {
+  const k = S.manageKey || S.deckKey;
+  const deck = deckByKey(k);
+  if (!deck) { S.view = 'decks'; return renderDecks(); }
+  $('main').innerHTML = `
+    <h1 class="pagetitle">${esc(deck.name)}</h1>
+    <p class="lede">${deck.cards.length} card${deck.cards.length === 1 ? '' : 's'}.</p>
+
+    <div class="sec">
+      <h2>Add a card</h2>
+      <div class="field"><label for="ncFront">Front (question)</label>
+        <input id="ncFront" placeholder="e.g. What is 7 × 8?"></div>
+      <div class="field"><label for="ncBack">Back (answer)</label>
+        <textarea id="ncBack" placeholder="e.g. 56"></textarea></div>
+      <button class="btn full" data-a="addCard">Add card</button>
+    </div>
+
+    <div class="sec">
+      <h2>Cards in this deck</h2>
+      ${deck.cards.map((c, i) => `
+        <div class="task" style="display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line)">
+          <div class="grow">
+            <b style="font-size:14px">${esc(c.front)}</b>
+            <div class="sub" style="font-size:12px;color:var(--muted);line-height:1.4;margin-top:3px">${esc(c.back)}</div>
+          </div>
+          <button class="btn small danger" data-a="delCard" data-v="${i}">✕</button>
+        </div>`).join('')}
+      <div class="btn-row" style="margin-top:10px">
+        <button class="btn" data-a="study" data-v="${k}">Study deck</button>
+        <button class="btn ghost" data-a="decks">All decks</button>
+      </div>
+    </div>
+  `;
+}
+
+/* ---------- Actions ---------- */
+function startStudy(k) {
+  S.deckKey = k;
+  S.study = { deckKey: k, queue: buildQueue(k), pos: 0, revealed: false };
+  S.view = 'study';
+  render();
+}
+function flip() {
+  if (!S.study) return;
+  S.study.revealed = true;
+  render();
+}
+function grade(good) {
+  const d = S.study;
+  if (!d || !d.revealed) return;
+  const idx = d.queue[d.pos];
+  const st = stateOf(d.deckKey);
+  const cur = st[idx] || { box: 0 };
+  cur.seen = true;
+  if (good) { cur.good = (cur.good || 0) + 1; cur.box = Math.min(BOXES - 1, (cur.box || 0) + 1); }
+  else { cur.again = (cur.again || 0) + 1; cur.box = Math.max(0, (cur.box || 0) - 1); }
+  st[idx] = cur;
+  store.put('flash_state', S.state);
+  d.pos++;
+  d.revealed = false;
+  if (d.pos >= d.queue.length) { S.view = 'done'; return render(); }
+  render();
+}
+
+function act(a, v) {
+  switch (a) {
+    case 'back':
+      if (S.view === 'study') { S.view = 'decks'; S.study = null; return render(); }
+      if (S.view === 'manage') { S.view = 'decks'; return render(); }
+      if (S.view === 'done') { S.view = 'decks'; return render(); }
+      if (history.length > 1) history.back();
+      else location.href = '../0-School_Portal_Main.html';
+      return;
+    case 'decks': S.view = 'decks'; S.manageKey = null; return render();
+    case 'study': return startStudy(v);
+    case 'flip': return flip();
+    case 'grade': return grade(v === '1');
+    case 'quitStudy': S.view = 'decks'; S.study = null; return render();
+    case 'manage': S.manageKey = v; S.view = 'manage'; return render();
+    case 'createDeck': {
+      const name = ($('deckName')?.value || '').trim();
+      if (!name) { toast('Enter a deck name', 'error'); return; }
+      const key = 'deck_' + Date.now().toString(36);
+      S.decks[key] = { name, cards: [] };
+      store.put('flash_decks', S.decks);
+      render();
+      toast('Deck created', 'success');
+      return;
+    }
+    case 'addCard': {
+      const front = ($('ncFront')?.value || '').trim();
+      const back = ($('ncBack')?.value || '').trim();
+      if (!front || !back) { toast('Enter both front and back', 'error'); return; }
+      const deck = deckByKey(S.manageKey || S.deckKey);
+      if (!deck) return;
+      deck.cards.push({ front, back });
+      store.put('flash_decks', S.decks);
+      render();
+      toast('Card added', 'success');
+      return;
+    }
+    case 'delCard': {
+      const deck = deckByKey(S.manageKey || S.deckKey);
+      if (!deck) return;
+      deck.cards.splice(+v, 1);
+      store.put('flash_decks', S.decks);
+      render();
+      return;
+    }
+  }
+}
+
+document.addEventListener('click', e => {
+  const el = e.target.closest('[data-a]');
+  if (el) act(el.dataset.a, el.dataset.v);
+});
+
+(async function init() {
+  try {
+    const decks = await store.get('flash_decks');
+    S.decks = decks && typeof decks === 'object' && Object.keys(decks).length ? decks : JSON.parse(JSON.stringify(STARTER_DECKS));
+    const st = await store.get('flash_state');
+    if (st && typeof st === 'object') S.state = st;
+  } catch (_) {
+    S.decks = JSON.parse(JSON.stringify(STARTER_DECKS));
+  }
+  if (!Object.keys(S.decks).length) S.decks = JSON.parse(JSON.stringify(STARTER_DECKS));
+  S.deckKey = Object.keys(S.decks)[0];
+  render();
+})();
+</script>
+
+<script>
+/* PortalMainNavInit */
+(function(){
+  var b=document.getElementById('backBtn');
+  if(b){ b.addEventListener('click', function(){ if(history.length>1) history.back(); else location.href='../0-School_Portal_Main.html'; }); }
+  // portrait guard is CSS-driven; this ensures it doesn't block when not landscape-phone
+})();
+</script>
+</body>
+</html>

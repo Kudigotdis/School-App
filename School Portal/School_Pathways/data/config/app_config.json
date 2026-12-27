@@ -1,0 +1,23 @@
+{
+  "appName": "School Pathways",
+  "version": "0.1.0",
+  "defaultCountry": "BW",
+  "defaultLanguage": "en",
+  "offlineFirst": true,
+  "storage": {
+    "database": "ethan_school_app_v2",
+    "store": "kv",
+    "prefix": "pathways:"
+  },
+  "design": {
+    "layout": "mobile-first portrait",
+    "maxWidthPx": 520,
+    "theme": "inherit existing portal brown/cream/tan tokens",
+    "bottomNavigation": "icons only; preserve the existing portal bottom navigation"
+  },
+  "privacy": {
+    "collectNoAnalyticsByDefault": true,
+    "minimiseLearnerData": true,
+    "neverStorePasswords": true
+  }
+}

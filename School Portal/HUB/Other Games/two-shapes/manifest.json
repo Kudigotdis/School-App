@@ -1,0 +1,30 @@
+{
+  "id": "two-shapes",
+  "name": "Two Shapes",
+  "version": "1.0.0",
+  "type": "game",
+  "entry": "../Two Shapes.html",
+  "roles": [
+    "student",
+    "admin",
+    "teacher",
+    "parent"
+  ],
+  "menu": {
+    "label": "Two Shapes",
+    "icon": "gamepad",
+    "order": 24
+  },
+  "leaderboard": {
+    "enabled": true,
+    "metric": "score",
+    "direction": "desc"
+  },
+  "contributes": {
+    "routes": [],
+    "views": [
+      "../Two Shapes.html"
+    ],
+    "settings": {}
+  }
+}

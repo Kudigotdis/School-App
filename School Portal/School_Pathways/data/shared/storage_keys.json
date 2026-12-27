@@ -1,0 +1,64 @@
+{
+  "database": "ethan_school_app_v2",
+  "store": "kv",
+  "keys": [
+    {
+      "prefix": "pathway_draft:",
+      "purpose": "Autosaved working draft by module ID"
+    },
+    {
+      "prefix": "pathway_saved:",
+      "purpose": "Saved plans, simulators, and user-created artefacts"
+    },
+    {
+      "prefix": "module_progress:",
+      "purpose": "Completion and progress summary"
+    },
+    {
+      "prefix": "reader_prog:",
+      "purpose": "Reading pack and audio position"
+    },
+    {
+      "prefix": "drill_stats:",
+      "purpose": "Attempts, accuracy, and tagged errors"
+    },
+    {
+      "prefix": "portfolio_items:",
+      "purpose": "Evidence and portfolio entries"
+    },
+    {
+      "prefix": "cv_draft:",
+      "purpose": "CV builder drafts"
+    },
+    {
+      "prefix": "interview_log:",
+      "purpose": "Interview practice sessions"
+    },
+    {
+      "prefix": "milestone:",
+      "purpose": "Parent-student milestone records"
+    },
+    {
+      "prefix": "funding_saved:",
+      "purpose": "Saved funding opportunities"
+    },
+    {
+      "prefix": "partner_intake:",
+      "purpose": "Unverified partner submissions"
+    },
+    {
+      "prefix": "limbo_plan:",
+      "purpose": "Post-exam transition plans"
+    },
+    {
+      "prefix": "vault_cache:",
+      "purpose": "Authorised cached document metadata and blobs"
+    }
+  ],
+  "rules": [
+    "Use the existing kv store; do not delete or rename existing keys.",
+    "Handle QuotaExceededError and SecurityError.",
+    "Offer export before destructive reset.",
+    "Do not store passwords, identity document scans, or bank details in plain local storage."
+  ]
+}
