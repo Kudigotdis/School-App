@@ -30,6 +30,7 @@ div.thumb{cursor:default}
 .search:focus{border-color:#9ca3af}
 .hbtns{display:flex;gap:10px;margin-top:14px}
 .pill{flex:1;padding:12px;border-radius:999px;border:1px solid var(--line);background:#fff;font-weight:600;font-size:14px;color:var(--text);cursor:pointer}
+.demo-btn{width:100%;margin-top:18px;padding:14px;border-radius:14px;border:1.5px dashed var(--dark);background:var(--soft);color:var(--text);font-weight:700;font-size:14px;cursor:pointer}
 .links{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;margin-top:12px}
 .links button{background:none;border:0;color:var(--text);font-weight:600;font-size:14px;padding:8px 6px;cursor:pointer}
 #results{margin-top:18px}
@@ -456,7 +457,7 @@ function sorted(list) { return [...list].sort((a, b) => a.name.localeCompare(b.n
 function findSchool(id) {
   return schoolsOf(DB.country).find(s => s.id === id) || allSchools().find(s => s.id === id);
 }
-function logoOf(s) { return (s && (DB.logos[s.id] || (s.id === DEMO_ID ? DEMO_LOGO : '') || s.thumbnail)) || ''; }
+function logoOf(s) { return (s && (DB.logos[s.id] || ((s.id === DEMO_ID || (DEMO && s.id === DEMO.school.id)) ? DEMO_LOGO : '') || s.thumbnail)) || ''; }
 function colorOf(s) { return (s && DB.colors[s.id]) || DEFAULT_COLOR; }
 function sectionLabel(key) { const sc = SECTIONS.find(x => x.key === key); return sc ? sc.title : key; }
 function pickSchool(list, id) { return list.some(s => s.id === id) ? id : (list[0] ? list[0].id : ''); }
@@ -611,7 +612,7 @@ function matchFilters(s) {
   const checks = [];
   if (filters.sector.length) checks.push(filters.sector.includes(s.sector));
   if (filters.religion.length) checks.push(filters.religion.includes(s.religion));
-  if (filters.curriculum.length) checks.push(filters.curriculum.some(c => s.curriculum.includes(c)));
+  if (filters.curriculum.length) checks.push(s.curriculum.some(c => filters.curriculum.includes(c)));
   if (filters.region.length) checks.push(filters.region.includes(s.region));
   if (!checks.length) return true;
   return filters.mode === 'any' ? checks.some(Boolean) : checks.every(Boolean);
@@ -673,6 +674,7 @@ function homeHTML() {
       <button type="button" data-go="settings">Settings</button>
     </div>
     <div id="results">${resultsHTML()}</div>
+    <button class="demo-btn" type="button" data-demo>View Demo School</button>
   </section>`;
 }
 function countryPage() {
@@ -706,7 +708,8 @@ function filterPage() {
 }
 function listPage() {
   const all = sorted(schoolsOf(DB.country));
-  const demo = all.find(s => s.id === DEMO_ID) || null;
+  const demoId = DEMO ? DEMO.school.id : DEMO_ID;
+  const demo = all.find(s => s.id === demoId) || null;
   const list = all.filter(s => s !== demo);
   let last = '', html = '';
   if (demo) html += `<div class="letter">Demo</div>${rowHTML(demo)}`;
@@ -1137,6 +1140,7 @@ document.addEventListener('click', async (e) => {
   if (el('[data-close]') || t.id === 'pop') { closePop(); return; }
   if (el('[data-back]')) { back(); return; }
   if ((x = el('[data-go]'))) { go(x.dataset.go); return; }
+  if (el('[data-demo]')) { if (DEMO) { go('school', DEMO.school.id); return; } alert('Demo school could not be loaded. Open this page through start.bat (local server) so the Example School Info folder can be read.'); return; }
   if ((x = el('[data-country]'))) { DB.country = x.dataset.country; stack = [{ v: 'home' }]; await save(`Showing ${DB.country}.`); return; }
   if ((x = el('[data-click]'))) { document.getElementById(x.dataset.click).click(); return; }
   if ((x = el('#modeAll'))) { filters.mode = 'all'; render(); return; }
