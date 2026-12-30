@@ -1,0 +1,853 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>School Comparison · Shamisai</title>
+<link rel="stylesheet" href="shamisai-core.css">
+<style>
+  *,*::before,*::after{box-sizing:border-box}
+  html,body{
+    margin:0;
+    padding:0;
+    max-width:100%;
+    overflow-x:hidden;
+    background:#fff;
+    color:#1b1d22;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    font-size:15px;
+    line-height:1.45;
+    scrollbar-width:none;
+    -ms-overflow-style:none;
+  }
+  html::-webkit-scrollbar,body::-webkit-scrollbar,*::-webkit-scrollbar{
+    display:none;
+    width:0;
+    height:0;
+  }
+  .app{
+    max-width:520px;
+    margin:0 auto;
+    min-height:100vh;
+    overflow-x:hidden;
+    padding-bottom:28px;
+    background:#fff;
+  }
+  .topbar{
+    position:sticky;
+    top:0;
+    z-index:10;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:10px;
+    padding:14px 16px;
+    background:#fff;
+    border-bottom:1px solid var(--line,#e5e7eb);
+  }
+  .topbar a,.top-action{
+    color:var(--text,#1b1d22);
+    font-weight:700;
+    font-size:14px;
+    text-decoration:none;
+    background:none;
+    border:0;
+    padding:4px 0;
+    cursor:pointer;
+  }
+  .card{
+    background:#fff;
+    border:1px solid var(--line,#e5e7eb);
+    border-radius:var(--r,14px);
+    padding:14px;
+    margin:12px 16px;
+  }
+  .muted{color:var(--muted,#6b7280);font-size:13px}
+  .status{padding:8px 16px 0;font-size:13px;color:var(--accent,#0f766e);font-weight:600}
+  .errbox{margin:12px 16px;padding:12px;border-radius:12px;background:#fef2f2;border:1px solid #fecaca;color:#991b1b;font-size:13px}
+  .hidden{display:none!important}
+
+  .btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+  .btn{
+    flex:1 1 auto;
+    padding:11px 13px;
+    border-radius:12px;
+    border:1px solid var(--line,#e5e7eb);
+    background:var(--soft,#f5f6f8);
+    color:var(--text,#1b1d22);
+    font-weight:600;
+    font-size:13px;
+    cursor:pointer;
+    text-align:center;
+    text-decoration:none;
+  }
+  .btn.primary{background:var(--dark,#1b1d22);color:#fff;border-color:var(--dark,#1b1d22)}
+  .btn.danger{background:#fef2f2;color:#b91c1c;border-color:#fecaca}
+  .btn:disabled{opacity:.45;cursor:not-allowed}
+
+  .tick{display:flex;gap:10px;align-items:center;padding:8px 0;font-size:14px;cursor:pointer}
+  .tick input{width:18px;height:18px;margin:0;accent-color:#1b1d22}
+
+  .sel-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+  .sel-chip{
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    max-width:100%;
+    padding:5px 10px;
+    border-radius:999px;
+    background:var(--soft,#f5f6f8);
+    border:1px solid var(--line,#e5e7eb);
+    font-size:12px;
+    font-weight:600;
+  }
+  .sel-chip span{overflow-wrap:anywhere}
+  .sel-chip button{
+    border:0;
+    background:none;
+    color:var(--muted,#6b7280);
+    font-weight:800;
+    font-size:14px;
+    line-height:1;
+    padding:0 2px;
+    cursor:pointer;
+  }
+
+  /* Horizontal Grouping Accordions */
+  .acc-card{
+    background:#fff;
+    border:1px solid var(--line,#e5e7eb);
+    border-radius:var(--r,14px);
+    margin:0 16px 12px;
+    overflow:hidden;
+  }
+  .acc-head{
+    width:100%;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:10px;
+    padding:14px;
+    background:#f8fafc;
+    border:0;
+    border-bottom:1px solid transparent;
+    text-align:left;
+    cursor:pointer;
+    color:var(--text,#1b1d22);
+  }
+  .acc-card.open .acc-head{border-bottom-color:var(--line,#e5e7eb)}
+  .acc-title{font-size:14px;font-weight:800}
+  .acc-meta{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted,#6b7280);flex-shrink:0}
+  .acc-body{padding:4px 14px 12px}
+
+  .crit-block{
+    padding:11px 0;
+    border-bottom:1px solid var(--line,#e5e7eb);
+  }
+  .crit-block:last-child{border-bottom:0;padding-bottom:2px}
+  .crit-head{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:8px;
+    margin-bottom:8px;
+  }
+  .crit-label{font-size:13px;font-weight:800;color:var(--text,#1b1d22)}
+  .diff-badge{
+    font-size:10px;
+    font-weight:700;
+    padding:2px 7px;
+    border-radius:999px;
+    background:#eff6ff;
+    color:#1d4ed8;
+    border:1px solid #bfdbfe;
+    flex-shrink:0;
+  }
+  .crit-rows{display:flex;flex-direction:column;gap:6px}
+  .cmp-row{
+    display:flex;
+    flex-direction:column;
+    gap:2px;
+    padding:8px 10px;
+    border-radius:10px;
+    background:var(--soft,#f5f6f8);
+  }
+  .cmp-school{
+    font-size:12px;
+    font-weight:700;
+    color:var(--muted,#6b7280);
+    text-decoration:none;
+    overflow-wrap:anywhere;
+  }
+  .cmp-val{
+    font-size:14px;
+    font-weight:600;
+    color:var(--text,#1b1d22);
+    overflow-wrap:anywhere;
+    word-break:break-word;
+  }
+  .cmp-val.nc{color:var(--muted,#6b7280);font-style:italic;font-weight:400}
+
+  /* Add Schools Picker */
+  .search-wrap{position:relative;display:flex;align-items:center;gap:6px}
+  .search-inp{
+    width:100%;
+    height:46px;
+    border-radius:24px;
+    border:1px solid var(--line,#e5e7eb);
+    padding:0 38px 0 16px;
+    font-size:15px;
+    background:#fff;
+    color:var(--text,#1b1d22);
+    outline:none;
+  }
+  .search-inp:focus{border-color:#9ca3af}
+  .search-clear{
+    position:absolute;
+    right:10px;
+    width:26px;
+    height:26px;
+    border-radius:999px;
+    border:0;
+    background:var(--soft,#f5f6f8);
+    color:var(--text,#1b1d22);
+    font-weight:700;
+    cursor:pointer;
+  }
+  .quick-box{margin-top:10px}
+  .quick-title{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;color:var(--muted,#6b7280);margin-bottom:6px}
+  .quick-pills{display:flex;flex-wrap:wrap;gap:6px}
+  .qpill{
+    padding:6px 10px;
+    border-radius:999px;
+    border:1px solid var(--line,#e5e7eb);
+    background:#fff;
+    font-size:12px;
+    font-weight:600;
+    cursor:pointer;
+    text-align:left;
+    max-width:100%;
+    overflow-wrap:anywhere;
+  }
+  .qpill.on{background:var(--dark,#1b1d22);color:#fff;border-color:var(--dark,#1b1d22)}
+
+  .pick-list{
+    margin:0 16px 12px;
+    border:1px solid var(--line,#e5e7eb);
+    border-radius:var(--r,14px);
+    background:#fff;
+    overflow:hidden;
+  }
+  .pick-row{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    padding:12px 14px;
+    border-bottom:1px solid var(--line,#e5e7eb);
+    cursor:pointer;
+  }
+  .pick-row:last-child{border-bottom:0}
+  .pick-row.on{background:#f8fafc}
+  .pick-row input[type="checkbox"]{
+    width:20px;
+    height:20px;
+    margin:0;
+    flex-shrink:0;
+    accent-color:var(--dark,#1b1d22);
+  }
+  .pick-info{min-width:0;flex:1}
+  .pick-name{font-weight:700;font-size:14px;overflow-wrap:anywhere}
+  .pick-sub{font-size:12px;color:var(--muted,#6b7280);margin-top:2px;overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+<main class="app" id="app">
+  <div class="topbar"><strong>School Comparison</strong><a href="School_View.html">← Directory</a></div>
+  <div class="card"><p class="muted" style="margin:0">Loading schools…</p></div>
+</main>
+
+<script src="shamisai-core.js"></script>
+<script>
+(function () {
+  const $ = s => document.querySelector(s);
+
+  const Core = {
+    esc(s) {
+      if (window.Shamisai && typeof window.Shamisai.esc === 'function') return window.Shamisai.esc(s);
+      return String(s == null ? '' : s)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    },
+    parseAmount(v) {
+      if (window.Shamisai && typeof window.Shamisai.parseAmount === 'function') return window.Shamisai.parseAmount(v);
+      const m = String(v || '').replace(/,/g, '').match(/\d+(\.\d+)?/);
+      return m ? Number(m[0]) : 0;
+    },
+    norm(raw, i) {
+      if (window.Shamisai && typeof window.Shamisai.norm === 'function') return window.Shamisai.norm(raw, i);
+      raw = raw || {};
+      return {
+        id: String(raw.id || raw.Schoolnumber || raw.school_number || ('sch-' + ((i || 0) + 1))),
+        name: String(raw.name || raw.Name || 'School'),
+        sector: String(raw.sector || 'Other'),
+        religion: String(raw.religion || 'Non-denominational'),
+        curriculum: Array.isArray(raw.curriculum) ? raw.curriculum.map(String) : [],
+        type: String(raw.type || raw.SchoolLevel || raw.level || 'School'),
+        grades: String(raw.grades || raw.Grant_Class || ''),
+        region: String(raw.region || raw.Province || ''),
+        location: String(raw.location || raw.District || ''),
+        vacancy: String(raw.vacancy || ''),
+        offerings: Array.isArray(raw.offerings) ? raw.offerings.map(String) : [],
+        sections: raw.sections && typeof raw.sections === 'object' ? raw.sections : {}
+      };
+    },
+    defaults(saved) {
+      const base = (window.Shamisai && typeof window.Shamisai.defaults === 'function')
+        ? window.Shamisai.defaults(saved)
+        : Object.assign({
+            country: 'Botswana',
+            files: {},
+            compare: [],
+            rates: { BWP_TO_USD: 0.074, ZIG_TO_USD: 0.036 }
+          }, saved || {});
+      if (!base.files || typeof base.files !== 'object') base.files = {};
+      if (!Array.isArray(base.compare)) base.compare = [];
+      if (!base.rates) base.rates = { BWP_TO_USD: 0.074, ZIG_TO_USD: 0.036 };
+      return base;
+    },
+    async loadSaved() {
+      const reader = async () => {
+        if (window.Shamisai && typeof window.Shamisai.loadSaved === 'function') {
+          return await window.Shamisai.loadSaved();
+        }
+        return await new Promise(resolve => {
+          try {
+            const req = indexedDB.open('shamisai', 3);
+            req.onupgradeneeded = () => {
+              if (!req.result.objectStoreNames.contains('kv')) req.result.createObjectStore('kv');
+            };
+            req.onsuccess = () => {
+              try {
+                const r = req.result.transaction('kv', 'readonly').objectStore('kv').get('db');
+                r.onsuccess = () => resolve(r.result || null);
+                r.onerror = () => resolve(null);
+              } catch (_) { resolve(null); }
+            };
+            req.onerror = () => resolve(null);
+          } catch (_) { resolve(null); }
+        });
+      };
+      return await Promise.race([
+        reader().catch(() => null),
+        new Promise(resolve => setTimeout(() => resolve(null), 1500))
+      ]);
+    },
+    async persist(db) {
+      try {
+        if (window.Shamisai && typeof window.Shamisai.persist === 'function') {
+          return await window.Shamisai.persist(db);
+        }
+        return await new Promise(resolve => {
+          const req = indexedDB.open('shamisai', 3);
+          req.onupgradeneeded = () => {
+            if (!req.result.objectStoreNames.contains('kv')) req.result.createObjectStore('kv');
+          };
+          req.onsuccess = () => {
+            const tx = req.result.transaction('kv', 'readwrite');
+            tx.objectStore('kv').put(db, 'db');
+            tx.oncomplete = () => resolve(true);
+            tx.onerror = () => resolve(false);
+          };
+          req.onerror = () => resolve(false);
+        });
+      } catch (_) { return false; }
+    }
+  };
+
+  const E = Core.esc;
+
+  let DB = Core.defaults(null);
+  let allSchools = [];
+  let ids = [];
+  let view = 'compare';
+  let pickQuery = '';
+  let diffOnly = false;
+  let statusMsg = '';
+  let errorMsg = '';
+
+  const GROUPS = [
+    { id: 'overview', title: 'Overview' },
+    { id: 'academics', title: 'Academics' },
+    { id: 'fees', title: 'Fees & True Cost' },
+    { id: 'boarding', title: 'Boarding & Utilities' },
+    { id: 'culture', title: 'Sports, Culture & Governance' }
+  ];
+  let openGroups = new Set(['overview', 'fees']);
+
+  const ROWS = [
+    ['overview', 'Sector', 'sector'],
+    ['overview', 'Curriculum', 'curriculum'],
+    ['overview', 'Religion', 'religion'],
+    ['overview', 'Grades', 'grades'],
+    ['overview', 'Location', 'location'],
+    ['overview', 'Live vacancy', 'vacancy'],
+
+    ['academics', '3–5 year pass rates', 'academics|3–5 year pass rates (ZIMSEC/BEC/Cambridge)'],
+    ['academics', '5+ O-Level / 15+ A-Level', 'academics|5+ O-Level (incl. Eng/Math) & 15+ A-Level %'],
+    ['academics', 'Languages', 'academics|Languages (Shona, Ndebele, Setswana, French, Mandarin)'],
+    ['academics', 'STEM & practicals', 'academics|STEM & practicals (CS, D&T, Agric, Woodwork)'],
+
+    ['fees', 'Currency / payment rails', 'fees|Currencies (USD/ZiG/BWP) & payment rails'],
+    ['fees', 'Tuition', 'fees|Tuition'],
+    ['fees', 'Estimated tuition (USD normalized)', '__usd'],
+    ['fees', 'Application / caution / SDC', 'fees|Application, acceptance, PTA/SDC & caution deposit'],
+    ['fees', 'Boarding / bus / meals / exam packs', 'fees|Boarding, bus zones, meals, exam & book packs'],
+    ['fees', 'Sibling / scholarship aid', 'fees|Sibling, early-bird & scholarship options'],
+
+    ['boarding', 'Boarding type', 'boarding|Boarding type (Day, Weekly, Full Termly)'],
+    ['boarding', 'Dorm / matron ratio', 'boarding|Dormitory setup & matron/housemaster ratio'],
+    ['boarding', 'Solar / generator / water backup', 'infrastructure|Solar, generator, borehole & JoJo tank capacity'],
+    ['boarding', 'Technology / Wi-Fi', 'infrastructure|Student Wi-Fi, lab ratios, smartboards & BYOD'],
+
+    ['culture', 'Sports offered', 'extracurriculars|Sports offered'],
+    ['culture', 'Clubs', 'extracurriculars|Clubs, music, robotics & arts'],
+    ['culture', 'Association / tier', 'extracurriculars|Association / tier (ATS, ISASA, CHISZ)'],
+    ['culture', 'Staff qualifications / SEN / access', 'governance|Degree/Cambridge staff %, dyslexia/ADHD & wheelchair access']
+  ];
+
+  function collectAllSchools() {
+    const map = new Map();
+    Object.entries(DB.files || {}).forEach(([country, f]) => {
+      (f && f.schools ? f.schools : []).forEach((raw, idx) => {
+        const s = Object.assign({}, Core.norm(raw, idx), { _country: country });
+        map.set(s.id, s);
+      });
+    });
+    return [...map.values()].sort((a, b) => a.name.localeCompare(b.name, undefined, { sensitivity: 'base' }));
+  }
+
+  async function ensureDemoAndStarter() {
+    if (window.Shamisai && typeof window.Shamisai.loadDemo === 'function') {
+      try {
+        const demo = await Promise.race([
+          window.Shamisai.loadDemo(),
+          new Promise(resolve => setTimeout(() => resolve(null), 1200))
+        ]);
+        if (demo && demo.school && !allSchools.some(s => s.id === demo.school.id)) {
+          allSchools.unshift(Object.assign({}, Core.norm(demo.school, 0), { _country: demo.country || 'Botswana' }));
+        }
+      } catch (_) {}
+    } else {
+      try {
+        const r = await Promise.race([
+          fetch(encodeURI('Example School Info/example_school_gaborone.json'), { cache: 'no-store' }),
+          new Promise(resolve => setTimeout(() => resolve(null), 1200))
+        ]);
+        if (r && r.ok) {
+          const data = await r.json();
+          const list = Array.isArray(data) ? data : (data.schools || []);
+          if (list.length) {
+            const s = Object.assign({}, Core.norm(list[0], 0), { _country: 'Botswana' });
+            if (!allSchools.some(x => x.id === s.id)) allSchools.unshift(s);
+          }
+        }
+      } catch (_) {}
+    }
+
+    if (!allSchools.length) {
+      allSchools = [
+        Object.assign(Core.norm({
+          id: 'bw-001',
+          name: 'Gaborone Ridge Academy',
+          sector: 'Private',
+          religion: 'Anglican',
+          curriculum: ['Cambridge', 'BGCSE'],
+          grades: 'Form 1 to Form 5',
+          region: 'South East',
+          location: 'Gaborone',
+          vacancy: '2027 Form 1 Applications Open'
+        }, 0), { _country: 'Botswana' }),
+        Object.assign(Core.norm({
+          id: 'zw-001',
+          name: 'Harare Highlands Trust School',
+          sector: 'Trust',
+          religion: 'Non-denominational',
+          curriculum: ['Cambridge', 'ZIMSEC'],
+          grades: 'ECD A to Upper 6',
+          region: 'Harare',
+          location: 'Borrowdale',
+          vacancy: '2027 Intake Open'
+        }, 1), { _country: 'Zimbabwe' })
+      ];
+    }
+  }
+
+  function val(s, key) {
+    if (!s) return '—';
+    if (key === '__usd') {
+      const items = (s.sections && s.sections.fees && s.sections.fees.items) || [];
+      const it = items.find(x => /tuition/i.test(x.label));
+      if (!it || !it.value) return 'Not confirmed';
+      const amount = Core.parseAmount(it.value);
+      if (!amount) return 'Not confirmed';
+      const raw = String(it.value).toUpperCase();
+      const curMatch = raw.match(/\b(BWP|ZIG|ZWG|USD)\b/);
+      const fileCur = (DB.files && DB.files[s._country] && DB.files[s._country].currency) || 'USD';
+      const cur = (curMatch && curMatch[1]) || String(fileCur).toUpperCase();
+      const rates = DB.rates || { BWP_TO_USD: 0.074, ZIG_TO_USD: 0.036 };
+      const rate = cur === 'BWP' ? Number(rates.BWP_TO_USD || 0.074) : (/ZIG|ZWG/i.test(cur) ? Number(rates.ZIG_TO_USD || 0.036) : 1);
+      return '$' + (amount * rate).toFixed(2) + ' USD (estimate)';
+    }
+    if (!key.includes('|')) {
+      if (key === 'location') {
+        return [s.location, s.region].filter(Boolean).join(', ') || 'Not confirmed';
+      }
+      const v = s[key];
+      return Array.isArray(v) ? (v.join(', ') || 'Not confirmed') : (v || 'Not confirmed');
+    }
+    const parts = key.split('|');
+    const sec = parts[0];
+    const label = parts[1];
+    const items = (s.sections && s.sections[sec] && s.sections[sec].items) || [];
+    const it = items.find(x => x.label === label) || items.find(x => String(x.label).toLowerCase() === label.toLowerCase());
+    return (it && it.value) ? it.value : 'Not confirmed';
+  }
+
+  function normVal(v) { return String(v || '').trim().toLowerCase(); }
+
+  function syncUrl() {
+    try {
+      const url = ids.length ? `${location.pathname}?ids=${ids.map(encodeURIComponent).join(',')}` : location.pathname;
+      history.replaceState(null, '', url);
+    } catch (_) {}
+  }
+
+  async function saveIds(nextIds, message) {
+    ids = [...new Set((nextIds || []).filter(Boolean))];
+    DB.compare = ids;
+    statusMsg = message || '';
+    syncUrl();
+    await Core.persist(DB);
+  }
+
+  function smartMatches(qStr) {
+    const terms = String(qStr || '').trim().toLowerCase().split(/\s+/).filter(Boolean);
+    if (!terms.length) return allSchools;
+    return allSchools.filter(s => {
+      const hay = [
+        s.name, s.location, s.region, s._country, s.sector,
+        s.religion, s.type, s.grades, (s.curriculum || []).join(' '),
+        (s.offerings || []).join(' '), s.vacancy
+      ].join(' ').toLowerCase();
+      return terms.every(t => hay.includes(t));
+    });
+  }
+
+  function compareHTML() {
+    const schools = ids.map(id => allSchools.find(s => s.id === id)).filter(Boolean);
+
+    const selectedChips = schools.length
+      ? `<div class="sel-chips">${schools.map(s => `<span class="sel-chip"><span>${E(s.name)}</span><button type="button" data-remove="${E(s.id)}" aria-label="Remove ${E(s.name)}">×</button></span>`).join('')}</div>`
+      : `<p class="muted" style="margin:8px 0 0">No schools selected yet. Tap <strong>+ Add / Select Schools</strong> to search and tick schools.</p>`;
+
+    const topCard = `<section class="card">
+      <h2 style="margin:0;font-size:16px">Comparing ${schools.length} school${schools.length === 1 ? '' : 's'}</h2>
+      <div class="muted">Tap any category below to expand</div>
+      ${selectedChips}
+      <div class="btns">
+        <button class="btn primary" type="button" id="openPicker">+ Add / Select Schools</button>
+        ${schools.length ? `<button class="btn danger" type="button" id="clearAll">Clear all</button>` : ''}
+      </div>
+      ${schools.length ? `
+        ${schools.length > 1 ? `<label class="tick" style="margin-top:8px"><input id="diff" type="checkbox" ${diffOnly ? 'checked' : ''}><span>Show differences only</span></label>` : ''}
+        <div class="btns">
+          <button class="btn" type="button" id="expandAll">Expand all</button>
+          <button class="btn" type="button" id="collapseAll">Collapse all</button>
+          <button class="btn" type="button" id="share">WhatsApp</button>
+          <button class="btn" type="button" id="copy">Copy link</button>
+        </div>
+      ` : ''}
+    </section>`;
+
+    if (!schools.length) {
+      return `<div class="topbar"><strong>School Comparison</strong><a href="School_View.html">← Directory</a></div>
+        ${errorMsg ? `<div class="errbox">${E(errorMsg)}</div>` : ''}
+        ${statusMsg ? `<div class="status">${E(statusMsg)}</div>` : ''}
+        ${topCard}
+        <div class="card"><p class="muted" style="margin:0">Select 2 or more schools to compare pass rates, fees, boarding, utilities, and sports in mobile-friendly accordions.</p></div>`;
+    }
+
+    const accordions = GROUPS.map(g => {
+      const groupRows = ROWS
+        .filter(([gid]) => gid === g.id)
+        .map(([, label, key]) => {
+          const vals = schools.map(s => val(s, key));
+          const differs = schools.length > 1 && new Set(vals.map(normVal)).size > 1;
+          return { label, vals, differs };
+        })
+        .filter(r => !diffOnly || r.differs);
+
+      if (diffOnly && !groupRows.length) return '';
+
+      const isOpen = openGroups.has(g.id);
+      const diffCount = groupRows.filter(r => r.differs).length;
+
+      const bodyHTML = groupRows.map(r => `
+        <div class="crit-block">
+          <div class="crit-head">
+            <span class="crit-label">${E(r.label)}</span>
+            ${r.differs ? `<span class="diff-badge">Differs</span>` : ''}
+          </div>
+          <div class="crit-rows">
+            ${schools.map((s, idx) => {
+              const v = r.vals[idx];
+              const isNc = v === 'Not confirmed';
+              return `<div class="cmp-row">
+                <a class="cmp-school" href="School_View.html#school=${encodeURIComponent(s.id)}">${E(s.name)}</a>
+                <div class="cmp-val${isNc ? ' nc' : ''}">${E(v)}</div>
+              </div>`;
+            }).join('')}
+          </div>
+        </div>
+      `).join('');
+
+      return `<section class="acc-card ${isOpen ? 'open' : ''}">
+        <button class="acc-head" type="button" data-acc="${E(g.id)}" aria-expanded="${isOpen}">
+          <span class="acc-title">${E(g.title)}</span>
+          <span class="acc-meta">
+            <span>${schools.length > 1 && diffCount ? `${diffCount} diff` : `${groupRows.length} items`}</span>
+            <span>${isOpen ? '▾' : ''}</span>
+          </span>
+        </button>
+        <div class="acc-body ${isOpen ? '' : 'hidden'}">${bodyHTML}</div>
+      </section>`;
+    }).join('');
+
+    return `<div class="topbar"><strong>School Comparison</strong><a href="School_View.html">← Directory</a></div>
+      ${errorMsg ? `<div class="errbox">${E(errorMsg)}</div>` : ''}
+      ${statusMsg ? `<div class="status">${E(statusMsg)}</div>` : ''}
+      ${topCard}
+      ${accordions || `<div class="card"><p class="muted" style="margin:0">All criteria are identical across the selected schools.</p></div>`}`;
+  }
+
+  function pickerQuickAndListHTML() {
+    const matches = smartMatches(pickQuery);
+    const hasQuery = pickQuery.trim().length > 0;
+
+    const quickHTML = hasQuery ? `
+      <div class="quick-box">
+        <div class="quick-title">Quick Results (${matches.length}) — tap to add/remove</div>
+        ${matches.length
+          ? `<div class="quick-pills">${matches.slice(0, 6).map(s => {
+              const on = ids.includes(s.id);
+              return `<button class="qpill ${on ? 'on' : ''}" type="button" data-quick="${E(s.id)}">${on ? '✓ ' : '+ '}${E(s.name)}</button>`;
+            }).join('')}</div>`
+          : `<div class="muted">No quick matches for "${E(pickQuery)}".</div>`
+        }
+      </div>` : '';
+
+    const listHTML = matches.length
+      ? matches.map(s => {
+          const checked = ids.includes(s.id);
+          const sub = [s.location || s.region, s.sector, (s.curriculum || []).join(', ')].filter(Boolean).join(' · ');
+          return `<label class="pick-row ${checked ? 'on' : ''}">
+            <input type="checkbox" data-pick-id="${E(s.id)}" ${checked ? 'checked' : ''}>
+            <div class="pick-info">
+              <div class="pick-name">${E(s.name)}</div>
+              <div class="pick-sub">${E(sub || s._country || 'School')}</div>
+            </div>
+          </label>`;
+        }).join('')
+      : `<div style="padding:18px;text-align:center" class="muted">No schools match "${E(pickQuery)}".</div>`;
+
+    return { quickHTML, listHTML };
+  }
+
+  function pickerHTML() {
+    const { quickHTML, listHTML } = pickerQuickAndListHTML();
+    return `<div class="topbar">
+        <strong>Add Schools to Compare</strong>
+        <button class="top-action" type="button" id="donePick">Done (${ids.length})</button>
+      </div>
+      <section class="card">
+        <div class="search-wrap">
+          <input id="pickSearch" class="search-inp" type="search" placeholder="Smart search: name, town, Cambridge, trust..." value="${E(pickQuery)}" autocomplete="off">
+          <button id="clearSearch" class="search-clear ${pickQuery ? '' : 'hidden'}" type="button" aria-label="Clear search">×</button>
+        </div>
+        <div id="quickBox">${quickHTML}</div>
+        <div class="btns">
+          <button class="btn primary" type="button" id="goCompare">${ids.length ? `Compare ${ids.length} School${ids.length === 1 ? '' : 's'} →` : 'View Comparison'}</button>
+          ${ids.length ? `<button class="btn danger" type="button" id="clearAll">Clear all</button>` : ''}
+        </div>
+        <div class="muted" id="pickCount" style="margin-top:8px">${ids.length} school(s) selected · Tick as many as you want</div>
+      </section>
+      <div class="pick-list" id="pickList">${listHTML}</div>`;
+  }
+
+  function updatePickerResultsOnly() {
+    const res = pickerQuickAndListHTML();
+    const qBox = $('#quickBox');
+    const pList = $('#pickList');
+    const clr = $('#clearSearch');
+    if (qBox) qBox.innerHTML = res.quickHTML;
+    if (pList) pList.innerHTML = res.listHTML;
+    if (clr) clr.classList.toggle('hidden', !pickQuery);
+  }
+
+  function updatePickerCounters() {
+    const done = $('#donePick');
+    const goBtn = $('#goCompare');
+    const cnt = $('#pickCount');
+    if (done) done.textContent = `Done (${ids.length})`;
+    if (goBtn) goBtn.textContent = ids.length ? `Compare ${ids.length} School${ids.length === 1 ? '' : 's'} →` : 'View Comparison';
+    if (cnt) cnt.textContent = `${ids.length} school(s) selected · Tick as many as you want`;
+  }
+
+  function render() {
+    try {
+      $('#app').innerHTML = view === 'picker' ? pickerHTML() : compareHTML();
+    } catch (err) {
+      $('#app').innerHTML = `<div class="topbar"><strong>School Comparison</strong><a href="School_View.html">← Directory</a></div>
+        <div class="errbox">Render error: ${E(err && err.message ? err.message : String(err))}</div>`;
+    }
+  }
+
+  async function init() {
+    try {
+      const saved = await Core.loadSaved();
+      DB = Core.defaults(saved);
+      allSchools = collectAllSchools();
+      await ensureDemoAndStarter();
+
+      const q = new URLSearchParams(location.search).get('ids');
+      const initial = q ? q.split(',').map(x => x.trim()).filter(Boolean) : (DB.compare || []);
+      ids = [...new Set(initial)].filter(id => allSchools.some(s => s.id === id));
+    } catch (err) {
+      errorMsg = 'Note: ' + (err && err.message ? err.message : String(err));
+    }
+    render();
+  }
+
+  document.addEventListener('input', e => {
+    if (e.target && e.target.id === 'pickSearch') {
+      pickQuery = e.target.value;
+      updatePickerResultsOnly();
+    }
+  });
+
+  document.addEventListener('change', async e => {
+    const t = e.target;
+    if (!t) return;
+    if (t.id === 'diff') {
+      diffOnly = t.checked;
+      render();
+      return;
+    }
+    if (t.dataset && t.dataset.pickId) {
+      const id = t.dataset.pickId;
+      const next = t.checked ? [...ids, id] : ids.filter(x => x !== id);
+      await saveIds(next);
+      updatePickerResultsOnly();
+      updatePickerCounters();
+      const hasClear = !!$('#clearAll');
+      if (Boolean(ids.length) !== hasClear) {
+        const inp = $('#pickSearch');
+        const valStr = inp ? inp.value : '';
+        render();
+        const nextInp = $('#pickSearch');
+        if (nextInp) {
+          nextInp.focus();
+          nextInp.setSelectionRange(valStr.length, valStr.length);
+        }
+      }
+    }
+  });
+
+  document.addEventListener('click', async e => {
+    const t = e.target;
+    const el = sel => t && t.closest ? t.closest(sel) : null;
+    let x;
+
+    if (el('#openPicker')) {
+      view = 'picker';
+      statusMsg = '';
+      render();
+      const inp = $('#pickSearch');
+      if (inp) inp.focus();
+      return;
+    }
+    if (el('#donePick') || el('#goCompare')) {
+      view = 'compare';
+      render();
+      window.scrollTo(0, 0);
+      return;
+    }
+    if (el('#clearSearch')) {
+      pickQuery = '';
+      const inp = $('#pickSearch');
+      if (inp) { inp.value = ''; inp.focus(); }
+      updatePickerResultsOnly();
+      return;
+    }
+    if ((x = el('[data-quick]'))) {
+      const id = x.dataset.quick;
+      const next = ids.includes(id) ? ids.filter(k => k !== id) : [...ids, id];
+      await saveIds(next);
+      const inp = $('#pickSearch');
+      const valStr = inp ? inp.value : '';
+      render();
+      const nextInp = $('#pickSearch');
+      if (nextInp) {
+        nextInp.focus();
+        nextInp.setSelectionRange(valStr.length, valStr.length);
+      }
+      return;
+    }
+    if ((x = el('[data-remove]'))) {
+      await saveIds(ids.filter(k => k !== x.dataset.remove), 'School removed.');
+      render();
+      return;
+    }
+    if (el('#clearAll')) {
+      await saveIds([], 'All schools cleared.');
+      render();
+      return;
+    }
+    if ((x = el('[data-acc]'))) {
+      const gid = x.dataset.acc;
+      if (openGroups.has(gid)) openGroups.delete(gid);
+      else openGroups.add(gid);
+      render();
+      return;
+    }
+    if (el('#expandAll')) {
+      openGroups = new Set(GROUPS.map(g => g.id));
+      render();
+      return;
+    }
+    if (el('#collapseAll')) {
+      openGroups = new Set();
+      render();
+      return;
+    }
+    if (el('#share')) {
+      const schools = ids.map(id => allSchools.find(s => s.id === id)).filter(Boolean);
+      const text = 'School comparison: ' + schools.map(s => `${s.name} (${val(s, 'location')} · Tuition: ${val(s, 'fees|Tuition')})`).join(' | ');
+      location.href = 'https://wa.me/?text=' + encodeURIComponent(text + ' ' + location.origin + location.pathname + '?ids=' + ids.join(','));
+      return;
+    }
+    if (el('#copy')) {
+      const u = location.origin + location.pathname + '?ids=' + ids.join(',');
+      try { await navigator.clipboard.writeText(u); } catch (_) {}
+      statusMsg = 'Comparison link copied.';
+      render();
+    }
+  });
+
+  init();
+})();
+</script>
+</body>
+</html>
