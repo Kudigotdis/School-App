@@ -8,13 +8,13 @@ Project file inventory and purpose tracker for this workspace.
 - Keep entries factual (based on file name/path/content checked). Mark uncertain items `TODO: confirm`.
 
 ## Tally
-- Total tracked files: **782** (includes this file; full repo file count at time of update; includes pre-existing untracked HUB files now listed)
+- Total tracked files: **801** (includes this file; full repo file count at time of update; includes pre-existing untracked HUB files now listed)
 - Root files: **7**
 - Assets/: **529**
 - School Arena/: **11**
-- School Portal/: **102**
-- School Viewer/: **2**
-- data/: **128**
+- School Portal/: **112**
+- School Viewer/: **4**
+- data/: **135**
 - docs/: **1**
 - scripts/: **2**
 
@@ -606,6 +606,16 @@ Project file inventory and purpose tracker for this workspace.
 - `School Portal/2_Teacher_dashboard_portal.html` — Portal dashboard page (2 Teacher dashboard portal).
 - `School Portal/2_Transport_dashboard_portal.html` — Portal dashboard page (2 Transport dashboard portal).
 - `School Portal/3_School_houses.html` — Portal school houses page.
+- `School Portal/shamisai-addon-core.js` — Shared add-on IndexedDB core (ethan_school_app_v2 / kv, `addon:<collection>:<id>` namespace), session/role validation, unique IDs, date formatting, validation, escaping, toast notifications; used by all seven add-on pages.
+- `School Portal/shamisai-addon.css` — Shared add-on stylesheet matching portal brown/tan/cream theme; panels, fields, buttons, tags, stats, alerts, toast, print layout.
+- `School Portal/README_INTEGRATION.md` — Integration guide for the seven add-on modules: purpose, files, database structure, IndexedDB keys, JSON dependencies, role permissions, launch paths, testing.
+- `School Portal/2_Boarding_Exeat.html` — Boarding exeat / weekend pass manager: learner/house selection, request types (day exeat, weekend pass, medical, family emergency, school activity), approval workflow (pending→approved/rejected→released→returned→overdue→cancelled), gate staff search by name/student ID/pass ID, printable pass, overdue list with guardian contact.
+- `School Portal/2_Fees_Admin.html` — Bursar fees administration: invoice creation with structured line items (tuition, registration, boarding, meals, transport, uniform, books, activities, exam fees), BWP/USD/ZiG currencies, payment receipt verification (pending→verified/rejected), balance recalculation preventing double-counting, finance dashboard, printable invoices/receipts.
+- `School Portal/2_Fees_Parent.html` — Parent-facing fee account: linked learners only (via guardian_id/childIds), current term invoice, outstanding balance, payment history, due dates, payment reference submission (pending verification status), bursar verification gate.
+- `School Portal/2_Gate_Clearance.html` — Gate clearance interface: learner lookup, financial status (balance, verified payments, overdue), separate gate authorisation decision (enter/leave/collection/not authorised), staff identity + reason + timestamp + validity period, gate log; explicit notice that balance does not determine release permission.
+- `School Portal/2_Report_Cards.html` — Curriculum-aware report cards: ShamisaiGrading engine integration (BEC PSLE/JCE/BGCSE incl. Science Double Award, ZIMSEC Primary/O/A-Level, Cambridge IGCSE/A-Level), midterm + end-of-term columns, JCE 4-core+best-3-electives, BGCSE best-6, printable report with grading-key footer, saved report snapshots.
+- `School Portal/2_Sickbay_Care_Log.html` — Sickbay care log: learner lookup, temperature, symptoms, treatment, medication + dosage, outcome, guardian contact, clinic referral, allergy-alert banner (explicit "no medical info available" message), printable student medical summary, role-restricted access.
+- `School Portal/2_Transport_Manifest.html` — Transport manifest: route/vehicle/driver selection, learner manifest with statuses (Expected/On Board/Dropped Off/Absent/Missed Pickup/Not Required), timestamps + staff per event, missed-pickup alerts with guardian contact, printable manifest.
 - `School Portal/English_dictionary.json` — Bundled English dictionary JSON used by Dictionary app fallback/sync.
 
 ### School Portal/HUB/
@@ -728,11 +738,20 @@ Project file inventory and purpose tracker for this workspace.
 ## School Viewer/
 - `School Viewer/School_View.html` — School Viewer app: browse/search school directories; loads bundled Botswana (data/botswana_all_schools.js) and Zimbabwe (data/zimbabwe_all_schools.js.json) data with manual import support; stores data in IndexedDB/local storage.
 - `School Viewer/shamisai-template-botswana.json` — Botswana school data template/sample JSON for School Viewer import/format reference.
+- `School Viewer/shamisai-core.css` — Shared styling for School Viewer pages; loaded by School_View.html (line 7).
+- `School Viewer/shamisai-core.js` — Shared IndexedDB v3 helpers, defaults, normalized data model and fee parsing; loaded by School_View.html (line 27).
 
 ## data/
 - `data/academic_awards.json` — School data: academic awards records (portal data store).
 - `data/DATA_MAP.md` — Markdown map of the data/ folder: record counts per file, the `photo`/`house_id` conventions, how the notice-board flyers are wired, which files the portal loads by default and which need a folder import.
 - `data/academic_year.json` — School data: academic year/term settings.
+- `data/boarding_exeat.json` — Add-on seed: `{ "requests": [] }` for boarding exeat / weekend pass requests (`2_Boarding_Exeat.html`).
+- `data/fees_invoices.json` — Add-on seed: `{ "invoices": [] }` for fee invoices (`2_Fees_Admin.html`, `2_Fees_Parent.html`).
+- `data/fees_receipts.json` — Add-on seed: `{ "receipts": [] }` for payment receipts (`2_Fees_Admin.html`, `2_Fees_Parent.html`).
+- `data/fees_settings.json` — Add-on seed: `{ "currency", "currencies", "terms }` finance configuration (`2_Fees_Admin.html`).
+- `data/sickbay_care.json` — Add-on seed: `{ "entries": [] }` for sickbay care log entries (`2_Sickbay_Care_Log.html`).
+- `data/transport_manifest.json` — Add-on seed: `{ "manifests": [] }` for transport registers (`2_Transport_Manifest.html`).
+- `data/grading_helper.js` — ShamisaiGrading engine: curriculum-specific grading for BEC PSLE/JCE/BGCSE (incl. Science Double Award), ZIMSEC Primary/O/A-Level, Cambridge IGCSE/A-Level. Loaded by `2_Report_Cards.html`; exposes `window.ShamisaiGrading`.
 
 ### data/activities/
 - `data/activities/ACT-3X3-BASKETBALL.json` — Activity detail JSON (info/rules/trivia/official) merged into the school_arena_main.html catalogue by id on open (Info/Rules tabs).
@@ -816,6 +835,7 @@ Project file inventory and purpose tracker for this workspace.
 - `data/club_schedules.json` — School data: club schedules; read by school_arena_main.html for club training days, times and venues.
 - `data/Clubs.json` — School data: club memberships; read by school_arena_main.html to build club squads and captains.
 - `data/Departments.json` — School data: departments.
+- `data/subjects.json` — Subject reference for the add-on grading engine: subject code → name, JCE core flag, BGCSE double-award flag. Loaded by `2_Report_Cards.html`.
 - `data/duty_roster.json` — School data: duty roster.
 - `data/English_dictionary.json` — School dictionary: 306 A–Z entries (`{ pos, word, definitions[] }`, same shape as School Portal/English_dictionary.json) used by the Dictionary app when the school folder is imported.
 - `data/ethan_school_notice_board_flyers.json` — Notice-board flyer pack with an intentionally empty `notice_board_flyers: []` (the 10 flyers are referenced from Notice_posts.json `image`; an array here would render duplicate tiles).
@@ -832,7 +852,7 @@ Project file inventory and purpose tracker for this workspace.
 - `data/Notice_comments.json` — School data: notice-board comments.
 - `data/Notice_posts.json` — School data: notice-board posts/flyers records (10 posts, each with an `image` naming its flyer in School Portal/waterfalls_school-noticeboard_flyers/).
 - `data/Parent_businesses.json` — School data: parent business listings.
-- `data/report_cards.json` — School data: report card records (210 = 30 issued for Standards 4A/4B + 180 generated by `generation_rules_for_other_classes` from student_marks summaries, Attendants.json and school_settings.json grading_scale; Reception has none; totals record 210 total / 30 delivered / 180 by rule).
+- `data/report_cards.json` — School data: report card records (210 = 30 issued for Standards 4A/4B + 180 generated by `generation_rules_for_other_classes` from student_marks summaries, Attendants.json and school_settings.json grading_scale; Reception has none; totals record 210 total / 30 delivered / 180 by rule). Each record now carries `curriculum_standard` (BEC_PSLE / BEC_JCE / BGCSE, derived from `class_id`) and a `subjects` array built from `student_marks.json` `detail_marks`.
 - `data/room_allocations.json` — School data: room allocations.
 - `data/Rooms.json` — School data: rooms/spaces; read by school_arena_main.html for venue names.
 - `data/School_calender.json` — School data: school calendar entries.
