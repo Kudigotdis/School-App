@@ -8,12 +8,12 @@ Project file inventory and purpose tracker for this workspace.
 - Keep entries factual (based on file name/path/content checked). Mark uncertain items `TODO: confirm`.
 
 ## Tally
-- Total tracked files: **801** (includes this file; full repo file count at time of update; includes pre-existing untracked HUB files now listed)
+- Total tracked files: **802** (includes this file; full repo file count at time of update; includes pre-existing untracked HUB files now listed)
 - Root files: **7**
 - Assets/: **529**
 - School Arena/: **11**
 - School Portal/: **112**
-- School Viewer/: **4**
+- School Viewer/: **5**
 - data/: **135**
 - docs/: **1**
 - scripts/: **2**
@@ -740,6 +740,7 @@ Project file inventory and purpose tracker for this workspace.
 - `School Viewer/shamisai-template-botswana.json` — Botswana school data template/sample JSON for School Viewer import/format reference.
 - `School Viewer/shamisai-core.css` — Shared styling for School Viewer pages; loaded by School_View.html (line 7).
 - `School Viewer/shamisai-core.js` — Shared IndexedDB v3 helpers, defaults, normalized data model and fee parsing; loaded by School_View.html (line 27).
+- `School Viewer/compare.html` — Side-by-side school comparison page; uses accordions (no expand arrows per launcher rule) and loads shamisai-core.css/js.
 
 ## data/
 - `data/academic_awards.json` — School data: academic awards records (portal data store).
